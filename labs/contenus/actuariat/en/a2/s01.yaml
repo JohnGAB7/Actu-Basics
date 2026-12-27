@@ -1,0 +1,454 @@
+# English texts for session A2.01. Numbers, answers and tests live in contenus/a2/s01.yaml.
+titre: "Conditional probability and Bayes' theorem"
+
+fiche:
+  vue_ensemble:
+    question: "After a claim, how should we update the probability that a policyholder belongs to a given risk class?"
+    pourquoi: "Pricing and portfolio analysis require moving from prior probabilities to conditional probabilities. Bayes updates the direction without confusing a class claim rate with the composition of claims."
+    objectifs:
+      - "Define conditional probability and calculate it from an intersection."
+      - "Distinguish independence from mutual exclusivity."
+      - "Use a partition and the law of total probability."
+      - "Apply Bayes to calculate posterior probabilities."
+      - "Calculate the probability of at least one claim among independent policies."
+      - "Interpret results and avoid the prosecutor's fallacy."
+    prerequis:
+      - "Probabilities, events, complements and intersections."
+      - "Sums and products of probabilities."
+      - "Fractions and percentages."
+    carte:
+      - "Conditional probability: restrict the universe to B and renormalize."
+      - "Independence: information about B does not change the probability of A."
+      - "Total probability: reconstruct an overall rate from classes."
+      - "Bayes: reverse conditioning using prior weights."
+      - "Portfolio: the complement gives the probability of at least one event."
+    duree_minutes: 40
+  cours_complet:
+    sections:
+      - titre: "1. Events and conditional probability"
+        contenu: "P(A given B) is calculated within the universe where B occurred. We require P(B)>0. The intersection A∩B represents cases where both events occur. Conditioning does not reverse two words: the denominator changes."
+        formules:
+          - formule: "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)},\\quad P(B)>0"
+            explication: "Probability of A among cases where B is observed."
+          - formule: "P(A\\cap B)=P(A\\mid B)P(B)"
+            explication: "Product rule: intersection equals conditional probability times the condition's probability."
+      - titre: "2. Independence and mutual exclusivity"
+        contenu: "A and B are independent if one does not change the probability of the other. They are mutually exclusive if their intersection is empty. Disjoint events with positive probabilities cannot be independent: one rules out the other."
+        formules:
+          - formule: "A\\perp B\\iff P(A\\cap B)=P(A)P(B)"
+            explication: "Independence criterion."
+          - formule: "P(A\\mid B)=P(A),\\quad P(B)>0"
+            explication: "Knowing B does not change the probability of A."
+      - titre: "3. Partitions and total probability"
+        contenu: "A partition B_1,…,B_k consists of disjoint events whose union is the entire universe. To calculate P(A), add the conditional probabilities by class, weighted by class frequencies. Class rates must not be averaged without their weights."
+        formules:
+          - formule: "P(A)=\\sum_{j=1}^{k}P(A\\mid B_j)P(B_j)"
+            explication: "Reconstruct an overall rate from the classes of a partition."
+      - titre: "4. Bayes' theorem"
+        contenu: "Bayes moves from an observed event A back to the class B_j that may have produced it. The numerator is the joint probability; the denominator is the overall probability of A. The posterior depends on both the class rate and its initial frequency."
+        formules:
+          - formule: "P(B_j\\mid A)=\\frac{P(A\\mid B_j)P(B_j)}{P(A)}"
+            explication: "Bayes' theorem when P(A)>0."
+          - formule: "P(B_j\\mid A)=\\frac{P(A\\mid B_j)P(B_j)}{\\sum_{l=1}^{k}P(A\\mid B_l)P(B_l)}"
+            explication: "Version with total probability in the denominator."
+      - titre: "5. Reading a contingency table"
+        contenu: "A contingency table cross-tabulates categorical variables. Cells contain joint probabilities or counts. To obtain a conditional probability, divide by the row or column total corresponding to the condition. State the conditioning direction explicitly."
+        formules:
+          - formule: "P(A\\mid B)=\\frac{P(A\\cap B)}{P(B)}"
+            explication: "The margin of B is the denominator when B is the condition."
+      - titre: "6. Probability of at least one claim"
+        contenu: "For n independent policies with the same claim probability p, the probability of no claims is (1−p)^n. Use the complement to calculate at least one claim. If policies are dependent or have different probabilities, adapt the model."
+        formules:
+          - formule: "P(N\\ge1)=1-(1-p)^n"
+            explication: "Complement of no claims under independence and a common probability."
+      - titre: "7. Interpretation, limitations and traps"
+        contenu: "A conditional probability depends on the direction of the condition. A high class rate does not mean the class makes up most claims: its size matters. Bayes does not prove causality. Examples assume calibrated probabilities and, for portfolio aggregation, independence. Dependence, heterogeneity and parameter uncertainty can change results."
+        formules:
+          - formule: "P(A\\mid B)\\ne P(B\\mid A)\\quad\\text{in general}"
+            explication: "Never reverse a conditional probability without Bayes."
+  methodes:
+    methodes:
+      - titre: "Calculate a conditional probability"
+        quand_utiliser: "An intersection and the probability of the conditioning event are known."
+        etapes:
+          - "Identify A and B, then write $P(A\\mid B)$."
+          - "Check $P(B)>0$."
+          - "Calculate or read $P(A\\cap B)$."
+          - "Divide by $P(B)$ and interpret among cases $B$."
+        controles:
+          - "The result lies between 0 and 1."
+          - "The denominator is the condition."
+        erreurs:
+          - "Reverse P(A|B) and P(B|A)."
+          - "Use P(A) in the denominator."
+      - titre: "Reconstruct a rate and apply Bayes"
+        quand_utiliser: "A portfolio is split into classes and an event is observed."
+        etapes:
+          - "Check that the classes form a partition."
+          - "Calculate $P(A)=\\sum_j P(A\\mid B_j)P(B_j)$ by weighted summation."
+          - "Calculate each joint weight $P(A\\cap B_j)$."
+          - "Divide each joint weight by $P(A)$ to obtain $P(B_j\\mid A)$."
+          - "Check that posterior probabilities sum to $1$."
+        controles:
+          - "The overall rate is a weighted average."
+          - "Posterior probabilities sum to $1$."
+          - "Joint weights sum to $P(A)$."
+        erreurs:
+          - "Take a simple average of class rates."
+          - "Forget prior class frequencies."
+          - "Interpret the result as causality."
+      - titre: "Calculate the risk of at least one event"
+        quand_utiliser: "Several units are independent with the same event probability."
+        etapes:
+          - "Define $n$ and individual probability $p$."
+          - "Calculate the complement $(1-p)^n$."
+          - "Subtract from $1$."
+          - "Check $n=0$ and $p=0$."
+        controles:
+          - "The result is $0$ if $n=0$ or $p=0$."
+          - "It increases with n and p."
+          - "It remains between $0$ and $1$."
+        erreurs:
+          - "Use $np$ as an exact probability."
+          - "Assume independence without justification."
+  exemples_guides:
+    exemples:
+      - titre: "Two-class portfolio"
+        enonce: "20% of policyholders are young, with 15% claims; 80% of others have 5% claims. Calculate the overall rate and the share of young drivers among claims."
+        raisonnement:
+          - "P(J)=0.20; P(S|J)=0.15; P(S|J^c)=0.05."
+          - "P(S)=0.20×0.15+0.80×0.05=0.07."
+          - "P(J|S)=0.20×0.15/0.07=0.428571."
+        resultat: "Overall rate 7%; 42.86% of claims come from young drivers."
+        interpretation: "Young drivers are 20% of the portfolio but nearly 43% of claims. The conditional probabilities are not interchangeable."
+        controles:
+          - "The 7% overall rate lies between 5% and 15%."
+          - "Posterior weights are 42.86% and 57.14%."
+      - titre: "Bayes with three classes"
+        enonce: "Class weights are 50%, 30%, 20%, with claim rates 4%, 10%, 20%. After a claim, find the probability of each class."
+        raisonnement:
+          - "P(S)=0.50×0.04+0.30×0.10+0.20×0.20=0.09."
+          - "Joint weights are 0.02, 0.03 and 0.04."
+          - "Divide each by 0.09."
+        resultat: "Posterior probabilities: 22.22%, 33.33%, 44.44%."
+        interpretation: "The riskiest class becomes the largest among claims despite a 20% prior weight."
+        controles:
+          - "Posterior probabilities sum to 100%."
+          - "Joint probabilities sum to 9%."
+      - titre: "At least one claim among ten policies"
+        enonce: "Ten independent policies each have a 5% claim probability. Calculate the probability of at least one claim."
+        raisonnement:
+          - "P(none)=0.95^{10}=0.598737."
+          - "P(at least one)=1−0.598737=0.401263."
+        resultat: "40.13%."
+        interpretation: "A rare individual event becomes likely when observing several independent policies."
+        controles:
+          - "The result is above 5% and below 50%."
+          - "np=50% is an upper bound, not the exact probability."
+  exercices_corriges:
+    exercices:
+      - titre: "Fundamental — conditional probability"
+        enonce: "If P(A∩B)=0.12 and P(B)=0.30, calculate P(A|B)."
+        corrige:
+          - "P(A|B)=0.12/0.30=0.40."
+          - "40% of cases B satisfy A."
+        feedback: "The denominator is the condition B."
+      - titre: "Intermediate — Bayes"
+        enonce: "10% of policies are in class X. The claim rate is 12% in X and 4% elsewhere. Given a claim, what is the probability of class X?"
+        corrige:
+          - "P(S)=0.10×0.12+0.90×0.04=0.048."
+          - "P(X|S)=0.10×0.12/0.048=0.25."
+        feedback: "Despite a three-times-higher rate, X accounts for 25% of claims because of its prior size."
+      - titre: "Advanced — aggregation"
+        enonce: "With 25 independent policies and p=2%, calculate the probability of at least one claim and compare with np."
+        corrige:
+          - "P(at least one)=1−0.98^{25}≈0.3965."
+          - "np=0.50 is an upper bound and first-order approximation, not the exact result."
+        feedback: "The complement is exact under independence; np is not an exact probability, even if it exceeds 1."
+  applications_labs:
+    applications:
+      - titre: "Portfolio table and Bayesian update"
+        contexte: "An analyst compares risk classes in a fictional portfolio and measures how the composition of claims differs from the composition of policyholders."
+        objectif: "Calculate overall rates, joint weights and posterior probabilities, then verify the identities."
+        entrees:
+          - "Class weights: 0.50; 0.30; 0.20."
+          - "Claim rates: 0.04; 0.10; 0.20."
+          - "Independent policies: 10; individual probability 0.05."
+        hypotheses:
+          - "Classes form a partition."
+          - "Rates are fictional and treated as known."
+          - "Policies are independent for the portfolio calculation."
+        procedure:
+          - "Calculate the overall claim probability."
+          - "Calculate joint weights and posterior probabilities."
+          - "Check that posterior probabilities sum to 1."
+          - |
+            ```python
+            weights = [0.50, 0.30, 0.20]
+            rates = [0.04, 0.10, 0.20]
+            p_claim = sum(w * r for w, r in zip(weights, rates))
+            joint = [w * r for w, r in zip(weights, rates)]
+            posterior = [j / p_claim for j in joint]
+            p_any = 1 - (1 - 0.05) ** 10
+            assert abs(p_claim - 0.09) < 1e-12
+            assert abs(sum(posterior) - 1) < 1e-12
+            assert abs(p_any - 0.4012630607616215) < 1e-12
+            print(p_claim, posterior, p_any)
+            ```
+          - "Compare the initial and post-claim class composition."
+        sorties:
+          - "Overall rate and joint weights."
+          - "Posterior probability for each class."
+          - "Probability of at least one claim among ten policies."
+        validation:
+          - "Posterior weights sum to 1."
+          - "Overall rate is a weighted average."
+          - "Portfolio probability matches the complement."
+        limites:
+          - "No policy dependence, parameter uncertainty or time variation is modelled."
+  synthese_references:
+    memo:
+      - "Conditional: P(A|B)=P(A∩B)/P(B), if P(B)>0."
+      - "Independence: P(A∩B)=P(A)P(B); disjoint ≠ independent."
+      - "Total probability: P(A)=ΣP(A|B_j)P(B_j), for a partition."
+      - "Bayes: P(B_j|A)=P(A|B_j)P(B_j)/P(A)."
+      - "At least one: 1−(1−p)^n, for independent trials."
+      - "Always distinguish the condition, prior weights and posterior probabilities."
+    glossaire:
+      - {definition: "Probability of an event given that another event occurred."}
+      - {definition: "Occurrence of one event does not change the probability of the other."}
+      - {definition: "Disjoint events whose union covers the universe."}
+      - {definition: "Probability of a class before observing the event."}
+      - {definition: "Probability updated after the observation."}
+      - {definition: "Probability that multiple events occur simultaneously."}
+    maitrise:
+      - "I calculate conditional probability with the correct denominator."
+      - "I distinguish independence from mutual exclusivity."
+      - "I reconstruct an overall rate with total probability."
+      - "I apply Bayes and verify posterior probabilities."
+      - "I calculate portfolio risk by complement under independence."
+    references:
+      - {titre: "Hogg, McKean & Craig, Introduction to Mathematical Statistics, Chapter 1", detail: "Conditional probability, independence and Bayes."}
+      - {titre: "Ross, A First Course in Probability, Chapters 2–3", detail: "Conditioning, independence and total probability."}
+      - {titre: "Society of Actuaries — Exam P Probability", detail: "Probability exam syllabus."}
+    liens:
+      - {titre: "A2/S02 — Discrete distributions"}
+
+etapes:
+  - titre: "Placement check"
+    intro: "Four questions before the lesson. If you get them all right, skim the recap and go straight to the calculation."
+    questions:
+      - q: 'What is $P(A \mid B)$, for $P(B) > 0$?'
+        pourquoi:
+          rappel: >-
+            Conditioning on $B$ means restricting the universe to the cases where $B$ happened, then renormalizing by $P(B)$.
+          exemple: >-
+            If 3% of policyholders are young and have a claim, and 7% have a claim, then $P(\text{young} \mid \text{claim}) = 3/7$.
+          piege: >-
+            Dividing by $P(A)$ gives $P(B \mid A)$, the other direction. $P(A) \times P(B)$ equals $P(A \cap B)$ only if $A$ and $B$ are independent.
+      - q: 'Two events $A$ and $B$ are independent if…'
+        pourquoi:
+          rappel: >-
+            Independent: knowing that $B$ happened does not change the probability of $A$, that is $P(A \mid B) = P(A)$.
+          exemple: >-
+            Two independent policies with a 5% claim probability each: both have a claim with probability $0.05^2 = 0.0025$.
+          piege: >-
+            Mutually exclusive (disjoint) is not independent: if $A$ and $B$ cannot happen together, knowing $B$ rules out $A$.
+      - q: 'The law of total probability, for a partition $B_1, \dots, B_k$, reads…'
+        pourquoi:
+          rappel: >-
+            Split the universe into classes that do not overlap, then add up the probability of $A$ in each class, weighted by the size of the class.
+          exemple: >-
+            20% young drivers with 15% claims, 80% others with 5%: $0.2 \times 0.15 + 0.8 \times 0.05 = 0.07$.
+          piege: >-
+            Without the weights $P(B_j)$, you would add up rates from classes of different sizes.
+      - q: 'Bayes'' theorem is used to…'
+        options: ['reverse the conditioning: go from $P(A \mid B)$ to $P(B \mid A)$', 'add two probabilities', 'test independence']
+        pourquoi:
+          rappel: >-
+            We often know the probability of an effect given the cause (a claim given the class). Bayes gives the cause given the effect.
+          exemple: >-
+            $P(\text{young} \mid \text{claim}) = 0.03 / 0.07 = 0.4286$: young drivers are 20% of the portfolio but 43% of the claims.
+          piege: >-
+            Confusing $P(\text{claim} \mid \text{young}) = 15\%$ with $P(\text{young} \mid \text{claim}) = 43\%$ is the prosecutor's fallacy.
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video (Actuarial path 8): conditional probability, independence, the law of total probability and Bayes' theorem, on a fictitious motor portfolio. Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          A <b>conditional probability</b> <i>(probabilité conditionnelle)</i> $P(A \mid B)$ is the probability of $A$
+          when we know that $B$ happened. Two events are <b>independent</b> <i>(indépendants)</i> if this information
+          changes nothing.
+      - {}
+      - p: >-
+          An insurer splits its portfolio into <b>risk classes</b> <i>(classes de risque)</i> that form a partition. The
+          <b>law of total probability</b> <i>(formule des probabilités totales)</i> rebuilds the overall rate; <b>Bayes'
+          theorem</b> <i>(formule de Bayes)</i> goes back from an observed claim to its likely class.
+      - {}
+      - p: >-
+          With $n$ independent policies of the same probability $p$, the probability that none has a claim is
+          $(1-p)^n$. An event that is rare for each one becomes almost certain for a large portfolio.
+      - formule: |
+          P(\text{at least one}) = 1 - (1 - p)^n
+      - note: >-
+          Rating by class (age, area, use) relies on these formulas. Bayesian credibility, which blends a
+          policyholder's own experience with that of their class, is their direct extension.
+      - sources:
+          - {titre: "Hogg, McKean and Craig, Introduction to Mathematical Statistics, chap. 1", detail: "Conditional probability, independence, Bayes"}
+          - {titre: "SOA, Probability (P) Exam", detail: "Official exam syllabus"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: 'Fictional portfolio: 20% young drivers (15% claims), 80% others (5%). What share of policyholders has a claim?'
+        options: ['7%', '10%', '20%']
+        pourquoi:
+          rappel: >-
+            Total probability: each class weighs according to its size.
+          exemple: >-
+            $0.03 + 0.04 = 0.07$, that is 7%.
+          piege: >-
+            10% is the simple average of the two rates, as if both classes had the same size.
+      - q: 'Same portfolio: a claim comes in. What is the probability that the policyholder is young?'
+        options: ['42.9%', '15%', '20%']
+        pourquoi:
+          rappel: >-
+            Bayes: the share of claims that come from young drivers.
+          exemple: >-
+            $0.03 / 0.07 = 0.4286$: 43% of the claims come from 20% of the policyholders.
+          piege: >-
+            15% is $P(S \mid J)$, the other direction. 20% is the share of young drivers before seeing the claim.
+      - q: '10 independent policies, each with a 5% claim probability. Probability of at least one claim?'
+        options: ['40.1%', '50%', '5%']
+        pourquoi:
+          rappel: >-
+            Go through the complement: no claim at all on the 10 policies.
+          exemple: >-
+            $0.95^{10} = 0.598737$, so $1 - 0.598737 = 0.401263$.
+          piege: >-
+            $10 \times 5\% = 50\%$ adds up events that can happen together. With 30 policies, this method would exceed 100%.
+      - q: 'Are two mutually exclusive events, with non-zero probabilities, independent?'
+        options: ['Never', 'Always', 'Only if their probabilities are equal']
+        pourquoi:
+          rappel: >-
+            Mutually exclusive: $P(A \cap B) = 0$. Independent: $P(A \cap B) = P(A) \times P(B) > 0$. Both cannot hold at once.
+          exemple: >-
+            "The policyholder has 0 claims" and "the policyholder has 2 claims" are mutually exclusive. Knowing one rules out the other: a strong dependence.
+          piege: >-
+            The intuition "unrelated" mixes up the two notions. Independence is a property of the probabilities, not of the events themselves.
+
+  - titre: "By hand"
+    intro: "The fictional portfolio from the previous page, and 10 independent policies at 5%. Enter your results to 4 decimal places."
+    donnees:
+      lignes: [['0.2', '0.15', '0.05', '0.05', '10']]
+    solution: |
+      $P(S) = 0.2 \times 0.15 + 0.8 \times 0.05 = 0.07$ and $P(J \mid S) = 0.03 / 0.07 = 0.4286$.
+      $0.95^{10} = 0.5987$, so the probability of at least one claim is $0.4013$.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python compute a total probability, the posterior probabilities of Bayes' theorem and the probability
+      of at least one claim. If you have never coded, read the user guide below first: everything you need is there.
+      Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, insures 20% young drivers ($J$), who have a claim ($S$) in the year
+          with a probability of 0.15, against 0.05 for the others. It also looks at 10 independent contracts at 5% (“By
+          hand” step):
+      - donnees:
+          entetes: ['$P(J)$', '$P(S \mid J)$', '$P(S \mid \bar{J})$', '$p$', '$n$']
+          lignes: [['0.2', '0.15', '0.05', '0.05', '10']]
+      - p: >-
+          In Python, the classes are given by two lists of the same length: <code>priors = [0.2, 0.8]</code> for the
+          $P(B_j)$ and <code>likelihoods = [0.15, 0.05]</code> for the $P(A \mid B_j)$. <code>zip(priors, likelihoods)</code>
+          walks through them two by two.
+    fonctions:
+      - role: "Computes $P(A)$ with the law of total probability."
+        recoit: "The lists <code>priors</code> and <code>likelihoods</code>."
+        renvoie: "The number $\\sum_j P(A \\mid B_j) \\times P(B_j)$."
+        exemple: "<code>total_probability([0.2, 0.8], [0.15, 0.05])</code> returns <code>0.07</code>."
+      - role: "Computes the posterior probabilities $P(B_j \\mid A)$ with Bayes' theorem."
+        recoit: "The same lists."
+        renvoie: "The list of $\\frac{P(A \\mid B_j) \\times P(B_j)}{P(A)}$, in the order of the classes."
+        exemple: "<code>posterior([0.2, 0.8], [0.15, 0.05])</code> returns about <code>[0.42857, 0.57143]</code>."
+      - role: "Computes the probability of at least one event among $n$ independent trials of probability $p$."
+        recoit: "<code>p</code> and <code>n</code>."
+        renvoie: "The number $1 - (1 - p)^n$."
+        exemple: "<code>prob_at_least_one(0.05, 10)</code> returns about <code>0.40126</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the joint probabilities $P(A \cap B_j)$ of each class, and the probability that
+        none of the $n$ contracts has a claim.
+      python: |
+        def joint_probabilities(priors, likelihoods):
+            """List of P(A and B_j) = P(A | B_j) × P(B_j)."""
+            joints = []
+            for prior, likelihood in zip(priors, likelihoods):   # one class per round
+                joints.append(likelihood * prior)
+            return joints
+
+        def prob_none(p, n):
+            """Probability that none of the n independent trials succeeds."""
+            return (1 - p) ** n
+
+        print(joint_probabilities([0.2, 0.8], [0.15, 0.05]))  # [0.03, 0.04]
+        print(sum([0.03, 0.04]))                              # 0.07
+        print(prob_none(0.05, 10))                            # 0.5987...
+      explication:
+        - "<code>zip</code> pairs the first element of each list, then the second, and so on: <code>prior</code> and <code>likelihood</code> belong to the same class."
+        - "$P(A)$ is the sum of the joint probabilities, because the classes $B_j$ share the whole sample space without overlapping: that is the law of total probability."
+        - "Bayes divides each joint probability by that sum: $P(B_j \\mid A) = \\frac{P(A \\cap B_j)}{P(A)}$, the definition of conditional probability."
+        - "“At least one” is the opposite of “none”: its probability is $1 -$ <code>prob_none</code>."
+    depart: |
+      def total_probability(priors, likelihoods):
+          """P(A) = sum of P(A | B_j) P(B_j); priors and likelihoods are lists of the same length."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def posterior(priors, likelihoods):
+          """List of P(B_j | A) by Bayes' theorem."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def prob_at_least_one(p, n):
+          """Probability of at least one event among n independent trials of probability p."""
+          raise NotImplementedError   # delete this line and write your calculation
+    tests:
+      - {nom: 'Total probability: 0.07'}
+      - {nom: 'Bayes: 0.4286 for young drivers'}
+      - {nom: 'Three classes: 2/9, 1/3, 4/9'}
+      - {nom: 'The posterior probabilities add up to 1'}
+      - {nom: 'At least one claim out of 10: 0.40126'}
+      - {nom: 'With $n = 0$, the probability is zero'}
+    indices:
+      - "<code>total_probability</code>: <code>sum(joint_probabilities(priors, likelihoods))</code>, copying <code>joint_probabilities</code> into your file."
+      - "<code>posterior</code>: first compute <code>total = total_probability(priors, likelihoods)</code>, then <code>[j / total for j in joint_probabilities(priors, likelihoods)]</code>."
+      - "<code>prob_at_least_one</code>: <code>1 - (1 - p) ** n</code>; with $n = 0$, $(1 - p)^0 = 1$ and the result is indeed 0."
+    solution:
+      python: |
+        def joint_probabilities(priors, likelihoods):
+            joints = []
+            for prior, likelihood in zip(priors, likelihoods):
+                joints.append(likelihood * prior)
+            return joints
+
+        def total_probability(priors, likelihoods):
+            """P(A) = sum of P(A | B_j) P(B_j); priors and likelihoods are lists of the same length."""
+            return sum(joint_probabilities(priors, likelihoods))
+
+        def posterior(priors, likelihoods):
+            """List of P(B_j | A) by Bayes' theorem."""
+            total = total_probability(priors, likelihoods)
+            return [joint / total for joint in joint_probabilities(priors, likelihoods)]
+
+        def prob_at_least_one(p, n):
+            """Probability of at least one event among n independent trials of probability p."""
+            return 1 - (1 - p) ** n
+      explication:
+        - "$P(S) = 0.2 \\times 0.15 + 0.8 \\times 0.05 = 0.03 + 0.04 = 0.07$."
+        - "$P(J \\mid S) = 0.03 / 0.07 \\approx 0.4286$: roughly one claimant in two is young, whereas young drivers make up only 20% of the portfolio."
+        - "The posterior probabilities always sum to 1, since each joint probability is divided by their sum: a test checks it."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

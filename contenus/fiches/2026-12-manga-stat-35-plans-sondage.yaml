@@ -1,0 +1,960 @@
+# Parcours statistique, vidéo 35 (DEC-053, DEC-054) : « Plans de sondage : stratifier, grapper et pondérer ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Plans de sondage »).
+# Compétence : S6.04 (plans de sondage). Prérequis : vidéos 2 (échantillon aléatoire simple), 9 (variance), 32 et 33 (erreur standard).
+# Rappels brefs : probabilité d'inclusion, espérance d'une moyenne d'échantillon, variance d'une somme (vidéos de probabilités).
+# Notations communes avec 32, 33 et 36 : N, n ; μ et x̄ ; σ ; strates h : N_h, n_h, W_h = N_h/N, μ_h, σ_h ; m grappes de b individus ;
+# ρ = corrélation intra-grappe ; poids d_i = 1/π_i. Tirages avec remise, ou n petit devant N : V(x̄) = σ²/n.
+# Laissés à la vidéo 36 : non-réponse, calage sur marges, estimation de la variance sous plan complexe.
+# Fil rouge neuf : la dépense mensuelle de transport des 10 000 ménages d'une ville imaginaire (milliers de F CFA).
+# Clé : σ² = 169 = 85 (dans les strates) + 84 (entre les strates) ; Neyman : (3 + 3 + 2)² = 64.
+# Règle « écrit à la main » (JG, 24/12) : sept démonstrations au tableau, ligne par ligne ; le vectoriel montre les tirages.
+id: 2026-12-manga-stat-35-plans-sondage
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Choisir entre un tirage aléatoire simple, stratifié ou par grappes, calculer la précision de chaque plan, et utiliser les poids de sondage pour estimer une moyenne ou un total"
+  en: "Choose between simple random, stratified and cluster sampling, compute the precision of each design, and use sampling weights to estimate a mean or a total"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Plans de sondage : stratifier, grapper et pondérer, exercices corrigés | Parcours statistique 35"
+    miniature: "QUI INTERROGER ?"
+    description: >-
+      Trente-cinquième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Un même sondage peut
+      annoncer 31 250 ou 26 000 francs, avec les mêmes réponses : tout dépend des poids. Tu apprends à tirer un échantillon
+      stratifié (allocation proportionnelle et allocation de Neyman), à tirer des grappes et à calculer l'effet de plan, puis
+      à pondérer chaque réponse par l'inverse de sa probabilité d'inclusion. Définitions formelles, sept démonstrations
+      écrites au tableau, tirages animés, erreurs fréquentes et exercices corrigés jusqu'au type examen. Les données sont
+      inventées pour le cours, et Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#statistiques", "#sondage", "#exercicecorrige", "#actuariat", "#manga"]
+  en:
+    titre: "Survey sampling: stratified, cluster and weights, with solved exercises | Statistics path 35"
+    miniature: "WHO TO ASK?"
+    description: >-
+      Thirty-fifth episode of the Statistics path, from high school to actuarial exams. The same survey can announce 31,250 or
+      26,000 francs, with the same answers: it all depends on the weights. You learn to draw a stratified sample (proportional
+      and Neyman allocation), to draw clusters and compute the design effect, then to weight each answer by the inverse of its
+      inclusion probability. Formal definitions, seven proofs written on the board, animated draws, common mistakes and solved
+      exercises up to exam level. The data are made up for the lesson, and Actu-Basics Insurance is a fictional company.
+    hashtags: ["#statistics", "#sampling", "#survey", "#actuary", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: arret-bus-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.9
+    profondeur: 24
+    persos: [{nom: andrea-tablette, x: 380, hauteur: 640}]
+    bulles:
+      - {texte: {fr: "31 250 F\nou 26 000 F ?", en: "31,250 F\nor 26,000 F?"}, x: 860, y: 250, largeur: 440, a: [1, 0.1], queue: [0.05, 1.2]}
+    cartouche: {texte: {fr: "Les mêmes 200 réponses, deux résultats.", en: "The same 200 answers, two results."}, a: [1, 0.6]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Dans une ville imaginaire de dix mille ménages, Andrea veut connaître la dépense moyenne de transport. Elle interroge deux cents ménages.",
+           "Son premier calcul donne trente et un mille deux cent cinquante francs par mois. Son deuxième calcul, avec les mêmes réponses, donne vingt-six mille francs. Un seul des deux est juste.",
+           "Dans cet épisode, tu vas apprendre à choisir qui interroger, et combien pèse chaque réponse. À la fin, tu sauras résoudre une question d'examen complète. Trouver les poids, estimer une moyenne, et calculer son erreur standard."]
+      en: ["Hello and welcome to Actu-Basics! In an imaginary city of ten thousand households, Andrea wants to know the average spending on transport. She interviews two hundred households.",
+           "Her first computation gives thirty-one thousand two hundred and fifty francs per month. Her second computation, with the same answers, gives twenty-six thousand francs. Only one of them is right.",
+           "In this episode, you will learn how to choose who to interview, and how much each answer weighs. By the end, you will solve a full exam question. Find the weights, estimate a mean, and compute its standard error."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 2, 9 et 33 !", en: "Prerequisite: videos 2, 9 and 33!"}, x: 960, y: 230, largeur: 760, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le trente-cinquième épisode du parcours statistique. Tu as besoin de trois idées. L'échantillon aléatoire simple, vu dans la vidéo deux. La variance, vue dans la vidéo neuf. Et l'erreur standard d'une moyenne, sigma divisé par racine de n, vue dans la vidéo trente-trois."]
+      en: ["This is the thirty-fifth episode of the statistics path. You need three ideas. The simple random sample, seen in video two. The variance, seen in video nine. And the standard error of a mean, sigma divided by the square root of n, seen in video thirty-three."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Stratifier : tirer dans chaque groupe", en: "Stratify: draw in every group"}, a: [1, 0.0]}
+      - {texte: {fr: "Grapper : tirer des groupes entiers", en: "Cluster: draw whole groups"}, a: [2, 0.0]}
+      - {texte: {fr: "Pondérer : redonner à chacun sa place", en: "Weight: give everyone their place"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 440, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, stratifier. On découpe la population en groupes, et on tire dans chaque groupe.",
+           "Deux, grapper. On tire quelques groupes, et on les interroge en entier.",
+           "Trois, pondérer. On donne à chaque réponse le bon poids dans le calcul."]
+      en: ["Here are the three chapters of this episode.",
+           "One, stratify. We split the population into groups, and we draw in every group.",
+           "Two, cluster. We draw a few groups, and we interview them in full.",
+           "Three, weight. We give each answer the right weight in the computation."]
+
+  # ------------------------------------------------------------------ chapitre 1 · stratifier
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "stratifier", en: "stratify"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: questionnaires, x: 1000, y: 610, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Et si le hasard oublie un quartier ?", en: "What if chance misses a whole area?"}, x: 1340, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre un. La ville a trois zones, le centre, la banlieue et la périphérie. Andrea pourrait tirer ses deux cents ménages au hasard dans toute la ville. Mais le hasard peut très bien oublier la petite périphérie.",
+           "Or, c'est là que le transport coûte le plus cher. On va donc organiser le hasard, sans jamais le supprimer. Cette organisation s'appelle un plan de sondage."]
+      en: ["Chapter one. The city has three zones, the center, the suburbs and the outskirts. Andrea could draw her two hundred households at random in the whole city. But chance may well miss the small outskirts.",
+           "And that is where transport costs the most. So we will organize chance, without ever removing it. This organization is called a sampling design."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "plan de sondage", en: "sampling design"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Plan de sondage : la règle, écrite à l'avance, qui donne à chaque échantillon possible sa probabilité d'être tiré.\nProbabilité d'inclusion de l'individu i : la probabilité qu'il soit dans l'échantillon."
+      en: "Sampling design: the rule, written in advance, that gives each possible sample its probability of being drawn.\nInclusion probability of individual i: the probability that i is in the sample."
+    formule: '\pi_i=P(i\in S)>0\qquad (i=1,\dots,N)'
+    lecture: {fr: "Aléatoire simple : la même pour tous, n / N", en: "Simple random sampling: the same for all, n / N"}
+    voix:
+      fr: ["Définition. Un plan de sondage est la règle, écrite à l'avance, qui donne à chaque échantillon possible sa probabilité d'être tiré. La probabilité d'inclusion d'un individu est la probabilité qu'il soit dans l'échantillon.",
+           "On la note pi indice i. Ce n'est pas le nombre pi du cercle, c'est seulement une lettre. Elle doit être strictement positive pour chaque individu. Avec un tirage aléatoire simple, tout le monde a la même chance, n divisé par grand N."]
+      en: ["Definition. A sampling design is the rule, written in advance, that gives each possible sample its probability of being drawn. The inclusion probability of an individual is the probability that this individual is in the sample.",
+           "We write it pi sub i. It is not the number pi of the circle, it is only a letter. It must be strictly positive for every individual. With simple random sampling, everyone has the same chance, n divided by capital N."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "le tirage aléatoire simple", en: "simple random sampling"}
+    ecriture: main
+    cartouche: {fr: "Ville de 10 000 ménages, 200 ménages tirés au sort. Écart-type : 13 (milliers de F CFA).", en: "City of 10,000 households, 200 drawn at random. Standard deviation: 13 (thousand CFA F)."}
+    lignes:
+      - {largeur: 860, tex: {fr: '\pi_i=\dfrac{n}{N}=\dfrac{200}{10\,000}=0{,}02', en: '\pi_i=\dfrac{n}{N}=\dfrac{200}{10{,}000}=0.02'}, a: [0, 0.5]}
+      - {largeur: 860, tex: {fr: '\mathrm{Var}(\bar{x})=\dfrac{\sigma^2}{n}=\dfrac{13^2}{200}=\dfrac{169}{200}=0{,}845', en: '\mathrm{Var}(\bar{x})=\dfrac{\sigma^2}{n}=\dfrac{13^2}{200}=\dfrac{169}{200}=0.845'}, a: [1, 0.2]}
+    resultat: {tex: {fr: '\sqrt{0{,}845}\approx 0{,}92', en: '\sqrt{0.845}\approx 0.92'}, a: [2, 0.2]}
+    voix:
+      fr: ["Commençons par le plan le plus simple. Andrea tire deux cents ménages parmi dix mille. Chacun a donc deux chances sur cent d'être interrogé.",
+           "Supposons que l'écart-type des dépenses dans la ville soit treize, en milliers de francs. La variance de la moyenne est treize au carré divisé par deux cents, soit cent soixante-neuf divisé par deux cents, donc zéro virgule huit cent quarante-cinq.",
+           "L'erreur standard est la racine carrée, environ zéro virgule quatre-vingt-douze, donc neuf cent vingt francs. Cette formule vaut si n est petit devant la population, ce qui est le cas ici. Garde ce nombre, on va essayer de faire mieux."]
+      en: ["Let us start with the simplest design. Andrea draws two hundred households out of ten thousand. So each one has two chances out of one hundred of being interviewed.",
+           "Suppose that the standard deviation of spending in the city is thirteen, in thousands of francs. The variance of the mean is thirteen squared divided by two hundred, which is one hundred and sixty-nine divided by two hundred, so zero point eight four five.",
+           "The standard error is the square root, about zero point nine two, so nine hundred and twenty francs. This formula holds if n is small compared with the population, which is the case here. Keep this number, we will try to do better."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "sondage stratifié", en: "stratified sampling"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Strates : des groupes qui partagent la population, chaque individu dans un seul groupe.\nSondage stratifié : un tirage aléatoire simple dans chaque strate, indépendant des autres.\nPoids de la strate h : sa part dans la population."
+      en: "Strata: groups that split the population, each individual in exactly one group.\nStratified sampling: a simple random draw in every stratum, independent of the others.\nWeight of stratum h: its share of the population."
+    formule: '\bar{x}_{st}=\sum_{h} W_h\times \bar{x}_h\qquad W_h=\dfrac{N_h}{N}'
+    lecture: {fr: "Moyenne des strates, pondérée par leur part", en: "Mean of the strata, weighted by their share"}
+    voix:
+      fr: ["Définition. Les strates sont des groupes qui partagent la population. Chaque individu est dans une strate, et une seule. Un sondage stratifié fait un tirage aléatoire simple dans chaque strate, indépendamment des autres.",
+           "Pour estimer la moyenne de la population, on calcule la moyenne de chaque strate, puis on les réunit avec leurs parts. La part de la strate h est grand N indice h, divisé par grand N. Aucune strate ne peut être oubliée, c'est tout l'intérêt."]
+      en: ["Definition. Strata are groups that split the population. Each individual is in one stratum, and only one. Stratified sampling takes a simple random draw in every stratum, independently of the others.",
+           "To estimate the population mean, we compute the mean of each stratum, then we combine them with their shares. The share of stratum h is capital N sub h, divided by capital N. No stratum can be missed, that is the whole point."]
+
+  - type: vecto
+    titre: {fr: "EN IMAGES", en: "IN PICTURES"}
+    sous_titre: {fr: "trois façons de tirer 20 ménages", en: "three ways to draw 20 households"}
+    animation: plans_tirage
+    pleine: true
+    donnees:
+      zones:
+        - {nom: {fr: "Centre", en: "Center"}, blocs: 6}
+        - {nom: {fr: "Banlieue", en: "Suburbs"}, blocs: 3}
+        - {nom: {fr: "Périphérie", en: "Outskirts"}, blocs: 1}
+      par_bloc: 10
+      n: 20
+      graine: 62
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voyons cela sur une petite ville de cent ménages, rangés en dix quartiers. Soixante au centre, en bleu, trente en banlieue, en jaune, et dix en périphérie, en orange. On va en tirer vingt.",
+           "Premier plan, le tirage aléatoire simple. Vingt ménages sont tirés dans toute la ville. Regarde le résultat, cette fois, le hasard n'a pris personne en périphérie. C'est un tirage parfaitement honnête, mais il tombe mal.",
+           "Deuxième plan, le tirage stratifié. On tire douze ménages au centre, six en banlieue et deux en périphérie. Les ménages restent choisis au hasard, mais chaque zone a exactement sa part.",
+           "Troisième plan, le tirage par grappes. On tire deux quartiers, et on interroge tous leurs habitants. L'enquêteur marche beaucoup moins. En échange, des zones entières peuvent manquer. On y revient au chapitre deux."]
+      en: ["Let us see this on a small city of one hundred households, arranged in ten blocks. Sixty in the center, in blue, thirty in the suburbs, in yellow, and ten in the outskirts, in orange. We will draw twenty of them.",
+           "First design, simple random sampling. Twenty households are drawn in the whole city. Look at the result, this time, chance took nobody in the outskirts. It is a perfectly honest draw, but an unlucky one.",
+           "Second design, stratified sampling. We draw twelve households in the center, six in the suburbs and two in the outskirts. The households are still chosen at random, but each zone gets exactly its share.",
+           "Third design, cluster sampling. We draw two blocks, and we interview everyone who lives there. The interviewer walks much less. In exchange, entire zones may be missing. We come back to it in chapter two."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "l'allocation proportionnelle", en: "proportional allocation"}
+    colonnes: ["Zone", {fr: "Ménages", en: "Households"}, {fr: "Part W", en: "Share W"}, {fr: "Tirés, 200 × W", en: "Drawn, 200 × W"}]
+    lignes:
+      - [{fr: "Centre", en: "Center"}, {fr: "6 000", en: "6,000"}, {fr: "0,6", en: "0.6"}, "120"]
+      - [{fr: "Banlieue", en: "Suburbs"}, {fr: "3 000", en: "3,000"}, {fr: "0,3", en: "0.3"}, "60"]
+      - [{fr: "Périphérie", en: "Outskirts"}, {fr: "1 000", en: "1,000"}, {fr: "0,1", en: "0.1"}, "20"]
+      - ["Total", {fr: "10 000", en: "10,000"}, "1", "200"]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.45], 2: [0, 0.6], 3: [0, 0.75]}
+    reponses: [2, 3]
+    a_reponses: {0: [1, 0.1], 1: [1, 0.45], 2: [1, 0.7], 3: [2, 0.1]}
+    surligne: [{colonne: 3, a: [2, 0.3]}]
+    cartouche: {fr: "Chaque zone garde dans l'échantillon sa part dans la population.", en: "Each zone keeps in the sample its share of the population."}
+    a_cartouche: [2, 0.4]
+    perso: cubo-montre
+    voix:
+      fr: ["Combien de ménages tirer dans chaque zone ? Le choix le plus naturel est l'allocation proportionnelle. La vraie ville compte six mille ménages au centre, trois mille en banlieue et mille en périphérie.",
+           "La part du centre est six mille divisé par dix mille, soit zéro virgule six. On y tire deux cents fois zéro virgule six, soit cent vingt ménages. En banlieue, zéro virgule trois, donc soixante ménages. En périphérie, zéro virgule un, donc vingt ménages.",
+           "Le total fait bien deux cents. La probabilité d'inclusion est encore de deux pour cent partout, cent vingt sur six mille, soixante sur trois mille, vingt sur mille."]
+      en: ["How many households should we draw in each zone? The most natural choice is proportional allocation. The real city has six thousand households in the center, three thousand in the suburbs and one thousand in the outskirts.",
+           "The share of the center is six thousand divided by ten thousand, which is zero point six. We draw two hundred times zero point six there, which is one hundred and twenty households. In the suburbs, zero point three, so sixty households. In the outskirts, zero point one, so twenty households.",
+           "The total is indeed two hundred. The inclusion probability is still two percent everywhere, one hundred and twenty out of six thousand, sixty out of three thousand, twenty out of one thousand."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "la moyenne stratifiée", en: "the stratified mean"}
+    ecriture: main
+    cartouche: {fr: "Moyennes trouvées : 20 au centre, 30 en banlieue, 50 en périphérie (milliers de F CFA).", en: "Means found: 20 in the center, 30 in the suburbs, 50 in the outskirts (thousand CFA F)."}
+    lignes:
+      - {largeur: 1000, tex: '\bar{x}_{st}=W_1\times \bar{x}_1+W_2\times \bar{x}_2+W_3\times \bar{x}_3', a: [1, 0.1]}
+      - {largeur: 1000, tex: {fr: '=0{,}6\times 20+0{,}3\times 30+0{,}1\times 50', en: '=0.6\times 20+0.3\times 30+0.1\times 50'}, a: [1, 0.55]}
+      - {largeur: 600, tex: '=12+9+5', a: [2, 0.1]}
+    resultat: {tex: '=26', a: [2, 0.5]}
+    voix:
+      fr: ["Les enquêteurs reviennent. La dépense moyenne est de vingt mille francs au centre, trente mille en banlieue, et cinquante mille en périphérie.",
+           "La moyenne stratifiée réunit les trois, chacune avec sa part. Zéro virgule six fois vingt, plus zéro virgule trois fois trente, plus zéro virgule un fois cinquante.",
+           "Cela fait douze, plus neuf, plus cinq, soit vingt-six. La dépense moyenne est estimée à vingt-six mille francs par mois."]
+      en: ["The interviewers come back. The mean spending is twenty thousand francs in the center, thirty thousand in the suburbs, and fifty thousand in the outskirts.",
+           "The stratified mean combines the three, each with its share. Zero point six times twenty, plus zero point three times thirty, plus zero point one times fifty.",
+           "That makes twelve, plus nine, plus five, which is twenty-six. The mean spending is estimated at twenty-six thousand francs per month."]
+
+  - type: demonstration
+    sous_titre: {fr: "la moyenne stratifiée vise juste", en: "the stratified mean is on target"}
+    enonce: {fr: "À montrer : l'estimateur est sans biais.", en: "To show: the estimator is unbiased."}
+    lignes:
+      - {tex: '\mathrm{E}(\bar{x}_h)=\mu_h'}
+      - {tex: '\mathrm{E}(\bar{x}_{st})={\sum}_h W_h\times \mathrm{E}(\bar{x}_h)={\sum}_h W_h\times \mu_h'}
+      - {tex: 'N\times\mathrm{E}(\bar{x}_{st})={\sum}_h\ N_h\times\mu_h\qquad (N\times W_h=N_h)'}
+      - {tex: {fr: 'N_h\times\mu_h=\text{somme des }x_i\text{ de la strate }h', en: 'N_h\times\mu_h=\text{sum of the }x_i\text{ in stratum }h'}}
+      - {tex: 'N\times\mathrm{E}(\bar{x}_{st})={\sum}_{i=1}^{N}x_i=N\times\mu\quad\Rightarrow\quad\mathrm{E}(\bar{x}_{st})=\mu', encadre: true}
+    voix:
+      fr: ["Démontrons que cette méthode vise juste. Il faut montrer que l'espérance de la moyenne stratifiée est égale à la moyenne de toute la population.",
+           "Dans la strate h, le tirage est aléatoire simple. La vidéo trente-deux a montré que l'espérance de la moyenne d'échantillon est alors la vraie moyenne, ici mu indice h.",
+           "L'espérance d'une somme est la somme des espérances, et une constante sort de l'espérance. C'est la linéarité, vue dans le Parcours probabilités. Il reste la somme des parts multipliées par les vraies moyennes.",
+           "On multiplie les deux côtés par grand N. La part d'une strate est son effectif divisé par grand N. Donc grand N fois la part, c'est l'effectif de la strate.",
+           "Regardons un seul terme. La moyenne d'une strate est la somme de ses valeurs, divisée par son effectif. Donc l'effectif fois la moyenne redonne la somme des valeurs de la strate.",
+           "En ajoutant toutes les strates, on obtient la somme de toute la population, donc grand N fois mu. On divise les deux côtés par grand N, et il reste mu. L'estimateur est sans biais."]
+      en: ["Let us prove that this method is on target. We must show that the expected value of the stratified mean equals the mean of the whole population.",
+           "In stratum h, the draw is simple random. Video thirty-two showed that the expected value of the sample mean is then the true mean, here mu sub h.",
+           "The expected value of a sum is the sum of the expected values, and a constant comes out of the expected value. This is linearity, seen in the Probability path. What remains is the sum of the shares times the true means.",
+           "We multiply both sides by capital N. The share of a stratum is its size divided by capital N. So capital N times the share is the size of the stratum.",
+           "Look at a single term. The mean of a stratum is the sum of its values divided by its size. So the size times the mean gives back the sum of the values in the stratum.",
+           "Adding all the strata gives the sum over the whole population, so capital N times mu. We divide both sides by capital N, and mu is left. The estimator is unbiased."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la variance coupée en deux", en: "the variance split in two"}
+    enonce: {fr: "Dans la strate h, on coupe l'écart à la moyenne en deux.", en: "In stratum h, we split the gap to the mean in two."}
+    largeur_croquis: 290
+    lignes:
+      - {tex: 'x-\mu=(x-\mu_h)+(\mu_h-\mu)'}
+      - {tex: {fr: '(x-\mu)^2=(x-\mu_h)^2+2\times (x-\mu_h)\times(\mu_h-\mu)+(\mu_h-\mu)^2', en: '(x-\mu)^2=(x-\mu_h)^2+2\times (x-\mu_h)\times(\mu_h-\mu)+(\mu_h-\mu)^2'}}
+      - {tex: {fr: '\text{en moyenne :}\quad 2\times(\mu_h-\mu_h)\times(\mu_h-\mu)=0', en: '\text{on average:}\quad 2\times(\mu_h-\mu_h)\times(\mu_h-\mu)=0'}}
+      - {tex: {fr: '\text{moyenne dans }h:\quad \sigma_h^2+0+(\mu_h-\mu)^2', en: '\text{mean within }h:\quad \sigma_h^2+0+(\mu_h-\mu)^2'}}
+      - {tex: '\sigma^2={\sum}_h W_h\times \sigma_h^2+{\sum}_h W_h\times (\mu_h-\mu)^2', encadre: true}
+    croquis:
+      - {forme: fleche, de: [0, 30], vers: [105, 30], a: [0, 0.4]}
+      - {forme: segment, de: [15, 22], vers: [15, 38], couleur: jaune, a: [1, 0.1]}
+      - {forme: formule, tex: '\mu', position: [15, 12], couleur: jaune, a: [1, 0.15]}
+      - {forme: segment, de: [55, 22], vers: [55, 38], couleur: bleu, a: [1, 0.3]}
+      - {forme: formule, tex: '\mu_h', position: [55, 12], couleur: bleu, a: [1, 0.35]}
+      - {forme: cercle, centre: [90, 30], rayon: 4, plein: true, a: [1, 0.5]}
+      - {forme: formule, tex: 'x', position: [90, 12], a: [1, 0.55]}
+      - {forme: fleche, de: [15, 60], vers: [54, 60], couleur: jaune, a: [1, 0.7]}
+      - {forme: fleche, de: [55, 60], vers: [89, 60], couleur: bleu, a: [1, 0.8]}
+    voix:
+      fr: ["Pourquoi stratifier rend-il l'estimation plus précise ? La réponse est dans la variance. Prenons un individu de la strate h, et regardons son écart à la moyenne générale mu.",
+           "On passe par la moyenne de sa strate. L'écart de x à mu est l'écart de x à la moyenne de sa strate, plus l'écart de cette moyenne à mu. Sur le croquis, on met deux flèches bout à bout.",
+           "On élève au carré. On obtient le premier carré, plus le double produit, plus le second carré.",
+           "On prend la moyenne de tout cela dans la strate. Commençons par le double produit. L'écart de mu h à mu est le même pour toute la strate. Et la moyenne de x moins mu h, c'est mu h moins mu h, donc zéro. Le double produit disparaît.",
+           "La moyenne du premier carré est, par définition, la variance de la strate, vue dans la vidéo neuf. Le dernier carré est constant, il reste tel quel.",
+           "Pour réunir les strates, on fait la moyenne de ces résultats, chacun pondéré par la part de sa strate. La variance totale est la somme de deux morceaux. La variance dans les strates, plus la variance entre les strates."]
+      en: ["Why does stratifying make the estimate more precise? The answer lies in the variance. Take an individual of stratum h, and look at the gap to the overall mean mu.",
+           "We go through the mean of the stratum. The gap from x to mu is the gap from x to the mean of its stratum, plus the gap from that mean to mu. On the sketch, we put two arrows end to end.",
+           "We square it. We get the first square, plus the double product, plus the second square.",
+           "We take the mean of all this within the stratum. Start with the double product. The gap from mu h to mu is the same for the whole stratum. And the mean of x minus mu h is mu h minus mu h, so zero. The double product vanishes.",
+           "The mean of the first square is, by definition, the variance of the stratum, seen in video nine. The last square is constant, it stays as it is.",
+           "To combine the strata, we average these results, each one weighted by the share of its stratum. The total variance is the sum of two pieces. The variance within the strata, plus the variance between the strata."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "la variance du plan stratifié", en: "the variance of the stratified design"}
+    enonce: {fr: "Les tirages des strates sont indépendants : les variances s'ajoutent.", en: "The draws in the strata are independent: the variances add up."}
+    lignes:
+      - {tex: '\mathrm{Var}(\bar{x}_{st})={\sum}_h W_h^2\times \mathrm{Var}(\bar{x}_h)={\sum}_h W_h^2\times \dfrac{\sigma_h^2}{n_h}'}
+      - {tex: {fr: 'n_h=n\times W_h\ :\qquad {\sum}_h W_h^2\times \dfrac{\sigma_h^2}{n\times W_h}', en: 'n_h=n\times W_h:\qquad {\sum}_h W_h^2\times \dfrac{\sigma_h^2}{n\times W_h}'}}
+      - {tex: 'V_{prop}=\dfrac{1}{n}\times {\sum}_h W_h\times \sigma_h^2\ \leq\ \dfrac{\sigma^2}{n}', encadre: true}
+    voix:
+      fr: ["Calculons maintenant la variance de la moyenne stratifiée. Les tirages des strates sont indépendants, donc les variances s'ajoutent, comme dans le Parcours probabilités.",
+           "Une constante sort d'une variance au carré, car la variance est une moyenne de carrés. Et la vidéo trente-trois a montré que la variance d'une moyenne est la variance divisée par le nombre de tirages. Ici, c'est sigma h au carré divisé par n h.",
+           "Avec l'allocation proportionnelle, on remplace n h par n fois la part. En haut, la part est au carré, en bas elle est simple. Une part se simplifie.",
+           "Il reste un sur n, fois la somme des parts multipliées par les variances des strates. C'est seulement la variance dans les strates. Le morceau entre les strates a disparu. Or ce morceau est une somme de carrés, il n'est jamais négatif. Le plan proportionnel n'est donc jamais moins précis que le tirage aléatoire simple."]
+      en: ["Now let us compute the variance of the stratified mean. The draws in the strata are independent, so the variances add up, as in the Probability path.",
+           "A constant comes out of a variance squared, because a variance is a mean of squares. And video thirty-three showed that the variance of a mean is the variance divided by the number of draws. Here, it is sigma h squared divided by n h.",
+           "With proportional allocation, we replace n h by n times the share. The share is squared on top, and simple at the bottom. One share cancels out.",
+           "What remains is one over n, times the sum of the shares multiplied by the variances of the strata. It is only the variance within the strata. The piece between the strata is gone. That piece is a sum of squares, it is never negative. So the proportional design is never less precise than simple random sampling."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.4", en: "EXAMPLE 1.4"}
+    sous_titre: {fr: "les deux morceaux de la variance", en: "the two pieces of the variance"}
+    colonnes: ["Zone", "W", {fr: "Moyenne", en: "Mean"}, {fr: "Écart-type", en: "Std. dev."}, {fr: "W × variance", en: "W × variance"}, {fr: "W × (moyenne − 26)²", en: "W × (mean − 26)²"}]
+    lignes:
+      - [{fr: "Centre", en: "Center"}, {fr: "0,6", en: "0.6"}, "20", "5", {fr: "0,6 × 25 = 15", en: "0.6 × 25 = 15"}, {fr: "0,6 × 36 = 21,6", en: "0.6 × 36 = 21.6"}]
+      - [{fr: "Banlieue", en: "Suburbs"}, {fr: "0,3", en: "0.3"}, "30", "10", {fr: "0,3 × 100 = 30", en: "0.3 × 100 = 30"}, {fr: "0,3 × 16 = 4,8", en: "0.3 × 16 = 4.8"}]
+      - [{fr: "Périphérie", en: "Outskirts"}, {fr: "0,1", en: "0.1"}, "50", "20", {fr: "0,1 × 400 = 40", en: "0.1 × 400 = 40"}, {fr: "0,1 × 576 = 57,6", en: "0.1 × 576 = 57.6"}]
+      - ["Total", "1", "26", "", "85", "84"]
+    a_lignes: {0: [0, 0.2], 1: [0, 0.35], 2: [0, 0.5], 3: [0, 0.65]}
+    reponses: [4, 5]
+    a_reponses: {0: [1, 0.05], 1: [1, 0.35], 2: [1, 0.6], 3: [2, 0.05]}
+    cartouche: {fr: "85 + 84 = 169 = 13² : on retrouve la variance de la ville.", en: "85 + 84 = 169 = 13²: we recover the variance of the city."}
+    a_cartouche: [2, 0.4]
+    perso: lina-reflechie
+    voix:
+      fr: ["Vérifions avec les nombres de la ville. L'écart-type est cinq au centre, dix en banlieue, et vingt en périphérie, où les dépenses varient beaucoup.",
+           "Au centre, zéro virgule six fois vingt-cinq égale quinze. L'écart entre vingt et vingt-six est six, son carré est trente-six, et zéro virgule six fois trente-six égale vingt et un virgule six. En banlieue, on trouve trente et quatre virgule huit. En périphérie, quarante et cinquante-sept virgule six.",
+           "La variance dans les strates est quatre-vingt-cinq. La variance entre les strates est quatre-vingt-quatre. Le total est cent soixante-neuf, c'est bien treize au carré."]
+      en: ["Let us check with the numbers of the city. The standard deviation is five in the center, ten in the suburbs, and twenty in the outskirts, where spending varies a lot.",
+           "In the center, zero point six times twenty-five equals fifteen. The gap between twenty and twenty-six is six, its square is thirty-six, and zero point six times thirty-six equals twenty-one point six. In the suburbs, we find thirty and four point eight. In the outskirts, forty and fifty-seven point six.",
+           "The variance within the strata is eighty-five. The variance between the strata is eighty-four. The total is one hundred and sixty-nine, which is indeed thirteen squared."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'allocation de Neyman", en: "Neyman allocation"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Allocation de Neyman : le partage des n tirages qui rend la variance la plus petite possible.\nOn tire plus dans une strate si elle est grande, ou si ses valeurs sont dispersées."
+      en: "Neyman allocation: the split of the n draws that makes the variance as small as possible.\nDraw more in a stratum if it is large, or if its values are spread out."
+    formule: 'n_h=n\times \dfrac{W_h\times \sigma_h}{\sum_k W_k\times \sigma_k}\qquad V_{min}=\dfrac{1}{n}\times\left(\sum_h W_h\times \sigma_h\right)^2'
+    lecture: {fr: "Part × écart-type, ramené au total", en: "Share × standard deviation, over the total"}
+    voix:
+      fr: ["Peut-on faire encore mieux ? Oui, avec l'allocation de Neyman. C'est le partage des tirages qui rend la variance la plus petite possible. On tire plus dans une strate si elle est grande, ou si ses valeurs sont très dispersées.",
+           "Le nombre de tirages est proportionnel à la part fois l'écart-type. Goûter une soupe bien mélangée demande une cuillère. Goûter un plat très varié en demande plusieurs. La variance obtenue est le carré de la somme des parts fois les écarts-types, divisé par n."]
+      en: ["Can we do even better? Yes, with Neyman allocation. It is the split of the draws that makes the variance as small as possible. We draw more in a stratum if it is large, or if its values are widely spread.",
+           "The number of draws is proportional to the share times the standard deviation. Tasting a well-stirred soup takes one spoon. Tasting a very mixed dish takes several. The resulting variance is the square of the sum of shares times standard deviations, divided by n."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "l'inégalité de Cauchy-Schwarz", en: "the Cauchy-Schwarz inequality"}
+    lignes:
+      - {tex: 'A={\sum}_h\ a_h^2\qquad B={\sum}_h\ b_h^2\qquad P={\sum}_h\ a_h\times b_h'}
+      - {tex: '0\leq{\sum}_h\ (a_h-t\times b_h)^2=A-2\times t\times P+t^2\times B'}
+      - {tex: 't=\dfrac{P}{B}:\qquad A-2\times\dfrac{P^2}{B}+\dfrac{P^2}{B}=A-\dfrac{P^2}{B}\geq 0'}
+      - {tex: 'P^2\leq A\times B', encadre: true}
+    voix:
+      fr: ["Pour montrer que ce partage est le meilleur, il nous faut un outil, l'inégalité de Cauchy-Schwarz. Démontrons-la d'abord. On prend deux listes de nombres, a h et b h. On note grand A la somme des carrés des a h, grand B la somme des carrés des b h, et grand P la somme des produits.",
+           "Voici l'astuce. Une somme de carrés n'est jamais négative, quel que soit le nombre t. On développe chaque carré, a h au carré, moins deux fois t fois a h fois b h, plus t au carré fois b h au carré. En additionnant, on retrouve A, P et B.",
+           "Cela vaut pour tout t, donc on choisit celui qui nous arrange, P divisé par B. Moins deux fois P au carré sur B, plus une fois P au carré sur B, il reste moins P au carré sur B.",
+           "On multiplie par B, qui est positif. Le carré de la somme des produits ne dépasse jamais A fois B. Et l'égalité demande que tous les carrés soient nuls, donc que chaque a h soit égal à t fois b h. Retiens cela, on s'en sert tout de suite."]
+      en: ["To show that this split is the best one, we need a tool, the Cauchy-Schwarz inequality. Let us prove it first. Take two lists of numbers, a h and b h. We call capital A the sum of the squares of the a h, capital B the sum of the squares of the b h, and capital P the sum of the products.",
+           "Here is the trick. A sum of squares is never negative, whatever the number t. We expand each square, a h squared, minus two times t times a h times b h, plus t squared times b h squared. Adding them up, we find A, P and B again.",
+           "This holds for every t, so we choose the one that suits us, P divided by B. Minus two times P squared over B, plus one time P squared over B, leaves minus P squared over B.",
+           "We multiply by B, which is positive. The square of the sum of the products never exceeds A times B. And equality requires all the squares to be zero, so each a h must equal t times b h. Remember this, we use it right away."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "Neyman est le meilleur partage", en: "Neyman is the best split"}
+    enonce: {fr: "Le carré de P ne dépasse jamais A fois B : choisissons les a et les b.", en: "The square of P never exceeds A times B: let us choose the a's and b's."}
+    lignes:
+      - {tex: 'a_h=\dfrac{W_h\times \sigma_h}{\sqrt{n_h}}\qquad b_h=\sqrt{n_h}\qquad a_h\times b_h=W_h\times \sigma_h'}
+      - {tex: '\left({\sum}_h W_h\times \sigma_h\right)^2\leq\ {\sum}_h\dfrac{W_h^2\times \sigma_h^2}{n_h}\times{\sum}_h n_h=\mathrm{Var}(\bar{x}_{st})\times n'}
+      - {tex: '\mathrm{Var}(\bar{x}_{st})\geq\dfrac{1}{n}\times\left({\sum}_h W_h\times \sigma_h\right)^2', encadre: true}
+      - {tex: {fr: '\text{égalité si }n_h\text{ est proportionnel à }W_h\times\sigma_h', en: '\text{equality if }n_h\text{ is proportional to }W_h\times\sigma_h'}}
+    voix:
+      fr: ["Démontrons maintenant que le partage de Neyman est le meilleur. On part de l'inégalité que l'on vient d'établir. Le carré d'une somme de produits ne dépasse jamais le produit des deux sommes de carrés.",
+           "On choisit a h égal à la part fois l'écart-type, divisé par racine de n h. On choisit b h égal à racine de n h. Leur produit est simplement la part fois l'écart-type.",
+           "L'inégalité s'écrit alors ainsi. À droite, la première somme est exactement la variance de la moyenne stratifiée, calculée tout à l'heure. La deuxième somme est le nombre total de tirages, n.",
+           "On divise par n. Quel que soit le partage, la variance ne descend jamais sous cette valeur.",
+           "Et la valeur est atteinte quand le rapport de a h à b h est constant, donc quand n h est proportionnel à la part fois l'écart-type. Comme les n h ont pour somme n, on obtient exactement le partage de Neyman."]
+      en: ["Now let us prove that the Neyman split is the best one. We start from the inequality we have just established. The square of a sum of products never exceeds the product of the two sums of squares.",
+           "We choose a h equal to the share times the standard deviation, divided by the square root of n h. We choose b h equal to the square root of n h. Their product is simply the share times the standard deviation.",
+           "The inequality then reads like this. On the right, the first sum is exactly the variance of the stratified mean, computed a moment ago. The second sum is the total number of draws, n.",
+           "We divide by n. Whatever the split, the variance never goes below this value.",
+           "And this value is reached when the ratio of a h to b h is constant, so when n h is proportional to the share times the standard deviation. Since the n h add up to n, we get exactly the Neyman split."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.5", en: "EXAMPLE 1.5"}
+    sous_titre: {fr: "Neyman pour la ville", en: "Neyman for the city"}
+    ecriture: main
+    lignes:
+      - {largeur: 1290, tex: {fr: 'W_h\times \sigma_h:\quad 0{,}6\times 5=3\qquad 0{,}3\times 10=3\qquad 0{,}1\times 20=2', en: 'W_h\times \sigma_h:\quad 0.6\times 5=3\qquad 0.3\times 10=3\qquad 0.1\times 20=2'}, a: [0, 0.2]}
+      - {largeur: 1290, tex: 'n_1=n_2=200\times\dfrac{3}{8}=75\qquad n_3=200\times\dfrac{2}{8}=50', a: [1, 0.2]}
+      - {largeur: 900, tex: {fr: 'V_{min}=\dfrac{(3+3+2)^2}{200}=\dfrac{64}{200}=0{,}32', en: 'V_{min}=\dfrac{(3+3+2)^2}{200}=\dfrac{64}{200}=0.32'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '\sqrt{0{,}32}\approx 0{,}57', en: '\sqrt{0.32}\approx 0.57'}, a: [2, 0.7]}
+    voix:
+      fr: ["Appliquons Neyman à la ville. La part fois l'écart-type vaut trois au centre, trois en banlieue, et deux en périphérie. La somme est huit.",
+           "Au centre et en banlieue, on tire deux cents fois trois huitièmes, soit soixante-quinze ménages. En périphérie, deux cents fois deux huitièmes, soit cinquante ménages. La petite périphérie passe de vingt à cinquante tirages, car ses dépenses sont très dispersées.",
+           "La variance est huit au carré divisé par deux cents, soit zéro virgule trente-deux. L'erreur standard est environ zéro virgule cinquante-sept, donc cinq cent soixante-dix francs."]
+      en: ["Let us apply Neyman to the city. The share times the standard deviation is three in the center, three in the suburbs, and two in the outskirts. The sum is eight.",
+           "In the center and in the suburbs, we draw two hundred times three eighths, which is seventy-five households. In the outskirts, two hundred times two eighths, which is fifty households. The small outskirts go from twenty to fifty draws, because spending there is widely spread.",
+           "The variance is eight squared divided by two hundred, which is zero point three two. The standard error is about zero point five seven, so five hundred and seventy francs."]
+
+  - type: vecto
+    titre: {fr: "EN IMAGES", en: "IN PICTURES"}
+    sous_titre: {fr: "la même taille, trois précisions", en: "the same size, three precisions"}
+    animation: variance_strates
+    pleine: true
+    donnees:
+      n: 200
+      strates:
+        - {poids: 0.6, moyenne: 20, ecart: 5}
+        - {poids: 0.3, moyenne: 30, ecart: 10}
+        - {poids: 0.1, moyenne: 50, ecart: 20}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Comparons les trois plans, avec toujours deux cents ménages. Le tirage aléatoire simple supporte toute la variance, cent soixante-neuf.",
+           "Cette variance a deux morceaux. Quatre-vingt-cinq dans les strates, en bleu, et quatre-vingt-quatre entre les strates, en jaune.",
+           "Le plan stratifié proportionnel efface le morceau jaune. Il ne reste que quatre-vingt-cinq, et la variance de la moyenne est divisée par deux environ.",
+           "Le plan de Neyman descend encore, à soixante-quatre. On a posé le même nombre de questions, mais on les a mieux réparties."]
+      en: ["Let us compare the three designs, always with two hundred households. Simple random sampling carries the whole variance, one hundred and sixty-nine.",
+           "This variance has two pieces. Eighty-five within the strata, in blue, and eighty-four between the strata, in yellow.",
+           "The proportional stratified design erases the yellow piece. Only eighty-five remains, and the variance of the mean is roughly cut in half.",
+           "The Neyman design goes further down, to sixty-four. We asked the same number of questions, but we shared them out better."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "120 passants du centre !", en: "120 people downtown!"}
+    faux: {fr: '120+60+20\ \Rightarrow\ \text{stratifié}', en: '120+60+20\ \Rightarrow\ \text{stratified}'}
+    explication: {fr: '\pi_i\ \text{inconnue}', en: '\pi_i\ \text{unknown}'}
+    cartouche: {fr: "Remplir des quotas avec des passants n'est pas tirer au sort.", en: "Filling quotas with passers-by is not drawing at random."}
+    correction: {fr: '\text{stratifié : tirage au sort dans chaque strate}', en: '\text{stratified: random draw in every stratum}'}
+    voix:
+      fr: ["Erreur fréquente, confondre les strates et les quotas. Lina interroge les cent vingt premiers passants du centre, soixante en banlieue et vingt en périphérie. Les effectifs sont bons, et elle croit avoir un échantillon stratifié.",
+           "Mais personne n'a été tiré au sort. On ne connaît pas la probabilité d'interroger un ménage qui sort peu. Sans cette probabilité, les formules de l'épisode ne s'appliquent plus. Dans chaque strate, il faut une liste, et un vrai tirage au sort."]
+      en: ["A common mistake is mixing up strata and quotas. Lina interviews the first one hundred and twenty passers-by in the center, sixty in the suburbs and twenty in the outskirts. The counts are right, and she believes she has a stratified sample.",
+           "But nobody was drawn at random. We do not know the probability of interviewing a household that rarely goes out. Without this probability, the formulas of this episode no longer apply. In every stratum, we need a list, and a true random draw."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    ecriture: main
+    pause: 8
+    enonce:
+      fr: "Lycée : 500 secondes, 300 premières, 200 terminales.\nPartage proportionnel de 50 élèves ?"
+      en: "School: 500, 300 and 200 students in grades 10 to 12.\nProportional split of 50 students?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'N=500+300+200=1\,000', en: 'N=500+300+200=1{,}000'}, a: [1, 0.1]}
+      - {largeur: 820, tex: {fr: '50\times 0{,}5=25\qquad 50\times 0{,}3=15', en: '50\times 0.5=25\qquad 50\times 0.3=15'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '50\times 0{,}2=10', en: '50\times 0.2=10'}, a: [2, 0.7]}
+    voix:
+      fr: ["À toi ! Un lycée compte cinq cents élèves de seconde, trois cents de première et deux cents de terminale. On veut un échantillon stratifié de cinquante élèves, avec une allocation proportionnelle. Combien faut-il en tirer dans chaque niveau ? Mets la vidéo sur pause.",
+           "Le lycée compte mille élèves au total. Les parts sont donc zéro virgule cinq, zéro virgule trois et zéro virgule deux.",
+           "On tire cinquante fois zéro virgule cinq, soit vingt-cinq élèves de seconde. Puis quinze élèves de première. Et enfin dix élèves de terminale. Le total fait bien cinquante."]
+      en: ["Your turn! A school has five hundred students in grade ten, three hundred in grade eleven and two hundred in grade twelve. We want a stratified sample of fifty students, with proportional allocation. How many should we draw in each grade? Pause the video.",
+           "The school has one thousand students in total. So the shares are zero point five, zero point three and zero point two.",
+           "We draw fifty times zero point five, which is twenty-five students in grade ten. Then fifteen students in grade eleven. And finally ten students in grade twelve. The total is indeed fifty."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    ecriture: main
+    pause: 10
+    enonce:
+      fr: "W : 0,75 et 0,25. Écarts-types : 4 et 12. n = 60.\nVariance : plan proportionnel ? Neyman ?"
+      en: "W: 0.75 and 0.25. Std. deviations: 4 and 12. n = 60.\nVariance: proportional design? Neyman?"
+    lignes:
+      - {largeur: 820, tex: {fr: '\dfrac{0{,}75\times 16+0{,}25\times 144}{60}=\dfrac{12+36}{60}=0{,}8', en: '\dfrac{0.75\times 16+0.25\times 144}{60}=\dfrac{12+36}{60}=0.8'}, a: [1, 0.1]}
+      - {largeur: 820, tex: {fr: '0{,}75\times 4=3\quad 0{,}25\times 12=3\ \rightarrow\ 30\ \text{et}\ 30', en: '0.75\times 4=3\quad 0.25\times 12=3\ \rightarrow\ 30\ \text{and}\ 30'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '\dfrac{(3+3)^2}{60}=0{,}6', en: '\dfrac{(3+3)^2}{60}=0.6'}, a: [3, 0.2]}
+    voix:
+      fr: ["Exercice de type examen. Deux strates représentent soixante-quinze et vingt-cinq pour cent de la population. Leurs écarts-types sont quatre et douze. On tire soixante individus en tout. Calcule la variance de la moyenne stratifiée, avec le plan proportionnel, puis avec le plan de Neyman. Mets la vidéo sur pause.",
+           "Pour le plan proportionnel, on calcule la variance dans les strates. Zéro virgule soixante-quinze fois seize égale douze. Zéro virgule vingt-cinq fois cent quarante-quatre égale trente-six. Quarante-huit divisé par soixante égale zéro virgule huit.",
+           "Pour Neyman, la part fois l'écart-type vaut trois dans les deux strates. On tire donc trente individus dans chacune.",
+           "La variance est trois plus trois, au carré, divisé par soixante. Trente-six divisé par soixante égale zéro virgule six. C'est un quart de moins."]
+      en: ["Exam-style exercise. Two strata make up seventy-five and twenty-five percent of the population. Their standard deviations are four and twelve. We draw sixty individuals in total. Compute the variance of the stratified mean, with the proportional design, then with the Neyman design. Pause the video.",
+           "For the proportional design, we compute the variance within the strata. Zero point seven five times sixteen equals twelve. Zero point two five times one hundred and forty-four equals thirty-six. Forty-eight divided by sixty equals zero point eight.",
+           "For Neyman, the share times the standard deviation is three in both strata. So we draw thirty individuals in each one.",
+           "The variance is three plus three, squared, divided by sixty. Thirty-six divided by sixty equals zero point six. That is one quarter less."]
+
+  # ------------------------------------------------------------------ chapitre 2 · grapper
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "tirer des grappes", en: "drawing clusters"}
+    decor: arret-bus
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1000, y: 620, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "200 adresses, 200 trajets…", en: "200 addresses, 200 trips…"}, x: 1340, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre deux. Marvette doit faire les visites. Deux cents ménages dispersés dans toute la ville, cela fait deux cents trajets. Le budget part en transport !",
+           "Autre problème, la ville n'a pas toujours la liste de ses ménages. En revanche, elle a la liste de ses pâtés de maisons. L'idée est donc de tirer des pâtés de maisons, plutôt que des ménages."]
+      en: ["Chapter two. Marvette has to make the visits. Two hundred households scattered all over the city means two hundred trips. The budget goes into transport!",
+           "Another problem is that the city does not always have the list of its households. However, it has the list of its blocks of houses. So the idea is to draw blocks, rather than households."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "sondage par grappes", en: "cluster sampling"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Grappes : des groupes d'individus, souvent voisins, qui partagent la population.\nSondage par grappes : on tire m grappes parmi M, et on interroge tous leurs individus.\nDeux degrés : dans chaque grappe tirée, on tire seulement quelques individus."
+      en: "Clusters: groups of individuals, often neighbours, that split the population.\nCluster sampling: draw m clusters out of M, and interview everyone in them.\nTwo-stage sampling: in each cluster drawn, draw only some individuals."
+    formule: {fr: '\pi_i=\dfrac{m}{M}\qquad\text{deux degrés :}\ \ \pi_i=\dfrac{m}{M}\times\dfrac{b}{B}', en: '\pi_i=\dfrac{m}{M}\qquad\text{two stages:}\ \ \pi_i=\dfrac{m}{M}\times\dfrac{b}{B}'}
+    lecture: {fr: "b individus tirés sur les B de la grappe", en: "b individuals drawn out of the B in the cluster"}
+    voix:
+      fr: ["Définition. Les grappes sont des groupes d'individus, souvent voisins, qui partagent la population. Un sondage par grappes tire m grappes parmi grand M, et interroge tous leurs individus. On peut aussi tirer en deux degrés. On tire des grappes, puis quelques individus dans chaque grappe tirée.",
+           "Un individu est interrogé si sa grappe est tirée. Sa probabilité d'inclusion est donc m sur grand M. Avec deux degrés, on multiplie par la probabilité d'être tiré à l'intérieur de sa grappe, petit b sur grand B."]
+      en: ["Definition. Clusters are groups of individuals, often neighbours, that split the population. Cluster sampling draws m clusters out of capital M, and interviews everyone in them. We can also draw in two stages. We draw clusters, then a few individuals in each cluster drawn.",
+           "An individual is interviewed if the cluster is drawn. So the inclusion probability is m over capital M. With two stages, we multiply by the probability of being drawn inside the cluster, small b over capital B."]
+
+  - type: tableau
+    titre: {fr: "À COMPARER", en: "COMPARE"}
+    sous_titre: {fr: "strates ou grappes ?", en: "strata or clusters?"}
+    colonnes: ["", {fr: "Strates", en: "Strata"}, {fr: "Grappes", en: "Clusters"}]
+    lignes:
+      - [{fr: "On tire", en: "We draw"}, {fr: "dans toutes", en: "in all of them"}, {fr: "quelques-unes", en: "only some"}]
+      - [{fr: "But", en: "Goal"}, {fr: "la précision", en: "precision"}, {fr: "le coût", en: "cost"}]
+      - [{fr: "Bon groupe", en: "Good group"}, {fr: "gens semblables", en: "similar people"}, {fr: "gens variés", en: "varied people"}]
+      - [{fr: "Exemple", en: "Example"}, {fr: "les 3 zones", en: "the 3 zones"}, {fr: "500 pâtés de maisons", en: "500 blocks"}]
+    a_lignes: {0: [0, 0.4], 1: [1, 0.0], 2: [2, 0.0], 3: [2, 0.7]}
+    taille: 46
+    perso: marvette-montre
+    voix:
+      fr: ["Ne confonds pas les strates et les grappes. Dans les deux cas, on découpe la population. Mais on tire dans toutes les strates, alors qu'on tire seulement quelques grappes.",
+           "On stratifie pour gagner en précision. On tire des grappes pour dépenser moins, ou parce que la liste des individus n'existe pas.",
+           "Une bonne strate réunit des gens semblables, quelques réponses suffisent alors à la connaître. Une bonne grappe réunit des gens variés, comme une ville en miniature. Le malheur, c'est que des voisins se ressemblent souvent."]
+      en: ["Do not mix up strata and clusters. In both cases, we split the population. But we draw in all the strata, whereas we draw only a few clusters.",
+           "We stratify to gain precision. We draw clusters to spend less, or because the list of individuals does not exist.",
+           "A good stratum gathers similar people, so a few answers are enough to know it. A good cluster gathers varied people, like a city in miniature. Unfortunately, neighbours are often alike."]
+
+  - type: vecto
+    titre: {fr: "EN IMAGES", en: "IN PICTURES"}
+    sous_titre: {fr: "des voisins qui se ressemblent", en: "neighbours who are alike"}
+    animation: effet_grappe
+    pleine: true
+    donnees: {m: 10, b: 20, rhos: [0, 1, 0.05], graine: 3}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Andrea tire dix pâtés de maisons de vingt ménages. Cela fait deux cents réponses, comme avant. Mais valent-elles vraiment deux cents réponses ?",
+           "Imaginons une question à deux réponses, bleu ou jaune. Si les voisins n'ont aucun lien entre eux, les couleurs sont mélangées partout. La corrélation entre voisins, notée rho, vaut zéro. Les deux cents réponses valent bien deux cents réponses.",
+           "À l'opposé, si tous les voisins répondent la même chose, rho vaut un. Une fois la première porte ouverte, les dix-neuf autres n'apprennent plus rien. Deux cents réponses n'en valent plus que dix, une par grappe.",
+           "En pratique, rho est petit, par exemple zéro virgule zéro cinq. À l'œil, on voit à peine la différence. Pourtant, les deux cents réponses n'en valent plus que cent trois environ. C'est l'effet de grappe."]
+      en: ["Andrea draws ten blocks of twenty households. That makes two hundred answers, as before. But are they really worth two hundred answers?",
+           "Imagine a question with two answers, blue or yellow. If neighbours have no link with each other, the colours are mixed everywhere. The correlation between neighbours, written rho, is zero. The two hundred answers are indeed worth two hundred answers.",
+           "At the other extreme, if all neighbours give the same answer, rho is one. Once the first door has opened, the nineteen others teach us nothing more. Two hundred answers are worth only ten, one per cluster.",
+           "In practice, rho is small, for example zero point zero five. By eye, we can hardly see the difference. And yet, the two hundred answers are worth only about one hundred and three. This is the cluster effect."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'effet de plan", en: "the design effect"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Effet de plan : la variance obtenue avec le plan, divisée par celle du tirage aléatoire simple de même taille.\nRho : la corrélation entre deux individus de la même grappe.\nHypothèse : des grappes de même taille b, entièrement interrogées."
+      en: "Design effect: the variance under the design, divided by the variance of a simple random sample of the same size.\nRho: the correlation between two individuals of the same cluster.\nAssumption: clusters of equal size b, fully interviewed."
+    formule: '\mathrm{deff}=1+(b-1)\times \rho\qquad n_{\mathrm{eff}}=\dfrac{n}{\mathrm{deff}}'
+    lecture: {fr: "Taille efficace : ce que valent les n réponses", en: "Effective size: what the n answers are worth"}
+    voix:
+      fr: ["Définition. L'effet de plan est la variance obtenue avec le plan, divisée par la variance d'un tirage aléatoire simple de même taille. La lettre rho désigne la corrélation entre deux individus de la même grappe. On suppose que toutes les grappes ont la même taille, b, et qu'on y interroge tout le monde.",
+           "L'effet de plan est alors un, plus b moins un, fois rho. La taille efficace est n divisé par l'effet de plan. Elle dit combien de réponses indépendantes donneraient la même précision. Retiens surtout ceci, plus les grappes sont grosses, plus une petite corrélation coûte cher."]
+      en: ["Definition. The design effect is the variance obtained under the design, divided by the variance of a simple random sample of the same size. The letter rho is the correlation between two individuals of the same cluster. We assume that all clusters have the same size, b, and that everyone in them is interviewed.",
+           "The design effect is then one, plus b minus one, times rho. The effective size is n divided by the design effect. It tells how many independent answers would give the same precision. Above all, remember this, the larger the clusters, the more a small correlation costs."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "d'où vient 1 + (b − 1) rho", en: "where 1 + (b − 1) rho comes from"}
+    largeur_croquis: 330
+    lignes:
+      - {tex: '\mathrm{Cov}(x_i,\,x_j)=\rho\times\sigma\times\sigma=\rho\times\sigma^2', a: [1, 0.4]}
+      - {tex: '\mathrm{Var}(x_1+\cdots+x_b)=b\times\sigma^2+b\times(b-1)\times\rho\times\sigma^2', a: [2, 0.1]}
+      - {tex: {fr: '=b\times\sigma^2\times D\quad\text{avec}\ \ D=1+(b-1)\times\rho', en: '=b\times\sigma^2\times D\quad\text{with}\ \ D=1+(b-1)\times\rho'}, a: [3, 0.1]}
+      - {tex: {fr: '\text{moyenne d''une grappe :}\ \ \dfrac{b\times\sigma^2\times D}{b^2}=\dfrac{\sigma^2}{b}\times D', en: '\text{mean of one cluster:}\ \ \dfrac{b\times\sigma^2\times D}{b^2}=\dfrac{\sigma^2}{b}\times D'}, a: [4, 0.1]}
+      - {tex: '\mathrm{Var}(\bar{x})=\dfrac{1}{m}\times\dfrac{\sigma^2}{b}\times D=\dfrac{\sigma^2}{n}\times D', a: [5, 0.1], encadre: true}
+    croquis:
+      - {forme: cercle, centre: [20, 80], rayon: 9, couleur: bleu, a: [2, 0.1]}
+      - {forme: cercle, centre: [80, 80], rayon: 9, couleur: bleu, a: [2, 0.15]}
+      - {forme: cercle, centre: [20, 25], rayon: 9, couleur: bleu, a: [2, 0.2]}
+      - {forme: cercle, centre: [80, 25], rayon: 9, couleur: bleu, a: [2, 0.25]}
+      - {forme: fleche, de: [32, 80], vers: [68, 80], couleur: jaune, a: [2, 0.55]}
+      - {forme: fleche, de: [20, 68], vers: [20, 38], couleur: jaune, a: [2, 0.6]}
+      - {forme: fleche, de: [30, 70], vers: [70, 36], couleur: jaune, a: [2, 0.65]}
+      - {forme: formule, tex: '\rho', position: [58, 64], couleur: jaune, a: [2, 0.75]}
+    voix:
+      fr: ["D'où vient cette formule ? Rappelle-toi la variance d'une somme, vue dans le Parcours probabilités. On ajoute toutes les variances, puis les covariances de toutes les paires.",
+           "Commençons par une paire. La corrélation est la covariance divisée par le produit des deux écarts-types, on l'a vu dans la vidéo treize. Les deux écarts-types valent sigma, donc la covariance vaut rho fois sigma au carré.",
+           "Dans une grappe, il y a b individus, donc b fois sigma au carré. Chacun des b individus forme une paire avec les b moins un autres. Cela fait b fois b moins un paires, et chaque covariance vaut rho fois sigma au carré.",
+           "On met b fois sigma au carré en facteur. Il reste un crochet, un plus b moins un fois rho, que l'on note grand D.",
+           "Pour la moyenne de la grappe, on divise la somme par b. La variance est alors divisée par b au carré, car une constante sort au carré. Un b se simplifie.",
+           "On fait ensuite la moyenne de m grappes tirées indépendamment, donc la variance est divisée par m. Or m fois b, c'est n, le nombre total de réponses. On retrouve sigma au carré sur n, la variance du tirage aléatoire simple, multipliée par grand D. Voilà l'effet de plan."]
+      en: ["Where does this formula come from? Recall the variance of a sum, seen in the Probability path. We add all the variances, then the covariances of all the pairs.",
+           "Start with one pair. The correlation is the covariance divided by the product of the two standard deviations, as seen in video thirteen. Both standard deviations are sigma, so the covariance is rho times sigma squared.",
+           "In a cluster, there are b individuals, so b times sigma squared. Each of the b individuals forms a pair with the b minus one others. That makes b times b minus one pairs, and each covariance is rho times sigma squared.",
+           "We factor out b times sigma squared. A bracket is left, one plus b minus one times rho, which we call capital D.",
+           "For the mean of the cluster, we divide the sum by b. The variance is then divided by b squared, because a constant comes out squared. One b cancels out.",
+           "We then take the mean of m clusters drawn independently, so the variance is divided by m. And m times b is n, the total number of answers. We find sigma squared over n, the variance of simple random sampling, multiplied by capital D. That is the design effect."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "10 pâtés de maisons de 20 ménages", en: "10 blocks of 20 households"}
+    ecriture: main
+    cartouche: {fr: "m = 10, b = 20, n = 200, variance 169, rho = 0,05.", en: "m = 10, b = 20, n = 200, variance 169, rho = 0.05."}
+    lignes:
+      - {largeur: 1000, tex: {fr: '\mathrm{deff}=1+(20-1)\times 0{,}05=1+0{,}95=1{,}95', en: '\mathrm{deff}=1+(20-1)\times 0.05=1+0.95=1.95'}, a: [0, 0.4]}
+      - {largeur: 1000, tex: {fr: '\mathrm{Var}(\bar{x})=0{,}845\times 1{,}95\approx 1{,}648\qquad \sqrt{1{,}648}\approx 1{,}28', en: '\mathrm{Var}(\bar{x})=0.845\times 1.95\approx 1.648\qquad \sqrt{1.648}\approx 1.28'}, a: [1, 0.1]}
+    resultat: {tex: {fr: 'n_{\mathrm{eff}}=\dfrac{200}{1{,}95}\approx 103', en: 'n_{\mathrm{eff}}=\dfrac{200}{1.95}\approx 103'}, a: [2, 0.1], largeur: 520}
+    voix:
+      fr: ["Calculons pour la ville. Vingt moins un égale dix-neuf. Dix-neuf fois zéro virgule zéro cinq égale zéro virgule quatre-vingt-quinze. L'effet de plan est donc un virgule quatre-vingt-quinze.",
+           "La variance du tirage simple était zéro virgule huit cent quarante-cinq. On la multiplie par l'effet de plan, et on trouve environ un virgule six cent quarante-huit. L'erreur standard est la racine, environ un virgule vingt-huit, au lieu de zéro virgule quatre-vingt-douze.",
+           "La taille efficace est deux cents divisé par un virgule quatre-vingt-quinze, environ cent trois. La moitié des réponses, ou presque, n'apporte rien de neuf."]
+      en: ["Let us compute for the city. Twenty minus one equals nineteen. Nineteen times zero point zero five equals zero point nine five. So the design effect is one point nine five.",
+           "The variance of the simple draw was zero point eight four five. We multiply it by the design effect, and we find about one point six four eight. The standard error is the square root, about one point two eight, instead of zero point nine two.",
+           "The effective size is two hundred divided by one point nine five, about one hundred and three. Almost half of the answers bring nothing new."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "à budget égal : 600 000 F", en: "with the same budget: 600,000 F"}
+    colonnes: [{fr: "Plan", en: "Design"}, {fr: "Coût", en: "Cost"}, "n", "deff", {fr: "Variance", en: "Variance"}]
+    lignes:
+      - [{fr: "Aléatoire simple", en: "Simple random"}, {fr: "200 × 3 000", en: "200 × 3,000"}, "200", "1", {fr: "0,845", en: "0.845"}]
+      - [{fr: "20 grappes de 20", en: "20 clusters of 20"}, {fr: "20 × 30 000", en: "20 × 30,000"}, "400", {fr: "1,95", en: "1.95"}, {fr: "0,824", en: "0.824"}]
+      - [{fr: "30 grappes, 10 tirés", en: "30 clusters, 10 drawn"}, {fr: "30 × 20 000", en: "30 × 20,000"}, "300", {fr: "1,45", en: "1.45"}, {fr: "0,817", en: "0.817"}]
+    a_lignes: {0: [1, 0.05], 1: [1, 0.35], 2: [1, 0.7]}
+    reponses: [2, 3, 4]
+    a_reponses: {0: [2, 0.05], 1: [2, 0.4], 2: [3, 0.1]}
+    surligne: [{ligne: 2, a: [3, 0.75]}]
+    cartouche: {fr: "Trajet vers un pâté : 10 000 F. Entretien sur place : 1 000 F. Ménage isolé : 3 000 F.", en: "Trip to a block: 10,000 F. Interview on site: 1,000 F. Isolated household: 3,000 F."}
+    a_cartouche: [0, 0.4]
+    taille: 42
+    perso: marvette-ecrit
+    voix:
+      fr: ["Alors, pourquoi tirer des grappes ? Parce qu'il faut comparer à budget égal. Une visite isolée coûte trois mille francs. Une grappe coûte dix mille francs de trajet, puis mille francs par ménage. Le budget est de six cent mille francs.",
+           "Avec des visites isolées, on paie deux cents ménages. Une grappe complète de vingt ménages coûte trente mille francs, on en paie vingt. Et si on tire seulement dix ménages par grappe, elle coûte vingt mille francs, on en paie trente.",
+           "Le tirage simple donne une variance de zéro virgule huit cent quarante-cinq. Avec vingt grappes de vingt, on a quatre cents réponses. Cent soixante-neuf divisé par quatre cents, fois un virgule quatre-vingt-quinze, donne environ zéro virgule huit cent vingt-quatre.",
+           "Avec deux degrés, on a trois cents réponses, et l'effet de plan est un plus neuf fois zéro virgule zéro cinq, soit un virgule quarante-cinq. La variance est environ zéro virgule huit cent dix-sept. À budget égal, les grappes font donc jeu égal, et même un peu mieux. Et elles n'exigent aucune liste de tous les ménages."]
+      en: ["So why draw clusters? Because we must compare with the same budget. An isolated visit costs three thousand francs. A cluster costs ten thousand francs of travel, then one thousand francs per household. The budget is six hundred thousand francs.",
+           "With isolated visits, we can pay for two hundred households. A full cluster of twenty households costs thirty thousand francs, so we can pay for twenty of them. And if we draw only ten households per cluster, it costs twenty thousand francs, so we can pay for thirty.",
+           "The simple draw gives a variance of zero point eight four five. With twenty clusters of twenty, we have four hundred answers. One hundred and sixty-nine divided by four hundred, times one point nine five, gives about zero point eight two four.",
+           "With two stages, we have three hundred answers, and the design effect is one plus nine times zero point zero five, which is one point four five. The variance is about zero point eight one seven. So with the same budget, clusters do just as well, and even a little better. And they require no list of all the households."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "n = 200, facile !", en: "n = 200, easy!"}
+    faux: {fr: '\dfrac{13}{\sqrt{200}}\approx 0{,}92', en: '\dfrac{13}{\sqrt{200}}\approx 0.92'}
+    explication: {fr: '\text{les grappes comptent}', en: '\text{clusters matter}'}
+    cartouche: {fr: "La formule simple annonce une précision que l'enquête n'a pas.", en: "The simple formula claims a precision the survey does not have."}
+    correction: {fr: '\dfrac{13}{\sqrt{200}}\times\sqrt{1{,}95}\approx 1{,}28', en: '\dfrac{13}{\sqrt{200}}\times\sqrt{1.95}\approx 1.28'}
+    voix:
+      fr: ["Erreur fréquente, oublier les grappes dans le calcul. Lina a deux cents réponses, venues de dix pâtés de maisons. Elle divise treize par racine de deux cents, et annonce une erreur standard de zéro virgule quatre-vingt-douze.",
+           "Ses réponses ne sont pas indépendantes. Il faut multiplier l'erreur standard par la racine de l'effet de plan. Racine de un virgule quatre-vingt-quinze vaut environ un virgule quatre, et on trouve un virgule vingt-huit. Sans cela, sa marge d'erreur est trop belle pour être vraie."]
+      en: ["A common mistake is forgetting the clusters in the computation. Lina has two hundred answers, coming from ten blocks. She divides thirteen by the square root of two hundred, and announces a standard error of zero point nine two.",
+           "Her answers are not independent. We must multiply the standard error by the square root of the design effect. The square root of one point nine five is about one point four, and we find one point two eight. Otherwise, her margin of error is too good to be true."]
+
+  - type: tri
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    enonce: true
+    hauteur_case: 430
+    cases: [{fr: "ALÉATOIRE SIMPLE", en: "SIMPLE RANDOM"}, {fr: "STRATIFIÉ", en: "STRATIFIED"}, {fr: "GRAPPES", en: "CLUSTER"}, {fr: "DEUX DEGRÉS", en: "TWO-STAGE"}]
+    cartes:
+      - {texte: {fr: "8 classes tirées, tous leurs élèves", en: "8 classes drawn, all their students"}, case: 2, a: [1, 0.1]}
+      - {texte: {fr: "30 assurés tirés par région", en: "30 policyholders drawn per region"}, case: 1, a: [2, 0.1]}
+      - {texte: {fr: "500 numéros tirés dans la liste", en: "500 numbers drawn from the list"}, case: 0, a: [3, 0.1]}
+      - {texte: {fr: "12 villages tirés, puis 15 foyers", en: "12 villages drawn, then 15 homes"}, case: 3, a: [4, 0.1]}
+    bulle: {fr: "Pause !", en: "Pause!"}
+    a_bulle: [0, 0.8]
+    perso: lina-reflechie
+    voix:
+      fr: ["À toi ! Quel est le plan de ces quatre enquêtes ? On tire huit classes, et on interroge tous leurs élèves. On tire trente assurés dans chaque région. On tire cinq cents numéros dans la liste complète. On tire douze villages, puis quinze foyers dans chaque village tiré. Mets la vidéo sur pause.",
+           "On tire des classes entières, et on interroge tout le monde. C'est un sondage par grappes.",
+           "On tire dans chaque région, aucune n'est oubliée. C'est un sondage stratifié.",
+           "On tire directement dans la liste complète, sans aucun groupe. C'est un tirage aléatoire simple.",
+           "On tire des villages, puis des foyers à l'intérieur. C'est un sondage à deux degrés."]
+      en: ["Your turn! What is the design of these four surveys? We draw eight classes, and we interview all their students. We draw thirty policyholders in every region. We draw five hundred numbers from the complete list. We draw twelve villages, then fifteen homes in each village drawn. Pause the video.",
+           "We draw whole classes, and we interview everyone. This is cluster sampling.",
+           "We draw in every region, none is left out. This is stratified sampling.",
+           "We draw directly from the complete list, without any group. This is simple random sampling.",
+           "We draw villages, then homes inside them. This is two-stage sampling."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    ecriture: main
+    pause: 8
+    enonce:
+      fr: "30 classes de 25 élèves, toutes interrogées, rho = 0,10.\nEffet de plan ? Taille efficace ?"
+      en: "30 classes of 25 students, all interviewed, rho = 0.10.\nDesign effect? Effective size?"
+    lignes:
+      - {largeur: 820, tex: 'n=30\times 25=750', a: [1, 0.1]}
+      - {largeur: 820, tex: {fr: '\mathrm{deff}=1+24\times 0{,}10=3{,}4', en: '\mathrm{deff}=1+24\times 0.10=3.4'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '\dfrac{750}{3{,}4}\approx 221', en: '\dfrac{750}{3.4}\approx 221'}, a: [3, 0.1]}
+    voix:
+      fr: ["Exercice de type examen. On tire trente classes de vingt-cinq élèves, et on interroge tout le monde. La corrélation entre deux élèves d'une même classe est zéro virgule un. Quel est l'effet de plan, et quelle est la taille efficace ? Mets la vidéo sur pause.",
+           "On compte d'abord les réponses. Trente fois vingt-cinq égale sept cent cinquante.",
+           "L'effet de plan est un plus vingt-quatre fois zéro virgule un. Un plus deux virgule quatre égale trois virgule quatre.",
+           "La taille efficace est sept cent cinquante divisé par trois virgule quatre, environ deux cent vingt et un. Ces sept cent cinquante élèves n'apportent pas plus d'information que deux cent vingt et un élèves tirés au hasard dans tout le pays."]
+      en: ["Exam-style exercise. We draw thirty classes of twenty-five students, and we interview everyone. The correlation between two students of the same class is zero point one. What is the design effect, and what is the effective size? Pause the video.",
+           "First, we count the answers. Thirty times twenty-five equals seven hundred and fifty.",
+           "The design effect is one plus twenty-four times zero point one. One plus two point four equals three point four.",
+           "The effective size is seven hundred and fifty divided by three point four, about two hundred and twenty-one. These seven hundred and fifty students bring no more information than two hundred and twenty-one students drawn at random in the whole country."]
+
+  # ------------------------------------------------------------------ chapitre 3 · pondérer
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "pondérer", en: "weighting"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "31,25 ? On avait trouvé 26 !", en: "31.25? We had found 26!"}, x: 1330, y: 340, largeur: 460, a: [0, 0.7]}]
+    voix:
+      fr: ["Chapitre trois. Andrea a choisi le plan de Neyman, avec soixante-quinze, soixante-quinze et cinquante ménages. Lina fait la moyenne des deux cents réponses, et trouve trente et un virgule vingt-cinq. Pourtant, on avait trouvé vingt-six.",
+           "Le problème est simple. La périphérie représente un dixième de la ville, mais un quart de l'échantillon. Ses dépenses élevées comptent trop. Il faut redonner à chaque réponse son vrai poids."]
+      en: ["Chapter three. Andrea chose the Neyman design, with seventy-five, seventy-five and fifty households. Lina takes the mean of the two hundred answers, and finds thirty-one point two five. And yet, we had found twenty-six.",
+           "The problem is simple. The outskirts make up one tenth of the city, but one quarter of the sample. Their high spending counts too much. We must give each answer its true weight back."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "le poids de sondage", en: "the sampling weight"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Poids de sondage de l'individu i : l'inverse de sa probabilité d'inclusion.\nIl dit combien d'individus de la population chaque réponse représente."
+      en: "Sampling weight of individual i: the inverse of the inclusion probability.\nIt tells how many individuals of the population each answer stands for."
+    formule: '\hat{T}=\sum_{i\in S}d_i\times x_i\qquad \bar{x}_d=\dfrac{\sum_{i\in S}d_i\times x_i}{\sum_{i\in S}d_i}\qquad d_i=\dfrac{1}{\pi_i}'
+    lecture: {fr: "Total estimé, puis moyenne pondérée", en: "Estimated total, then weighted mean"}
+    voix:
+      fr: ["Définition. Le poids de sondage d'un individu est l'inverse de sa probabilité d'inclusion. Il dit combien d'individus de la population chaque réponse représente. Si tu as une chance sur cent d'être interrogé, tu parles pour cent personnes.",
+           "Pour estimer un total, on multiplie chaque réponse par son poids, et on additionne. C'est l'estimateur de Horvitz-Thompson. Pour estimer une moyenne, on divise ce total par la somme des poids."]
+      en: ["Definition. The sampling weight of an individual is the inverse of the inclusion probability. It tells how many individuals of the population each answer stands for. If you have one chance in one hundred of being interviewed, you speak for one hundred people.",
+           "To estimate a total, we multiply each answer by its weight, and we add up. This is the Horvitz-Thompson estimator. To estimate a mean, we divide this total by the sum of the weights."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "de 31,25 à 26", en: "from 31.25 to 26"}
+    animation: poids_echantillon
+    pleine: true
+    donnees:
+      strates:
+        - {nom: {fr: "Centre", en: "Center"}, N: 6000, n: 75, moyenne: 20}
+        - {nom: {fr: "Banlieue", en: "Suburbs"}, N: 3000, n: 75, moyenne: 30}
+        - {nom: {fr: "Périphérie", en: "Outskirts"}, N: 1000, n: 50, moyenne: 50}
+      axe: {min: 0, max: 60, pas: 10}
+      unite: {fr: "dépense (milliers de F CFA)", en: "spending (thousand CFA F)"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voici l'échantillon de Neyman. Trente-sept virgule cinq pour cent des réponses viennent du centre, autant de la banlieue, et vingt-cinq pour cent de la périphérie. La moyenne brute est trente et un virgule vingt-cinq.",
+           "Calculons les poids. Au centre, soixante-quinze réponses pour six mille ménages, chacune en représente quatre-vingts. En banlieue, trois mille divisé par soixante-quinze égale quarante. En périphérie, mille divisé par cinquante égale vingt.",
+           "Appliquons ces poids. La barre reprend la forme de la ville, soixante, trente et dix pour cent. Regarde la moyenne, elle glisse vers la gauche, de trente et un virgule vingt-cinq jusqu'à vingt-six.",
+           "Le calcul le confirme. Au centre, soixante-quinze réponses de poids quatre-vingts pèsent six mille. La somme pondérée est deux cent soixante mille, la somme des poids est dix mille, et le quotient est vingt-six."]
+      en: ["Here is the Neyman sample. Thirty-seven point five percent of the answers come from the center, as many from the suburbs, and twenty-five percent from the outskirts. The raw mean is thirty-one point two five.",
+           "Let us compute the weights. In the center, seventy-five answers for six thousand households, so each one stands for eighty. In the suburbs, three thousand divided by seventy-five equals forty. In the outskirts, one thousand divided by fifty equals twenty.",
+           "Let us apply these weights. The bar takes the shape of the city again, sixty, thirty and ten percent. Look at the mean, it slides to the left, from thirty-one point two five down to twenty-six.",
+           "The computation confirms it. In the center, seventy-five answers of weight eighty weigh six thousand. The weighted sum is two hundred and sixty thousand, the sum of the weights is ten thousand, and the quotient is twenty-six."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "pourquoi l'inverse de la probabilité ?", en: "why the inverse of the probability?"}
+    enonce: {fr: "On note I = 1 si l'individu i est tiré, et I = 0 sinon.", en: "We write I = 1 if individual i is drawn, and I = 0 otherwise."}
+    lignes:
+      - {tex: '\mathrm{E}(I_i)=1\times\pi_i+0\times(1-\pi_i)=\pi_i'}
+      - {tex: '\hat{T}={\sum}_{i\in S}\dfrac{x_i}{\pi_i}={\sum}_{i=1}^{N}I_i\times \dfrac{x_i}{\pi_i}'}
+      - {tex: '\mathrm{E}(\hat{T})={\sum}_{i=1}^{N}\mathrm{E}(I_i)\times \dfrac{x_i}{\pi_i}={\sum}_{i=1}^{N}\pi_i\times \dfrac{x_i}{\pi_i}'}
+      - {tex: '\mathrm{E}(\hat{T})={\sum}_{i=1}^{N}x_i=T', encadre: true}
+    voix:
+      fr: ["Pourquoi l'inverse de la probabilité, et pas autre chose ? Donnons à chaque individu de la population un interrupteur. Il vaut un si l'individu est tiré, et zéro sinon.",
+           "Son espérance est un fois pi i, plus zéro fois un moins pi i. Elle vaut donc pi i, la probabilité d'inclusion.",
+           "Le total estimé est une somme sur l'échantillon. Grâce aux interrupteurs, on l'écrit comme une somme sur toute la population. Les absents comptent pour zéro.",
+           "On prend l'espérance, terme par terme. Les valeurs x i et les probabilités pi i sont fixes, seuls les interrupteurs dépendent du hasard. Ce qui est fixe sort de l'espérance. On remplace chaque espérance par pi i.",
+           "Les deux pi i se simplifient, et il reste la somme de toutes les valeurs, le vrai total. Cela marche pour n'importe quel plan, à condition que chaque probabilité soit strictement positive."]
+      en: ["Why the inverse of the probability, and not something else? Let us give each individual of the population a switch. It equals one if the individual is drawn, and zero otherwise.",
+           "Its expected value is one times pi i, plus zero times one minus pi i. So it equals pi i, the inclusion probability.",
+           "The estimated total is a sum over the sample. Thanks to the switches, we write it as a sum over the whole population. Those who are absent count for zero.",
+           "We take the expected value, term by term. The values x i and the probabilities pi i are fixed, only the switches depend on chance. What is fixed comes out of the expected value. We replace each expected value by pi i.",
+           "The two pi i cancel out, and what remains is the sum of all the values, the true total. It works for any design, provided that every probability is strictly positive."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "le poids avec deux degrés", en: "the weight with two stages"}
+    ecriture: main
+    cartouche: {fr: "30 pâtés de maisons tirés sur 500, puis 10 ménages par pâté.", en: "30 blocks drawn out of 500, then 10 households drawn in each one."}
+    lignes:
+      - {largeur: 1050, tex: {fr: '\text{pâté de 20 :}\quad \pi=\dfrac{30}{500}\times\dfrac{10}{20}=0{,}06\times 0{,}5=0{,}03', en: '\text{block of 20:}\quad \pi=\dfrac{30}{500}\times\dfrac{10}{20}=0.06\times 0.5=0.03'}, a: [0, 0.4]}
+      - {largeur: 1050, tex: {fr: 'd=\dfrac{1}{0{,}03}\approx 33{,}3', en: 'd=\dfrac{1}{0.03}\approx 33.3'}, a: [1, 0.1]}
+      - {largeur: 800, tex: {fr: '\text{pâté de 40 :}\quad \pi=0{,}06\times\dfrac{10}{40}=0{,}015', en: '\text{block of 40:}\quad \pi=0.06\times\dfrac{10}{40}=0.015'}, a: [2, 0.1]}
+    resultat: {tex: {fr: 'd=\dfrac{1}{0{,}015}\approx 66{,}7', en: 'd=\dfrac{1}{0.015}\approx 66.7'}, a: [2, 0.6], largeur: 440}
+    voix:
+      fr: ["Passons au plan à deux degrés. On tire trente pâtés de maisons sur cinq cents, puis dix ménages dans chacun. Dans un pâté de vingt ménages, la probabilité est trente sur cinq cents, fois dix sur vingt. Zéro virgule zéro six fois zéro virgule cinq égale zéro virgule zéro trois.",
+           "Le poids est l'inverse, un divisé par zéro virgule zéro trois, soit environ trente-trois virgule trois ménages représentés.",
+           "Et si un pâté compte quarante ménages ? On y tire encore dix ménages, donc chacun a deux fois moins de chances. La probabilité tombe à zéro virgule zéro quinze, et le poids double, à soixante-six virgule sept. Des poids différents apparaissent, même sans strates."]
+      en: ["Let us move on to the two-stage design. We draw thirty blocks out of five hundred, then ten households in each one. In a block of twenty households, the probability is thirty over five hundred, times ten over twenty. Zero point zero six times zero point five equals zero point zero three.",
+           "The weight is the inverse, one divided by zero point zero three, which is about thirty-three point three households represented.",
+           "And what if a block has forty households? We still draw ten households there, so each one is half as likely to be drawn. The probability falls to zero point zero one five, and the weight doubles, to sixty-six point seven. Different weights appear, even without strata."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Je divise\npar n !", en: "I divide\nby n!"}
+    faux: {fr: '\dfrac{260\,000}{200}=1\,300', en: '\dfrac{260{,}000}{200}=1{,}300'}
+    explication: {fr: '1\,300>50\ \text{: impossible}', en: '1{,}300>50\text{: impossible}'}
+    cartouche: {fr: "Une moyenne pondérée se divise par la somme des poids, pas par n.", en: "A weighted mean is divided by the sum of the weights, not by n."}
+    correction: {fr: '\dfrac{260\,000}{10\,000}=26', en: '\dfrac{260{,}000}{10{,}000}=26'}
+    voix:
+      fr: ["Erreur fréquente, pondérer en haut, mais pas en bas. Lina multiplie chaque réponse par son poids, trouve deux cent soixante mille, puis divise par deux cents. Elle annonce mille trois cents.",
+           "C'est impossible, aucune zone ne dépasse cinquante en moyenne. Les réponses représentent dix mille ménages, et non deux cents. On divise par la somme des poids, dix mille, et on retrouve vingt-six. Vérifie toujours que la somme des poids redonne la taille de la population."]
+      en: ["A common mistake is weighting the top, but not the bottom. Lina multiplies each answer by its weight, finds two hundred and sixty thousand, then divides by two hundred. She announces one thousand three hundred.",
+           "This is impossible, no zone has a mean above fifty. The answers stand for ten thousand households, not two hundred. We divide by the sum of the weights, ten thousand, and we find twenty-six again. Always check that the sum of the weights gives back the size of the population."]
+
+  - type: tableau
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 10
+    colonnes: [{fr: "Personne", en: "Person"}, {fr: "Probabilité", en: "Probability"}, {fr: "Valeur x", en: "Value x"}, {fr: "Poids d", en: "Weight d"}, "d × x"]
+    lignes:
+      - ["A", {fr: "0,01", en: "0.01"}, "10", "100", {fr: "1 000", en: "1,000"}]
+      - ["B", {fr: "0,01", en: "0.01"}, "20", "100", {fr: "2 000", en: "2,000"}]
+      - ["C", {fr: "0,005", en: "0.005"}, "30", "200", {fr: "6 000", en: "6,000"}]
+      - ["D", {fr: "0,002", en: "0.002"}, "50", "500", {fr: "25 000", en: "25,000"}]
+      - ["Total", "", "", "900", {fr: "34 000", en: "34,000"}]
+    a_lignes: {0: [0, 0.1], 1: [0, 0.15], 2: [0, 0.2], 3: [0, 0.25], 4: [0, 0.3]}
+    reponses: [3, 4]
+    a_reponses: {0: [1, 0.1], 1: [1, 0.35], 2: [1, 0.5], 3: [1, 0.75], 4: [2, 0.1]}
+    cartouche: {fr: "Moyenne pondérée : 34 000 ÷ 900, soit environ 37,8", en: "Weighted mean: 34,000 ÷ 900, about 37.8"}
+    a_cartouche: [2, 0.55]
+    perso: cubo-montre
+    voix:
+      fr: ["Exercice intermédiaire. Quatre personnes ont été interrogées, avec des probabilités d'inclusion différentes. Calcule le poids de chacune, le total estimé, puis la moyenne pondérée. Mets la vidéo sur pause.",
+           "Le poids de A est un divisé par zéro virgule zéro un, soit cent. Celui de B est le même. Le poids de C est un divisé par zéro virgule zéro zéro cinq, soit deux cents. Celui de D est un divisé par zéro virgule zéro zéro deux, soit cinq cents.",
+           "Les produits font trente-quatre mille au total, et les poids font neuf cents. Le total estimé est trente-quatre mille. La moyenne pondérée est trente-quatre mille divisé par neuf cents, environ trente-sept virgule huit. La moyenne brute donnait seulement vingt-sept virgule cinq."]
+      en: ["Intermediate exercise. Four people were interviewed, with different inclusion probabilities. Compute the weight of each one, the estimated total, then the weighted mean. Pause the video.",
+           "The weight of A is one divided by zero point zero one, which is one hundred. The weight of B is the same. The weight of C is one divided by zero point zero zero five, which is two hundred. The weight of D is one divided by zero point zero zero two, which is five hundred.",
+           "The products add up to thirty-four thousand, and the weights to nine hundred. The estimated total is thirty-four thousand. The weighted mean is thirty-four thousand divided by nine hundred, about thirty-seven point eight. The raw mean gave only twenty-seven point five."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Dans une enquête, une personne a un poids de sondage de 250. Que peut-on dire ?"
+      en: "In a survey, a person has a sampling weight of 250. What can we say?"
+    choix:
+      - {fr: "Son avis est 250 fois plus important.", en: "This person's opinion is 250 times more important."}
+      - {fr: "Elle a été interrogée 250 fois.", en: "This person was interviewed 250 times."}
+      - {fr: "Elle avait 0,4 % de chances d'être tirée.", en: "This person had a 0.4% chance of being drawn."}
+      - {fr: "L'échantillon compte 250 personnes.", en: "The sample has 250 people."}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.05]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.7]}]
+    a_bonne: [2, 0.1]
+    voix:
+      fr: ["Exercice de type examen. Dans une enquête, une personne a un poids de sondage de deux cent cinquante. Laquelle de ces quatre phrases est vraie ? Mets la vidéo sur pause.",
+           "La phrase A confond le poids et l'importance, son avis ne vaut pas plus, il représente plus de monde. La phrase B est fausse, une personne n'est interrogée qu'une fois. La phrase D confond le poids d'une réponse et la taille de l'échantillon.",
+           "La bonne réponse est C. La probabilité d'inclusion est l'inverse du poids. Un divisé par deux cent cinquante égale zéro virgule zéro zéro quatre, donc zéro virgule quatre pour cent."]
+      en: ["Exam-style exercise. In a survey, a person has a sampling weight of two hundred and fifty. Which of these four sentences is true? Pause the video.",
+           "Sentence A confuses weight and importance, the opinion is not worth more, it stands for more people. Sentence B is false, a person is interviewed only once. Sentence D confuses the weight of one answer with the size of the sample.",
+           "The right answer is C. The inclusion probability is the inverse of the weight. One divided by two hundred and fifty equals zero point zero zero four, so zero point four percent."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: tableau
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 12
+    colonnes: [{fr: "Contrats", en: "Policies"}, "N", "n", {fr: "Coût moyen", en: "Mean cost"}, {fr: "Écart-type", en: "Std. dev."}, {fr: "Poids d", en: "Weight d"}, {fr: "Part W", en: "Share W"}]
+    lignes:
+      - [{fr: "Particuliers", en: "Personal"}, {fr: "8 000", en: "8,000"}, "100", "50", "30", "80", {fr: "0,8", en: "0.8"}]
+      - [{fr: "Entreprises", en: "Business"}, {fr: "2 000", en: "2,000"}, "100", "200", "120", "20", {fr: "0,2", en: "0.2"}]
+      - ["Total", {fr: "10 000", en: "10,000"}, "200", "?", "", "", "1"]
+    a_lignes: {0: [0, 0.35], 1: [0, 0.45], 2: [0, 0.55]}
+    reponses: [5, 6]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.55], 2: [1, 0.85]}
+    cartouche: {fr: "Poids ? Coût moyen estimé ? Coût total ? Erreur standard ? Marge à 95 % ?", en: "Weights? Estimated mean cost? Total cost? Standard error? Margin at 95%?"}
+    a_cartouche: [0, 0.7]
+    taille: 40
+    perso: john-reflechi
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. Actu-Basics Assurance, une entreprise fictive, a huit mille contrats de particuliers et deux mille contrats d'entreprises. Elle en tire cent de chaque sorte, au hasard. Trouve les poids, le coût moyen estimé par contrat, le coût total, l'erreur standard, puis la marge d'erreur à quatre-vingt-quinze pour cent. Mets la vidéo sur pause.",
+           "C'est un plan stratifié. Le poids d'un contrat de particulier est huit mille divisé par cent, soit quatre-vingts. Celui d'un contrat d'entreprise est deux mille divisé par cent, soit vingt. Les parts sont zéro virgule huit et zéro virgule deux."]
+      en: ["Here is the exam question announced at the start. Actu-Basics Insurance, a fictional company, has eight thousand personal policies and two thousand business policies. It draws one hundred of each kind, at random. Find the weights, the estimated mean cost per policy, the total cost, the standard error, then the margin of error at ninety-five percent. Pause the video.",
+           "This is a stratified design. The weight of a personal policy is eight thousand divided by one hundred, which is eighty. The weight of a business policy is two thousand divided by one hundred, which is twenty. The shares are zero point eight and zero point two."]
+
+  - type: calcul
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "moyenne, total et précision", en: "mean, total and precision"}
+    ecriture: main
+    lignes:
+      - {largeur: 1290, tex: {fr: '\bar{x}_{st}=0{,}8\times 50+0{,}2\times 200=40+40=80', en: '\bar{x}_{st}=0.8\times 50+0.2\times 200=40+40=80'}, a: [0, 0.1]}
+      - {largeur: 1290, tex: {fr: '\hat{T}=10\,000\times 80=800\,000', en: '\hat{T}=10{,}000\times 80=800{,}000'}, a: [1, 0.1]}
+      - {largeur: 980, tex: {fr: 'V=0{,}8^2\times\dfrac{30^2}{100}+0{,}2^2\times\dfrac{120^2}{100}=5{,}76+5{,}76=11{,}52', en: 'V=0.8^2\times\dfrac{30^2}{100}+0.2^2\times\dfrac{120^2}{100}=5.76+5.76=11.52'}, a: [2, 0.1]}
+      - {largeur: 760, tex: {fr: '\sqrt{11{,}52}\approx 3{,}39', en: '\sqrt{11.52}\approx 3.39'}, a: [3, 0.05]}
+    resultat: {tex: {fr: '1{,}96\times 3{,}39\approx 6{,}65', en: '1.96\times 3.39\approx 6.65'}, a: [3, 0.45], largeur: 560}
+    voix:
+      fr: ["La moyenne stratifiée est zéro virgule huit fois cinquante, plus zéro virgule deux fois deux cents. Quarante plus quarante égale quatre-vingts. La moyenne brute des deux cents contrats donnait cent vingt-cinq, beaucoup trop.",
+           "Le coût total est dix mille fois quatre-vingts, soit huit cent mille.",
+           "Pour la variance, on reprend la formule des strates. Zéro virgule huit au carré, fois neuf cents sur cent, égale cinq virgule soixante-seize. Zéro virgule deux au carré, fois quatorze mille quatre cents sur cent, égale aussi cinq virgule soixante-seize. Le total est onze virgule cinquante-deux.",
+           "L'erreur standard est la racine, environ trois virgule trente-neuf. La marge d'erreur est un virgule quatre-vingt-seize fois l'erreur standard, environ six virgule soixante-cinq. Le coût moyen est donc estimé à quatre-vingts, à six virgule soixante-cinq près."]
+      en: ["The stratified mean is zero point eight times fifty, plus zero point two times two hundred. Forty plus forty equals eighty. The raw mean of the two hundred policies gave one hundred and twenty-five, far too much.",
+           "The total cost is ten thousand times eighty, which is eight hundred thousand.",
+           "For the variance, we use the formula for strata again. Zero point eight squared, times nine hundred over one hundred, equals five point seven six. Zero point two squared, times fourteen thousand four hundred over one hundred, also equals five point seven six. The total is eleven point five two.",
+           "The standard error is the square root, about three point three nine. The margin of error is one point nine six times the standard error, about six point six five. So the mean cost is estimated at eighty, give or take six point six five."]
+
+  # ------------------------------------------------------------------ résumé et clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Stratifier : tirer dans chaque strate", en: "Stratify: draw in every stratum"}, a: [0, 0.05]}
+      - {texte: {fr: "Neyman : plus de tirages où ça varie", en: "Neyman: more draws where values vary"}, a: [0, 0.6]}
+      - {texte: {fr: "Grapper : moins cher, moins précis", en: "Cluster: cheaper, less precise"}, a: [1, 0.05]}
+      - {texte: {fr: "Effet de plan : 1 + (b − 1) × rho", en: "Design effect: 1 + (b − 1) × rho"}, a: [1, 0.5]}
+      - {texte: {fr: "Pondérer : l'inverse de la probabilité", en: "Weight: the inverse of the probability"}, a: [2, 0.05]}
+    persos: [{nom: andrea-pouce, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Résumons. Stratifier, c'est tirer dans chaque strate. On enlève ainsi la variance entre les strates. Avec Neyman, on tire davantage là où les valeurs varient le plus.",
+           "Grapper, c'est tirer des groupes entiers. C'est moins cher, mais des voisins qui se ressemblent font perdre de la précision. L'effet de plan, un plus b moins un fois rho, mesure cette perte.",
+           "Pondérer, c'est multiplier chaque réponse par l'inverse de sa probabilité d'inclusion, puis diviser par la somme des poids."]
+      en: ["Let us sum up. Stratifying means drawing in every stratum. This removes the variance between the strata. With Neyman, we draw more where the values vary the most.",
+           "Clustering means drawing whole groups. It is cheaper, but neighbours who are alike make us lose precision. The design effect, one plus b minus one times rho, measures this loss.",
+           "Weighting means multiplying each answer by the inverse of its inclusion probability, then dividing by the sum of the weights."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'd_i=\dfrac{1}{\pi_i}\qquad \bar{x}_d=\dfrac{\sum d_i\times x_i}{\sum d_i}'
+    phrase:
+      fr: "Poids d'une réponse : l'inverse de sa probabilité."
+      en: "Weight of an answer: the inverse of its probability."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 36 : Non-réponse, calage sur marges et variance sous plan complexe", en: "Video 36: Nonresponse, calibration and variance under complex designs"}
+    voix:
+      fr: ["À retenir, une réponse représente autant de personnes que l'inverse de sa probabilité d'être tirée. Avant de croire un sondage, demande toujours comment les gens ont été choisis, et comment les réponses ont été pondérées.",
+           "Et toi, voici ta question. Pour une enquête dans ton école ou ton entreprise, choisirais-tu des strates ou des grappes, et lesquelles ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Dans la prochaine vidéo, on verra que faire quand des personnes tirées au sort refusent de répondre. Elle s'appelle Non-réponse, calage sur marges et variance sous plan complexe. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, an answer stands for as many people as the inverse of its probability of being drawn. Before believing a poll, always ask how the people were chosen, and how the answers were weighted.",
+           "Now here is your question. For a survey in your school or your company, would you choose strata or clusters, and which ones? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "In the next video, we will see what to do when people drawn at random refuse to answer. It is called Nonresponse, calibration and variance under complex designs. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "(75*20 + 75*30 + 50*50) / 200", attendu: 31.25, tolerance: 0.000001, libelle: "Ouverture : moyenne brute"}
+  - {expression: "200 / 10000", attendu: 0.02, tolerance: 0.000001, libelle: "Ex. 1.1 : probabilité d'inclusion"}
+  - {expression: "13**2 / 200", attendu: 0.845, tolerance: 0.000001, libelle: "Ex. 1.1 : variance"}
+  - {expression: "0.845 ** 0.5", attendu: 0.92, tolerance: 0.005, libelle: "Ex. 1.1 : erreur standard"}
+  - {expression: "0.6*20 + 0.3*30 + 0.1*50", attendu: 26, tolerance: 0.000001, libelle: "Ex. 1.3 : moyenne stratifiée"}
+  - {expression: "0.6*25 + 0.3*100 + 0.1*400", attendu: 85, tolerance: 0.000001, libelle: "Ex. 1.4 : variance dans les strates"}
+  - {expression: "0.6*(20-26)**2 + 0.3*(30-26)**2 + 0.1*(50-26)**2", attendu: 84, tolerance: 0.000001, libelle: "Ex. 1.4 : variance entre les strates"}
+  - {expression: "85 + 84 - 13**2", attendu: 0, libelle: "Ex. 1.4 : total"}
+  - {expression: "200 * 3 / 8", attendu: 75, tolerance: 0.000001, libelle: "Ex. 1.5 : Neyman, centre et banlieue"}
+  - {expression: "0.6**2*25/75 + 0.3**2*100/75 + 0.1**2*400/50", attendu: 0.32, tolerance: 0.000001, libelle: "Ex. 1.5 : variance de Neyman"}
+  - {expression: "0.32 ** 0.5", attendu: 0.57, tolerance: 0.005, libelle: "Ex. 1.5 : erreur standard"}
+  - {expression: "(0.75*16 + 0.25*144) / 60", attendu: 0.8, tolerance: 0.000001, libelle: "Exercice 1.2 : proportionnel"}
+  - {expression: "0.75**2*16/30 + 0.25**2*144/30", attendu: 0.6, tolerance: 0.000001, libelle: "Exercice 1.2 : Neyman"}
+  - {expression: "1 + 19 * 0.05", attendu: 1.95, tolerance: 0.000001, libelle: "Ex. 2.1 : effet de plan"}
+  - {expression: "0.845 * 1.95", attendu: 1.648, tolerance: 0.0005, libelle: "Ex. 2.1 : variance"}
+  - {expression: "(0.845 * 1.95) ** 0.5", attendu: 1.28, tolerance: 0.005, libelle: "Ex. 2.1 : erreur standard"}
+  - {expression: "200 / 1.95", attendu: 103, tolerance: 0.5, libelle: "Ex. 2.1 : taille efficace"}
+  - {expression: "200 * 3000 - 20 * (10000 + 20 * 1000)", attendu: 0, libelle: "Ex. 2.2 : budgets égaux (20 grappes de 20)"}
+  - {expression: "200 * 3000 - 30 * (10000 + 10 * 1000)", attendu: 0, libelle: "Ex. 2.2 : budgets égaux (30 grappes, 10 tirés)"}
+  - {expression: "169 / 400 * 1.95", attendu: 0.824, tolerance: 0.0005, libelle: "Ex. 2.2 : 20 grappes de 20"}
+  - {expression: "169 / 300 * (1 + 9 * 0.05)", attendu: 0.817, tolerance: 0.0005, libelle: "Ex. 2.2 : deux degrés"}
+  - {expression: "1 + 24 * 0.1", attendu: 3.4, tolerance: 0.000001, libelle: "Exercice 2.2 : effet de plan"}
+  - {expression: "750 / 3.4", attendu: 221, tolerance: 0.5, libelle: "Exercice 2.2 : taille efficace"}
+  - {expression: "(75*80*20 + 75*40*30 + 50*20*50) / (75*80 + 75*40 + 50*20)", attendu: 26, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne pondérée"}
+  - {expression: "75*80*20 + 75*40*30 + 50*20*50", attendu: 260000, libelle: "Ex. 3.1 : somme pondérée"}
+  - {expression: "1 / (30/500 * 10/20)", attendu: 33.3, tolerance: 0.05, libelle: "Ex. 3.2 : poids, pâté de 20"}
+  - {expression: "1 / (30/500 * 10/40)", attendu: 66.7, tolerance: 0.05, libelle: "Ex. 3.2 : poids, pâté de 40"}
+  - {expression: "(100*10 + 100*20 + 200*30 + 500*50) / 900", attendu: 37.8, tolerance: 0.05, libelle: "Exercice 3.1 : moyenne pondérée"}
+  - {expression: "(10 + 20 + 30 + 50) / 4", attendu: 27.5, tolerance: 0.000001, libelle: "Exercice 3.1 : moyenne brute"}
+  - {expression: "1 / 250", attendu: 0.004, tolerance: 0.000001, libelle: "Exercice 3.2"}
+  - {expression: "0.8*50 + 0.2*200", attendu: 80, tolerance: 0.000001, libelle: "Synthèse : moyenne"}
+  - {expression: "(100*50 + 100*200) / 200", attendu: 125, tolerance: 0.000001, libelle: "Synthèse : moyenne brute"}
+  - {expression: "0.8**2*30**2/100 + 0.2**2*120**2/100", attendu: 11.52, tolerance: 0.000001, libelle: "Synthèse : variance"}
+  - {expression: "11.52 ** 0.5", attendu: 3.39, tolerance: 0.005, libelle: "Synthèse : erreur standard"}
+  - {expression: "1.96 * 11.52 ** 0.5", attendu: 6.65, tolerance: 0.005, libelle: "Synthèse : marge d'erreur"}

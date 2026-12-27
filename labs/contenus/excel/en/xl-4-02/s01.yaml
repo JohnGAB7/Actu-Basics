@@ -1,0 +1,216 @@
+# English texts for session xl-4-02/s01. Numbers, answers and tests live in contenus/excel/xl-4-02/s01.yaml.
+titre: INDEX and MATCH
+fiche:
+  vue_ensemble:
+    question: How do you look up a value in every version of Excel, even to the left?
+    pourquoi: In plain words, think of a cinema. MATCH finds your row number from your name. Then INDEX goes and sits in that row, and reads what is in the chosen column.
+    objectifs:
+    - 'Define: INDEX reads a position, MATCH finds a position.'
+    - Redo example 1 · Read the third value on your own.
+    - Redo example 2 · Find the position of a code on your own.
+    - Redo example 3 · The INDEX and MATCH pair on your own.
+    - 'Avoid the common mistake: Forgetting MATCH''s 0.'
+    prerequis:
+    - 'Level 3: structured tables and clean data.'
+    - 'Level 4, lesson 1: XLOOKUP.'
+    carte:
+    - MATCH finds the position, INDEX reads the value
+    - INDEX(array, n) returns the n-th value
+    - MATCH(value, array, 0) returns a position
+    - Always the final 0, and INDEX around MATCH
+  cours_complet:
+    sections:
+    - titre: Definition · INDEX reads a position, MATCH finds a position
+      contenu: 'The INDEX function returns the value at a given position in a range. For example, the third value of the list. The MATCH function does the opposite. It returns the position of a value in a range. Its third argument is zero for an exact match. Together, they look up values like XLOOKUP, and they exist in every version of Excel. On screen: =INDEX(array, row_num) returns the value at that position ; =MATCH(value, array, 0) returns the position of the value, 0 = exact match ; Together: =INDEX(return_column, MATCH(value, lookup_column, 0)).'
+    - titre: In plain words · MATCH says "which row?", INDEX says "what is on that row"
+      contenu: 'In plain words, think of a cinema. MATCH finds your row number from your name. Then INDEX goes and sits in that row, and reads what is in the chosen column. On screen: At the cinema, MATCH finds your row number ; INDEX goes and sits in that row, in the right column.'
+    - titre: Common mistake · Forgetting MATCH's 0
+      contenu: 'We forget the zero at the end of MATCH. Without it, MATCH does an approximate match, meant for a sorted list. The result can be wrong, or give #N/A, as here. Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East / 7: C04 · #N/A. In B7, enter =INDEX(C2:C5,MATCH(A7,A2:A5)). Without 0, MATCH does an approximate match in a list assumed to be sorted. Enter =INDEX(C2:C5,MATCH(A7,A2:A5,0)). Result: With 0, the match is exact. Always add the zero as the third argument, and the lookup becomes exact again.'
+    - titre: Key points · MATCH finds the position, INDEX reads the value
+      contenu: 'INDEX returns the n-th value of a range. MATCH returns the position of a value, with the final zero for an exact match. To look up values in every version of Excel, put MATCH inside, and INDEX around it. On screen: INDEX(array, n) returns the n-th value ; MATCH(value, array, 0) returns a position ; Always the final 0, and INDEX around MATCH.'
+  methodes:
+    methodes:
+    - titre: Method · INDEX and MATCH
+      quand_utiliser: INDEX reads a position, MATCH finds a position.
+      etapes:
+      - =INDEX(array, row_num) returns the value at that position
+      - =MATCH(value, array, 0) returns the position of the value, 0 = exact match
+      - 'Together: =INDEX(return_column, MATCH(value, lookup_column, 0))'
+      controles:
+      - INDEX(array, n) returns the n-th value
+      - MATCH(value, array, 0) returns a position
+      - Always the final 0, and INDEX around MATCH
+      erreurs:
+      - 'Forgetting MATCH''s 0: We forget the zero at the end of MATCH. Without it, MATCH does an approximate match, meant for a sorted list. The result can be wrong, or give #N/A, as here.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · Read the third value
+      enonce: 'In B7, we type =INDEX(B2:B5,3). Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East.'
+      raisonnement:
+      - Enter =INDEX(B2:B5,3).
+      - Position 1 Awa, 2 Bruno, 3 Chloé.
+      resultat: INDEX returns Chloé
+      interpretation: So INDEX returns Chloé.
+      controles:
+      - Position 1 Awa, 2 Bruno, 3 Chloé
+    - titre: Example 2 · Find the position of a code
+      enonce: 'We want to know where the code C04 is. In B7, we type =MATCH("C04",A2:A5,0). Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East.'
+      raisonnement:
+      - Enter =MATCH("C04",A2:A5,0).
+      - C01 no, C02 no, C03 no, C04 yes.
+      resultat: MATCH returns 4, the position of C04
+      interpretation: Be careful, this is a position in the range, not a row number of the sheet.
+      controles:
+      - Be careful, this is a position in the range, not a row number of the sheet.
+    - titre: Example 3 · The INDEX and MATCH pair
+      enonce: 'In A7, we have the code C04, and we want its region. In B7, we type =INDEX(C2:C5,MATCH(A7,A2:A5,0)). Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East / 7: C04.'
+      raisonnement:
+      - Enter =INDEX(C2:C5,MATCH(A7,A2:A5,0)).
+      - MATCH(A7,A2:A5,0) = 4.
+      - INDEX(C2:C5,4) = East.
+      resultat: 'The region of C04: East'
+      interpretation: The cell shows East.
+      controles:
+      - The cell shows East.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 2 · Position, then value
+      enonce: 'In B6, we compute =MATCH("C07",A2:A4,0). In B7, we compute =INDEX(C2:C4,B6), which uses the result of B6. What does each formula return? Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C05 · Emma · South / 3: C06 · Farid · East / 4: C07 · Gaël · North / 6: MATCH("C07",A2:A4,0) / 7: INDEX(C2:C4,B6).'
+      corrige:
+      - C05 no, C06 no, C07 yes.
+      - INDEX(C2:C4, 3) = third region.
+      - 'Result: MATCH gives 3 · INDEX gives North.'
+      feedback: Cell B7 shows North.
+    - titre: Spot the mistake · Forgetting MATCH's 0
+      enonce: 'Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East / 7: C04 · #N/A. What does =INDEX(C2:C5,MATCH(A7,A2:A5)) return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In B7, enter =INDEX(C2:C5,MATCH(A7,A2:A5)).
+      - Without 0, MATCH does an approximate match in a list assumed to be sorted.
+      - Enter =INDEX(C2:C5,MATCH(A7,A2:A5,0)).
+      - 'Result: With 0, the match is exact.'
+      feedback: Always add the zero as the third argument, and the lookup becomes exact again.
+  applications_labs:
+    applications:
+    - titre: Level 4 project · Two tables, one checked summary
+      contexte: There are four steps. One, fill the Region column of the Policies table, with a single XLOOKUP formula. Two, compute the total premium of the North, the South and the East with SUMIFS. Three, check that the sum of the regions equals the total premium. Four, choose the chart that compares the regions.
+      objectif: Bring every lesson of Level 4 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to F), row by row — 1: Policy · Code · Premium · Region · Code · Region / 2: P-101 · C02 · €1,200 · (empty) · C01 · North / 3: P-102 · C01 · €2,500 · (empty) · C02 · South / 4: P-103 · C04 · €900 · (empty) · C03 · North / 5: P-104 · C03 · €1,600 · (empty) · C04 · East / 6: P-105 · C01 · €1,500 / 7: P-106 · C02 · €2,000.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =XLOOKUP([@Code],Advisors[Code],Advisors[Region]).
+      - In C9, enter =SUMIFS(Policies[Premium],Policies[Region],"North").
+      sorties:
+      - 'North: €5,600 · check correct'
+      validation:
+      - 2,500 + 1,600 + 1,500 = €5,600.
+      - 'South: 1,200 + 2,000 = €3,200 · East: €900.'
+      - 5,600 + 3,200 + 900 = €9,700 = total premium.
+      limites:
+      - The project assumes the Level 4 lessons were done in order.
+  synthese_references:
+    memo:
+    - INDEX returns the n-th value of a range.
+    - MATCH returns the position of a value, with the final zero for an exact match.
+    - To look up values in every version of Excel, put MATCH inside, and INDEX around it.
+    glossaire:
+    - definition: Returns the value at a given position in a range.
+    - definition: Returns the position of a value; 0 as the third argument for an exact match.
+    - definition: The value must be found exactly as it is.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “INDEX and MATCH” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 4 (Advanced functions), lesson 2: INDEX and MATCH'
+      detail: Level 4 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> The INDEX function returns the value at a given position in a range. For example, the third value of the list. The MATCH function does the opposite. It returns the position of a value in a range. Its third argument is zero for an exact match. Together, they look up values like XLOOKUP, and they exist in every version of Excel.
+  - p: In plain words, think of a cinema. MATCH finds your row number from your name. Then INDEX goes and sits in that row, and reads what is in the chosen column.
+  - note: '<b>Common mistake · Forgetting MATCH''s 0.</b> We forget the zero at the end of MATCH. Without it, MATCH does an approximate match, meant for a sorted list. The result can be wrong, or give #N/A, as here. The fix is simple. Always add the zero as the third argument, and the lookup becomes exact again.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 2
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: What does <code>=INDEX(B2:B6,3)</code> return?
+    options:
+    - Bruno
+    - Chloé
+    - C03
+    pourquoi:
+      rappel: 'INDEX returns the nth value of a range: position 1 Awa, 2 Bruno, 3 Chloé.'
+      formule: \text{INDEX(range, 3)}
+      exemple: The position counts from the top of the range, not from row 1 of the sheet.
+      piege: Bruno would be position 3 if you counted the header row.
+  - q: What does <code>=MATCH("C04",A2:A6,0)</code> return?
+    options:
+    - '4'
+    - '5'
+    - Daniel
+    pourquoi:
+      rappel: MATCH returns the position of a value in the range.
+      formule: \text{MATCH} \to \text{position}
+      exemple: 'C01 no, C02 no, C03 no, C04 yes: position 4.'
+      piege: 5 is the sheet row number, not the position in the range.
+  - q: What is the 0 at the end of <code>MATCH(A7,A2:A6,0)</code> for?
+    options:
+    - An exact match
+    - Starting at position 0
+    - Returning 0 if nothing is found
+    pourquoi:
+      rappel: Without 0, MATCH does an approximate search in a list assumed to be sorted.
+      formule: \text{MATCH(..., 0)} = \text{exact}
+      exemple: With 0, C04 always gives 4.
+  - q: Why use INDEX and MATCH rather than XLOOKUP?
+    options:
+    - They work in every version of Excel
+    - They are shorter to write
+    - They ignore spaces
+    pourquoi:
+      rappel: XLOOKUP exists only in Microsoft 365 and Excel 2021; INDEX and MATCH everywhere.
+      formule: \text{INDEX(what, MATCH(value, where, 0))}
+      exemple: MATCH inside, INDEX around.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, keeps its list of advisers in A2:C6. Give: (1) <code>=INDEX(C2:C6,2)</code>; (2) <code>=MATCH("C04",A2:A6,0)</code>; (3) <code>=INDEX(C2:C6,MATCH("C05",A2:A6,0))</code>; (4) <code>=MATCH(4100,C2:C6,0)</code>.'
+  donnees:
+    entetes:
+    - Row
+    - Code (A)
+    - Name (B)
+    - Premiums (C)
+    lignes:
+    - - '2'
+      - C01
+      - Awa
+      - '3200'
+    - - '3'
+      - C02
+      - Bruno
+      - '2600'
+    - - '4'
+      - C03
+      - Chloé
+      - '4100'
+    - - '5'
+      - C04
+      - Daniel
+      - '1500'
+    - - '6'
+      - C05
+      - Emma
+      - '2900'
+  champs:
+  - libelle: (1) INDEX
+  - libelle: (2) MATCH
+  - libelle: (3) INDEX and MATCH
+  - libelle: (4) Position of 4100
+  solution: '(1) Position 2 of C2:C6: 2600. $\quad$ (2) C04 is the 4th value of A2:A6: 4. $\quad$ (3) MATCH("C05",A2:A6,0) = 5, then INDEX(C2:C6,5) = 2900. $\quad$ (4) 4100 is the 3rd value of C2:C6: 3.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

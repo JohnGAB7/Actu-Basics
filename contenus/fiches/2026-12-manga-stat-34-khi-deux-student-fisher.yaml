@@ -1,0 +1,876 @@
+# Parcours statistique, vidéo 34 (DEC-053, DEC-054) : « Lois du khi-deux, de Student et de Fisher ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Khi-deux, Student et Fisher »).
+# Compétence : S6.06 (d'où viennent les lois du khi-deux, de Student et de Fisher).
+# Prérequis : vidéo 9 (s², division par n − 1), vidéos 32 et 33 (distribution d'échantillonnage, erreur standard), loi normale du
+# Parcours probabilités. Notions rappelées brièvement : loi normale centrée réduite, espérance et variance d'une somme.
+# Conventions : quantile d'ordre p = nombre q tel que P(X ≤ q) = p ; s² divisée par n − 1. Les tests d'hypothèses viennent plus tard :
+# ici, on dit « compatible » ou « surprenant », jamais « on rejette ».
+# DEC-119 : les six démonstrations sont écrites à la craie, ligne par ligne ; les calculs au crayon ; les courbes sont vectorielles.
+# Fil rouge neuf : une machine d'un atelier imaginaire remplit des pots de beurre de karité de 500 g. Données inventées.
+id: 2026-12-manga-stat-34-khi-deux-student-fisher
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Reconnaître, construire et utiliser les lois du khi-deux, de Student et de Fisher : dire d'où elles viennent, trouver les degrés de liberté, lire un quantile dans une table"
+  en: "Recognize, build and use the chi-square, Student and Fisher distributions: say where they come from, find the degrees of freedom, read a quantile in a table"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Lois du khi-deux, de Student et de Fisher : cours et exercices corrigés | Parcours statistique 34"
+    miniature: "3 LOIS CLÉS"
+    description: >-
+      Trente-quatrième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. D'où viennent les lois du
+      khi-deux, de Student et de Fisher ? Tu les fabriques toi-même, à partir de la loi normale, et tu apprends à lire leurs
+      tables. Au programme : somme de carrés et loi du khi-deux, pourquoi n moins un degrés de liberté, loi de Student quand
+      l'écart-type est inconnu, rapport de deux variances et loi de Fisher. Définitions, six démonstrations écrites au tableau,
+      courbes animées, erreurs fréquentes et exercices corrigés jusqu'au type examen. Les données sont inventées pour le cours.
+    hashtags: ["#statistiques", "#khideux", "#loidestudent", "#exercicecorrige", "#manga"]
+  en:
+    titre: "Chi-square, Student t and Fisher F distributions explained, with exercises | Statistics path 34"
+    miniature: "3 KEY LAWS"
+    description: >-
+      Thirty-fourth episode of the Statistics path, from high school to actuarial exams. Where do the chi-square, Student and
+      Fisher distributions come from? You build them yourself, from the normal distribution, and you learn to read their tables.
+      What you will learn: sums of squares and the chi-square distribution, why n minus one degrees of freedom, the Student
+      distribution when the standard deviation is unknown, ratios of two variances and the Fisher distribution. Definitions, six
+      proofs written on the board, animated curves, common mistakes and solved exercises up to exam level. The data are made up
+      for the lesson.
+    hashtags: ["#statistics", "#chisquare", "#tdistribution", "#fdistribution", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.9
+    profondeur: 24
+    persos: [{nom: marvette-reflechie, x: 380, hauteur: 640}]
+    objets: [{nom: pot-karite, x: 960, y: 640, hauteur: 260, a: [0, 0.35]}]
+    bulles:
+      - {texte: {fr: "500 grammes, vraiment ?", en: "500 grams, really?"}, x: 900, y: 250, largeur: 440, a: [0, 0.6], queue: [0.05, 1.2]}
+    cartouche: {texte: {fr: "Cinq pots pesés. Que peut-on en conclure ?", en: "Five jars weighed. What can we conclude?"}, a: [1, 0.2]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Dans un atelier imaginaire, une machine remplit des pots de beurre de karité. L'étiquette annonce cinq cents grammes.",
+           "Marvette pèse seulement cinq pots. La moyenne dépasse un peu cinq cents grammes. Est-ce le hasard, ou un vrai déréglage ?",
+           "Pour répondre, il faut trois lois de probabilité, celle du khi-deux, celle de Student et celle de Fisher. À la fin de cette vidéo, tu sauras les reconnaître, les fabriquer, et résoudre une question d'examen avec leurs tables."]
+      en: ["Hello and welcome to Actu-Basics! In an imaginary workshop, a machine fills jars of shea butter. The label says five hundred grams.",
+           "Marvette weighs only five jars. The mean is a little above five hundred grams. Is it chance, or is the machine really off?",
+           "To answer, we need three probability distributions, the chi-square, the Student and the Fisher distributions. By the end of this video, you will be able to recognize them, build them, and solve an exam question with their tables."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 420, hauteur: 480, parle: true}]
+    x_liste: 760
+    titre: {fr: "RAPPELS", en: "REMINDERS"}
+    liste:
+      - {texte: {fr: "Z normale centrée réduite : E(Z) = 0, V(Z) = 1", en: "Z standard normal: E(Z) = 0, V(Z) = 1"}, a: [0, 0.35]}
+      - {texte: {fr: "Moyenne de n valeurs : écart-type sigma / racine de n", en: "Mean of n values: st. dev. sigma / root of n"}, a: [1, 0.1]}
+      - {texte: {fr: "Variance s² de l'échantillon : on divise par n − 1", en: "Sample variance s²: divide by n − 1"}, a: [2, 0.1]}
+    voix:
+      fr: ["Trois rappels avant de commencer. Un, la loi normale centrée réduite, que l'on note Z. Son espérance est zéro, et sa variance est un.",
+           "Deux, la moyenne de n valeurs indépendantes a pour écart-type sigma divisé par racine de n. C'est l'erreur standard de la vidéo trente-trois.",
+           "Trois, la variance d'un échantillon, notée s au carré, se calcule en divisant par n moins un. On l'a vu dans la vidéo neuf, et aujourd'hui, on comprend enfin pourquoi."]
+      en: ["Three reminders before we start. One, the standard normal distribution, which we write Z. Its mean is zero, and its variance is one.",
+           "Two, the mean of n independent values has a standard deviation equal to sigma divided by the square root of n. That is the standard error from video thirty-three.",
+           "Three, the variance of a sample, written s squared, is computed by dividing by n minus one. We saw it in video nine, and today, we finally understand why."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Khi-deux : une somme de carrés", en: "Chi-square: a sum of squares"}, a: [0, 0.3]}
+      - {texte: {fr: "Student : la moyenne sans connaître sigma", en: "Student: the mean without knowing sigma"}, a: [1, 0.0]}
+      - {texte: {fr: "Fisher : le rapport de deux variances", en: "Fisher: the ratio of two variances"}, a: [2, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres. Un, la loi du khi-deux, qui mesure des sommes de carrés.",
+           "Deux, la loi de Student, qui sert à étudier une moyenne quand sigma est inconnu.",
+           "Trois, la loi de Fisher, qui compare deux variances."]
+      en: ["Here are the three chapters. One, the chi-square distribution, which measures sums of squares.",
+           "Two, the Student distribution, used to study a mean when sigma is unknown.",
+           "Three, the Fisher distribution, which compares two variances."]
+
+  # ------------------------------------------------------------------ chapitre 1 · khi-deux
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la loi du khi-deux", en: "the chi-square distribution"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: pot-karite, x: 1000, y: 620, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-labo-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Trop lourd ou trop léger, c'est raté !", en: "Too heavy or too light, both are bad!"}, x: 1340, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Chapitre un. Marvette surveille la régularité de la machine. Un pot trop lourd est une erreur, un pot trop léger aussi.",
+           "Si elle additionne les écarts, les plus et les moins se compensent. Alors elle les met au carré, puis elle additionne. Mais quelle somme est normale, et quelle somme est surprenante ?"]
+      en: ["Chapter one. Marvette checks how steady the machine is. A jar that is too heavy is an error, and so is a jar that is too light.",
+           "If she adds the gaps, the pluses and the minuses cancel out. So she squares them, and then she adds them up. But which sum is ordinary, and which sum is surprising?"]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi du khi-deux", en: "chi-square distribution"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Soient k variables indépendantes, toutes de loi normale centrée réduite.\nLa somme de leurs carrés suit la loi du khi-deux à k degrés de liberté."
+      en: "Take k independent variables, all standard normal.\nThe sum of their squares follows the chi-square distribution with k degrees of freedom."
+    formule: 'X=Z_1^2+Z_2^2+\cdots+Z_k^2\ \sim\ \chi^2(k)'
+    lecture: {fr: "En anglais : chi-square distribution", en: "k: the number of independent squares"}
+    voix:
+      fr: ["Définition. On prend k variables aléatoires indépendantes, toutes de loi normale centrée réduite. La somme de leurs carrés suit la loi du khi-deux à k degrés de liberté.",
+           "On écrit X égale Z un au carré, plus Z deux au carré, et ainsi de suite jusqu'à Z k au carré. Le nombre de degrés de liberté, k, est le nombre de carrés indépendants que l'on additionne. Une somme de carrés n'est jamais négative."]
+      en: ["Definition. We take k independent random variables, all with a standard normal distribution. The sum of their squares follows the chi-square distribution with k degrees of freedom.",
+           "We write X equals Z one squared, plus Z two squared, and so on up to Z k squared. The number of degrees of freedom, k, is the number of independent squares that we add. A sum of squares is never negative."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "de vrais carrés", en: "real squares"}
+    animation: carres_normales
+    pleine: true
+    donnees: {valeurs: [1.2, -0.5, 2]}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voyons-le en image. Voici la courbe de la loi normale centrée réduite. Les valeurs proches de zéro sont les plus fréquentes.",
+           "Trois mesures arrivent, un virgule deux, puis moins zéro virgule cinq, puis deux.",
+           "Sur chaque mesure, on construit un vrai carré. Un virgule deux au carré donne un virgule quarante-quatre. Moins zéro virgule cinq au carré donne zéro virgule vingt-cinq. Et deux au carré donne quatre. Le signe a disparu, et la plus grande mesure pèse le plus lourd.",
+           "On additionne les trois aires. Un virgule quarante-quatre, plus zéro virgule vingt-cinq, plus quatre, cela fait cinq virgule soixante-neuf. C'est une valeur de la loi du khi-deux à trois degrés de liberté."]
+      en: ["Let us see it in a picture. Here is the curve of the standard normal distribution. Values close to zero are the most frequent.",
+           "Three measurements come in, one point two, then minus zero point five, then two.",
+           "On each measurement, we build a real square. One point two squared gives one point four four. Minus zero point five squared gives zero point two five. And two squared gives four. The sign is gone, and the largest measurement weighs the most.",
+           "We add the three areas. One point four four, plus zero point two five, plus four, makes five point six nine. This is one value of the chi-square distribution with three degrees of freedom."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1, SUITE", en: "EXAMPLE 1.1, CONTINUED"}
+    sous_titre: {fr: "recommencer 5 000 fois", en: "doing it 5,000 times"}
+    animation: simulation_loi
+    pleine: true
+    donnees: {loi: khi2, ddl: [3], n: 5000, graine: 34, axe: {min: 0, max: 14, pas: 2}}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Recommençons cette expérience. On tire trois valeurs normales, on les met au carré, on additionne, et on range le résultat sur l'axe.",
+           "Après cinquante tirages, l'histogramme est encore irrégulier. Les petites sommes sont fréquentes, les grandes sont rares.",
+           "Continuons jusqu'à cinq mille tirages. Une forme apparaît. Elle monte vite, puis redescend lentement, avec une longue queue à droite.",
+           "La courbe orange est la densité exacte de la loi du khi-deux à trois degrés de liberté. Elle épouse l'histogramme. Cette loi n'est donc pas tombée du ciel, on vient de la fabriquer avec la loi normale."]
+      en: ["Let us repeat this experiment. We draw three normal values, we square them, we add them up, and we place the result on the axis.",
+           "After fifty draws, the histogram is still irregular. Small sums are frequent, large ones are rare.",
+           "Let us go on up to five thousand draws. A shape appears. It rises fast, then comes down slowly, with a long tail on the right.",
+           "The orange curve is the exact density of the chi-square distribution with three degrees of freedom. It fits the histogram. So this distribution did not fall from the sky, we have just built it from the normal distribution."]
+
+  - type: demonstration
+    sous_titre: {fr: "espérance du khi-deux", en: "mean of the chi-square"}
+    enonce: {fr: "Montrons que E(X) = k.", en: "Let us show that E(X) = k."}
+    largeur_croquis: 390
+    lignes:
+      - {tex: 'V(Z)=E(Z^2)-E(Z)^2', a: [1, 0.05]}
+      - {tex: 'E(Z^2)=V(Z)+E(Z)^2=1+0=1', a: [2, 0.05]}
+      - {tex: 'E(X)=E(Z_1^2)+\cdots+E(Z_k^2)', a: [3, 0.05]}
+      - {tex: 'E(X)=1+1+\cdots+1=k', encadre: true, a: [4, 0.05]}
+    croquis:
+      - {forme: axes, a: [4, 0.4]}
+      - {forme: courbe, points: [[0, 0], [8, 45], [20, 72], [38, 50], [62, 20], [100, 4]], couleur: jaune, a: [4, 0.5]}
+      - {forme: segment, de: [36, 0], vers: [36, 88], pointille: true, couleur: orange, a: [4, 0.65]}
+      - {forme: formule, tex: 'E(X)=k', position: [62, 90], couleur: orange, a: [4, 0.75]}
+    voix:
+      fr: ["Cherchons d'abord l'espérance de cette loi. On démontre qu'elle est égale à k.",
+           "Partons d'une formule démontrée dans la vidéo neuf. La variance est la moyenne des carrés, moins le carré de la moyenne.",
+           "On isole l'espérance de Z au carré. C'est la variance de Z, plus le carré de son espérance. Cela fait un plus zéro, donc un.",
+           "X est la somme de k carrés. L'espérance d'une somme est la somme des espérances, comme pour une moyenne que l'on calcule morceau par morceau.",
+           "On additionne donc k fois le nombre un, et on trouve k. En moyenne, chaque carré apporte un."]
+      en: ["Let us first find the mean of this distribution. We prove that it is equal to k.",
+           "We start from a formula proved in video nine. The variance is the mean of the squares, minus the square of the mean.",
+           "We isolate the mean of Z squared. It is the variance of Z, plus the square of its mean. That makes one plus zero, so one.",
+           "X is the sum of k squares. The mean of a sum is the sum of the means, just like an average computed piece by piece.",
+           "So we add the number one k times, and we find k. On average, each square brings one."]
+
+  - type: demonstration
+    sous_titre: {fr: "variance du khi-deux", en: "variance of the chi-square"}
+    enonce: {fr: "Montrons que V(X) = 2k.", en: "Let us show that V(X) = 2k."}
+    taille: 76
+    lignes:
+      - {tex: "\\varphi'(z)=-z\\times\\varphi(z)", a: [1, 0.1]}
+      - {tex: 'E(Z^4)=\int z^4\times\varphi(z)\,dz=\int z^3\times z\times\varphi(z)\,dz', a: [2, 0.05]}
+      - {tex: 'E(Z^4)=\left[-z^3\times\varphi(z)\right]+\int\,3z^2\times\varphi(z)\,dz', a: [3, 0.05]}
+      - {tex: 'E(Z^4)=0+3\times E(Z^2)=3\times 1=3', a: [4, 0.05]}
+      - {tex: 'V(Z^2)=E(Z^4)-E(Z^2)^2=3-1^2=2', a: [5, 0.05]}
+      - {tex: 'V(X)=2+2+\cdots+2=2k', encadre: true, a: [6, 0.05]}
+    voix:
+      fr: ["Passons à la variance. On démontre qu'elle est égale à deux k. Il nous faut d'abord l'espérance de Z puissance quatre.",
+           "Phi est la densité de la loi normale. C'est une constante, fois l'exponentielle de moins z au carré sur deux. Quand on la dérive, on trouve moins z, fois phi de z.",
+           "L'espérance de Z puissance quatre est l'intégrale de z puissance quatre, fois la densité. On écrit z puissance quatre comme z au cube, fois z.",
+           "On intègre par parties. La primitive de z fois phi de z est moins phi de z, et la dérivée de z au cube est trois z au carré.",
+           "Le crochet est nul, car l'exponentielle écrase z au cube aux deux bouts de l'axe. Il reste trois fois l'espérance de Z au carré, donc trois.",
+           "On reprend la formule de la variance, cette fois pour Z au carré. C'est trois, moins un au carré, soit deux.",
+           "Les carrés sont indépendants. Le hasard de l'un ne compense pas celui de l'autre, donc leurs variances s'additionnent. On ajoute k fois le nombre deux, et on trouve deux k. C'est démontré."]
+      en: ["Now the variance. We prove that it is equal to two k. We first need the mean of Z to the power four.",
+           "Phi is the density of the normal distribution. It is a constant, times the exponential of minus z squared over two. When we differentiate it, we find minus z, times phi of z.",
+           "The mean of Z to the power four is the integral of z to the power four, times the density. We write z to the power four as z cubed, times z.",
+           "We integrate by parts. The antiderivative of z times phi of z is minus phi of z, and the derivative of z cubed is three z squared.",
+           "The bracket is zero, because the exponential crushes z cubed at both ends of the axis. What remains is three times the mean of Z squared, so three.",
+           "We use the variance formula again, this time for Z squared. It is three, minus one squared, which is two.",
+           "The squares are independent. The randomness of one does not offset the other, so their variances add up. We add the number two k times, and we find two k. The proof is complete."]
+
+  - type: vecto
+    titre: {fr: "LA FAMILLE", en: "THE FAMILY"}
+    sous_titre: {fr: "quand k augmente", en: "when k increases"}
+    animation: famille_lois
+    pleine: true
+    donnees: {loi: khi2, ddl: [[1], [2], [3], [5], [10]], axe: {min: 0, max: 20, pas: 2}, ymax: 0.5}
+    etapes: [[0, 0.0], [1, 0.0], [1, 0.5], [2, 0.0], [2, 0.45]]
+    voix:
+      fr: ["Il y a une courbe pour chaque valeur de k. Avec un seul degré de liberté, la courbe est très haute près de zéro. Un seul carré est souvent tout petit.",
+           "Avec deux degrés, elle descend régulièrement. Avec trois, une bosse apparaît, et l'espérance se déplace vers la droite.",
+           "Avec cinq degrés, la courbe s'étale. Avec dix, l'espérance vaut dix, la variance vaut vingt, et la courbe devient presque symétrique. C'est le théorème central limite, car on additionne beaucoup de carrés indépendants."]
+      en: ["There is one curve for each value of k. With a single degree of freedom, the curve is very high near zero. A single square is often tiny.",
+           "With two degrees, it goes down steadily. With three, a bump appears, and the mean moves to the right.",
+           "With five degrees, the curve spreads out. With ten, the mean is ten, the variance is twenty, and the curve becomes almost symmetric. This is the central limit theorem, since we add many independent squares."]
+
+  - type: vecto
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "lire la table du khi-deux", en: "reading the chi-square table"}
+    animation: lecture_quantile
+    pleine: true
+    donnees:
+      loi: khi2
+      ddl: [3]
+      ordre: 0.95
+      lignes: [1, 2, 3, 4, 5]
+      colonnes: [0.9, 0.95, 0.99]
+      axe: {min: 0, max: 14, pas: 2}
+      observe: {valeur: 5.69, nom: x}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Quelle somme de trois carrés est surprenante ? On cherche la limite que la somme dépasse seulement cinq fois sur cent.",
+           "On ouvre la table des quantiles. La ligne est le nombre de degrés de liberté, ici trois. La colonne est l'ordre, zéro virgule quatre-vingt-quinze. À leur croisement, on lit sept virgule huit cent quinze.",
+           "Sur la courbe, quatre-vingt-quinze pour cent de l'aire est à gauche de cette limite, et cinq pour cent à droite. Attention, certaines tables donnent l'aire de droite. Lis toujours le petit dessin en haut de la table.",
+           "Notre somme vaut cinq virgule soixante-neuf. Elle est sous la limite. Elle n'a rien de surprenant."]
+      en: ["Which sum of three squares is surprising? We look for the limit that the sum exceeds only five times out of a hundred.",
+           "We open the quantile table. The row is the number of degrees of freedom, here three. The column is the order, zero point nine five. Where they cross, we read seven point eight one five.",
+           "On the curve, ninety-five percent of the area is to the left of this limit, and five percent to the right. Be careful, some tables give the area on the right. Always read the small drawing at the top of the table.",
+           "Our sum is five point six nine. It is below the limit. There is nothing surprising about it."]
+
+  - type: vecto
+    titre: {fr: "POURQUOI n − 1 ?", en: "WHY n − 1?"}
+    sous_titre: {fr: "les degrés de liberté", en: "degrees of freedom"}
+    animation: degres_liberte
+    pleine: true
+    donnees: {ecarts: [0, -4, 3, -1, 2]}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["En pratique, on ne connaît pas la vraie moyenne. On mesure donc les écarts à la moyenne de l'échantillon. Or la somme de ces écarts est toujours nulle.",
+           "Prenons cinq pots. Les quatre premiers écarts sont libres. Par exemple zéro, moins quatre, plus trois et moins un.",
+           "Leur somme vaut moins deux. Le cinquième écart n'a donc plus le choix, il vaut forcément plus deux.",
+           "Cinq écarts, mais seulement quatre écarts libres. Voilà ce que veut dire n moins un degrés de liberté."]
+      en: ["In practice, we do not know the true mean. So we measure the gaps to the sample mean. And the sum of these gaps is always zero.",
+           "Let us take five jars. The first four gaps are free. For example zero, minus four, plus three and minus one.",
+           "Their sum is minus two. So the fifth gap has no choice, it must be plus two.",
+           "Five gaps, but only four free gaps. That is the meaning of n minus one degrees of freedom."]
+
+  - type: demonstration
+    titre: {fr: "THÉORÈME ET DÉMONSTRATION", en: "THEOREM AND PROOF"}
+    sous_titre: {fr: "loi de la variance", en: "law of the variance"}
+    enonce: {fr: "Échantillon de loi normale : quelle loi pour S² ?", en: "Normal sample: which law for S²?"}
+    taille: 74
+    lignes:
+      - {tex: 'X_i-\mu=(X_i-\bar{X})+(\bar{X}-\mu)', a: [1, 0.05]}
+      - {tex: '2\times(\bar{X}-\mu)\times\sum(X_i-\bar{X})=0', a: [2, 0.1]}
+      - {tex: '\sum(X_i-\mu)^2=\sum(X_i-\bar{X})^2+n\times(\bar{X}-\mu)^2', a: [3, 0.05]}
+      - {tex: '\sum(X_i-\mu)^2/\sigma^2=(n-1)\times S^2/\sigma^2+(\bar{X}-\mu)^2/(\sigma^2/n)', a: [4, 0.05]}
+      - {tex: '\chi^2(n)\ \ =\quad ?\quad +\ \ \chi^2(1)', couleur: orange, a: [5, 0.05]}
+      - {tex: '(n-1)\times S^2/\sigma^2\ \sim\ \chi^2(n-1)', encadre: true, a: [6, 0.05]}
+    voix:
+      fr: ["Démontrons-le pour un échantillon de loi normale. Quelle est la loi de la variance de l'échantillon ?",
+           "On coupe l'écart à la vraie moyenne en deux morceaux. L'écart à la moyenne de l'échantillon, plus l'écart entre les deux moyennes.",
+           "On met au carré, puis on additionne. Le double produit contient la somme des écarts à la moyenne de l'échantillon. On vient de voir qu'elle est nulle, donc il disparaît.",
+           "Il reste les deux carrés. Le second est le même pour les n valeurs, donc on le compte n fois.",
+           "On divise tout par sigma au carré. La somme du milieu devient n moins un, fois S au carré, sur sigma au carré, par définition de S au carré. Multiplier par n, c'est aussi diviser par un sur n.",
+           "À gauche, il y a n carrés normaux indépendants, donc un khi-deux à n degrés. À droite, le carré de la moyenne centrée et réduite, donc un khi-deux à un degré. Il reste n moins un degrés pour le terme du milieu.",
+           "Il suit donc la loi du khi-deux à n moins un degrés de liberté. Ce partage des degrés s'appuie sur un résultat que l'on admet, le théorème de Cochran. Il dit que, pour une loi normale, la moyenne et la variance de l'échantillon sont indépendantes."]
+      en: ["Let us prove it for a normal sample. What is the distribution of the sample variance?",
+           "We split the gap to the true mean into two pieces. The gap to the sample mean, plus the gap between the two means.",
+           "We square, then we add up. The cross term contains the sum of the gaps to the sample mean. We have just seen that it is zero, so the cross term vanishes.",
+           "The two squares remain. The second one is the same for the n values, so we count it n times.",
+           "We divide everything by sigma squared. The middle sum becomes n minus one, times S squared, over sigma squared, by definition of S squared. Multiplying by n is the same as dividing by one over n.",
+           "On the left, there are n independent normal squares, so a chi-square with n degrees. On the right, the square of the standardized mean, so a chi-square with one degree. This leaves n minus one degrees for the middle term.",
+           "So it follows the chi-square distribution with n minus one degrees of freedom. This sharing of the degrees relies on a result that we accept without proof, Cochran's theorem. It says that, for a normal distribution, the sample mean and the sample variance are independent."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "la machine est-elle régulière ?", en: "is the machine steady?"}
+    cartouche: {fr: "5 pots : 502, 498, 505, 501, 504 g. Notice : sigma = 2,5 g.", en: "5 jars: 502, 498, 505, 501, 504 g. Manual: sigma = 2.5 g."}
+    lignes:
+      - {largeur: 1200, tex: {fr: '\bar{x}=\dfrac{502+498+505+501+504}{5}=\dfrac{2\,510}{5}=502', en: '\bar{x}=\dfrac{502+498+505+501+504}{5}=\dfrac{2{,}510}{5}=502'}, a: [1, 0.05]}
+      - {largeur: 980, tex: '0^2+(-4)^2+3^2+(-1)^2+2^2=30', a: [2, 0.05]}
+      - {largeur: 800, tex: {fr: 's^2=\dfrac{30}{4}=7{,}5\quad \dfrac{4\times 7{,}5}{2{,}5^2}=\dfrac{30}{6{,}25}', en: 's^2=\dfrac{30}{4}=7.5\quad \dfrac{4\times 7.5}{2.5^2}=\dfrac{30}{6.25}'}, a: [3, 0.05]}
+    resultat: {tex: {fr: '=4{,}8<9{,}488', en: '=4.8<9.488'}, a: [4, 0.4], largeur: 420}
+    voix:
+      fr: ["Voici les cinq pesées de Marvette. La notice de la machine promet un écart-type de deux grammes et demi. Est-ce compatible ?",
+           "On calcule d'abord la moyenne. Le total est deux mille cinq cent dix, divisé par cinq, soit cinq cent deux grammes.",
+           "Les écarts sont zéro, moins quatre, trois, moins un et deux. La somme de leurs carrés est trente.",
+           "La variance de l'échantillon est trente divisé par quatre, soit sept virgule cinq. On multiplie par quatre, et on divise par deux virgule cinq au carré, qui vaut six virgule vingt-cinq.",
+           "On trouve quatre virgule huit. La table, à quatre degrés de liberté, donne la limite neuf virgule quatre cent quatre-vingt-huit. On est bien en dessous. Les pesées sont compatibles avec la notice."]
+      en: ["Here are Marvette's five measurements. The manual of the machine promises a standard deviation of two and a half grams. Is that compatible?",
+           "First, we compute the mean. The total is two thousand five hundred and ten, divided by five, which is five hundred and two grams.",
+           "The gaps are zero, minus four, three, minus one and two. The sum of their squares is thirty.",
+           "The sample variance is thirty divided by four, which is seven point five. We multiply by four, and we divide by two point five squared, which is six point two five.",
+           "We find four point eight. The table, with four degrees of freedom, gives the limit nine point four eight eight. We are well below it. The measurements are compatible with the manual."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "5 pots, donc 5 degrés !", en: "5 jars, so 5 degrees!"}
+    faux: '\dfrac{(n-1)\times S^2}{\sigma^2}\sim\chi^2(5)'
+    explication: {fr: '\mu\ \text{remplacée par}\ \bar{x}\ :\ -1', en: '\mu\ \text{replaced by}\ \bar{x}\,:\ -1'}
+    cartouche: {fr: "Chaque paramètre estimé avec les données coûte un degré de liberté.", en: "Each parameter estimated from the data costs one degree of freedom."}
+    correction: '\dfrac{(n-1)\times S^2}{\sigma^2}\sim\chi^2(4)'
+    voix:
+      fr: ["Erreur fréquente, prendre autant de degrés de liberté que de données. Lina a cinq pots, et elle lit la ligne cinq de la table.",
+           "Mais la vraie moyenne a été remplacée par la moyenne de l'échantillon. Chaque paramètre estimé avec les données coûte un degré de liberté. Avec cinq pots, on lit donc la ligne quatre."]
+      en: ["A common mistake is using as many degrees of freedom as data points. Lina has five jars, and she reads row five of the table.",
+           "But the true mean was replaced by the sample mean. Each parameter estimated from the data costs one degree of freedom. With five jars, we read row four."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "X suit une loi du khi-deux à 8 degrés de liberté.\nEspérance, variance et écart-type ?"
+      en: "X is chi-square with 8 degrees of freedom.\nMean, variance and standard deviation?"
+    lignes:
+      - {largeur: 820, tex: 'E(X)=k=8', a: [1, 0.1]}
+      - {largeur: 820, tex: 'V(X)=2k=2\times 8=16', a: [2, 0.1]}
+    resultat: {tex: '\sqrt{16}=4', a: [3, 0.3]}
+    voix:
+      fr: ["À toi ! X suit la loi du khi-deux à huit degrés de liberté. Quelles sont son espérance, sa variance et son écart-type ? Mets la vidéo sur pause.",
+           "L'espérance est égale au nombre de degrés de liberté, donc huit.",
+           "La variance est le double, deux fois huit, soit seize.",
+           "L'écart-type est la racine de seize, donc quatre."]
+      en: ["Your turn! X follows the chi-square distribution with eight degrees of freedom. What are its mean, its variance and its standard deviation? Pause the video.",
+           "The mean equals the number of degrees of freedom, so eight.",
+           "The variance is twice as much, two times eight, which is sixteen.",
+           "The standard deviation is the square root of sixteen, so four."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "X et Y normales indépendantes, moyenne 0, écart-type 3.\nProbabilité d'être à plus de 6 du centre ?"
+      en: "X and Y independent normal, mean 0, st. dev. 3.\nProbability of being more than 6 from the center?"
+    donnees: {fr: '\chi^2(2)\ :\quad P(U>u)=e^{-u/2}', en: '\chi^2(2):\quad P(U>u)=e^{-u/2}'}
+    lignes:
+      - {largeur: 860, tex: 'X^2+Y^2>6^2=36', a: [1, 0.1]}
+      - {largeur: 860, tex: '(X/3)^2+(Y/3)^2>36/9=4', a: [2, 0.1]}
+      - {largeur: 860, tex: 'P(\chi^2(2)>4)=e^{-4/2}=e^{-2}', a: [3, 0.1]}
+    resultat: {tex: {fr: '\approx 0{,}135', en: '\approx 0.135'}, a: [3, 0.7]}
+    voix:
+      fr: ["Exercice de type examen. Un drone vise une cible. Ses erreurs X et Y sont normales, indépendantes, de moyenne zéro et d'écart-type trois mètres. Quelle est la probabilité de tomber à plus de six mètres du centre ? On donne la formule des queues du khi-deux à deux degrés. Mets la vidéo sur pause.",
+           "La distance dépasse six quand X au carré plus Y au carré dépasse trente-six.",
+           "On centre et on réduit, en divisant chaque erreur par trois. La somme des deux carrés doit dépasser trente-six sur neuf, soit quatre. Cette somme suit un khi-deux à deux degrés de liberté.",
+           "La probabilité est l'exponentielle de moins quatre sur deux, donc de moins deux. Cela fait environ treize virgule cinq pour cent."]
+      en: ["Exam-style exercise. A drone aims at a target. Its errors X and Y are normal, independent, with mean zero and a standard deviation of three meters. What is the probability of landing more than six meters from the center? The tail formula of the chi-square with two degrees is given. Pause the video.",
+           "The distance is above six when X squared plus Y squared is above thirty-six.",
+           "We standardize, dividing each error by three. The sum of the two squares must be above thirty-six over nine, which is four. This sum follows a chi-square with two degrees of freedom.",
+           "The probability is the exponential of minus four over two, so of minus two. That is about thirteen point five percent."]
+
+  # ------------------------------------------------------------------ chapitre 2 · Student
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi de Student", en: "the Student distribution"}
+    decor: bibliotheque
+    decor_trace: true
+    profondeur: 24
+    persos: [{nom: john-prof-livre, x: 330, hauteur: 580}]
+    bulles: [{texte: {fr: "Student ? Un nom de plume !", en: "Student? A pen name!"}, x: 900, y: 330, largeur: 440, a: [0, 0.5], queue: [0.0, 1.0]}]
+    cartouche: {texte: {fr: "William Gosset, 1908 : petits échantillons, sigma inconnu", en: "William Gosset, 1908: small samples, unknown sigma"}, a: [1, 0.05]}
+    voix:
+      fr: ["Chapitre deux. John raconte une histoire vraie. Au début du vingtième siècle, William Gosset travaille dans une brasserie, à Dublin.",
+           "Il doit juger la qualité de l'orge avec très peu de mesures. L'écart-type sigma est inconnu, et il ne peut que l'estimer. En mille neuf cent huit, il publie sa solution sous un pseudonyme, Student.",
+           "Son idée tient en une phrase. Quand on remplace sigma par son estimation, on ajoute du hasard, et la loi normale ne suffit plus."]
+      en: ["Chapter two. John tells a true story. At the beginning of the twentieth century, William Gosset works in a brewery, in Dublin.",
+           "He must judge the quality of barley with very few measurements. The standard deviation sigma is unknown, and he can only estimate it. In nineteen oh eight, he publishes his solution under a pen name, Student.",
+           "His idea fits in one sentence. When we replace sigma with its estimate, we add randomness, and the normal distribution is no longer enough."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de Student", en: "Student distribution"}
+    taille_texte: 44
+    perso: john-prof-presente
+    hypotheses:
+      fr: "Soient Z de loi normale centrée réduite et U de loi du khi-deux à k degrés de liberté, indépendantes.\nLe rapport T suit la loi de Student à k degrés de liberté."
+      en: "Take Z standard normal and U chi-square with k degrees of freedom, independent.\nThe ratio T follows the Student distribution with k degrees of freedom."
+    formule: 'T=\dfrac{Z}{\sqrt{U/k}}\ \sim\ t(k)'
+    lecture: {fr: "En anglais : Student's t-distribution", en: "Also called the t-distribution"}
+    voix:
+      fr: ["Définition. On prend Z, de loi normale centrée réduite, et U, de loi du khi-deux à k degrés de liberté. Les deux sont indépendantes.",
+           "On divise Z par la racine de U sur k. Le rapport T suit la loi de Student à k degrés de liberté. Le numérateur est un écart, et le dénominateur est une dispersion estimée. En moyenne, U sur k vaut un, mais il bouge autour de un."]
+      en: ["Definition. We take Z, with a standard normal distribution, and U, with a chi-square distribution with k degrees of freedom. The two are independent.",
+           "We divide Z by the square root of U over k. The ratio T follows the Student distribution with k degrees of freedom. The numerator is a gap, and the denominator is an estimated spread. On average, U over k equals one, but it moves around one."]
+
+  - type: vecto
+    titre: {fr: "LA FAMILLE", en: "THE FAMILY"}
+    sous_titre: {fr: "des queues plus épaisses", en: "heavier tails"}
+    animation: famille_lois
+    pleine: true
+    donnees: {loi: student, ddl: [[1], [2], [5], [30]], axe: {min: -5, max: 5, pas: 1}, ymax: 0.42, montrer: 2}
+    etapes: [[0, 0.0], [1, 0.0], [1, 0.45], [2, 0.0]]
+    voix:
+      fr: ["Comparons. En gris, la loi normale. En bleu, la loi de Student à un degré de liberté. La bosse est plus basse, et les queues sont bien plus épaisses. On s'éloigne de zéro de plus de deux dans vingt-neuf virgule cinq pour cent des cas.",
+           "Avec deux degrés de liberté, cette probabilité descend à dix-huit virgule quatre pour cent. Avec cinq degrés, elle passe à dix virgule deux pour cent.",
+           "Avec trente degrés, on arrive à cinq virgule cinq pour cent, tout près des quatre virgule six de la loi normale. Plus l'échantillon est grand, mieux on connaît sigma, et plus la loi de Student rejoint la loi normale."]
+      en: ["Let us compare. In grey, the normal distribution. In blue, the Student distribution with one degree of freedom. The bump is lower, and the tails are much heavier. We land more than two away from zero in twenty-nine point five percent of cases.",
+           "With two degrees of freedom, this probability goes down to eighteen point four percent. With five degrees, it becomes ten point two percent.",
+           "With thirty degrees, we reach five point five percent, very close to the four point six of the normal distribution. The larger the sample, the better we know sigma, and the closer the Student distribution gets to the normal one."]
+
+  - type: demonstration
+    titre: {fr: "THÉORÈME ET DÉMONSTRATION", en: "THEOREM AND PROOF"}
+    sous_titre: {fr: "la moyenne, sigma inconnu", en: "the mean, sigma unknown"}
+    perso: john-prof-montre
+    enonce: {fr: "Échantillon normal. On remplace sigma par S dans la moyenne réduite.", en: "Normal sample. We replace sigma with S in the standardized mean."}
+    taille: 76
+    lignes:
+      - {tex: {fr: 'Z=(\bar{X}-\mu)/(\sigma/\sqrt{n})\ \sim\ N(0\,;1)', en: 'Z=(\bar{X}-\mu)/(\sigma/\sqrt{n})\ \sim\ N(0,1)'}, a: [1, 0.05]}
+      - {tex: 'U=(n-1)\times S^2/\sigma^2\ \sim\ \chi^2(n-1)', a: [2, 0.05]}
+      - {tex: 'U/(n-1)=S^2/\sigma^2\ \Rightarrow\ \sqrt{U/(n-1)}=S/\sigma', a: [3, 0.05]}
+      - {tex: 'T=Z/\sqrt{U/(n-1)}=Z\times\sigma/S', a: [4, 0.05]}
+      - {tex: 'T=(\bar{X}-\mu)/(S/\sqrt{n})\ \sim\ t(n-1)', encadre: true, a: [5, 0.05]}
+    voix:
+      fr: ["Voici le théorème le plus utile de la vidéo. On prend un échantillon normal, et on remplace sigma par S.",
+           "On admet qu'une somme de variables normales indépendantes reste normale. Avec le vrai sigma, la moyenne centrée et réduite, Z, suit donc la loi normale centrée réduite.",
+           "On vient de démontrer que U, égal à n moins un fois S au carré sur sigma au carré, suit un khi-deux à n moins un degrés.",
+           "On divise U par n moins un, il reste S au carré sur sigma au carré. Puis on prend la racine, et on obtient S sur sigma.",
+           "On forme le rapport T de la définition. On en a le droit, car Z ne dépend que de la moyenne, U ne dépend que de la variance, et Cochran dit qu'elles sont indépendantes. Diviser par S sur sigma, c'est multiplier par sigma sur S.",
+           "Les deux sigma se simplifient. Il reste la moyenne moins mu, divisée par S sur racine de n. Ce rapport suit la loi de Student à n moins un degrés de liberté. La valeur inconnue sigma a disparu, et c'est tout l'intérêt."]
+      en: ["Here is the most useful theorem of this video. We take a normal sample, and we replace sigma with S.",
+           "We accept that a sum of independent normal variables stays normal. So with the true sigma, the standardized mean, Z, follows the standard normal distribution.",
+           "We have just proved that U, equal to n minus one times S squared over sigma squared, follows a chi-square with n minus one degrees.",
+           "We divide U by n minus one, which leaves S squared over sigma squared. Then we take the root, and we get S over sigma.",
+           "We form the ratio T from the definition. We are allowed to, because Z depends only on the mean, U depends only on the variance, and Cochran says they are independent. Dividing by S over sigma is the same as multiplying by sigma over S.",
+           "The two sigmas cancel out. What remains is the mean minus mu, divided by S over the square root of n. This ratio follows the Student distribution with n minus one degrees of freedom. The unknown sigma is gone, and that is the whole point."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "les cinq pots de karité", en: "the five jars of shea butter"}
+    cartouche: {fr: "Mesuré : moyenne 502, s² = 7,5, n = 5. Annoncé : 500 g.", en: "Measured: mean 502, s² = 7.5, n = 5. Label: 500 g."}
+    lignes:
+      - {largeur: 1200, tex: {fr: '\dfrac{s}{\sqrt{n}}=\sqrt{\dfrac{7{,}5}{5}}=\sqrt{1{,}5}\approx 1{,}225', en: '\dfrac{s}{\sqrt{n}}=\sqrt{\dfrac{7.5}{5}}=\sqrt{1.5}\approx 1.225'}, a: [1, 0.05]}
+      - {largeur: 1200, tex: {fr: 't=\dfrac{\bar{x}-\mu}{s/\sqrt{n}}=\dfrac{502-500}{1{,}225}\approx 1{,}633', en: 't=\dfrac{\bar{x}-\mu}{s/\sqrt{n}}=\dfrac{502-500}{1.225}\approx 1.633'}, a: [2, 0.05]}
+      - {largeur: 760, tex: {fr: 'k=n-1=5-1=4', en: 'k=n-1=5-1=4'}, a: [3, 0.05]}
+    resultat: {tex: 'T\sim t(4)', a: [3, 0.6], largeur: 400}
+    voix:
+      fr: ["Revenons aux cinq pots de Marvette. La moyenne est cinq cent deux grammes, et la variance de l'échantillon est sept virgule cinq. L'étiquette annonce cinq cents grammes.",
+           "L'erreur standard estimée est s sur racine de n. C'est la racine de sept virgule cinq sur cinq, donc la racine de un virgule cinq, environ un virgule deux cent vingt-cinq.",
+           "La moyenne dépasse l'étiquette de deux grammes. On divise deux par un virgule deux cent vingt-cinq, et on trouve environ un virgule six cent trente-trois.",
+           "Le nombre de degrés de liberté est cinq moins un, soit quatre. Il reste à savoir si cette valeur est surprenante."]
+      en: ["Back to Marvette's five jars. The mean is five hundred and two grams, and the sample variance is seven point five. The label says five hundred grams.",
+           "The estimated standard error is s over the square root of n. It is the square root of seven point five over five, so the square root of one point five, about one point two two five.",
+           "The mean is two grams above the label. We divide two by one point two two five, and we find about one point six three three.",
+           "The number of degrees of freedom is five minus one, which is four. Now we need to know whether this value is surprising."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1, SUITE", en: "EXAMPLE 2.1, CONTINUED"}
+    sous_titre: {fr: "lire la table de Student", en: "reading the Student table"}
+    animation: lecture_quantile
+    pleine: true
+    donnees:
+      loi: student
+      ddl: [4]
+      ordre: 0.975
+      lignes: [1, 4, 8, 9, 30]
+      colonnes: [0.95, 0.975, 0.99]
+      axe: {min: -5, max: 5, pas: 1}
+      bilateral: true
+      observe: {valeur: 1.633, nom: t}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Voici la loi de Student à quatre degrés de liberté. Un écart peut surprendre des deux côtés, trop haut ou trop bas. On partage donc les cinq pour cent en deux.",
+           "On cherche l'ordre zéro virgule neuf cent soixante-quinze, à la ligne quatre. On lit deux virgule sept cent soixante-seize.",
+           "La courbe est symétrique. Il y a deux virgule cinq pour cent d'aire à droite de cette limite, et autant à gauche de son opposé.",
+           "Notre valeur, un virgule six cent trente-trois, tombe entre les deux limites. L'écart de deux grammes peut très bien venir du hasard. Marvette ne peut pas accuser la machine."]
+      en: ["Here is the Student distribution with four degrees of freedom. A gap can be surprising on both sides, too high or too low. So we split the five percent in two.",
+           "We look for the order zero point nine seven five, in row four. We read two point seven seven six.",
+           "The curve is symmetric. There is two point five percent of the area to the right of this limit, and the same to the left of its opposite.",
+           "Our value, one point six three three, falls between the two limits. The gap of two grams may well come from chance. Marvette cannot blame the machine."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "1,96, comme toujours !", en: "1.96, as always!"}
+    faux: {fr: 'n=5\ :\ \text{limite}\ 1{,}96', en: 'n=5:\ \text{limit}\ 1.96'}
+    explication: {fr: 'P(|T|>1{,}96)\approx 12{,}2\ \%\ \neq\ 5\ \%', en: 'P(|T|>1.96)\approx 12.2\ \%\ \neq\ 5\ \%'}
+    cartouche: {fr: "Petit échantillon et sigma inconnu : on prend la table de Student.", en: "Small sample and unknown sigma: use the Student table."}
+    correction: {fr: 't_{0{,}975}(4)=2{,}776', en: 't_{0.975}(4)=2.776'}
+    voix:
+      fr: ["Erreur fréquente, garder un virgule quatre-vingt-seize, la limite de la loi normale, alors que sigma est inconnu et que l'échantillon est petit.",
+           "Avec quatre degrés de liberté, on dépasse cette limite dans douze virgule deux pour cent des cas, et pas cinq. On crierait au loup plus de deux fois trop souvent. La bonne limite est deux virgule sept cent soixante-seize."]
+      en: ["A common mistake is keeping one point nine six, the normal limit, although sigma is unknown and the sample is small.",
+           "With four degrees of freedom, we go beyond this limit in twelve point two percent of cases, not five. We would cry wolf more than twice too often. The right limit is two point seven seven six."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "n = 9, moyenne 54, s = 6, valeur annoncée 50.\nCalcule t et compare à la limite de la table."
+      en: "n = 9, mean 54, s = 6, claimed value 50.\nCompute t and compare it with the table limit."
+    lignes:
+      - {largeur: 860, tex: '\dfrac{s}{\sqrt{n}}=\dfrac{6}{\sqrt{9}}=\dfrac{6}{3}=2', a: [1, 0.1]}
+      - {largeur: 860, tex: 't=\dfrac{54-50}{2}=\dfrac{4}{2}=2', a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: 'k=9-1=8\ \rightarrow\ t_{0{,}975}(8)=2{,}306', en: 'k=9-1=8\ \rightarrow\ t_{0.975}(8)=2.306'}, a: [3, 0.05]}
+    resultat: {tex: {fr: '2<2{,}306', en: '2<2.306'}, a: [3, 0.6]}
+    voix:
+      fr: ["À toi ! Un échantillon normal de neuf valeurs a pour moyenne cinquante-quatre, et pour écart-type six. On annonce une vraie moyenne de cinquante. Calcule la valeur de t, puis compare-la à la limite de la table, vue à la page d'avant. Mets la vidéo sur pause.",
+           "L'erreur standard estimée est six divisé par racine de neuf. Six divisé par trois égale deux.",
+           "L'écart est cinquante-quatre moins cinquante, soit quatre. Quatre divisé par deux égale deux.",
+           "Il y a neuf moins un, donc huit degrés de liberté. La table donne deux virgule trois cent six. Deux est en dessous, l'écart n'est pas surprenant. Avec un virgule quatre-vingt-seize, on aurait conclu le contraire."]
+      en: ["Your turn! A normal sample of nine values has a mean of fifty-four, and a standard deviation of six. The claimed true mean is fifty. Compute the value of t, then compare it with the limit from the table we have just seen. Pause the video.",
+           "The estimated standard error is six divided by the square root of nine. Six divided by three equals two.",
+           "The gap is fifty-four minus fifty, which is four. Four divided by two equals two.",
+           "There are nine minus one, so eight degrees of freedom. The table gives two point three zero six. Two is below it, the gap is not surprising. With one point nine six, we would have concluded the opposite."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Z normale réduite, U khi-deux à 4 degrés, indépendantes.\nTrouve c tel que :"
+      en: "Independent: Z standard normal, U chi-square, 4 degrees.\nFind c such that:"
+    donnees: {fr: 'P(Z>c\times\sqrt{U})=0{,}05\qquad t_{0{,}95}(4)=2{,}132', en: 'P(Z>c\times\sqrt{U})=0.05\qquad t_{0.95}(4)=2.132'}
+    lignes:
+      - {largeur: 860, tex: 'T=Z/\sqrt{U/4}=2Z/\sqrt{U}\ \sim\ t(4)', a: [1, 0.1]}
+      - {largeur: 860, tex: 'Z>c\times\sqrt{U}\ \Leftrightarrow\ 2Z/\sqrt{U}>2c', a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: '2c=t_{0{,}95}(4)=2{,}132', en: '2c=t_{0.95}(4)=2.132'}, a: [3, 0.1]}
+    resultat: {tex: {fr: 'c=1{,}066', en: 'c=1.066'}, a: [3, 0.7]}
+    voix:
+      fr: ["Exercice de type examen. Z est normale centrée réduite, U suit un khi-deux à quatre degrés, et elles sont indépendantes. Trouve le nombre c, tel que Z dépasse c fois racine de U avec une probabilité de cinq pour cent. La table est donnée. Mets la vidéo sur pause.",
+           "On fait apparaître la définition. Z divisé par la racine de U sur quatre, c'est deux Z sur racine de U. Ce rapport suit la loi de Student à quatre degrés.",
+           "L'inégalité Z plus grand que c racine de U devient deux Z sur racine de U plus grand que deux c.",
+           "Deux c est donc le quantile d'ordre zéro virgule quatre-vingt-quinze, soit deux virgule cent trente-deux. En divisant par deux, c égale un virgule zéro soixante-six."]
+      en: ["Exam-style exercise. Z is standard normal, U is chi-square with four degrees, and they are independent. Find the number c, such that Z exceeds c times the square root of U with a probability of five percent. The table value is given. Pause the video.",
+           "We make the definition appear. Z divided by the square root of U over four is two Z over the square root of U. This ratio follows the Student distribution with four degrees.",
+           "The inequality Z greater than c times root U becomes two Z over root U greater than two c.",
+           "So two c is the quantile of order zero point nine five, which is two point one three two. Dividing by two, c equals one point zero six six."]
+
+  # ------------------------------------------------------------------ chapitre 3 · Fisher
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "la loi de Fisher", en: "the Fisher distribution"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets:
+      - {nom: pot-karite, x: 930, y: 640, hauteur: 220, anim: trace, a: [0, 0.2]}
+      - {nom: pot-karite, x: 1220, y: 640, hauteur: 220, anim: trace, a: [0, 0.4]}
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Machine A ou machine B ?", en: "Machine A or machine B?"}, x: 1080, y: 330, largeur: 460, a: [0, 0.55]}]
+    voix:
+      fr: ["Chapitre trois. Andrea a deux machines, A et B. Les pots de la machine A semblent bien plus irréguliers que ceux de la machine B.",
+           "Pour comparer deux dispersions, on ne soustrait pas les variances, on les divise. Un rapport proche de un veut dire que les machines se ressemblent. Mais à partir de quel rapport faut-il s'inquiéter ?"]
+      en: ["Chapter three. Andrea has two machines, A and B. The jars from machine A seem much less regular than those from machine B.",
+           "To compare two spreads, we do not subtract the variances, we divide them. A ratio close to one means that the machines are alike. But from which ratio should we worry?"]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi de Fisher", en: "Fisher distribution"}
+    taille_texte: 44
+    perso: andrea-presente
+    hypotheses:
+      fr: "Soient U et V deux variables indépendantes, de lois du khi-deux à k1 et k2 degrés de liberté.\nLe rapport des deux, chacune divisée par ses degrés, suit la loi de Fisher."
+      en: "Take two independent chi-square variables U and V, with k1 and k2 degrees of freedom.\nTheir ratio, each divided by its degrees, follows the Fisher distribution."
+    formule: {fr: 'F=\dfrac{U/k_1}{V/k_2}\ \sim\ F(k_1\,;k_2)', en: 'F=\dfrac{U/k_1}{V/k_2}\ \sim\ F(k_1,\,k_2)'}
+    lecture: {fr: "En anglais : F-distribution", en: "Also called the F-distribution"}
+    voix:
+      fr: ["Définition. On prend deux variables indépendantes, U et V, qui suivent des lois du khi-deux, à k un et k deux degrés de liberté.",
+           "On divise chacune par son nombre de degrés, puis on fait le rapport. Ce rapport suit la loi de Fisher à k un et k deux degrés de liberté. L'ordre compte. Le premier nombre est celui du numérateur, le second celui du dénominateur."]
+      en: ["Definition. We take two independent variables, U and V, which follow chi-square distributions, with k one and k two degrees of freedom.",
+           "We divide each one by its number of degrees, then we take the ratio. This ratio follows the Fisher distribution with k one and k two degrees of freedom. The order matters. The first number belongs to the numerator, the second one to the denominator."]
+
+  - type: vecto
+    titre: {fr: "LA FAMILLE", en: "THE FAMILY"}
+    sous_titre: {fr: "le rapport se resserre autour de 1", en: "the ratio gathers around 1"}
+    animation: famille_lois
+    pleine: true
+    donnees: {loi: fisher, ddl: [[2, 5], [5, 10], [10, 30], [30, 100]], axe: {min: 0, max: 5, pas: 1}, ymax: 1.7}
+    etapes: [[0, 0.0], [0, 0.6], [1, 0.0], [1, 0.45]]
+    voix:
+      fr: ["Avec deux et cinq degrés, la courbe part de un et descend, avec une longue queue. De très grands rapports restent possibles. Avec cinq et dix degrés, une bosse se forme.",
+           "Avec dix et trente degrés, puis trente et cent, la courbe se resserre autour de un. Plus les échantillons sont grands, plus deux variances estimées se ressemblent, si les vraies variances sont égales."]
+      en: ["With two and five degrees, the curve starts at one and goes down, with a long tail. Very large ratios remain possible. With five and ten degrees, a bump forms.",
+           "With ten and thirty degrees, then thirty and one hundred, the curve gathers around one. The larger the samples, the closer two estimated variances get, if the true variances are equal."]
+
+  - type: demonstration
+    titre: {fr: "THÉORÈME ET DÉMONSTRATION", en: "THEOREM AND PROOF"}
+    sous_titre: {fr: "rapport de deux variances", en: "ratio of two variances"}
+    perso: andrea-presente
+    enonce: {fr: "Deux échantillons normaux indépendants, de même vrai sigma.", en: "Two independent normal samples, with the same true sigma."}
+    taille: 78
+    lignes:
+      - {tex: 'U=(n_1-1)\times S_1^2/\sigma^2\sim\chi^2(n_1-1)\ \Rightarrow\ U/(n_1-1)=S_1^2/\sigma^2', a: [1, 0.05]}
+      - {tex: 'V=(n_2-1)\times S_2^2/\sigma^2\sim\chi^2(n_2-1)\ \Rightarrow\ V/(n_2-1)=S_2^2/\sigma^2', a: [2, 0.05]}
+      - {tex: '(S_1^2/\sigma^2)\div(S_2^2/\sigma^2)=S_1^2/S_2^2', a: [3, 0.05]}
+      - {tex: {fr: 'S_1^2/S_2^2\ \sim\ F(n_1-1\,;n_2-1)', en: 'S_1^2/S_2^2\ \sim\ F(n_1-1,\,n_2-1)'}, encadre: true, a: [4, 0.05]}
+    voix:
+      fr: ["Montrons que le rapport de deux variances suit une loi de Fisher. On prend deux échantillons normaux indépendants, avec le même vrai sigma.",
+           "Pour le premier, le théorème du chapitre un donne un khi-deux à n un moins un degrés. Divisé par ses degrés, il reste S un au carré sur sigma au carré.",
+           "Pour le second, c'est la même chose. Il reste S deux au carré sur sigma au carré.",
+           "On fait le rapport. Les deux sigma au carré se simplifient, et il reste S un au carré sur S deux au carré.",
+           "Les deux échantillons sont indépendants, donc U et V aussi. C'est exactement la définition de la loi de Fisher, avec n un moins un et n deux moins un degrés de liberté."]
+      en: ["Let us show that the ratio of two variances follows a Fisher distribution. We take two independent normal samples, with the same true sigma.",
+           "For the first one, the theorem of chapter one gives a chi-square with n one minus one degrees. Divided by its degrees, it leaves S one squared over sigma squared.",
+           "For the second one, it is the same. It leaves S two squared over sigma squared.",
+           "We take the ratio. The two sigma squared cancel out, and S one squared over S two squared remains.",
+           "The two samples are independent, so U and V are too. This is exactly the definition of the Fisher distribution, with n one minus one and n two minus one degrees of freedom."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "machine A contre machine B", en: "machine A against machine B"}
+    animation: lecture_quantile
+    pleine: true
+    donnees:
+      loi: fisher
+      ddl: [5, 10]
+      ordre: 0.95
+      lignes: [5, 9, 10, 15]
+      colonnes: [5, 10, 15]
+      axe: {min: 0, max: 6, pas: 1}
+      observe: {valeur: 3, nom: f}
+    etapes: [[1, 0.0], [2, 0.0], [2, 0.65], [3, 0.0]]
+    cartouche: {fr: "A : n = 6, s² = 12. B : n = 11, s² = 4. Rapport : 12 ÷ 4 = 3", en: "A: n = 6, s² = 12. B: n = 11, s² = 4. Ratio: 12 ÷ 4 = 3"}
+    a_cartouche: [0, 0.2]
+    voix:
+      fr: ["Andrea pèse six pots de la machine A, et trouve une variance de douze. Elle pèse onze pots de la machine B, et trouve une variance de quatre. Le rapport est douze divisé par quatre, soit trois.",
+           "Les degrés de liberté sont six moins un, soit cinq, et onze moins un, soit dix. Voici la courbe de la loi de Fisher à cinq et dix degrés.",
+           "Dans la table d'ordre zéro virgule quatre-vingt-quinze, on prend la colonne cinq, celle du numérateur, et la ligne dix, celle du dénominateur. On lit trois virgule trois cent vingt-six. Il reste cinq pour cent à droite.",
+           "Le rapport observé, trois, est sous la limite. La variance de A est trois fois plus grande, et pourtant, avec si peu de pots, le hasard peut suffire. Il faut peser plus de pots avant de conclure."]
+      en: ["Andrea weighs six jars from machine A, and finds a variance of twelve. She weighs eleven jars from machine B, and finds a variance of four. The ratio is twelve divided by four, which is three.",
+           "The degrees of freedom are six minus one, which is five, and eleven minus one, which is ten. Here is the curve of the Fisher distribution with five and ten degrees.",
+           "In the table of order zero point nine five, we take column five, for the numerator, and row ten, for the denominator. We read three point three two six. Five percent remains on the right.",
+           "The observed ratio, three, is below the limit. The variance of A is three times larger, and yet, with so few jars, chance may be enough. We must weigh more jars before concluding."]
+
+  - type: demonstration
+    sous_titre: {fr: "deux propriétés utiles", en: "two useful properties"}
+    perso: john-prof-montre
+    enonce: {fr: "Retourner le rapport, et mettre Student au carré.", en: "Flipping the ratio, and squaring Student."}
+    taille: 76
+    lignes:
+      - {tex: {fr: 'F\sim F(k_1\,;k_2)\ \Rightarrow\ 1/F=(V/k_2)\div(U/k_1)\sim F(k_2\,;k_1)', en: 'F\sim F(k_1,k_2)\ \Rightarrow\ 1/F=(V/k_2)\div(U/k_1)\sim F(k_2,k_1)'}, a: [1, 0.05]}
+      - {tex: {fr: 'P(F>q)=0{,}05\ \Rightarrow\ P(1/F<1/q)=0{,}05', en: 'P(F>q)=0.05\ \Rightarrow\ P(1/F<1/q)=0.05'}, a: [2, 0.05]}
+      - {tex: {fr: 'F_{0{,}05}(k_2\,;k_1)=1/F_{0{,}95}(k_1\,;k_2)', en: 'F_{0.05}(k_2,k_1)=1/F_{0.95}(k_1,k_2)'}, encadre: true, a: [3, 0.05]}
+      - {tex: {fr: 'T^2=Z^2\div(U/k)=(Z^2/1)\div(U/k)\ \sim\ F(1\,;k)', en: 'T^2=Z^2\div(U/k)=(Z^2/1)\div(U/k)\ \sim\ F(1,k)'}, encadre: true, a: [4, 0.05]}
+      - {tex: {fr: 't_{0{,}975}(10)^2=2{,}228^2\approx 4{,}96\approx F_{0{,}95}(1\,;10)', en: 't_{0.975}(10)^2=2.228^2\approx 4.96\approx F_{0.95}(1,10)'}, a: [5, 0.05]}
+    voix:
+      fr: ["Deux propriétés font gagner du temps à l'examen. On retourne le rapport, puis on met Student au carré.",
+           "Si on retourne le rapport, le numérateur et le dénominateur échangent leurs places. L'inverse de F suit donc encore une loi de Fisher, avec les degrés échangés.",
+           "Notons q le quantile d'ordre quatre-vingt-quinze pour cent de F. F dépasse q dans cinq pour cent des cas. Or dépasser q, c'est avoir un inverse plus petit que un sur q.",
+           "L'inverse de F est donc sous un sur q dans cinq pour cent des cas. Le quantile d'ordre cinq pour cent est donc l'inverse du quantile d'ordre quatre-vingt-quinze pour cent, avec les degrés échangés.",
+           "Mettons maintenant T au carré. La racine disparaît, et on obtient Z au carré, divisé par U sur k. Au numérateur, un seul carré normal, donc un khi-deux à un degré. C'est donc une loi de Fisher à un et k degrés de liberté.",
+           "Vérifions avec les tables. Pour dix degrés, le quantile de Student est deux virgule deux cent vingt-huit. Son carré vaut environ quatre virgule quatre-vingt-seize, et la table de Fisher donne bien la même valeur, à l'arrondi près."]
+      en: ["Two properties save time in exams. We flip the ratio, then we square Student.",
+           "If we flip the ratio, the numerator and the denominator swap places. So the inverse of F still follows a Fisher distribution, with the degrees swapped.",
+           "Let q be the quantile of order ninety-five percent of F. F exceeds q five percent of the time. But exceeding q means having an inverse smaller than one over q.",
+           "So the inverse of F is below one over q five percent of the time. The quantile of order five percent is the inverse of the quantile of order ninety-five percent, with the degrees swapped.",
+           "Now let us square T. The root disappears, and we get Z squared, divided by U over k. In the numerator, a single normal square, so a chi-square with one degree. So it is a Fisher distribution with one and k degrees of freedom.",
+           "Let us check with the tables. For ten degrees, the Student quantile is two point two two eight. Its square is about four point nine six, and the Fisher table does give the same value, up to rounding."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "5 et 10, ou 10 et 5, pareil !", en: "The order? Same thing!"}
+    faux: {fr: 'F_{0{,}95}(10\,;5)=4{,}735', en: 'F_{0.95}(10,5)=4.735'}
+    explication: {fr: 'k_1\ \text{en haut},\ k_2\ \text{en bas}', en: 'k_1\ \text{on top},\ k_2\ \text{below}'}
+    cartouche: {fr: "Variance de A au numérateur : ses 5 degrés viennent en premier.", en: "Variance of A in the numerator: its 5 degrees come first."}
+    correction: {fr: 'F_{0{,}95}(5\,;10)=3{,}326', en: 'F_{0.95}(5,10)=3.326'}
+    voix:
+      fr: ["Erreur fréquente, échanger les deux degrés de liberté. Lina lit la colonne dix et la ligne cinq, et elle trouve quatre virgule sept cent trente-cinq.",
+           "Le premier nombre est toujours celui du numérateur. La variance de la machine A est en haut, avec cinq degrés. La bonne limite est trois virgule trois cent vingt-six."]
+      en: ["A common mistake is swapping the two degrees of freedom. Lina reads column ten and row five, and she finds four point seven three five.",
+           "The first number always belongs to the numerator. The variance of machine A is on top, with five degrees. The right limit is three point three two six."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Fisher à 10 et 5 degrés. Table : ordre 0,95 seulement.\nTrouve le quantile d'ordre 0,05."
+      en: "Table: order 0.95 only. Fisher law, 10 and 5 degrees.\nFind the quantile of order 0.05."
+    lignes:
+      - {largeur: 900, tex: {fr: 'F_{0{,}05}(10\,;5)=\dfrac{1}{F_{0{,}95}(5\,;10)}', en: 'F_{0.05}(10,5)=\dfrac{1}{F_{0.95}(5,10)}'}, a: [1, 0.1]}
+      - {largeur: 900, tex: {fr: '=\dfrac{1}{3{,}326}', en: '=\dfrac{1}{3.326}'}, a: [2, 0.05]}
+    resultat: {tex: {fr: '\approx 0{,}301', en: '\approx 0.301'}, a: [2, 0.6]}
+    voix:
+      fr: ["Exercice intermédiaire. Ta table donne seulement les quantiles d'ordre zéro virgule quatre-vingt-quinze. Trouve le quantile d'ordre zéro virgule zéro cinq, pour dix et cinq degrés de liberté. Mets la vidéo sur pause.",
+           "On retourne le rapport. C'est l'inverse du quantile d'ordre zéro virgule quatre-vingt-quinze, avec les degrés échangés, cinq et dix.",
+           "La table donne trois virgule trois cent vingt-six. Un divisé par ce nombre fait environ zéro virgule trois cent un."]
+      en: ["Intermediate exercise. Your table only gives the quantiles of order zero point nine five. Find the quantile of order zero point zero five, for ten and five degrees of freedom. Pause the video.",
+           "We flip the ratio. It is the inverse of the quantile of order zero point nine five, with the degrees swapped, five and ten.",
+           "The table gives three point three two six. One divided by this number is about zero point three zero one."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Six variables indépendantes, normales centrées réduites.\nQuelle est la loi de W ?"
+      en: "Six independent standard normal variables.\nWhat is the distribution of W?"
+    donnees: 'W=2\times(Z_1^2+Z_2^2)/(Z_3^2+Z_4^2+Z_5^2+Z_6^2)'
+    lignes:
+      - {largeur: 1300, tex: {fr: 'U=Z_1^2+Z_2^2\sim\chi^2(2)\quad V=Z_3^2+\cdots+Z_6^2\sim\chi^2(4)', en: 'U=Z_1^2+Z_2^2\sim\chi^2(2)\quad V=Z_3^2+\cdots+Z_6^2\sim\chi^2(4)'}, a: [1, 0.05]}
+      - {largeur: 900, tex: '\dfrac{U/2}{V/4}=\dfrac{4U}{2V}=\dfrac{2U}{V}=W', a: [2, 0.05]}
+    resultat: {tex: {fr: 'W\sim F(2\,;4)', en: 'W\sim F(2,4)'}, a: [3, 0.2]}
+    voix:
+      fr: ["Exercice de type examen. On a six variables indépendantes, normales centrées réduites. W est deux fois la somme des deux premiers carrés, divisée par la somme des quatre autres. Quelle est sa loi ? Mets la vidéo sur pause.",
+           "En haut, U est la somme de deux carrés, donc un khi-deux à deux degrés. En bas, V est la somme de quatre carrés, donc un khi-deux à quatre degrés. Aucun carré n'est commun, U et V sont indépendantes.",
+           "On divise chacune par ses degrés. U sur deux, divisé par V sur quatre, cela fait quatre U sur deux V, donc deux U sur V. C'est exactement W.",
+           "W suit donc la loi de Fisher à deux et quatre degrés de liberté."]
+      en: ["Exam-style exercise. We have six independent standard normal variables. W is twice the sum of the first two squares, divided by the sum of the four others. What is its distribution? Pause the video.",
+           "On top, U is the sum of two squares, so a chi-square with two degrees. Below, V is the sum of four squares, so a chi-square with four degrees. No square is shared, so U and V are independent.",
+           "We divide each one by its degrees. U over two, divided by V over four, is four U over two V, so two U over V. That is exactly W.",
+           "So W follows the Fisher distribution with two and four degrees of freedom."]
+
+  # ------------------------------------------------------------------ choisir la loi, puis synthèse
+  - type: vecto
+    titre: {fr: "VUE D'ENSEMBLE", en: "THE BIG PICTURE"}
+    sous_titre: {fr: "une seule famille", en: "a single family"}
+    animation: arbre_lois
+    pleine: true
+    donnees: {}
+    etapes: [[0, 0.0], [0, 0.5], [1, 0.0], [2, 0.0], [2, 0.6]]
+    voix:
+      fr: ["Prenons du recul. Tout part de la loi normale. On additionne des carrés indépendants, et on obtient le khi-deux.",
+           "On divise une normale par la racine d'un khi-deux sur ses degrés, et on obtient Student.",
+           "On divise deux khi-deux, chacun sur ses degrés, et on obtient Fisher. Enfin, le carré de Student est une loi de Fisher, avec un degré au numérateur."]
+      en: ["Let us step back. Everything starts from the normal distribution. We add independent squares, and we get the chi-square.",
+           "We divide a normal by the square root of a chi-square over its degrees, and we get Student.",
+           "We divide two chi-squares, each over its degrees, and we get Fisher. Finally, the square of Student is a Fisher distribution, with one degree in the numerator."]
+
+  - type: tri
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "quelle loi choisir ?", en: "which law to choose?"}
+    enonce: true
+    hauteur_case: 430
+    cases: [{fr: "KHI-DEUX", en: "CHI-SQUARE"}, {fr: "STUDENT", en: "STUDENT"}, {fr: "FISHER", en: "FISHER"}]
+    cartes:
+      - {texte: {fr: "Variance, sigma annoncé", en: "One variance, sigma claimed"}, case: 0, a: [1, 0.1]}
+      - {texte: {fr: "Moyenne, sigma inconnu", en: "One mean, sigma unknown"}, case: 1, a: [2, 0.1]}
+      - {texte: {fr: "Deux variances", en: "Two variances"}, case: 2, a: [3, 0.1]}
+      - {texte: {fr: "Une somme de carrés", en: "A sum of squares"}, case: 0, a: [1, 0.6]}
+    bulle: {fr: "Pause !", en: "Pause!"}
+    a_bulle: [0, 0.75]
+    perso: lina-reflechie
+    voix:
+      fr: ["À toi ! Quelle loi choisir dans chaque situation ? Étudier une variance, quand un sigma est annoncé. Étudier une moyenne, avec sigma inconnu. Comparer deux variances. Additionner des carrés normaux. Mets la vidéo sur pause.",
+           "Une variance comparée à un sigma annoncé, c'est le khi-deux. Une somme de carrés normaux aussi, c'est sa définition.",
+           "Une moyenne avec sigma inconnu, c'est Student.",
+           "Deux variances que l'on compare, c'est Fisher. Ces trois méthodes supposent des données de loi normale. Vérifie-le toujours avec un graphique."]
+      en: ["Your turn! Which law fits each situation? Studying one variance, when a sigma is claimed. Studying one mean, with sigma unknown. Comparing two variances. Adding up normal squares. Pause the video.",
+           "One variance compared with a claimed sigma, that is the chi-square. A sum of normal squares too, it is its definition.",
+           "One mean with sigma unknown, that is Student.",
+           "Two variances to compare, that is Fisher. These three methods assume normal data. Always check it with a chart."]
+
+  - type: tableau
+    titre: {fr: "EXERCICE DE SYNTHÈSE", en: "FINAL EXERCISE"}
+    sous_titre: {fr: "type examen", en: "exam style"}
+    pause: 12
+    taille: 42
+    colonnes: [{fr: "Question", en: "Question"}, {fr: "Limite (table)", en: "Limit (table)"}, {fr: "Loi", en: "Law"}, {fr: "Valeur", en: "Value"}, {fr: "Surprenant ?", en: "Surprising?"}]
+    lignes:
+      - [{fr: "a) moyenne 50 ?", en: "a) mean 50?"}, {fr: "2,131", en: "2.131"}, "Student 15", {fr: "1,5", en: "1.5"}, {fr: "non", en: "no"}]
+      - [{fr: "b) sigma 6 ?", en: "b) sigma 6?"}, {fr: "24,996", en: "24.996"}, {fr: "khi-deux 15", en: "chi-square 15"}, {fr: "26,67", en: "26.67"}, {fr: "oui", en: "yes"}]
+      - [{fr: "c) même sigma ?", en: "c) same sigma?"}, {fr: "3,006", en: "3.006"}, {fr: "Fisher 15 et 9", en: "Fisher 15 and 9"}, {fr: "2,56", en: "2.56"}, {fr: "non", en: "no"}]
+    a_lignes: {0: [0, 0.35], 1: [0, 0.55], 2: [0, 0.7]}
+    reponses: [2, 3, 4]
+    a_reponses: {0: [1, 0.6], 1: [2, 0.6], 2: [3, 0.6]}
+    cartouche: {fr: "Site 1 : n = 16, moyenne 53, s = 8. Site 2 : n = 10, s = 5.", en: "Site 1: n = 16, mean 53, s = 8. Site 2: n = 10, s = 5."}
+    a_cartouche: [0, 0.05]
+    perso: cubo-montre
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. Un centre d'appels mesure la durée de seize appels, supposée normale. La moyenne est cinquante-trois secondes, et l'écart-type huit. Un second site, avec dix appels, a un écart-type de cinq. Petit a, une vraie moyenne de cinquante est-elle plausible ? Petit b, un vrai sigma de six ? Petit c, le même sigma sur les deux sites ? Donne la loi, la valeur, et compare à la limite. Mets la vidéo sur pause.",
+           "Petit a, une moyenne avec sigma inconnu, donc Student, à seize moins un, soit quinze degrés. Trois divisé par huit sur quatre égale un virgule cinq. C'est sous la limite, rien de surprenant.",
+           "Petit b, une variance et un sigma annoncé, donc khi-deux à quinze degrés. Quinze fois soixante-quatre, divisé par trente-six, cela fait environ vingt-six virgule soixante-sept. On dépasse vingt-quatre virgule neuf cent quatre-vingt-seize. Un sigma de six serait surprenant.",
+           "Petit c, deux variances, donc Fisher, à quinze et neuf degrés. Soixante-quatre divisé par vingt-cinq égale deux virgule cinquante-six. C'est sous la limite. Les deux sites peuvent avoir le même sigma."]
+      en: ["Here is the exam question announced at the start. A call center measures the length of sixteen calls, assumed to be normal. The mean is fifty-three seconds, and the standard deviation is eight. A second site, with ten calls, has a standard deviation of five. Part a, is a true mean of fifty plausible? Part b, a true sigma of six? Part c, the same sigma on both sites? Give the law, the value, and compare with the limit. Pause the video.",
+           "Part a, one mean with sigma unknown, so Student, with sixteen minus one, which is fifteen degrees. Three divided by eight over four equals one point five. It is below the limit, nothing surprising.",
+           "Part b, one variance and a claimed sigma, so chi-square with fifteen degrees. Fifteen times sixty-four, divided by thirty-six, is about twenty-six point six seven. That is above twenty-four point nine nine six. A sigma of six would be surprising.",
+           "Part c, two variances, so Fisher, with fifteen and nine degrees. Sixty-four divided by twenty-five equals two point five six. It is below the limit. Both sites may have the same sigma."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "les trois calculs", en: "the three computations"}
+    lignes:
+      - {largeur: 1200, tex: {fr: 'a)\ \ t=\dfrac{53-50}{8/\sqrt{16}}=\dfrac{3}{2}=1{,}5', en: 'a)\ \ t=\dfrac{53-50}{8/\sqrt{16}}=\dfrac{3}{2}=1.5'}, a: [0, 0.1]}
+      - {largeur: 1200, tex: {fr: 'b)\ \ \dfrac{15\times 8^2}{6^2}=\dfrac{960}{36}\approx 26{,}67', en: 'b)\ \ \dfrac{15\times 8^2}{6^2}=\dfrac{960}{36}\approx 26.67'}, a: [1, 0.05]}
+      - {largeur: 700, tex: 'c)\ \ f=\dfrac{8^2}{5^2}=\dfrac{64}{25}', a: [2, 0.05]}
+    resultat: {tex: {fr: '=2{,}56', en: '=2.56'}, a: [2, 0.6]}
+    voix:
+      fr: ["Écrivons les trois calculs en entier. Pour la moyenne, racine de seize égale quatre, huit divisé par quatre égale deux, et trois divisé par deux égale un virgule cinq.",
+           "Pour la variance, huit au carré vaut soixante-quatre. Quinze fois soixante-quatre égale neuf cent soixante, divisé par six au carré, soit trente-six.",
+           "Pour les deux sites, huit au carré divisé par cinq au carré, soit soixante-quatre sur vingt-cinq, donc deux virgule cinquante-six."]
+      en: ["Let us write the three computations in full. For the mean, the square root of sixteen is four, eight divided by four is two, and three divided by two is one point five.",
+           "For the variance, eight squared is sixty-four. Fifteen times sixty-four equals nine hundred and sixty, divided by six squared, which is thirty-six.",
+           "For the two sites, eight squared divided by five squared, which is sixty-four over twenty-five, so two point five six."]
+
+  # ------------------------------------------------------------------ résumé et clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Khi-deux : somme de k carrés, moyenne k, variance 2k", en: "Chi-square: k squares, mean k, variance 2k"}, a: [0, 0.1]}
+      - {texte: {fr: "Une variance, sigma annoncé : n − 1 degrés", en: "One variance, sigma claimed: n − 1 degrees"}, a: [0, 0.6]}
+      - {texte: {fr: "Student : une moyenne, sigma inconnu, n − 1 degrés", en: "Student: one mean, sigma unknown, n − 1 degrees"}, a: [1, 0.05]}
+      - {texte: {fr: "Fisher : deux variances, numérateur d'abord", en: "Fisher: two variances, numerator first"}, a: [2, 0.05]}
+    persos: [{nom: marvette-labo-joie, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. La loi du khi-deux est celle d'une somme de k carrés normaux. Son espérance est k, et sa variance est deux k. Elle décrit la variance d'un échantillon, avec n moins un degrés de liberté.",
+           "La loi de Student remplace la loi normale quand sigma est inconnu, aussi avec n moins un degrés. Ses queues sont plus épaisses, donc ses limites sont plus larges.",
+           "La loi de Fisher compare deux variances. On lit d'abord les degrés du numérateur, puis ceux du dénominateur."]
+      en: ["Let us sum up. The chi-square is the distribution of a sum of k normal squares. Its mean is k, and its variance is two k. It describes the variance of a sample, with n minus one degrees of freedom.",
+           "The Student distribution replaces the normal one when sigma is unknown, also with n minus one degrees. Its tails are heavier, so its limits are wider.",
+           "The Fisher distribution compares two variances. We read the degrees of the numerator first, then those of the denominator."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\dfrac{(n-1)\times S^2}{\sigma^2}\sim\chi^2(n-1)\qquad \dfrac{\bar{X}-\mu}{S/\sqrt{n}}\sim t(n-1)'
+    phrase:
+      fr: "Sigma remplacé par s : on passe à Student."
+      en: "Sigma replaced by s: switch to Student."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 35 : Plans de sondage, stratifier, grapper et pondérer", en: "Video 35: Survey designs, stratification, clustering and weights"}
+    voix:
+      fr: ["À retenir, ces trois lois viennent toutes de la loi normale. Et dès que sigma est remplacé par son estimation, on quitte la loi normale pour la loi de Student.",
+           "Et toi, voici ta question. Tu as dix mesures, et tu veux étudier leur moyenne sans connaître sigma. Quelle loi prends-tu, avec combien de degrés de liberté ? Réponds en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Dans la prochaine vidéo, on apprend à construire un bon plan de sondage, avec des strates, des grappes et des poids. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, these three distributions all come from the normal one. And as soon as sigma is replaced by its estimate, we leave the normal distribution for the Student distribution.",
+           "Now here is your question. You have ten measurements, and you want to study their mean without knowing sigma. Which distribution do you use, with how many degrees of freedom? Answer in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "In the next video, we learn how to build a good survey design, with strata, clusters and weights. Thank you for watching, and see you very soon!"]
+
+# Les quantiles (tables) et les probabilités de queue sont vérifiés par production/tests/test_vectoriel.py (densites.py).
+verifier:
+  - {expression: "1.2**2 + 0.5**2 + 2**2", attendu: 5.69, tolerance: 0.000001, libelle: "Ex. 1.1 : somme des carrés"}
+  - {expression: "0 - 4 + 3 - 1 + 2", attendu: 0, libelle: "Écarts de somme nulle"}
+  - {expression: "(502 + 498 + 505 + 501 + 504) / 5", attendu: 502, tolerance: 0.000001, libelle: "Ex. 1.2 : moyenne"}
+  - {expression: "(502-502)**2 + (498-502)**2 + (505-502)**2 + (501-502)**2 + (504-502)**2", attendu: 30, libelle: "Ex. 1.2 : somme des carrés"}
+  - {expression: "30 / 4", attendu: 7.5, tolerance: 0.000001, libelle: "Ex. 1.2 : s²"}
+  - {expression: "4 * 7.5 / 2.5**2", attendu: 4.8, tolerance: 0.000001, libelle: "Ex. 1.2 : valeur du khi-deux"}
+  - {expression: "sqrt(2 * 8)", attendu: 4, tolerance: 0.000001, libelle: "Exercice 1.1"}
+  - {expression: "exp(-(6**2 / 3**2) / 2)", attendu: 0.135, tolerance: 0.0005, libelle: "Exercice 1.2"}
+  - {expression: "sqrt(7.5 / 5)", attendu: 1.225, tolerance: 0.0005, libelle: "Ex. 2.1 : erreur standard"}
+  - {expression: "(502 - 500) / sqrt(7.5 / 5)", attendu: 1.633, tolerance: 0.0005, libelle: "Ex. 2.1 : t"}
+  - {expression: "1 - erf(2 / sqrt(2))", attendu: 0.0455, tolerance: 0.0001, libelle: "Loi normale au-delà de 2"}
+  - {expression: "(54 - 50) / (6 / sqrt(9))", attendu: 2, tolerance: 0.000001, libelle: "Exercice 2.1"}
+  - {expression: "2.132 / 2", attendu: 1.066, tolerance: 0.000001, libelle: "Exercice 2.2"}
+  - {expression: "12 / 4", attendu: 3, tolerance: 0.000001, libelle: "Ex. 3.1 : rapport des variances"}
+  - {expression: "2.228**2", attendu: 4.964, tolerance: 0.0005, libelle: "T² et F(1 ; 10)"}
+  - {expression: "1 / 3.326", attendu: 0.301, tolerance: 0.0005, libelle: "Exercice 3.1"}
+  - {expression: "(53 - 50) / (8 / sqrt(16))", attendu: 1.5, tolerance: 0.000001, libelle: "Synthèse a"}
+  - {expression: "15 * 8**2 / 6**2", attendu: 26.67, tolerance: 0.005, libelle: "Synthèse b"}
+  - {expression: "8**2 / 5**2", attendu: 2.56, tolerance: 0.000001, libelle: "Synthèse c"}

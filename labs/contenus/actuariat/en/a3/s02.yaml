@@ -1,0 +1,446 @@
+# English texts for session A3.02. Numbers, answers and tests live in contenus/a3/s02.yaml.
+titre: "Actuarial present value of life insurance"
+
+fiche:
+  vue_ensemble:
+    question: "What is a promise to pay €1 at death, or at a date if the insured is alive, worth today?"
+    pourquoi: "A life insurance contract pays a known amount at an uncertain date: the date depends on the insured's life. Its value today brings together the two tools of the earlier modules, discounting (A1) and survival probabilities (A3, session 1). This actuarial present value gives the contract's single premium; it is the heart of the SOA FAM exam."
+    objectifs:
+      - "Define the actuarial present value as the expectation of a discounted payment."
+      - "Compute a pure endowment ${}_nE_x$."
+      - "Compute a term insurance $A^{1}_{x:\\overline{n}|}$ and a whole life insurance $A_x$."
+      - "Break down an endowment insurance and a deferred whole life insurance."
+      - "Compute a net single premium and the variance of the discounted value."
+    prerequis:
+      - "Discounting, seen in module A1: $v = \\frac{1}{1 + i}$, today's value of €1 paid in a year."
+      - "Mortality table, ${}_kp_x$ and ${}_{k|}q_x$, seen in session 1."
+      - "Mean and variance of a discrete variable, seen in module A2."
+    carte:
+      - "Pure endowment: ${}_nE_x = v^n \\times {}_np_x$."
+      - "Term: $A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1} \\times {}_{k|}q_x$."
+      - "Whole life: $A_x$, the term insurance up to the end of the table."
+      - "Endowment: $A_{x:\\overline{n}|} = A^{1}_{x:\\overline{n}|} + {}_nE_x$."
+      - "Variance: ${}^{2}A_x - (A_x)^2$, with ${}^{2}A_x$ computed with $v^2$."
+  cours_complet:
+    sections:
+      - titre: "1. The actuarial present value"
+        contenu: "Definition. A contract pays an amount at a date that depends on the insured's survival or death. Its actuarial present value (APV) is the expectation of the payment discounted at the technical rate $i$, with $v = \\frac{1}{1 + i}$. Why the expectation? As for the pure premium of module A0: over a large number of independent insureds, the average discounted cost per contract gets close to this expectation (law of large numbers, module A2). If the payment is 1 at time $t$ with probability $p$, its present value is $v^t \\times p$. Example: €1 paid in two years if a coin lands heads, at 5%: $\\frac{1}{1.05^2} \\times 0.5 \\approx 0.4535$ €. In plain words: discount each possible payment, then weight it by its probability."
+        formules:
+          - formule: "\\text{APV} = E\\left[\\text{payment} \\times v^{\\text{time}}\\right] \\qquad v = \\frac{1}{1 + i}"
+            explication: "At 2.5%, $v = 1 / 1.025 \\approx 0.97561$ and $v^{10} \\approx 0.7812$."
+      - titre: "2. The pure endowment"
+        contenu: "Definition. The pure endowment pays 1 in $n$ years if the insured aged $x$ is still alive, nothing otherwise. The payment is worth $v^n$ with probability ${}_np_x$ and 0 with probability ${}_nq_x$, so ${}_nE_x = v^n \\times {}_np_x + 0 \\times {}_nq_x = v^n \\times {}_np_x$. Example (MK table, 2.5%): ${}_{10}p_{65} = 0.6222$ and $v^{10} = 0.7812$, so ${}_{10}E_{65} = 0.7812 \\times 0.6222 \\approx 0.4860$. Reading: out of 1,000 annuitants aged 65, about 622 will receive the amount; to pay each of them €1 in 10 years, investing about €486 today is enough. Common mistake: forgetting survival (you get $v^n$) or discounting (you get ${}_np_x$)."
+        formules:
+          - explication: "With $i = 0$, ${}_nE_x = {}_np_x$: only survival counts."
+      - titre: "3. Term insurance"
+        contenu: "Definition. The term insurance of duration $n$ pays 1 at the end of the year of death, if death occurs before $x + n$. The insured dies in year $k + 1$ (between $x + k$ and $x + k + 1$) with probability ${}_{k|}q_x = \\frac{d_{x+k}}{l_x}$, where $d_x = l_x - l_{x+1}$ is the number of deaths at age $x$ (session 1). The payment then takes place at time $k + 1$ and is worth $v^{k+1}$. Add up over the possible years: $A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1} \\times {}_{k|}q_x$. Example (MK table, 2.5%, 3 years): $d_{65} = 20{,}871$, $d_{66} = 22{,}270$, $d_{67} = 23{,}694$, so $A^{1}_{65:\\overline{3}|} = \\frac{20{,}871 \\times v + 22{,}270 \\times v^2 + 23{,}694 \\times v^3}{716{,}046} \\approx 0.0888$. In plain words: a sum of possible payments, each discounted to its date and weighted by the probability of dying in that year."
+        formules:
+          - explication: "MK table, 2.5%: $A^{1}_{65:\\overline{10}|} \\approx 0.3274$."
+      - titre: "4. Whole life, endowment and deferred insurance"
+        contenu: "Whole life pays 1 at the end of the year of death, whenever it occurs: it is the term insurance up to the end of the table, $A_x = \\sum_{k=0}^{\\omega - x - 1} v^{k+1} \\times {}_{k|}q_x$. The endowment insurance pays 1 at death if it occurs before the term, or at the term if the insured is alive: the two cases exclude each other, so add them, $A_{x:\\overline{n}|} = A^{1}_{x:\\overline{n}|} + {}_nE_x$. The whole life deferred by $n$ years, ${}_{n|}A_x$, only covers deaths after $x + n$: the insured must survive $n$ years, then, at $x + n$, the contract is worth $A_{x+n}$, brought back to today by ${}_nE_x$. Hence ${}_{n|}A_x = {}_nE_x \\times A_{x+n}$ and $A_x = A^{1}_{x:\\overline{n}|} + {}_nE_x \\times A_{x+n}$. With $n = 1$, you get the recursion $A_x = v \\times (q_x + p_x \\times A_{x+1})$. MK table, 2.5%: $A_{65} \\approx 0.7310$ and $A_{40} \\approx 0.4605$: the payment is certain, but it comes sooner at 65."
+        formules:
+          - explication: "MK table, 2.5%: $0.3274 + 0.4860 \\times 0.8304 \\approx 0.7310 = A_{65}$."
+      - titre: "5. Net single premium and variance"
+        contenu: "The net single premium of a contract with benefit $C$ is $C$ times its present value: for €100,000 of whole life at 65 (MK table, 2.5%), $100{,}000 \\times 0.7310 = 73{,}096$ €. The technical rate weighs heavily: at 1%, $A_{65} \\approx 0.8781$. To measure the risk of a single contract, compute the variance of $Z = v^{K_x + 1}$, the discounted value of the whole life payment. $\\mathrm{Var}(Z) = E[Z^2] - E[Z]^2$ (module A2), and $Z^2 = (v^2)^{K_x + 1}$: $E[Z^2]$ is therefore a whole life computed with $v^2$ instead of $v$, written ${}^{2}A_x$, that is at the rate $j = (1 + i)^2 - 1$. MK table, 2.5%: $j = 5.0625$%, ${}^{2}A_{65} \\approx 0.5504$ and $\\mathrm{Var}(Z) \\approx 0.5504 - 0.7310^2 \\approx 0.0161$. Common mistake: squaring $A_x$ to get ${}^{2}A_x$."
+        formules:
+          - formule: "\\mathrm{Var}\\left(v^{K_x + 1}\\right) = {}^{2}A_x - (A_x)^2 \\qquad {}^{2}A_x \\text{ at rate } (1 + i)^2 - 1"
+            explication: "The square of the mean is not the mean of the square: ${}^{2}A_{65} \\approx 0.5504 \\ne 0.7310^2 \\approx 0.5343$."
+  methodes:
+    methodes:
+      - titre: "Compute an actuarial present value"
+        quand_utiliser: "A contract pays at a date linked to the insured's life."
+        etapes:
+          - "List the possible payment dates and their probability (${}_np_x$ or ${}_{k|}q_x$)."
+          - "Discount each payment: $v^{\\text{time}}$."
+          - "Multiply by the probability and add up."
+        controles:
+          - "The value of a payment of 1 is between 0 and 1 when $i > 0$."
+        erreurs:
+          - "Paying at $k$ instead of $k + 1$: the death benefit is paid at the end of the year."
+      - titre: "Break down a contract"
+        quand_utiliser: "Endowment, deferred whole life, or whole life split into two periods."
+        etapes:
+          - "Endowment: term plus pure endowment."
+          - "Deferred: ${}_nE_x \\times A_{x+n}$."
+          - "Whole life: term over $n$ years plus deferred by $n$ years."
+        controles:
+          - "$A^{1}_{x:\\overline{n}|} < A_x$ and $A_{x:\\overline{n}|} \\ge A_x$ at the same age."
+        erreurs:
+          - "Writing ${}_{n|}A_x = A_x \\times {}_nE_x$: the age must move on to $x + n$."
+      - titre: "Compute the variance of the discounted value"
+        quand_utiliser: "You want the risk of a single contract."
+        etapes:
+          - "Compute $A_x$ at rate $i$."
+          - "Compute ${}^{2}A_x$ by replacing $v$ with $v^2$."
+          - "$\\mathrm{Var} = {}^{2}A_x - (A_x)^2$."
+        controles:
+          - "The variance is positive: ${}^{2}A_x \\ge (A_x)^2$."
+        erreurs:
+          - "Taking $(A_x)^2$ for ${}^{2}A_x$, which gives a zero variance."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · A 10-year pure endowment"
+        enonce: "MK table, rate 2.5%. Actu-Basics Insurance, a fictitious company, promises €50,000 to an insured aged 65 if they reach 75. Compute the net single premium."
+        raisonnement:
+          - "${}_{10}p_{65} = \\frac{l_{75}}{l_{65}} = \\frac{445{,}496}{716{,}046} \\approx 0.6222$."
+          - "$v^{10} = 1.025^{-10} \\approx 0.7812$, so ${}_{10}E_{65} \\approx 0.7812 \\times 0.6222 \\approx 0.4860$."
+          - "Premium: $50{,}000 \\times 0.4860 \\approx 24{,}302$ €."
+        resultat: "About €24,302."
+        interpretation: "Survival divides the premium by almost 1.6 compared with an investment with no risk of death, which would cost $50{,}000 \\times 0.7812 \\approx 39{,}060$ €."
+        controles:
+          - "${}_{10}E_{65} < v^{10}$ and ${}_{10}E_{65} < {}_{10}p_{65}$."
+      - titre: "Example 2 · Term and endowment on a toy table"
+        enonce: "Toy table: $l_0 = 100$, $l_1 = 90$, $l_2 = 60$, $l_3 = 20$, $l_4 = 0$; rate 5%. Compute $A^{1}_{0:\\overline{2}|}$, ${}_2E_0$ and $A_{0:\\overline{2}|}$."
+        raisonnement:
+          - "${}_{0|}q_0 = \\frac{10}{100} = 0.1$ and ${}_{1|}q_0 = \\frac{30}{100} = 0.3$."
+          - "$A^{1}_{0:\\overline{2}|} = 0.952381 \\times 0.1 + 0.907029 \\times 0.3 \\approx 0.0952 + 0.2721 = 0.3673$."
+          - "${}_2E_0 = 0.907029 \\times 0.6 \\approx 0.5442$, so $A_{0:\\overline{2}|} \\approx 0.3673 + 0.5442 = 0.9116$."
+        resultat: "$A^{1}_{0:\\overline{2}|} \\approx 0.3673$, ${}_2E_0 \\approx 0.5442$, $A_{0:\\overline{2}|} \\approx 0.9116$."
+        interpretation: "The endowment always pays 1, at the latest in 2 years: its value is close to $v^2 = 0.907$ and a little above it, because some deaths pay as early as time 1."
+        controles:
+          - "$v^2 \\le A_{0:\\overline{2}|} \\le v$: $0.907 \\le 0.9116 \\le 0.952$."
+      - titre: "Example 3 · Whole life: direct sum and recursion"
+        enonce: "Same toy table, 5%. Compute $A_0$ directly, then with $A_0 = v \\times (q_0 + p_0 \\times A_1)$."
+        raisonnement:
+          - "Directly: $A_0 = 0.1 \\times v + 0.3 \\times v^2 + 0.4 \\times v^3 + 0.2 \\times v^4 \\approx 0.0952 + 0.2721 + 0.3455 + 0.1645 = 0.8774$."
+          - "At age 1: $A_1 = \\frac{30}{90} \\times v + \\frac{40}{90} \\times v^2 + \\frac{20}{90} \\times v^3 \\approx 0.9125$."
+          - "Recursion: $A_0 = v \\times (0.1 + 0.9 \\times 0.9125) \\approx 0.952381 \\times 0.9213 \\approx 0.8774$."
+        resultat: "$A_0 \\approx 0.8774$."
+        interpretation: "The recursion says: in a year, either death has occurred and 1 is paid, or the insured is alive and the contract is worth $A_1$."
+        controles:
+          - "The ${}_{k|}q_0$ add up to 1: $0.1 + 0.3 + 0.4 + 0.2 = 1$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Pure endowment"
+        enonce: "An insured has probability 0.8 of living another 10 years. Rate 3%. What is the net single premium of a €50,000 pure endowment at 10 years?"
+        corrige:
+          - "$v^{10} = 1.03^{-10} \\approx 0.7441$."
+          - "${}_{10}E_x = 0.7441 \\times 0.8 \\approx 0.5953$."
+          - "Premium: $50{,}000 \\times 0.5953 \\approx 29{,}764$ €."
+        feedback: "Two reductions: discounting and the risk of not receiving the amount."
+      - titre: "Exercise 2 · One-year term"
+        enonce: "$q_x = 0.02$, rate 4%. Compute $A^{1}_{x:\\overline{1}|}$ and the net single premium of a €100,000 death benefit over one year."
+        corrige:
+          - "$A^{1}_{x:\\overline{1}|} = v \\times q_x = \\frac{0.02}{1.04} \\approx 0.019231$."
+          - "Premium: $100{,}000 \\times 0.019231 \\approx 1{,}923.08$ €."
+        feedback: "The benefit is paid at the end of the year: discount by one year."
+      - titre: "Exercise 3 · 2-year endowment"
+        enonce: "$l_x = 1{,}000$, $l_{x+1} = 980$, $l_{x+2} = 950$; rate 5%. Compute $A^{1}_{x:\\overline{2}|}$, ${}_2E_x$ and $A_{x:\\overline{2}|}$."
+        corrige:
+          - "Deaths: $d_x = 20$ and $d_{x+1} = 30$; $A^{1}_{x:\\overline{2}|} = \\frac{20 \\times v + 30 \\times v^2}{1{,}000} \\approx \\frac{19.05 + 27.21}{1{,}000} \\approx 0.0463$."
+          - "${}_2E_x = v^2 \\times 0.95 \\approx 0.8617$."
+          - "$A_{x:\\overline{2}|} \\approx 0.0463 + 0.8617 = 0.9079$."
+        feedback: "The endowment is almost a safe investment over 2 years: mortality is low."
+      - titre: "Exercise 4 · Deferred whole life"
+        enonce: "MK table, 2.5%: ${}_{10}E_{65} \\approx 0.4860$, $A_{75} \\approx 0.8304$ and $A^{1}_{65:\\overline{10}|} \\approx 0.3274$. Compute ${}_{10|}A_{65}$, then recover $A_{65}$."
+        corrige:
+          - "${}_{10|}A_{65} = {}_{10}E_{65} \\times A_{75} \\approx 0.4860 \\times 0.8304 \\approx 0.4036$."
+          - "$A_{65} = A^{1}_{65:\\overline{10}|} + {}_{10|}A_{65} \\approx 0.3274 + 0.4036 = 0.7310$."
+        feedback: "A whole life is a term insurance followed by a whole life that starts later."
+      - titre: "Exercise 5 · Exam style: variance of the discounted value"
+        enonce: "Toy table of example 2, rate 5%, whole life with benefit 1 at age 0, with $A_0 \\approx 0.8774$. Compute ${}^{2}A_0$, then the standard deviation of $Z = v^{K_0 + 1}$."
+        corrige:
+          - "${}^{2}A_0 = 0.1 \\times v^2 + 0.3 \\times v^4 + 0.4 \\times v^6 + 0.2 \\times v^8 \\approx 0.7714$."
+          - "$\\mathrm{Var}(Z) = 0.7714 - 0.8774^2 \\approx 0.7714 - 0.7699 = 0.0015$."
+          - "Standard deviation: $\\sqrt{0.0015} \\approx 0.0387$."
+        feedback: "The variance is small because death necessarily comes within 4 years: the date varies little."
+  applications_labs:
+    applications:
+      - titre: "Price contracts on the MK table in Excel and in Python"
+        contexte: "Actu-Basics Insurance, a fictitious company, prices a pure endowment, a term insurance and a whole life at 65."
+        objectif: "Compute ${}_{10}E_{65}$, $A^{1}_{65:\\overline{10}|}$ and $A_{65}$ at 2.5%."
+        entrees:
+          - "MK table of session 1; technical rate 2.5%."
+        hypotheses:
+          - "Benefit paid at the end of the year of death; table up to age 116."
+        procedure:
+          - "In Excel: ages in A, $l_x$ in B, $d_x$ = Bx minus the next row in C, $v^{k+1}$ in D, product C × D divided by $l_{65}$ in E; the sum of E over 10 rows gives the term insurance, over the whole table the whole life."
+          - |
+            ```python
+            K, S, G, C = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448
+            l = lambda x: K * S ** x * G ** (C ** x)
+            v = 1 / 1.025
+            A65 = sum(v ** (k + 1) * (l(65 + k) - l(66 + k)) / l(65) for k in range(116 - 65))
+            print(round(v ** 10 * l(75) / l(65), 5), round(A65, 5))
+            ```
+        sorties:
+          - "${}_{10}E_{65} \\approx 0.48603$ and $A_{65} \\approx 0.73096$."
+        validation:
+          - "$A^{1}_{65:\\overline{10}|} + {}_{10}E_{65} \\times A_{75} = A_{65}$."
+        limites:
+          - "The technical rate is fixed here; in practice, it follows regulation and investments."
+      - titre: "Sensitivity to the technical rate"
+        contexte: "An annuitant asks why their premium went up when rates fell."
+        objectif: "Compare $A_{65}$ at 2.5% and at 1%."
+        entrees:
+          - "$A_{65} \\approx 0.7310$ at 2.5% and $\\approx 0.8781$ at 1%."
+        hypotheses:
+          - "Same MK table."
+        procedure:
+          - "For €100,000: $73{,}096$ € at 2.5% against $87{,}812$ € at 1%."
+        sorties:
+          - "About 20% more when the rate goes from 2.5% to 1%."
+        validation:
+          - "When $i$ falls, each $v^{k+1}$ rises, so $A_x$ rises."
+        limites:
+          - "The table and expenses also matter; only the rate changes here."
+  synthese_references:
+    memo:
+      - "APV = expectation of the discounted payment, $v = \\frac{1}{1 + i}$."
+      - "${}_nE_x = v^n \\times {}_np_x$."
+      - "$A^{1}_{x:\\overline{n}|} = \\sum_{k=0}^{n-1} v^{k+1} \\times {}_{k|}q_x$; $A_x$ up to the end of the table."
+      - "$A_{x:\\overline{n}|} = A^{1}_{x:\\overline{n}|} + {}_nE_x$; ${}_{n|}A_x = {}_nE_x \\times A_{x+n}$."
+      - "$\\mathrm{Var}\\left(v^{K_x + 1}\\right) = {}^{2}A_x - (A_x)^2$."
+    glossaire:
+      - {definition: "Expectation of the discounted value of a contract's payments."}
+      - {definition: "Payment at a set date if the insured is still alive."}
+      - {definition: "Payment at death if it occurs before the term."}
+      - {definition: "Payment at death, whenever it occurs."}
+      - {definition: "Payment at death before the term, or at the term if alive."}
+      - {definition: "Benefit multiplied by the actuarial present value."}
+    maitrise:
+      - "I can explain the actuarial present value as an expectation."
+      - "I can compute ${}_nE_x$."
+      - "I can compute $A^{1}_{x:\\overline{n}|}$ and $A_x$."
+      - "I can break down an endowment and a deferred whole life."
+      - "I can compute the variance of the discounted value."
+    references:
+      - {titre: "Dickson, Hardy and Waters, Actuarial Mathematics for Life Contingent Risks, chapter 4", detail: "Present values of insurance, discrete and continuous time."}
+      - {titre: "SOA, FAM exam", detail: "Official exam syllabus."}
+
+etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "At a rate of 5%, what is €100 paid in 2 years worth today?"
+        options: ["€90.70", "€90", "€110.25"]
+        pourquoi:
+          rappel: >-
+            Discounting means dividing by $(1 + i)$ for each year of waiting (module A1).
+          exemple: >-
+            Check: $90.70 \times 1.05^2 \approx 100$.
+          piege: >-
+            €90 takes off €5 twice without compounding; €110.25 accumulates instead of discounting.
+      - q: "$l_x = 1{,}000$, $l_{x+1} = 980$, $l_{x+2} = 950$. What is the probability that a person aged $x$ dies during the second year?"
+        options: ["0.03", "0.05", "0.0306"]
+        pourquoi:
+          rappel: >-
+            Dying during the second year means dying between $x + 1$ and $x + 2$; count these deaths among the $l_x$ alive at the start (session 1).
+          exemple: >-
+            Out of 1,000 people, 20 die in the first year and 30 in the second.
+          piege: >-
+            0.05 is ${}_2q_x$, death over the two years; 0.0306 is $q_{x+1} = 30 / 980$, which assumes the person is already alive at $x + 1$.
+      - q: "A payment of 1 takes place at time 1 with probability 0.5, otherwise at time 2. With $v = 0.9$, what is its average present value?"
+        options: ["0.855", "0.9", "0.81"]
+        pourquoi:
+          rappel: >-
+            Discount each outcome, then take the average weighted by the probabilities.
+          exemple: >-
+            It is exactly the calculation of a death benefit: random date, known amount.
+          piege: >-
+            0.9 and 0.81 keep only one of the two dates.
+
+  - titre: "The intuition on video"
+    texte: >-
+      The Actu-Basics video on this topic will show the central idea: an uncertain payment is worth the sum of its
+      possible amounts, discounted and weighted by their probability. It does not exist yet.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          An insurance policy promises a payment whose <b>date</b> depends on the life of the insured. Its
+          <b>actuarial present value</b> <i>(valeur actuelle actuarielle, APV)</i> is the expected discounted
+          payment. We write $v = 1/(1+i)$ for the discount factor <i>(facteur d'actualisation)</i> at the valuation rate $i$.
+      - p: >-
+          The simplest is the <b>pure endowment</b> <i>(capital différé)</i>: it pays 1 in $n$ years if the insured
+          is still alive. You must discount over $n$ years and survive $n$ years.
+      - {}
+      - p: >-
+          <b>Term insurance</b> <i>(assurance temporaire décès)</i> pays 1 at the end of the year of death, if
+          death occurs within $n$ years. Death occurs in year $k+1$ with probability
+          ${}_{k|}q_x = d_{x+k}/l_x$, where $d_x = l_x - l_{x+1}$.
+      - {}
+      - p: >-
+          <b>Whole life insurance</b> <i>(assurance vie entière)</i> is a term insurance that runs to the end of the
+          table. <b>Endowment insurance</b> <i>(assurance mixte)</i> pays at death or at maturity: it is the sum
+          of a term insurance and a pure endowment.
+      - {}
+      - p: >-
+          These values read as <b>net single premiums</b> <i>(primes uniques nettes)</i>: for a benefit of
+          €100,000, the net single premium of a whole life policy is $100{,}000\,A_x$.
+      - note: >-
+          The valuation rate weighs heavily: the lower $i$, the closer $v$ is to 1 and the more the liabilities
+          are worth. It is the same mechanism as falling discount rates under IAS 19.
+      - sources:
+          - {titre: "Dickson, Hardy and Waters, Actuarial Mathematics for Life Contingent Risks, ch. 4", detail: "Present values of insurance benefits, discrete and continuous time"}
+          - {titre: "SOA, Fundamentals of Actuarial Mathematics (FAM) Exam", detail: "Official exam syllabus"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: 'What is ${}_nE_x$ when the rate $i$ is 0?'
+        pourquoi:
+          rappel: >-
+            The pure endowment combines two effects: survival, ${}_np_x$, and discounting, $v^n$. When $i = 0$, only the discounting disappears.
+          exemple: >-
+            MK table: ${}_{10}p_{65} = 0.6222$. At 2.5%, ${}_{10}E_{65} = v^{10} \times 0.6222 = 0.7812 \times 0.6222 = 0.4860$.
+          piege: >-
+            1 would ignore the risk of death, and $v^n$ would ignore survival.
+      - q: 'If the valuation rate falls, $A_x$…'
+        options: ['increases', 'decreases', 'does not change']
+        pourquoi:
+          rappel: >-
+            $A_x$ is a sum of factors $v^{k+1}$ weighted by probabilities that do not depend on the rate. When $i$ falls, each $v^{k+1}$ rises.
+          exemple: >-
+            MK table: $A_{65}$ is 0.7310 at 2.5% and 0.8781 at 1%.
+          piege: >-
+            When $i \to 0$, $A_x \to 1$: whole life insurance always ends up paying 1, only the date matters.
+      - q: 'Which equality is correct?'
+        pourquoi:
+          rappel: >-
+            The endowment pays 1 in two mutually exclusive cases: death before maturity (the term insurance, paid at the end of the year of death) or survival to maturity (the pure endowment). So we add the two values.
+          exemple: >-
+            Hand calculation: $A_{65:\overline{3}|} = 0.0888 + 0.8419 = 0.9307$.
+          piege: >-
+            Subtracting makes no sense. The product $A_x\,{}_nE_x$ matches no contract: deferred whole life insurance is ${}_{n|}A_x = {}_nE_x\,A_{x+n}$, at age $x + n$.
+      - q: 'Why is $A_{65}$ larger than $A_{40}$?'
+        options: ['Because death is closer, so less discounted', 'Because the benefit is larger', 'It is not']
+        pourquoi:
+          rappel: >-
+            For the Makeham table used here, mortality increases with age. The payment of 1 is certain; only its date is random. At age 65, it therefore occurs earlier on average than at age 40 and is discounted less.
+          formule: |-
+            \begin{gathered} A_x = \mathbb{E}\!\left[v^{K_x + 1}\right] \;\ge\; v^{\,e_x + 1} \\[4pt] \text{(Jensen's inequality)} \end{gathered}
+          exemple: >-
+            MK table at 2.5%: $A_{40} = 0.4605$ and $A_{65} = 0.7310$.
+          piege: >-
+            The benefit is 1 in both cases. It is not the amount that changes, it is the date of payment.
+
+  - titre: "By hand"
+    intro: "MK table from session 1, rate of 2.5%. Compute for an insured aged 65 over 3 years, then enter your results to 4 decimal places."
+    donnees:
+      lignes: [['$l_x$', '716,046', '695,175', '672,905', '649,211']]
+    solution: |
+      Deaths: $d_{65} = 20{,}871$, $d_{66} = 22{,}270$, $d_{67} = 23{,}694$.
+      $A^{1}_{65:\overline{3}|} = \dfrac{20{,}871\,v + 22{,}270\,v^2 + 23{,}694\,v^3}{716{,}046} = 0.0888$, $\quad {}_3E_{65} = v^3\,\dfrac{649{,}211}{716{,}046} = 0.8419$.
+      Endowment: $0.0888 + 0.8419 = 0.9307$.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python compute, on the MK table, a pure endowment, a term insurance and a whole life insurance. If
+      you have never coded, read the user guide below first: everything you need is there. Write without AI; the hints
+      are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, prices its life contracts with the MK table of session 1 and a
+          technical rate of 2.5%:
+      - donnees:
+          entetes: ['$x$', '65', '66', '67', '68']
+          lignes: [['$l_x$', '716,046', '695,175', '672,905', '649,211']]
+      - p: >-
+          The file starts with the table constants and the function <code>l(x)</code>: copy the body you wrote in session
+          1. The discount factor is written <code>v = 1 / (1 + i)</code>, and the number of deaths at age $x + k$ is
+          <code>l(x + k) - l(x + k + 1)</code>.
+    fonctions:
+      - role: "Computes $l_x$ with Makeham's law, as in session 1."
+        recoit: "The age <code>x</code>."
+        renvoie: "The number $k \\times s^x \\times g^{c^x}$."
+        exemple: "<code>l(65)</code> returns about <code>716046</code>."
+      - role: "Computes the pure endowment ${}_nE_x$."
+        recoit: "The age <code>x</code>, the term <code>n</code> and the rate <code>i</code>."
+        renvoie: "The number $v^n \\times \\frac{l_{x+n}}{l_x}$."
+        exemple: "<code>pure_endowment(65, 10, 0.025)</code> returns about <code>0.48603</code>."
+      - role: "Computes the term insurance $A^{1}_{x:\\overline{n}|}$, paid at the end of the year of death."
+        recoit: "<code>x</code>, <code>n</code> and <code>i</code>."
+        renvoie: "The number $\\sum_{k=0}^{n-1} v^{k+1} \\times \\frac{d_{x+k}}{l_x}$."
+        exemple: "<code>term_insurance(65, 10, 0.025)</code> returns about <code>0.32737</code>."
+      - role: "Computes the whole life $A_x$, a term insurance up to the end of the table."
+        recoit: "<code>x</code> and <code>i</code>."
+        renvoie: "The number $A^{1}_{x:\\overline{\\omega - x}|}$."
+        exemple: "<code>whole_life(65, 0.025)</code> returns about <code>0.73096</code>."
+    exemple:
+      texte: >-
+        The same calculations, fully solved, on the toy table of guided example 2 ($l_0 = 100$, $l_1 = 90$, $l_2 = 60$,
+        $l_3 = 20$, $l_4 = 0$) at a rate of 5%, stored in a list.
+      python: |
+        toy = [100, 90, 60, 20, 0]     # toy[x] = l_x
+        i = 0.05
+        v = 1 / (1 + i)
+
+        def deaths(x):
+            """d_x = l_x - l_(x+1) in the toy table."""
+            return toy[x] - toy[x + 1]
+
+        # 2-year term insurance at age 0: k = 0 and k = 1
+        term = 0
+        for k in range(2):
+            term = term + v ** (k + 1) * deaths(0 + k) / toy[0]
+        print(term)                    # 0.3673...
+
+        endow = v ** 2 * toy[2] / toy[0]
+        print(endow, term + endow)     # 0.5442...  0.9115...: pure endowment and endowment
+      explication:
+        - "A death in year $k + 1$ is paid at time $k + 1$: hence <code>v ** (k + 1)</code>, not <code>v ** k</code>."
+        - "<code>range(2)</code> gives $k = 0$ and $k = 1$: the two years of the term insurance."
+        - "For the MK table, replace <code>toy[x]</code> with <code>l(x)</code>; the whole life runs up to $k = \\omega - x - 1$, so <code>range(OMEGA - x)</code>."
+        - "The whole life is a term insurance of duration $\\omega - x$: <code>whole_life</code> can simply call <code>term_insurance</code>."
+    depart: |
+      K, S, G, C, OMEGA = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448, 116
+
+      def l(x):
+          """Number of survivors at integer age x (copy your session 1 code)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def pure_endowment(x, n, i):
+          """nE_x = v**n * l(x + n) / l(x)."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def term_insurance(x, n, i):
+          """A1_{x:n} = sum over k = 0 .. n-1 of v**(k+1) * d(x+k) / l(x), paid at the end of the year of death."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def whole_life(x, i):
+          """A_x: term insurance up to the end of the table (OMEGA)."""
+          raise NotImplementedError   # delete this line and write your calculation
+    tests:
+      - {nom: '${}_{10}E_{65}$ is 0.48603 at 2.5%'}
+      - {nom: '$A^{1}_{65:\overline{10}|}$ is 0.32737 at 2.5%'}
+      - {nom: '$A_{40}$ is 0.46053 at 2.5%'}
+      - {nom: '$A_{65}$ is 0.73096 at 2.5%'}
+      - {nom: 'With $i = 0$, ${}_{10}E_{65} = {}_{10}p_{65}$'}
+      - {nom: '$A_x$ increases when the rate falls'}
+    indices:
+      - "<code>l</code>: <code>return K * S ** x * G ** (C ** x)</code>, as in session 1."
+      - "<code>pure_endowment</code>: <code>v = 1 / (1 + i)</code>, then <code>v ** n * l(x + n) / l(x)</code>."
+      - "<code>term_insurance</code>: loop over <code>k in range(n)</code> adding <code>v ** (k + 1) * (l(x + k) - l(x + k + 1)) / l(x)</code>."
+      - "<code>whole_life</code>: <code>return term_insurance(x, OMEGA - x, i)</code>."
+    solution:
+      python: |
+        K, S, G, C, OMEGA = 1000450.59, 0.999106875782, 0.999549614043, 1.103798111448, 116
+
+        def l(x):
+            """Number of survivors at integer age x (copy your session 1 code)."""
+            return K * S ** x * G ** (C ** x)
+
+        def pure_endowment(x, n, i):
+            """nE_x = v**n * l(x + n) / l(x)."""
+            v = 1 / (1 + i)
+            return v ** n * l(x + n) / l(x)
+
+        def term_insurance(x, n, i):
+            """A1_{x:n} = sum over k = 0 .. n-1 of v**(k+1) * d(x+k) / l(x), paid at the end of the year of death."""
+            v = 1 / (1 + i)
+            total = 0
+            for k in range(n):
+                total = total + v ** (k + 1) * (l(x + k) - l(x + k + 1)) / l(x)
+            return total
+
+        def whole_life(x, i):
+            """A_x: term insurance up to the end of the table (OMEGA)."""
+            return term_insurance(x, OMEGA - x, i)
+      explication:
+        - "${}_{10}E_{65} \\approx 0.7812 \\times 0.6222 \\approx 0.48603$; with $i = 0$, you get ${}_{10}p_{65}$ back, which a test checks."
+        - "$A^{1}_{65:\\overline{10}|} \\approx 0.32737$ and $A_{65} \\approx 0.73096$; $A_{40} \\approx 0.46053$ is smaller, because death comes later."
+        - "Check: <code>term_insurance(65, 10, 0.025) + pure_endowment(65, 10, 0.025) * whole_life(75, 0.025)</code> gives $A_{65}$ back."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

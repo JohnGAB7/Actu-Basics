@@ -1,0 +1,684 @@
+# Parcours statistique, vidéo 7 (DEC-053, DEC-054, DEC-055) : « Moyenne et médiane : calculer et choisir le bon
+# indicateur de centre ». Écrite le 24/12/2026 par le fil « Produire la suite du Parcours statistique », réservée sur
+# l'issue #88. Validation d'office si bien produite (DEC-101).
+# Compétences : S2.04 (la moyenne, ce qu'elle dit vraiment), S2.05 (moyenne ou médiane ?). Prérequis : vidéos 1 à 6
+# (variables, fractions et règle de trois, notation Σ, pourcentages, tableaux de fréquences, histogrammes, forme
+# d'une distribution). Rien n'est utilisé qui n'a pas été enseigné avant.
+# Fil rouge : l'étal de Marvette au marché, et la classe de Lina (temps de trajet de la vidéo 6, repris pour la
+# question d'examen). Exemples neufs (DEC-054). Définition formelle d'abord, puis l'explication simple (JG, 29/11).
+# Format étudiant : 3 chapitres (définition, exemples résolus pas à pas, démonstrations, erreurs fréquentes,
+# exercices gradués jusqu'au type examen), résumé, question au public, appel à l'action au tutoiement, salutations et
+# « À suivre » (DEC-057). Énoncés complets avant la correction (DEC-058). Actu-Basics Assurance / Insurance :
+# entreprise fictive, annoncée comme telle. Animation vectorielle neuve : `mediane_moyenne` (DEC-059, DEC-061).
+# Images : décors, objets et personnages déjà versionnés dans assets/ (DEC-055), aucune nouvelle image.
+id: 2026-12-manga-stat-07-moyenne-mediane
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer une moyenne (simple, pondérée, sur données groupées) et une médiane (série brute, tableau, classes), puis choisir l'indicateur de centre adapté à la forme de la distribution et aux valeurs extrêmes"
+  en: "Compute a mean (simple, weighted, from grouped data) and a median (raw data, table, classes), then choose the measure of center that suits the shape of the distribution and the extreme values"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Moyenne et médiane : calculer et choisir le bon indicateur de centre | Parcours statistique 7"
+    miniature: "MOYENNE OU MÉDIANE ?"
+    description: >-
+      Septième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Au marché, Marvette
+      veut résumer ses ventes par un seul nombre. Tu apprends à calculer une moyenne, simple ou pondérée, et à
+      l'estimer sur des données groupées en classes ; à démontrer que la moyenne est le point d'équilibre des
+      données ; à trouver une médiane, avec un nombre pair ou impair de valeurs, dans un tableau et par
+      interpolation dans la classe médiane ; enfin à choisir le bon indicateur : la médiane résiste aux valeurs
+      extrêmes, la moyenne non, et leur écart révèle la forme de la distribution. Définitions formelles, exemples
+      résolus pas à pas, animations, erreurs fréquentes et exercices corrigés jusqu'au type examen. Actu-Basics
+      Assurance est une entreprise fictive.
+    hashtags: ["#statistiques", "#moyenne", "#mediane", "#bac", "#manga"]
+  en:
+    titre: "Mean and median: computing and choosing the right measure of center | Statistics path 7"
+    miniature: "MEAN OR MEDIAN?"
+    description: >-
+      Seventh episode of the Statistics path, from high school to actuarial exams. At the market, Marvette wants to
+      sum up her sales with a single number. You learn to compute a mean, simple or weighted, and to estimate it
+      from data grouped into classes; to prove that the mean is the balance point of the data; to find a median,
+      with an odd or even number of values, in a table and by interpolation in the median class; and finally to
+      choose the right measure: the median resists extreme values, the mean does not, and the gap between them
+      reveals the shape of the distribution. Formal definitions, worked examples step by step, animations, common
+      mistakes and solved exercises up to exam level. Actu-Basics Insurance is a fictional company.
+    hashtags: ["#statistics", "#mean", "#median", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: marche-matin
+    ambiance: marche
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: panier-mangues, x: 1000, y: 600, hauteur: 260, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}, {nom: lina-salue, x: 1600, hauteur: 520, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Mes ventes en un seul nombre ?", en: "My sales in a single number?"}, x: 660, y: 200, largeur: 420, a: [2, 0.2], queue: [0.2, 1.2]}
+    cartouche: {texte: {fr: "La moyenne, la médiane, et comment choisir", en: "The mean, the median, and how to choose"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, on retrouve Marvette au marché, derrière son étal de mangues.",
+           "Chaque soir, elle note ce qu'elle a vendu dans la journée. Au bout d'une semaine, elle a une liste de nombres.",
+           "Marvette voudrait résumer toute sa semaine par un seul nombre. Mais lequel ? La moyenne, ou la médiane ?",
+           "Dans cet épisode, tu apprends à calculer ces deux indicateurs de centre, puis à choisir le bon. À la fin, tu sauras résoudre une question d'examen. Avec le tableau des temps de trajet de la classe de Lina, calcule la moyenne et la médiane, et explique pourquoi elles ne sont pas égales."]
+      en: ["Hello and welcome to Actu-Basics! Today, we meet Marvette at the market, behind her mango stall.",
+           "Every evening, she writes down what she sold during the day. After a week, she has a list of numbers.",
+           "Marvette would like to sum up her whole week with a single number. But which one? The mean, or the median?",
+           "In this episode, you learn to compute these two measures of center, then to choose the right one. By the end, you will solve an exam question. Using the travel time table of Lina's class, compute the mean and the median, and explain why they are not equal."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 1 à 6 !", en: "Prerequisite: videos 1 to 6!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le septième épisode du parcours statistique. Tu as besoin des vidéos un à six, surtout de la notation somme de la vidéo quatre et des tableaux de fréquences de la vidéo six."]
+      en: ["This is the seventh episode of the statistics path. You need videos one to six, especially the sum notation from video four and the frequency tables from video six."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La moyenne : simple, pondérée, sur des classes", en: "The mean: simple, weighted, from classes"}, a: [1, 0.0]}
+      - {texte: {fr: "La médiane : le milieu de la série rangée", en: "The median: the middle of the ordered data"}, a: [2, 0.0]}
+      - {texte: {fr: "Choisir : valeurs extrêmes et forme", en: "Choosing: extreme values and shape"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, la moyenne. On la calcule sur une liste, avec des poids, puis sur des données rangées en classes.",
+           "Deux, la médiane. C'est la valeur du milieu, une fois les données rangées dans l'ordre.",
+           "Trois, choisir le bon indicateur. On verra ce que deviennent la moyenne et la médiane face à une valeur extrême, et ce que leur écart dit de la forme."]
+      en: ["Here are the three chapters of this episode.",
+           "One, the mean. We compute it on a list, with weights, and then on data sorted into classes.",
+           "Two, the median. It is the middle value, once the data are put in order.",
+           "Three, choosing the right measure. We will see what happens to the mean and the median when an extreme value appears, and what their gap says about the shape."]
+
+  # ------------------------------------------------------------------ chapitre 1 · la moyenne (S2.04)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la moyenne", en: "the mean"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Si chaque jour avait rapporté pareil ?", en: "What if every day had earned the same?"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. Marvette ouvre son carnet de comptes. Sur cinq jours, ses ventes ont été très différentes d'un jour à l'autre.",
+           "Elle se pose une question simple. Si elle avait vendu exactement la même somme chaque jour, pour le même total, combien aurait-elle vendu par jour ? Cette somme partagée équitablement, c'est la moyenne."]
+      en: ["Chapter one. Marvette opens her account book. Over five days, her sales were very different from one day to the next.",
+           "She asks herself a simple question. If she had sold exactly the same amount every day, for the same total, how much would she have sold per day? This fairly shared amount is the mean."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la moyenne arithmétique", en: "the arithmetic mean"}
+    hypotheses:
+      fr: "Soit une série de n valeurs numériques x1, x2, …, xn.\nSa moyenne est la somme des valeurs divisée par leur nombre."
+      en: "Let a data set have n numerical values x1, x2, …, xn.\nIts mean is the sum of the values divided by how many there are."
+    formule: '\bar{x}=\dfrac{1}{n}\sum_{i=1}^{n}x_i=\dfrac{x_1+x_2+\cdots+x_n}{n}'
+    lecture: {fr: "On lit « x barre » : le total partagé en parts égales", en: "Read \"x bar\": the total shared out equally"}
+    voix:
+      fr: ["Définition. On a une série de n valeurs numériques, x un, x deux, jusqu'à x n. Leur moyenne, notée x barre, est égale à un sur n fois la somme des x i, pour i allant de un à n.",
+           "Autrement dit, on additionne toutes les valeurs, puis on divise par leur nombre. C'est le total partagé en parts égales. Attention, cela n'a de sens que pour une variable quantitative."]
+      en: ["Definition. We have a data set of n numerical values, x one, x two, up to x n. Their mean, written x bar, equals one over n times the sum of the x i, for i from one to n.",
+           "In other words, we add up all the values, then divide by how many there are. It is the total shared out equally. Careful, this only makes sense for a quantitative variable."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les ventes de Marvette", en: "Marvette's sales"}
+    animation: somme
+    donnees:
+      valeurs: [12, 15, 9, 20, 14]
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [2, 0.7]]
+    perso: marvette-montre
+    bulle: {fr: "14 000 F par jour en moyenne !", en: "14,000 F a day on average!"}
+    a_bulle: [2, 0.8]
+    voix:
+      fr: ["Exemple résolu. Sur cinq jours, Marvette a vendu douze, quinze, neuf, vingt et quatorze mille francs CFA. On écrit la somme des x i, pour i de un à cinq, puis on la développe terme par terme.",
+           "On remplace chaque x i par sa valeur. Douze plus quinze font vingt-sept, plus neuf font trente-six, plus vingt font cinquante-six, plus quatorze font soixante-dix. Le total de la semaine est soixante-dix mille francs.",
+           "On divise par le nombre de jours. Soixante-dix divisé par cinq donne quatorze. Marvette a vendu en moyenne quatorze mille francs par jour."]
+      en: ["Worked example. Over five days, Marvette sold twelve, fifteen, nine, twenty and fourteen thousand CFA francs. We write the sum of the x i, for i from one to five, then expand it term by term.",
+           "We replace each x i by its value. Twelve plus fifteen makes twenty-seven, plus nine makes thirty-six, plus twenty makes fifty-six, plus fourteen makes seventy. The week's total is seventy thousand francs.",
+           "We divide by the number of days. Seventy divided by five gives fourteen. Marvette sold on average fourteen thousand francs a day."]
+
+  - type: vecto
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "la moyenne, point d'équilibre", en: "the mean, a balance point"}
+    animation: ecarts_moyenne
+    donnees:
+      valeurs: [12, 15, 9, 20, 14]
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    perso: cubo-montre
+    bulle: {fr: "Les écarts s'annulent !", en: "The deviations cancel out!"}
+    a_bulle: [3, 0.5]
+    voix:
+      fr: ["Une propriété essentielle. On place les cinq ventes sur un graphique, et on trace la ligne de la moyenne, quatorze.",
+           "Pour chaque jour, on mesure l'écart à la moyenne. Plus un et plus six au-dessus. Moins deux et moins cinq au-dessous. Le dernier jour, quatorze, a un écart nul.",
+           "Empilons les écarts. Au-dessus, un plus six donne sept. Au-dessous, deux plus cinq donne aussi sept. Les deux colonnes ont exactement la même hauteur.",
+           "La somme des écarts à la moyenne vaut zéro. La moyenne est le point d'équilibre des données, comme le pivot d'une balance."]
+      en: ["An essential property. We place the five sales on a chart, and draw the line of the mean, fourteen.",
+           "For each day, we measure the deviation from the mean. Plus one and plus six above. Minus two and minus five below. The last day, fourteen, has a deviation of zero.",
+           "Let us stack the deviations. Above, one plus six gives seven. Below, two plus five also gives seven. The two columns have exactly the same height.",
+           "The sum of the deviations from the mean is zero. The mean is the balance point of the data, like the pivot of a seesaw."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "pour toute série", en: "for any data set"}
+    cartouche: {fr: "On utilise seulement la définition : la somme des xi vaut n fois x barre.", en: "We only use the definition: the sum of the xi equals n times x bar."}
+    lignes:
+      - {tex: '\sum_{i=1}^{n}(x_i-\bar{x})=\sum_{i=1}^{n}x_i-\sum_{i=1}^{n}\bar{x}', a: [0, 0.5]}
+      - {tex: '=\sum_{i=1}^{n}x_i-n\,\bar{x}', a: [1, 0.2]}
+      - {largeur: 820, tex: '=n\,\bar{x}-n\,\bar{x}', a: [2, 0.2]}
+    resultat: {tex: '\sum_{i=1}^{n}(x_i-\bar{x})=0', a: [2, 0.7]}
+    verification:
+      a: [3, 0.1]
+      bulle: {fr: "Vrai pour toutes les séries !", en: "True for every data set!"}
+    voix:
+      fr: ["Démontrons-le pour n'importe quelle série. La somme des écarts x i moins x barre se coupe en deux sommes, la somme des x i, moins la somme de x barre répété n fois.",
+           "Additionner n fois le même nombre x barre, c'est faire n fois x barre.",
+           "Or, par définition de la moyenne, la somme des x i vaut justement n fois x barre. On obtient n fois x barre moins n fois x barre.",
+           "Le résultat est zéro, pour toute série de nombres. La démonstration est terminée."]
+      en: ["Let us prove it for any data set. The sum of the deviations x i minus x bar splits into two sums, the sum of the x i, minus the sum of x bar repeated n times.",
+           "Adding the same number x bar n times means n times x bar.",
+           "But by the definition of the mean, the sum of the x i is exactly n times x bar. We get n times x bar minus n times x bar.",
+           "The result is zero, for any data set. The proof is complete."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la moyenne pondérée", en: "the weighted mean"}
+    hypotheses:
+      fr: "Les valeurs x1, …, xk apparaissent avec les effectifs n1, …, nk, et n = n1 + … + nk.\nChaque valeur compte autant de fois que son effectif : c'est son poids."
+      en: "The values x1, …, xk occur with counts n1, …, nk, and n = n1 + … + nk.\nEach value counts as many times as its count: that is its weight."
+    formule: '\bar{x}=\dfrac{1}{n}\sum_{j=1}^{k}n_j\,x_j=\sum_{j=1}^{k}f_j\,x_j'
+    lecture: {fr: "Avec les fréquences fj = nj ÷ n de la vidéo 6", en: "With the frequencies fj = nj ÷ n from video 6"}
+    voix:
+      fr: ["Définition. Quand les données sont dans un tableau d'effectifs, la valeur x j apparaît n j fois. La moyenne pondérée est égale à un sur n fois la somme des n j fois x j.",
+           "Chaque valeur pèse autant que son effectif. Et comme n j sur n est la fréquence f j, la moyenne est aussi la somme des f j fois x j."]
+      en: ["Definition. When the data are in a table of counts, the value x j occurs n j times. The weighted mean equals one over n times the sum of n j times x j.",
+           "Each value weighs as much as its count. And since n j over n is the frequency f j, the mean is also the sum of f j times x j."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "sinistres par contrat", en: "claims per policy"}
+    colonnes: [{fr: "Sinistres xj", en: "Claims xj"}, {fr: "Contrats nj", en: "Policies nj"}, {fr: "nj × xj", en: "nj × xj"}]
+    lignes:
+      - ["0", "50", "0"]
+      - ["1", "30", "30"]
+      - ["2", "15", "30"]
+      - ["3", "5", "15"]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.55], 2: [0, 0.7], 3: [0, 0.85]}
+    reponses: [2]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.4], 2: [1, 0.6], 3: [1, 0.8]}
+    somme: {colonne: 2, tex: '\sum n_j x_j=75', a: [2, 0.1]}
+    cartouche: {fr: "Moyenne = 75 ÷ 100 = 0,75 sinistre par contrat", en: "Mean = 75 ÷ 100 = 0.75 claim per policy"}
+    a_cartouche: [2, 0.5]
+    perso: cubo-montre
+    voix:
+      fr: ["Exemple résolu. L'entreprise fictive Actu-Basics Assurance a suivi cent contrats pendant un an. Cinquante n'ont eu aucun sinistre, trente en ont eu un, quinze en ont eu deux, et cinq en ont eu trois.",
+           "On multiplie chaque valeur par son effectif. Zéro fois cinquante donne zéro. Un fois trente donne trente. Deux fois quinze donne trente. Trois fois cinq donne quinze.",
+           "La somme de la dernière colonne vaut soixante-quinze. On divise par cent contrats. La moyenne est zéro virgule soixante-quinze sinistre par contrat. Ce n'est pas un nombre entier, et c'est normal, une moyenne n'est pas forcément une valeur observée."]
+      en: ["Worked example. The fictional company Actu-Basics Insurance followed one hundred policies for a year. Fifty had no claim, thirty had one, fifteen had two, and five had three.",
+           "We multiply each value by its count. Zero times fifty gives zero. One times thirty gives thirty. Two times fifteen gives thirty. Three times five gives fifteen.",
+           "The sum of the last column is seventy-five. We divide by one hundred policies. The mean is zero point seven five claims per policy. It is not a whole number, and that is normal, a mean is not necessarily an observed value."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 1.3", en: "EXAMPLE 1.3"}
+    sous_titre: {fr: "données groupées : les temps de trajet", en: "grouped data: travel times"}
+    colonnes: [{fr: "Temps (min)", en: "Time (min)"}, {fr: "Centre cj", en: "Midpoint cj"}, {fr: "Effectif nj", en: "Count nj"}, {fr: "nj × cj", en: "nj × cj"}]
+    lignes:
+      - ["[0 ; 10[", "5", "6", "30"]
+      - ["[10 ; 20[", "15", "14", "210"]
+      - ["[20 ; 30[", "25", "10", "250"]
+      - ["[30 ; 40[", "35", "6", "210"]
+      - ["[40 ; 50[", "45", "3", "135"]
+      - ["[50 ; 60[", "55", "1", "55"]
+    a_lignes: {0: [0, 0.4], 1: [0, 0.5], 2: [0, 0.6], 3: [0, 0.7], 4: [0, 0.8], 5: [0, 0.9]}
+    reponses: [1, 3]
+    a_reponses: {0: [1, 0.25], 1: [1, 0.4], 2: [1, 0.5], 3: [1, 0.6], 4: [1, 0.7], 5: [1, 0.8]}
+    somme: {colonne: 3, tex: {fr: '\sum n_j c_j=890\quad \bar{x}\approx\dfrac{890}{40}=22{,}25', en: '\sum n_j c_j=890\quad \bar{x}\approx\dfrac{890}{40}=22.25'}, a: [2, 0.1]}
+    perso: lina-reflechie
+    voix:
+      fr: ["Exemple résolu, première partie de notre question d'examen. Dans la vidéo six, la classe de Lina a rangé ses quarante temps de trajet en six classes de dix minutes. On ne connaît plus chaque temps exact, seulement les classes.",
+           "On remplace chaque classe par son centre, la moitié de la somme de ses bornes. Zéro plus dix, divisé par deux, donne cinq. Puis quinze, vingt-cinq, trente-cinq, quarante-cinq et cinquante-cinq. On multiplie chaque centre par l'effectif. Cinq fois six donne trente, quinze fois quatorze donne deux cent dix, vingt-cinq fois dix donne deux cent cinquante, trente-cinq fois six donne deux cent dix, quarante-cinq fois trois donne cent trente-cinq, et cinquante-cinq fois un donne cinquante-cinq.",
+           "Le total vaut huit cent quatre-vingt-dix. Divisé par quarante élèves, cela donne vingt-deux virgule vingt-cinq minutes. C'est une estimation, car on suppose que les élèves de chaque classe sont en moyenne au centre de leur classe."]
+      en: ["Worked example, first part of our exam question. In video six, Lina's class sorted its forty travel times into six classes of ten minutes. We no longer know each exact time, only the classes.",
+           "We replace each class by its midpoint, half the sum of its bounds. Zero plus ten, divided by two, gives five. Then fifteen, twenty-five, thirty-five, forty-five and fifty-five. We multiply each midpoint by the count. Five times six gives thirty, fifteen times fourteen gives two hundred and ten, twenty-five times ten gives two hundred and fifty, thirty-five times six gives two hundred and ten, forty-five times three gives one hundred and thirty-five, and fifty-five times one gives fifty-five.",
+           "The total is eight hundred and ninety. Divided by forty students, that gives twenty-two point two five minutes. It is an estimate, because we assume that the students of each class are, on average, at the midpoint of their class."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La moyenne des deux moyennes ?", en: "The mean of the two means?"}
+    faux: '\dfrac{12+14}{2}=13'
+    explication: {fr: '\text{classe A : 20 élèves, classe B : 30 élèves}', en: '\text{class A: 20 students, class B: 30 students}'}
+    cartouche: {fr: "Classe A : moyenne 12 sur 20 élèves. Classe B : moyenne 14 sur 30 élèves. On pondère par les effectifs.", en: "Class A: mean 12 for 20 students. Class B: mean 14 for 30 students. Weight by the counts."}
+    correction: '\dfrac{20\times 12+30\times 14}{50}=\dfrac{660}{50}=13{,}2'
+    voix:
+      fr: ["Erreur fréquente, faire la moyenne de deux moyennes. La classe A a vingt élèves et une moyenne de douze sur vingt. La classe B a trente élèves et une moyenne de quatorze. Douze plus quatorze divisé par deux donne treize, mais c'est faux.",
+           "La classe B compte plus d'élèves, elle doit peser plus. On reprend les totaux. Vingt fois douze donne deux cent quarante, trente fois quatorze donne quatre cent vingt, total six cent soixante, divisé par cinquante élèves. La vraie moyenne est treize virgule deux."]
+      en: ["A common mistake is averaging two averages. Class A has twenty students and a mean of twelve out of twenty. Class B has thirty students and a mean of fourteen. Twelve plus fourteen divided by two gives thirteen, but that is wrong.",
+           "Class B has more students, so it must weigh more. We go back to the totals. Twenty times twelve gives two hundred and forty, thirty times fourteen gives four hundred and twenty, a total of six hundred and sixty, divided by fifty students. The true mean is thirteen point two."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Lina a obtenu cinq notes sur 20 : 11, 14, 9, 16 et 15.\nCalcule sa moyenne."
+      en: "Lina got five marks out of 20: 11, 14, 9, 16 and 15.\nCompute her mean."
+    lignes:
+      - {tex: '11+14+9+16+15=65', a: [1, 0.3]}
+      - {largeur: 820, tex: '\bar{x}=\dfrac{65}{5}', a: [2, 0.2]}
+    resultat: {tex: '\bar{x}=13\ /\ 20'}
+    voix:
+      fr: ["À toi ! Lina a obtenu cinq notes sur vingt, onze, quatorze, neuf, seize et quinze. Calcule sa moyenne. Mets la vidéo sur pause.",
+           "On additionne les cinq notes. Onze plus quatorze font vingt-cinq, plus neuf font trente-quatre, plus seize font cinquante, plus quinze font soixante-cinq.",
+           "On divise le total par le nombre de notes. Soixante-cinq divisé par cinq.",
+           "La moyenne de Lina est treize sur vingt."]
+      en: ["Your turn! Lina got five marks out of twenty, eleven, fourteen, nine, sixteen and fifteen. Compute her mean. Pause the video.",
+           "We add up the five marks. Eleven plus fourteen makes twenty-five, plus nine makes thirty-four, plus sixteen makes fifty, plus fifteen makes sixty-five.",
+           "We divide the total by the number of marks. Sixty-five divided by five.",
+           "Lina's mean is thirteen out of twenty."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Actu-Basics Assurance a payé 6 sinistres, en moyenne 150 milliers de F CFA.\nCinq montants sont connus : 120, 90, 200, 130, 160. Trouve le sixième."
+      en: "Actu-Basics Insurance paid 6 claims, 150 thousand CFA F on average.\nFive amounts are known: 120, 90, 200, 130, 160. Find the sixth."
+    lignes:
+      - {tex: {fr: '\text{total}=n\,\bar{x}=6\times 150=900', en: '\text{total}=n\,\bar{x}=6\times 150=900'}, a: [1, 0.3]}
+      - {largeur: 820, tex: '120+90+200+130+160=700', a: [2, 0.2]}
+    resultat: {tex: {fr: 'x_6=900-700=200\ \text{milliers de F}', en: 'x_6=900-700=200\ \text{thousand F}'}}
+    voix:
+      fr: ["Exercice de type examen. L'entreprise fictive Actu-Basics Assurance a payé six sinistres, pour une moyenne de cent cinquante mille francs CFA. On connaît cinq montants, cent vingt, quatre-vingt-dix, deux cents, cent trente et cent soixante mille francs. Trouve le sixième. Mets la vidéo sur pause.",
+           "L'astuce est de revenir au total. Par définition, le total égale n fois la moyenne. Six fois cent cinquante donne neuf cents mille francs.",
+           "Les cinq montants connus font cent vingt plus quatre-vingt-dix plus deux cents plus cent trente plus cent soixante, soit sept cents.",
+           "Le sixième montant vaut neuf cents moins sept cents, soit deux cents mille francs. On vérifie, neuf cents divisé par six redonne bien cent cinquante."]
+      en: ["Exam-style exercise. The fictional company Actu-Basics Insurance paid six claims, with a mean of one hundred and fifty thousand CFA francs. Five amounts are known, one hundred and twenty, ninety, two hundred, one hundred and thirty and one hundred and sixty thousand francs. Find the sixth. Pause the video.",
+           "The trick is to go back to the total. By definition, the total equals n times the mean. Six times one hundred and fifty gives nine hundred thousand francs.",
+           "The five known amounts add up to one hundred and twenty plus ninety plus two hundred plus one hundred and thirty plus one hundred and sixty, which is seven hundred.",
+           "The sixth amount is nine hundred minus seven hundred, which is two hundred thousand francs. We check, nine hundred divided by six does give one hundred and fifty."]
+
+  # ------------------------------------------------------------------ chapitre 2 · la médiane (S2.05)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la médiane", en: "the median"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Rangez d'abord, puis prenez le milieu !", en: "Sort first, then take the middle!"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. En classe, John, le professeur, propose un autre résumé, encore plus simple à expliquer.",
+           "On range les valeurs de la plus petite à la plus grande, et on prend celle du milieu. La moitié des valeurs est en dessous, l'autre moitié au-dessus. C'est la médiane."]
+      en: ["Chapter two. In class, John, the teacher, suggests another summary, even simpler to explain.",
+           "We sort the values from the smallest to the largest, and we take the one in the middle. Half of the values lie below, the other half above. That is the median."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la médiane", en: "the median"}
+    hypotheses:
+      fr: "On range la série dans l'ordre croissant : x(i) est la i-ième plus petite valeur.\nLa médiane Me partage la série rangée en deux moitiés de même effectif."
+      en: "Sort the data in increasing order: x(i) is the i-th smallest value.\nThe median Me splits the ordered data into two halves of equal size."
+    formule: {fr: 'n\ \text{impair : }Me=x_{(\frac{n+1}{2})}\qquad n\ \text{pair : }Me=\dfrac{x_{(\frac{n}{2})}+x_{(\frac{n}{2}+1)}}{2}', en: 'n\ \text{odd: }Me=x_{(\frac{n+1}{2})}\qquad n\ \text{even: }Me=\dfrac{x_{(\frac{n}{2})}+x_{(\frac{n}{2}+1)}}{2}'}
+    lecture: {fr: "Au moins la moitié des valeurs sous Me, au moins la moitié au-dessus", en: "At least half the values below Me, at least half above"}
+    voix:
+      fr: ["Définition. On range d'abord la série dans l'ordre croissant. On note x indice i entre parenthèses la i-ième plus petite valeur. La médiane, notée M e, partage cette série rangée en deux moitiés de même effectif.",
+           "Si n est impair, la médiane est la valeur de rang n plus un sur deux. Si n est pair, il y a deux valeurs au milieu, de rangs n sur deux et n sur deux plus un, et la médiane est leur moyenne."]
+      en: ["Definition. We first sort the data in increasing order. We write x with index i in brackets for the i-th smallest value. The median, written M e, splits this ordered data into two halves of equal size.",
+           "If n is odd, the median is the value of rank n plus one over two. If n is even, there are two values in the middle, of ranks n over two and n over two plus one, and the median is their mean."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "n impair : sept trajets", en: "odd n: seven journeys"}
+    animation: mediane_moyenne
+    donnees:
+      valeurs: [8, 10, 12, 12, 15, 18, 30]
+      unite: {fr: "minutes", en: "minutes"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [2, 0.6]]
+    perso: lina-joie
+    bulle: {fr: "Le milieu : rang 4 !", en: "The middle: rank 4!"}
+    a_bulle: [1, 0.6]
+    voix:
+      fr: ["Exemple résolu. Sept amis de Lina notent leur temps de trajet. Une fois rangés, cela donne huit, dix, douze, douze, quinze, dix-huit et trente minutes. On les place aussi sur un axe.",
+           "Sept est impair, donc la médiane a pour rang sept plus un sur deux, soit quatre. Pour la trouver, on barre les valeurs deux par deux, une à chaque bout. Huit et trente, puis dix et dix-huit, puis douze et quinze. Il reste la quatrième valeur, douze minutes.",
+           "Comparons avec la moyenne. La somme vaut cent cinq, divisée par sept, cela donne quinze minutes. La moyenne est le pivot qui équilibre les points. Elle est à droite de la médiane, tirée par le trajet de trente minutes."]
+      en: ["Worked example. Seven of Lina's friends write down their travel time. Once sorted, that gives eight, ten, twelve, twelve, fifteen, eighteen and thirty minutes. We also place them on an axis.",
+           "Seven is odd, so the median has rank seven plus one over two, which is four. To find it, we cross out the values two by two, one at each end. Eight and thirty, then ten and eighteen, then twelve and fifteen. The fourth value remains, twelve minutes.",
+           "Let us compare with the mean. The sum is one hundred and five, divided by seven, that gives fifteen minutes. The mean is the pivot that balances the points. It sits to the right of the median, pulled by the thirty-minute journey."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "n pair : huit valeurs", en: "even n: eight values"}
+    cartouche: {fr: "Mangues vendues par heure : 3, 7, 4, 9, 5, 12, 6, 8", en: "Mangoes sold per hour: 3, 7, 4, 9, 5, 12, 6, 8"}
+    lignes:
+      - {tex: '3\leq 4\leq 5\leq 6\leq 7\leq 8\leq 9\leq 12', a: [0, 0.6]}
+      - {tex: {fr: 'n=8\ \text{pair}', en: 'n=8\ \text{even}'}, a: [1, 0.2]}
+      - {largeur: 820, tex: 'Me=\dfrac{x_{(4)}+x_{(5)}}{2}=\dfrac{6+7}{2}', a: [1, 0.6]}
+    resultat: {tex: {fr: 'Me=6{,}5\ \text{mangues}', en: 'Me=6.5\ \text{mangoes}'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.6]
+      bulle: {fr: "4 valeurs de chaque côté !", en: "4 values on each side!"}
+    voix:
+      fr: ["Exemple résolu. Pendant huit heures, Marvette compte les mangues vendues chaque heure, trois, sept, quatre, neuf, cinq, douze, six et huit. On commence toujours par ranger. Trois, quatre, cinq, six, sept, huit, neuf, douze.",
+           "Huit est pair. Les deux valeurs du milieu ont les rangs quatre et cinq. Ce sont six et sept. La médiane est leur moyenne, six plus sept divisé par deux.",
+           "La médiane vaut six virgule cinq mangues. Ce n'est pas une valeur observée, mais elle laisse bien quatre valeurs de chaque côté."]
+      en: ["Worked example. For eight hours, Marvette counts the mangoes sold each hour, three, seven, four, nine, five, twelve, six and eight. We always start by sorting. Three, four, five, six, seven, eight, nine, twelve.",
+           "Eight is even. The two middle values have ranks four and five. They are six and seven. The median is their mean, six plus seven divided by two.",
+           "The median is six point five mangoes. It is not an observed value, but it does leave four values on each side."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "classe médiane et interpolation", en: "median class and interpolation"}
+    hypotheses:
+      fr: "Données en classes : la classe médiane [a ; b[ est la première où la fréquence cumulée atteint 0,5.\nOn suppose les valeurs réparties régulièrement dans la classe : règle de trois."
+      en: "Data in classes: the median class [a, b[ is the first one where the cumulative frequency reaches 0.5.\nWe assume the values are spread evenly within the class: proportional reasoning."
+    formule: {fr: 'Me\approx a+\dfrac{0{,}5-F_{j-1}}{f_j}\times(b-a)', en: 'Me\approx a+\dfrac{0.5-F_{j-1}}{f_j}\times(b-a)'}
+    lecture: {fr: "F(j-1) : fréquence cumulée avant la classe ; fj : sa fréquence", en: "F(j-1): cumulative frequency before the class; fj: its frequency"}
+    voix:
+      fr: ["Définition. Quand les données sont rangées en classes, la classe médiane est la première classe où la fréquence cumulée atteint zéro virgule cinq, soit cinquante pour cent.",
+           "Pour estimer la médiane à l'intérieur de cette classe, on suppose les valeurs réparties régulièrement, et on fait une règle de trois. M e est environ égale à a, plus zéro virgule cinq moins F j moins un, divisé par f j, fois l'amplitude b moins a. F j moins un est la fréquence cumulée juste avant la classe, et f j la fréquence de la classe."]
+      en: ["Definition. When the data are sorted into classes, the median class is the first class where the cumulative frequency reaches zero point five, which is fifty percent.",
+           "To estimate the median inside this class, we assume the values are spread evenly, and we use proportional reasoning. M e is approximately a, plus zero point five minus F j minus one, divided by f j, times the width b minus a. F j minus one is the cumulative frequency just before the class, and f j is the frequency of the class."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "la médiane des temps de trajet", en: "the median travel time"}
+    cartouche: {fr: "Fréquences cumulées (vidéo 6) : 0,15 à 10 min · 0,50 à 20 min · 0,75 à 30 min", en: "Cumulative frequencies (video 6): 0.15 at 10 min · 0.50 at 20 min · 0.75 at 30 min"}
+    lignes:
+      - {tex: {fr: '\text{classe médiane : }[10\,;\,20[\quad F_1=0{,}15\quad f_2=0{,}35', en: '\text{median class: }[10,20[\quad F_1=0.15\quad f_2=0.35'}, a: [0, 0.7]}
+      - {tex: {fr: 'Me\approx 10+\dfrac{0{,}50-0{,}15}{0{,}35}\times 10', en: 'Me\approx 10+\dfrac{0.50-0.15}{0.35}\times 10'}, a: [1, 0.3]}
+      - {largeur: 820, tex: '=10+1\times 10', a: [2, 0.1]}
+    resultat: {tex: 'Me\approx 20\ \text{min}', a: [2, 0.5]}
+    verification:
+      a: [3, 0.1]
+      bulle: {fr: "Moyenne 22,25 > médiane 20 !", en: "Mean 22.25 > median 20!"}
+    voix:
+      fr: ["Exemple résolu, deuxième partie de notre question d'examen. Reprenons les fréquences cumulées des temps de trajet. Zéro virgule quinze à dix minutes, puis zéro virgule cinquante à vingt minutes. La fréquence cumulée atteint zéro virgule cinq dans la classe de dix à vingt minutes. C'est la classe médiane.",
+           "On applique la formule. Dix, plus zéro virgule cinquante moins zéro virgule quinze, divisé par zéro virgule trente-cinq, fois dix.",
+           "Zéro virgule trente-cinq divisé par zéro virgule trente-cinq donne un. Donc dix plus un fois dix.",
+           "La médiane vaut vingt minutes. La moitié de la classe met moins de vingt minutes. Retiens bien ce résultat, car la moyenne trouvée tout à l'heure, vingt-deux virgule vingt-cinq, est plus grande. On expliquera pourquoi au chapitre trois."]
+      en: ["Worked example, second part of our exam question. Let us go back to the cumulative frequencies of the travel times. Zero point one five at ten minutes, then zero point five zero at twenty minutes. The cumulative frequency reaches zero point five in the class from ten to twenty minutes. That is the median class.",
+           "We apply the formula. Ten, plus zero point five zero minus zero point one five, divided by zero point three five, times ten.",
+           "Zero point three five divided by zero point three five gives one. So ten plus one times ten.",
+           "The median is twenty minutes. Half the class takes less than twenty minutes. Remember this result, because the mean we found earlier, twenty-two point two five, is larger. We will explain why in chapter three."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Le milieu de la liste… non rangée ?", en: "The middle of the list… unsorted?"}
+    faux: '8,\ 12,\ \mathbf{25},\ 10,\ 15\ \Rightarrow\ Me=25'
+    explication: {fr: '\text{25 est la plus grande valeur, pas celle du milieu}', en: '\text{25 is the largest value, not the middle one}'}
+    cartouche: {fr: "On range toujours la série avant de chercher le milieu.", en: "Always sort the data before looking for the middle."}
+    correction: '8,\ 10,\ \mathbf{12},\ 15,\ 25\ \Rightarrow\ Me=12'
+    voix:
+      fr: ["Erreur fréquente, prendre le milieu de la liste sans la ranger. Dans la liste huit, douze, vingt-cinq, dix, quinze, la valeur du milieu est vingt-cinq. Mais c'est la plus grande valeur de toutes.",
+           "On range d'abord. Huit, dix, douze, quinze, vingt-cinq. La valeur du milieu, de rang trois, est douze. La médiane vaut douze."]
+      en: ["A common mistake is taking the middle of the list without sorting it. In the list eight, twelve, twenty-five, ten, fifteen, the middle value is twenty-five. But it is the largest value of all.",
+           "We sort first. Eight, ten, twelve, fifteen, twenty-five. The middle value, of rank three, is twelve. The median is twelve."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Buts marqués par l'équipe du quartier en 6 matchs : 2, 0, 3, 1, 4, 1.\nDonne la médiane."
+      en: "Goals scored by the neighbourhood team in 6 matches: 2, 0, 3, 1, 4, 1.\nGive the median."
+    lignes:
+      - {tex: '0\leq 1\leq 1\leq 2\leq 3\leq 4', a: [1, 0.3]}
+      - {largeur: 820, tex: 'Me=\dfrac{x_{(3)}+x_{(4)}}{2}=\dfrac{1+2}{2}', a: [2, 0.2]}
+    resultat: {tex: {fr: 'Me=1{,}5\ \text{but}', en: 'Me=1.5\ \text{goals}'}}
+    voix:
+      fr: ["À toi ! L'équipe du quartier a marqué deux, zéro, trois, un, quatre et un buts en six matchs. Donne la médiane. Mets la vidéo sur pause.",
+           "On range les valeurs. Zéro, un, un, deux, trois, quatre.",
+           "Six est pair, donc on prend les valeurs de rangs trois et quatre, un et deux, et on fait leur moyenne.",
+           "La médiane vaut un virgule cinq but."]
+      en: ["Your turn! The neighbourhood team scored two, zero, three, one, four and one goals in six matches. Give the median. Pause the video.",
+           "We sort the values. Zero, one, one, two, three, four.",
+           "Six is even, so we take the values of ranks three and four, one and two, and compute their mean.",
+           "The median is one point five goals."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Reprends les 100 contrats : 0 sinistre : 50, 1 : 30, 2 : 15, 3 : 5.\nDonne la médiane du nombre de sinistres et compare-la à la moyenne 0,75."
+      en: "Take the 100 policies again: 0 claims: 50, 1: 30, 2: 15, 3: 5.\nGive the median number of claims and compare it with the mean 0.75."
+    lignes:
+      - {tex: {fr: 'n=100\ \text{pair : rangs }50\ \text{et}\ 51', en: 'n=100\ \text{even: ranks }50\ \text{and}\ 51'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'x_{(50)}=0\quad x_{(51)}=1\quad Me=\dfrac{0+1}{2}', en: 'x_{(50)}=0\quad x_{(51)}=1\quad Me=\dfrac{0+1}{2}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'Me=0{,}5<\bar{x}=0{,}75', en: 'Me=0.5<\bar{x}=0.75'}}
+    voix:
+      fr: ["Exercice de type examen. Reprends les cent contrats d'Actu-Basics Assurance, l'entreprise fictive. Cinquante sans sinistre, trente avec un, quinze avec deux, et cinq avec trois. Donne la médiane du nombre de sinistres, et compare-la à la moyenne, zéro virgule soixante-quinze. Mets la vidéo sur pause.",
+           "Cent est pair. Les deux valeurs du milieu ont les rangs cinquante et cinquante et un.",
+           "Les cinquante premiers contrats rangés ont zéro sinistre, donc la valeur de rang cinquante vaut zéro. Le contrat de rang cinquante et un est le premier avec un sinistre. La médiane vaut zéro plus un, divisé par deux.",
+           "La médiane vaut zéro virgule cinq, plus petite que la moyenne, zéro virgule soixante-quinze. Les quelques contrats à deux ou trois sinistres tirent la moyenne vers le haut."]
+      en: ["Exam-style exercise. Take the one hundred policies of Actu-Basics Insurance, the fictional company, again. Fifty with no claim, thirty with one, fifteen with two, and five with three. Give the median number of claims, and compare it with the mean, zero point seven five. Pause the video.",
+           "One hundred is even. The two middle values have ranks fifty and fifty-one.",
+           "The first fifty sorted policies have zero claims, so the value of rank fifty is zero. The policy of rank fifty-one is the first one with a claim. The median is zero plus one, divided by two.",
+           "The median is zero point five, smaller than the mean, zero point seven five. The few policies with two or three claims pull the mean upwards."]
+
+  # ------------------------------------------------------------------ chapitre 3 · choisir (S2.05)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "moyenne ou médiane ?", en: "mean or median?"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: liasse-billets, x: 1000, y: 580, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-surprise, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Une seule grosse commande… et tout change ?", en: "One big order… and everything changes?"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre trois. Au marché, Marvette compare les ventes d'une journée de sept étals voisins. Un matin, le plus grand étal reçoit une énorme commande d'un restaurant.",
+           "Que deviennent la moyenne et la médiane quand une seule valeur devient très grande ? La réponse décide de l'indicateur à choisir."]
+      en: ["Chapter three. At the market, Marvette compares one day's sales of seven neighbouring stalls. One morning, the largest stall gets a huge order from a restaurant.",
+           "What happens to the mean and the median when a single value becomes very large? The answer decides which measure to choose."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "indicateur robuste", en: "robust measure"}
+    hypotheses:
+      fr: "Un indicateur est robuste si changer une valeur extrême, même beaucoup, le modifie peu.\nSi une valeur passe de x à x', la moyenne bouge de (x' − x) ÷ n."
+      en: "A measure is robust if changing an extreme value, even by a lot, barely changes it.\nIf one value goes from x to x', the mean moves by (x' − x) ÷ n."
+    formule: '\bar{x}\,^{\prime}=\bar{x}+\dfrac{x^{\prime}-x}{n}'
+    lecture: {fr: "La médiane est robuste ; la moyenne ne l'est pas", en: "The median is robust; the mean is not"}
+    voix:
+      fr: ["Définition. Un indicateur est robuste si le fait de changer une valeur extrême, même beaucoup, le modifie peu.",
+           "Si une valeur passe de x à x prime, le total augmente de x prime moins x, donc la moyenne augmente de x prime moins x divisé par n. Plus la valeur s'envole, plus la moyenne la suit. La médiane, elle, ne dépend que du rang du milieu. Si la plus grande valeur grandit encore, la médiane ne bouge pas. La médiane est robuste, la moyenne ne l'est pas."]
+      en: ["Definition. A measure is robust if changing an extreme value, even by a lot, barely changes it.",
+           "If one value goes from x to x prime, the total increases by x prime minus x, so the mean increases by x prime minus x divided by n. The further the value shoots up, the more the mean follows it. The median only depends on the middle rank. If the largest value grows even more, the median does not move. The median is robust, the mean is not."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "la grosse commande", en: "the big order"}
+    animation: mediane_moyenne
+    donnees:
+      valeurs: [30, 40, 45, 45, 50, 55, 64]
+      aberrante: 155
+      unite: {fr: "milliers de F CFA", en: "thousand CFA F"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    perso: marvette-pouce
+    bulle: {fr: "La médiane tient bon !", en: "The median holds firm!"}
+    a_bulle: [3, 0.7]
+    voix:
+      fr: ["Exemple résolu. Les sept étals ont vendu trente, quarante, quarante-cinq, quarante-cinq, cinquante, cinquante-cinq et soixante-quatre mille francs CFA. Les valeurs sont déjà rangées.",
+           "Sept est impair, la médiane est la quatrième valeur. On barre les extrêmes deux par deux, et il reste quarante-cinq mille francs.",
+           "La somme vaut trois cent vingt-neuf, divisée par sept, cela donne quarante-sept. La moyenne, quarante-sept mille francs, est le pivot de la balance, tout près de la médiane.",
+           "Le lendemain, le plus grand étal vend cent cinquante-cinq mille francs au lieu de soixante-quatre. La moyenne glisse de cent cinquante-cinq moins soixante-quatre, divisé par sept, soit treize. Elle passe à soixante mille francs, plus que six étals sur sept ! La médiane, elle, reste à quarante-cinq mille francs."]
+      en: ["Worked example. The seven stalls sold thirty, forty, forty-five, forty-five, fifty, fifty-five and sixty-four thousand CFA francs. The values are already sorted.",
+           "Seven is odd, so the median is the fourth value. We cross out the extremes two by two, and forty-five thousand francs remains.",
+           "The sum is three hundred and twenty-nine, divided by seven, that gives forty-seven. The mean, forty-seven thousand francs, is the pivot of the seesaw, very close to the median.",
+           "The next day, the largest stall sells one hundred and fifty-five thousand francs instead of sixty-four. The mean slides by one hundred and fifty-five minus sixty-four, divided by seven, which is thirteen. It moves to sixty thousand francs, more than six stalls out of seven! The median stays at forty-five thousand francs."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "moyenne, médiane et forme", en: "mean, median and shape"}
+    hypotheses:
+      fr: "Distribution symétrique : moyenne et médiane sont proches.\nÉtalée à droite : la queue tire la moyenne au-dessus de la médiane. Étalée à gauche : en dessous."
+      en: "Symmetric distribution: mean and median are close.\nRight-skewed: the tail pulls the mean above the median. Left-skewed: below."
+    formule: {fr: '\text{étalée à droite : }\bar{x}>Me\qquad \text{étalée à gauche : }\bar{x}<Me', en: '\text{right-skewed: }\bar{x}>Me\qquad \text{left-skewed: }\bar{x}<Me'}
+    lecture: {fr: "Données étalées ou valeurs extrêmes : on préfère la médiane", en: "Skewed data or extreme values: prefer the median"}
+    voix:
+      fr: ["Propriété. Pour une distribution symétrique, la moyenne et la médiane sont proches. Pour une distribution étalée à droite, la longue queue des grandes valeurs tire la moyenne vers le haut, au-dessus de la médiane. Pour une distribution étalée à gauche, c'est l'inverse.",
+           "D'où la règle de choix. Si les données sont étalées ou contiennent des valeurs extrêmes, la médiane décrit mieux la valeur typique. La moyenne reste indispensable quand on s'intéresse au total, par exemple le coût total des sinistres pour un assureur."]
+      en: ["Property. For a symmetric distribution, the mean and the median are close. For a right-skewed distribution, the long tail of large values pulls the mean upwards, above the median. For a left-skewed distribution, it is the opposite.",
+           "Hence the rule for choosing. If the data are skewed or contain extreme values, the median better describes the typical value. The mean remains essential when we care about the total, for example the total cost of claims for an insurer."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "la réponse à la question d'examen", en: "the answer to the exam question"}
+    cartouche: {fr: "Temps de trajet : moyenne 22,25 min (exemple 1.3) · médiane 20 min (exemple 2.3)", en: "Travel times: mean 22.25 min (example 1.3) · median 20 min (example 2.3)"}
+    lignes:
+      - {tex: {fr: '\bar{x}\approx 22{,}25\ \text{min}\qquad Me\approx 20\ \text{min}', en: '\bar{x}\approx 22.25\ \text{min}\qquad Me\approx 20\ \text{min}'}, a: [0, 0.5]}
+      - {tex: {fr: '\bar{x}-Me\approx 2{,}25>0', en: '\bar{x}-Me\approx 2.25>0'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '\text{queue à droite : trajets de 40 à 60 min}', en: '\text{tail on the right: trips of 40 to 60 min}'}, a: [1, 0.6]}
+    resultat: {tex: {fr: '\bar{x}>Me\ :\ \text{distribution étalée à droite}', en: '\bar{x}>Me:\ \text{right-skewed distribution}'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.7]
+      bulle: {fr: "Comme l'histogramme de la vidéo 6 !", en: "Just like the histogram in video 6!"}
+    voix:
+      fr: ["Voici la réponse complète à notre question d'examen. Pour les temps de trajet de la classe de Lina, la moyenne vaut environ vingt-deux virgule vingt-cinq minutes, et la médiane environ vingt minutes.",
+           "La moyenne dépasse la médiane d'environ deux virgule vingt-cinq minutes. Pourquoi ? Quelques élèves habitent très loin, entre quarante et soixante minutes. Ils forment une queue à droite qui tire la moyenne vers le haut, alors que la médiane ne regarde que le milieu.",
+           "Conclusion. La distribution est étalée à droite, exactement comme le montrait l'histogramme de la vidéo six. Pour décrire l'élève typique, on donne la médiane, vingt minutes."]
+      en: ["Here is the complete answer to our exam question. For the travel times of Lina's class, the mean is about twenty-two point two five minutes, and the median about twenty minutes.",
+           "The mean exceeds the median by about two point two five minutes. Why? A few students live very far away, between forty and sixty minutes. They form a tail on the right that pulls the mean upwards, while the median only looks at the middle.",
+           "Conclusion. The distribution is right-skewed, exactly as the histogram in video six showed. To describe the typical student, we give the median, twenty minutes."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Moyenne = ce que gagne la plupart des gens ?", en: "Mean = what most people earn?"}
+    faux: {fr: '\bar{x}=60\ \Rightarrow\ \text{un étal typique vend 60}', en: '\bar{x}=60\ \Rightarrow\ \text{a typical stall sells 60}'}
+    explication: {fr: '6\ \text{étals sur 7 vendent moins de 60}', en: '6\ \text{stalls out of 7 sell less than 60}'}
+    cartouche: {fr: "La moyenne n'est pas la valeur « typique » quand la distribution est étalée : regarde aussi la médiane.", en: "The mean is not the \"typical\" value when the distribution is skewed: look at the median too."}
+    correction: {fr: 'Me=45\ :\ \text{la moitié des étals vend 45 ou moins}', en: 'Me=45:\ \text{half the stalls sell 45 or less}'}
+    voix:
+      fr: ["Erreur fréquente, croire que la moyenne est ce que vend un étal typique. Après la grosse commande, la moyenne vaut soixante mille francs, mais six étals sur sept vendent moins que cela.",
+           "Quand la distribution est étalée, la moyenne n'est pas une valeur typique. La médiane, quarante-cinq mille francs, dit que la moitié des étals vend quarante-cinq mille francs ou moins. Il faut toujours regarder les deux."]
+      en: ["A common mistake is believing that the mean is what a typical stall sells. After the big order, the mean is sixty thousand francs, but six stalls out of seven sell less than that.",
+           "When the distribution is skewed, the mean is not a typical value. The median, forty-five thousand francs, says that half the stalls sell forty-five thousand francs or less. Always look at both."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Dans une ville, la plupart des maisons valent entre 15 et 25 millions de F CFA, mais quelques villas en valent 300. Quel indicateur décrit le prix typique ?"
+      en: "In a town, most houses are worth between 15 and 25 million CFA F, but a few villas are worth 300. Which measure describes the typical price?"
+    choix:
+      - {fr: "La moyenne", en: "The mean"}
+      - {fr: "La médiane", en: "The median"}
+      - {fr: "La plus grande valeur", en: "The largest value"}
+    bonne: 1
+    barrer: [{choix: 2, a: [1, 0.3]}, {choix: 0, a: [1, 0.7]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["À toi ! Dans une ville, la plupart des maisons valent entre quinze et vingt-cinq millions de francs CFA, mais quelques villas en valent trois cents. Quel indicateur décrit le prix typique ? Mets la vidéo sur pause.",
+           "La plus grande valeur ne décrit qu'une villa. Et les villas forment une queue à droite qui tire la moyenne vers le haut.",
+           "La bonne réponse est B, la médiane. Elle est robuste face aux villas. C'est pour cela que les prix de l'immobilier sont souvent donnés en médiane."]
+      en: ["Your turn! In a town, most houses are worth between fifteen and twenty-five million CFA francs, but a few villas are worth three hundred. Which measure describes the typical price? Pause the video.",
+           "The largest value only describes one villa. And the villas form a tail on the right that pulls the mean upwards.",
+           "The right answer is B, the median. It is robust to the villas. That is why house prices are often given as a median."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Séjours de 50 assurés (jours) : [0 ; 2[ : 30 · [2 ; 4[ : 12 · [4 ; 8[ : 6 · [8 ; 16[ : 2\nEstime (a) la moyenne, (b) la médiane. (c) Quelle forme ?"
+      en: "Stays of 50 policyholders (days): [0, 2[: 30 · [2, 4[: 12 · [4, 8[: 6 · [8, 16[: 2\nEstimate (a) the mean, (b) the median. (c) Which shape?"
+    lignes:
+      - {tex: {fr: '(a)\ \dfrac{30+36+36+24}{50}=\dfrac{126}{50}=2{,}52', en: '(a)\ \dfrac{30+36+36+24}{50}=\dfrac{126}{50}=2.52'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '(b)\ f_1=0{,}6\geq 0{,}5\ :\ Me\approx 0+\dfrac{0{,}5-0}{0{,}6}\times 2\approx 1{,}67', en: '(b)\ f_1=0.6\geq 0.5:\ Me\approx 0+\dfrac{0.5-0}{0.6}\times 2\approx 1.67'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '(c)\ \bar{x}\approx 2{,}52>Me\approx 1{,}67\ :\ \text{étalée à droite}', en: '(c)\ \bar{x}\approx 2.52>Me\approx 1.67:\ \text{right-skewed}'}}
+    voix:
+      fr: ["Exercice de type examen. Voici les durées d'hospitalisation de cinquante assurés, en jours. Trente de zéro à deux jours, douze de deux à quatre, six de quatre à huit, et deux de huit à seize. Estime la moyenne, puis la médiane, et donne la forme de la distribution. Mets la vidéo sur pause.",
+           "Pour la moyenne, on prend les centres, un, trois, six et douze jours. Trente fois un donne trente, douze fois trois donne trente-six, six fois six donne trente-six, deux fois douze donne vingt-quatre. Le total vaut cent vingt-six, divisé par cinquante, soit deux virgule cinquante-deux jours.",
+           "Pour la médiane, la première classe contient déjà trente assurés sur cinquante, soit zéro virgule six. C'est la classe médiane. M e vaut environ zéro, plus zéro virgule cinq moins zéro, divisé par zéro virgule six, fois deux, soit environ un virgule soixante-sept jour.",
+           "La moyenne, deux virgule cinquante-deux, dépasse nettement la médiane, un virgule soixante-sept. La distribution est étalée à droite, avec quelques longs séjours. Pour la durée typique, on retient la médiane. Pour le coût total des séjours, l'assureur a besoin de la moyenne."]
+      en: ["Exam-style exercise. Here are the hospital stays of fifty policyholders, in days. Thirty from zero to two days, twelve from two to four, six from four to eight, and two from eight to sixteen. Estimate the mean, then the median, and give the shape of the distribution. Pause the video.",
+           "For the mean, we take the midpoints, one, three, six and twelve days. Thirty times one gives thirty, twelve times three gives thirty-six, six times six gives thirty-six, two times twelve gives twenty-four. The total is one hundred and twenty-six, divided by fifty, which is two point five two days.",
+           "For the median, the first class already holds thirty policyholders out of fifty, which is zero point six. It is the median class. M e is about zero, plus zero point five minus zero, divided by zero point six, times two, which is about one point six seven days.",
+           "The mean, two point five two, is clearly above the median, one point six seven. The distribution is right-skewed, with a few long stays. For the typical length, we keep the median. For the total cost of the stays, the insurer needs the mean."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Moyenne = total ÷ effectif ; pondérée par les nj ; centres des classes", en: "Mean = total ÷ count; weighted by the nj; class midpoints"}, a: [0, 0.3]}
+      - {texte: {fr: "La somme des écarts à la moyenne vaut 0", en: "The deviations from the mean add up to 0"}, a: [0, 0.8]}
+      - {texte: {fr: "Médiane = milieu de la série rangée", en: "Median = middle of the ordered data"}, a: [1, 0.1]}
+      - {texte: {fr: "Étalée à droite : moyenne > médiane ; la médiane est robuste", en: "Right-skewed: mean > median; the median is robust"}, a: [2, 0.1]}
+    persos: [{nom: marvette-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La moyenne est le total divisé par l'effectif. Dans un tableau, on pondère chaque valeur par son effectif, et avec des classes, on utilise leurs centres. La somme des écarts à la moyenne vaut toujours zéro, c'est le point d'équilibre.",
+           "La médiane est la valeur du milieu de la série rangée. Avec n pair, c'est la moyenne des deux valeurs du milieu, et avec des classes, on l'estime par une règle de trois dans la classe médiane.",
+           "Enfin, la médiane résiste aux valeurs extrêmes, la moyenne non. Quand la distribution est étalée à droite, la moyenne dépasse la médiane."]
+      en: ["Let us sum up. The mean is the total divided by the count. In a table, we weight each value by its count, and with classes, we use their midpoints. The deviations from the mean always add up to zero, it is the balance point.",
+           "The median is the middle value of the ordered data. With even n, it is the mean of the two middle values, and with classes, we estimate it by proportional reasoning in the median class.",
+           "Finally, the median resists extreme values, the mean does not. When the distribution is right-skewed, the mean is above the median."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\bar{x}=\dfrac{1}{n}\sum_{i=1}^{n}x_i\qquad Me=\text{milieu de la série rangée}'
+    phrase:
+      fr: "Avant de donner une moyenne, regarde la médiane : si elles s'écartent, la distribution est étalée."
+      en: "Before giving a mean, look at the median: if they differ, the distribution is skewed."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 8 : Quantiles, quartiles, écart interquartile et boîte à moustaches", en: "Video 8: Quantiles, quartiles, interquartile range and box plots"}
+    voix:
+      fr: ["À retenir, la moyenne est le point d'équilibre des données, la médiane leur milieu. Avant de donner une moyenne, regarde toujours la médiane. Si elles s'écartent, la distribution est étalée.",
+           "Et toi, voici ta question. Pour le salaire des habitants d'un pays, choisirais-tu la moyenne ou la médiane, et pourquoi ? Dis-le en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on découpera les données en quatre avec les quartiles, et on dessinera la boîte à moustaches. À très bientôt !"]
+      en: ["Key takeaway, the mean is the balance point of the data, the median is their middle. Before giving a mean, always look at the median. If they differ, the distribution is skewed.",
+           "Now here is your question. For the salaries of a country's inhabitants, would you choose the mean or the median, and why? Tell us in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will cut the data into four with quartiles, and draw the box plot. See you very soon!"]
+
+verifier:
+  - {expression: "12 + 15 + 9 + 20 + 14", attendu: 70, libelle: "Ex. 1.1 : total"}
+  - {expression: "70 / 5", attendu: 14, libelle: "Ex. 1.1 : moyenne"}
+  - {expression: "(12 - 14) + (15 - 14) + (9 - 14) + (20 - 14) + (14 - 14)", attendu: 0, libelle: "Propriété : somme des écarts"}
+  - {expression: "1 + 6", attendu: 7, libelle: "Propriété : écarts positifs"}
+  - {expression: "2 + 5", attendu: 7, libelle: "Propriété : écarts négatifs"}
+  - {expression: "50 + 30 + 15 + 5", attendu: 100, libelle: "Ex. 1.2 : effectif"}
+  - {expression: "0 * 50 + 1 * 30 + 2 * 15 + 3 * 5", attendu: 75, libelle: "Ex. 1.2 : somme pondérée"}
+  - {expression: "75 / 100", attendu: 0.75, tolerance: 0.000001, libelle: "Ex. 1.2 : moyenne"}
+  - {expression: "5 * 6 + 15 * 14 + 25 * 10 + 35 * 6 + 45 * 3 + 55 * 1", attendu: 890, libelle: "Ex. 1.3 : somme des nj cj"}
+  - {expression: "15 * 14", attendu: 210, libelle: "Ex. 1.3 : 15 × 14"}
+  - {expression: "35 * 6", attendu: 210, libelle: "Ex. 1.3 : 35 × 6"}
+  - {expression: "890 / 40", attendu: 22.25, tolerance: 0.000001, libelle: "Ex. 1.3 : moyenne groupée"}
+  - {expression: "(12 + 14) / 2", attendu: 13, libelle: "Erreur 1 : faux"}
+  - {expression: "(20 * 12 + 30 * 14) / 50", attendu: 13.2, tolerance: 0.000001, libelle: "Erreur 1 : correction"}
+  - {expression: "20 * 12 + 30 * 14", attendu: 660, libelle: "Erreur 1 : total"}
+  - {expression: "11 + 14 + 9 + 16 + 15", attendu: 65, libelle: "Exercice 1.1 : total"}
+  - {expression: "65 / 5", attendu: 13, libelle: "Exercice 1.1 : moyenne"}
+  - {expression: "6 * 150", attendu: 900, libelle: "Exercice 1.2 : total"}
+  - {expression: "120 + 90 + 200 + 130 + 160", attendu: 700, libelle: "Exercice 1.2 : connus"}
+  - {expression: "900 - 700", attendu: 200, libelle: "Exercice 1.2 : sixième"}
+  - {expression: "8 + 10 + 12 + 12 + 15 + 18 + 30", attendu: 105, libelle: "Ex. 2.1 : total"}
+  - {expression: "105 / 7", attendu: 15, libelle: "Ex. 2.1 : moyenne"}
+  - {expression: "(7 + 1) / 2", attendu: 4, libelle: "Ex. 2.1 : rang médian"}
+  - {expression: "(6 + 7) / 2", attendu: 6.5, tolerance: 0.000001, libelle: "Ex. 2.2 : médiane"}
+  - {expression: "10 + (0.50 - 0.15) / 0.35 * 10", attendu: 20, tolerance: 0.000001, libelle: "Ex. 2.3 : médiane interpolée"}
+  - {expression: "(1 + 2) / 2", attendu: 1.5, tolerance: 0.000001, libelle: "Exercice 2.1 : médiane"}
+  - {expression: "(0 + 1) / 2", attendu: 0.5, tolerance: 0.000001, libelle: "Exercice 2.2 : médiane"}
+  - {expression: "30 + 40 + 45 + 45 + 50 + 55 + 64", attendu: 329, libelle: "Ex. 3.1 : total"}
+  - {expression: "329 / 7", attendu: 47, libelle: "Ex. 3.1 : moyenne"}
+  - {expression: "(155 - 64) / 7", attendu: 13, libelle: "Ex. 3.1 : glissement"}
+  - {expression: "(329 - 64 + 155) / 7", attendu: 60, libelle: "Ex. 3.1 : nouvelle moyenne"}
+  - {expression: "22.25 - 20", attendu: 2.25, tolerance: 0.000001, libelle: "Ex. 3.2 : écart"}
+  - {expression: "30 * 1 + 12 * 3 + 6 * 6 + 2 * 12", attendu: 126, libelle: "Exercice 3.2 : somme"}
+  - {expression: "126 / 50", attendu: 2.52, tolerance: 0.000001, libelle: "Exercice 3.2 : moyenne"}
+  - {expression: "30 / 50", attendu: 0.6, tolerance: 0.000001, libelle: "Exercice 3.2 : f1"}
+  - {expression: "0 + (0.5 - 0) / 0.6 * 2", attendu: 1.6667, tolerance: 0.001, libelle: "Exercice 3.2 : médiane"}

@@ -27,6 +27,7 @@ on:
 permissions:
   contents: write  # lire les lots et écrire leur état (etat.json)
   actions: read    # lire les approbations de JG
+  issues: write    # légendes TikTok envoyées à JG (issue #232)
 
 concurrency:
   group: robot-publication
@@ -42,7 +43,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q pyyaml requests
+      - run: pip install -q pyyaml requests cryptography
+      - run: command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)  # stories Facebook : coupe à 59 s
       - name: Programmer et publier
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -57,6 +59,7 @@ jobs:
           YOUTUBE_EN_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EN_REFRESH_TOKEN }}
           YOUTUBE_EXCEL_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EXCEL_REFRESH_TOKEN }}
           YOUTUBE_ANGLAIS_REFRESH_TOKEN: ${{ secrets.YOUTUBE_ANGLAIS_REFRESH_TOKEN }}
+          YOUTUBE_HUMANKIND_REFRESH_TOKEN: ${{ secrets.YOUTUBE_HUMANKIND_REFRESH_TOKEN }}
           META_FACEBOOK_ACTU_BASICS_ID: ${{ vars.META_FACEBOOK_ACTU_BASICS_ID }}
           META_FACEBOOK_ACTU_BASICS_TOKEN: ${{ secrets.META_FACEBOOK_ACTU_BASICS_TOKEN }}
           META_FACEBOOK_EXCEL_ID: ${{ vars.META_FACEBOOK_EXCEL_ID }}
@@ -65,7 +68,19 @@ jobs:
           META_INSTAGRAM_FR_TOKEN: ${{ secrets.META_INSTAGRAM_FR_TOKEN }}
           META_INSTAGRAM_EN_ID: ${{ vars.META_INSTAGRAM_EN_ID }}
           META_INSTAGRAM_EN_TOKEN: ${{ secrets.META_INSTAGRAM_EN_TOKEN }}
-          TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+          META_FACEBOOK_ACTU_BASICS_EN_ID: ${{ vars.META_FACEBOOK_ACTU_BASICS_EN_ID }}
+          META_FACEBOOK_ACTU_BASICS_EN_TOKEN: ${{ secrets.META_FACEBOOK_ACTU_BASICS_EN_TOKEN }}
+          META_FACEBOOK_ANGLAIS_ID: ${{ vars.META_FACEBOOK_ANGLAIS_ID }}
+          META_FACEBOOK_ANGLAIS_TOKEN: ${{ secrets.META_FACEBOOK_ANGLAIS_TOKEN }}
+          META_INSTAGRAM_EXCEL_ID: ${{ vars.META_INSTAGRAM_EXCEL_ID }}
+          META_INSTAGRAM_EXCEL_TOKEN: ${{ secrets.META_INSTAGRAM_EXCEL_TOKEN }}
+          META_INSTAGRAM_ANGLAIS_ID: ${{ vars.META_INSTAGRAM_ANGLAIS_ID }}
+          META_INSTAGRAM_ANGLAIS_TOKEN: ${{ secrets.META_INSTAGRAM_ANGLAIS_TOKEN }}
+          META_FACEBOOK_HUMANKIND_ID: ${{ vars.META_FACEBOOK_HUMANKIND_ID }}
+          META_FACEBOOK_HUMANKIND_TOKEN: ${{ secrets.META_FACEBOOK_HUMANKIND_TOKEN }}
+          META_INSTAGRAM_HUMANKIND_ID: ${{ vars.META_INSTAGRAM_HUMANKIND_ID }}
+          META_INSTAGRAM_HUMANKIND_TOKEN: ${{ secrets.META_INSTAGRAM_HUMANKIND_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY || secrets.TIKTOK_CLIENT_KEY }}
           TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
           TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
           VERIFIER: ${{ github.event_name == 'workflow_dispatch' && inputs.verifier }}

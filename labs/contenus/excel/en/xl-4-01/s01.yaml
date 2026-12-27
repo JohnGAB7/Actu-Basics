@@ -1,0 +1,218 @@
+# English texts for session xl-4-01/s01. Numbers, answers and tests live in contenus/excel/xl-4-01/s01.yaml.
+titre: XLOOKUP
+fiche:
+  vue_ensemble:
+    question: How do you find a policy's premium from its number, without searching by eye?
+    pourquoi: In plain words, XLOOKUP reads a directory for you. You give it a code, and it finds the right row in the list. Then it reads you the name or the region written on that same row.
+    objectifs:
+    - 'Define: XLOOKUP looks for a value in a column and returns the information on the same row.'
+    - Redo example 1 · Find an advisor's name on your own.
+    - Redo example 2 · Match two tables on your own.
+    - Redo example 3 · Plan for a missing value on your own.
+    - 'Avoid the common mistake: The invisible space behind #N/A.'
+    prerequis:
+    - 'Level 3: structured tables and clean data.'
+    carte:
+    - XLOOKUP finds the row, then returns the right column
+    - Three arguments, plus a message if not found
+    - With structured tables, no dollar signs and no copying
+    - '#N/A on a value that exists: look for a hidden space'
+  cours_complet:
+    sections:
+    - titre: Definition · XLOOKUP looks for a value in a column and returns the information on the same row
+      contenu: 'The XLOOKUP function looks for a value in a column, then returns the information on the same row in another column. It takes three required arguments, the value to find, the column to search and the column to return. A fourth argument, which is optional, says what to show if the value is not found. By default, the match is exact. This function exists in recent versions, Microsoft 365 and Excel 2021. On screen: =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found]) ; Exact match by default ; Microsoft 365 and Excel 2021 or later.'
+    - titre: In plain words · It is a directory that someone reads for you
+      contenu: 'In plain words, XLOOKUP reads a directory for you. You give it a code, and it finds the right row in the list. Then it reads you the name or the region written on that same row. On screen: You give the code, Excel finds the row ; It reads you the name or region written on that row.'
+    - titre: 'Common mistake · The invisible space behind #N/A'
+      contenu: 'The formula returns #N/A, even though the code C03 is in the list. The cause is invisible. The code typed in A7 ends with a space, and for Excel, it is no longer the same text. Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East / 7: C03  · #N/A. In B7, enter =XLOOKUP(A7,A2:A5,B2:B5). "C03" followed by a space is not equal to "C03". Enter =XLOOKUP(TRIM(A7),A2:A5,B2:B5). Result: Without the space, Excel finds Chloé. We wrap A7 in the TRIM function, which removes the extra space, and Excel finds Chloé.'
+    - titre: Key points · XLOOKUP finds the row, then returns the right column
+      contenu: 'XLOOKUP finds the row of the value you look for, then returns the information from the column you ask for. Add the fourth argument to show a message when the value is not found. With structured tables, you need no dollar signs and no copying. And if a value that exists still cannot be found, look for a hidden space. On screen: Three arguments, plus a message if not found ; With structured tables, no dollar signs and no copying ; #N/A on a value that exists: look for a hidden space.'
+  methodes:
+    methodes:
+    - titre: Method · XLOOKUP
+      quand_utiliser: XLOOKUP looks for a value in a column and returns the information on the same row.
+      etapes:
+      - =XLOOKUP(lookup_value, lookup_array, return_array, [if_not_found])
+      - Exact match by default
+      - Microsoft 365 and Excel 2021 or later
+      controles:
+      - Three arguments, plus a message if not found
+      - With structured tables, no dollar signs and no copying
+      - '#N/A on a value that exists: look for a hidden space'
+      erreurs:
+      - 'The invisible space behind #N/A: The formula returns #N/A, even though the code C03 is in the list. The cause is invisible. The code typed in A7 ends with a space, and for Excel, it is no longer the same text.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · Find an advisor's name
+      enonce: 'In A7, we entered the code C03, and we want the advisor''s name. In B7, we type =XLOOKUP(A7,A2:A5,B2:B5). Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East / 7: C03.'
+      raisonnement:
+      - Enter =XLOOKUP(A7,A2:A5,B2:B5).
+      - We look for C03 in the code column.
+      - C03 is on the third row of the list.
+      resultat: XLOOKUP returns Chloé
+      interpretation: The result is Chloé.
+      controles:
+      - We look for C03 in the code column
+      - C03 is on the third row of the list
+    - titre: Example 2 · Match two tables
+      enonce: 'The policies and the advisors are two structured tables, named Policies and Advisors. In the Policies table, we add a Name column. In C2, we type =XLOOKUP([@Code],Advisors[Code],Advisors[Name]). Cells (columns A to G), row by row — 1: Policy · Code · Name · Code · Name · Region / 2: P-101 · C02 · (empty) · C01 · Awa · North / 3: P-102 · C01 · (empty) · C02 · Bruno · South / 4: P-103 · C04 · (empty) · C03 · Chloé · North / 5: P-104 · C03 · (empty) · C04 · Daniel · East / 6: P-105 · C01 / 7: P-106 · C02.'
+      raisonnement:
+      - Enter =XLOOKUP([@Code],Advisors[Code],Advisors[Name]).
+      - 'P-101: code C02, so Bruno.'
+      - One formula fills the whole Name column.
+      resultat: Each policy gets its advisor's name
+      interpretation: As in any structured table, Excel immediately fills the whole column, with no copying and no dollar signs.
+      controles:
+      - One formula fills the whole Name column
+    - titre: Example 3 · Plan for a missing value
+      enonce: 'We now look for the code C09, which does not exist. Excel then shows the #N/A error. It means the value was not found. Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East / 7: C09.'
+      raisonnement:
+      - In B7, enter =XLOOKUP(A7,A2:A5,B2:B5).
+      - C09 is not in the list.
+      - Enter =XLOOKUP(A7,A2:A5,B2:B5,"Unknown").
+      resultat: A clear message instead of an error
+      interpretation: This time, the cell simply shows Unknown.
+      controles:
+      - C09 is not in the list
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 1 · Look up a name and a region
+      enonce: 'In B6, write the XLOOKUP formula that gives the name of advisor C06. In B7, write the one that gives the region of advisor C07. Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C05 · Emma · South / 3: C06 · Farid · East / 4: C07 · Gaël · North / 6: C06 / 7: C07.'
+      corrige:
+      - Enter =XLOOKUP(A6,A2:A4,B2:B4).
+      - In B7, enter =XLOOKUP(A7,A2:A4,C2:C4).
+      - 'Result: C06: Farid · C07: North.'
+      feedback: We type =XLOOKUP(A7,A2:A4,C2:C4), and the region of code C07 is North.
+    - titre: 'Spot the mistake · The invisible space behind #N/A'
+      enonce: 'Cells (columns A to C), row by row — 1: Code · Name · Region / 2: C01 · Awa · North / 3: C02 · Bruno · South / 4: C03 · Chloé · North / 5: C04 · Daniel · East / 7: C03  · #N/A. What does =XLOOKUP(A7,A2:A5,B2:B5) return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In B7, enter =XLOOKUP(A7,A2:A5,B2:B5).
+      - '"C03" followed by a space is not equal to "C03".'
+      - Enter =XLOOKUP(TRIM(A7),A2:A5,B2:B5).
+      - 'Result: Without the space, Excel finds Chloé.'
+      feedback: We wrap A7 in the TRIM function, which removes the extra space, and Excel finds Chloé.
+  applications_labs:
+    applications:
+    - titre: Level 4 project · Two tables, one checked summary
+      contexte: There are four steps. One, fill the Region column of the Policies table, with a single XLOOKUP formula. Two, compute the total premium of the North, the South and the East with SUMIFS. Three, check that the sum of the regions equals the total premium. Four, choose the chart that compares the regions.
+      objectif: Bring every lesson of Level 4 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to F), row by row — 1: Policy · Code · Premium · Region · Code · Region / 2: P-101 · C02 · €1,200 · (empty) · C01 · North / 3: P-102 · C01 · €2,500 · (empty) · C02 · South / 4: P-103 · C04 · €900 · (empty) · C03 · North / 5: P-104 · C03 · €1,600 · (empty) · C04 · East / 6: P-105 · C01 · €1,500 / 7: P-106 · C02 · €2,000.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =XLOOKUP([@Code],Advisors[Code],Advisors[Region]).
+      - In C9, enter =SUMIFS(Policies[Premium],Policies[Region],"North").
+      sorties:
+      - 'North: €5,600 · check correct'
+      validation:
+      - 2,500 + 1,600 + 1,500 = €5,600.
+      - 'South: 1,200 + 2,000 = €3,200 · East: €900.'
+      - 5,600 + 3,200 + 900 = €9,700 = total premium.
+      limites:
+      - The project assumes the Level 4 lessons were done in order.
+  synthese_references:
+    memo:
+    - XLOOKUP finds the row of the value you look for, then returns the information from the column you ask for.
+    - Add the fourth argument to show a message when the value is not found.
+    - With structured tables, you need no dollar signs and no copying.
+    - And if a value that exists still cannot be found, look for a hidden space.
+    glossaire:
+    - definition: Looks up a value in one column and returns the information on the same row in another.
+    - definition: 'First argument: what you look for, for example a policy number.'
+    - definition: 'Optional fourth argument: the message shown if the value is not found.'
+    maitrise:
+    - I redo the examples and the exercise of the lesson “XLOOKUP” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 4 (Advanced functions), lesson 1: XLOOKUP'
+      detail: Level 4 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> The XLOOKUP function looks for a value in a column, then returns the information on the same row in another column. It takes three required arguments, the value to find, the column to search and the column to return. A fourth argument, which is optional, says what to show if the value is not found. By default, the match is exact. This function exists in recent versions, Microsoft 365 and Excel 2021.
+  - p: In plain words, XLOOKUP reads a directory for you. You give it a code, and it finds the right row in the list. Then it reads you the name or the region written on that same row.
+  - note: '<b>Common mistake · The invisible space behind #N/A.</b> The formula returns #N/A, even though the code <code>C03</code> is in the list. The cause is invisible. The code typed in <code>A7</code> ends with a space, and for Excel, it is no longer the same text. The fix comes from Level 3. We wrap <code>A7</code> in the TRIM function, which removes the extra space, and Excel finds Chloé.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 1
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: How many required arguments does XLOOKUP have?
+    options:
+    - '2'
+    - '3'
+    - '4'
+    pourquoi:
+      rappel: The lookup value, the column to search and the column to return; the fourth is optional.
+      formule: \text{XLOOKUP(value, where, what)}
+      exemple: =XLOOKUP("C03",A2:A6,B2:B6) returns Chloé.
+      piege: 4 counts the optional “if not found” argument.
+  - q: What does <code>=XLOOKUP("C09",A2:A6,B2:B6)</code> return if C09 does not exist?
+    options:
+    - '#N/A'
+    - '0'
+    - A blank cell
+    pourquoi:
+      rappel: 'Without a fourth argument, a value that is not found gives #N/A.'
+      formule: \text{not found} \to \text{\#N/A}
+      exemple: With "Unknown" as the fourth argument, the cell shows Unknown.
+  - q: 'A7 holds “C03” followed by a space. XLOOKUP returns #N/A. What do you do?'
+    options:
+    - Look up <code>TRIM(A7)</code>
+    - Sort the list
+    - Add a $
+    pourquoi:
+      rappel: '“C03” followed by a space is not equal to “C03”: remove the hidden space.'
+      formule: \text{TRIM(A7)}
+      exemple: =XLOOKUP(TRIM(A7),A2:A6,B2:B6) finds Chloé.
+  - q: What is XLOOKUP's default match?
+    options:
+    - Exact
+    - Approximate
+    - By the start of the text
+    pourquoi:
+      rappel: By default, XLOOKUP looks for an exact match.
+      formule: \text{default} = \text{exact}
+      exemple: C03 never returns the C04 row.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, keeps its list of advisers in A2:C6. Give: (1) <code>=XLOOKUP("C03",A2:A6,C2:C6)</code>; (2) <code>=XLOOKUP("C05",A2:A6,C2:C6)</code>; (3) <code>=XLOOKUP("C09",A2:A6,C2:C6,0)</code>; (4) the sum of the premiums of C01 and C04, found with two XLOOKUPs.'
+  donnees:
+    entetes:
+    - Row
+    - Code (A)
+    - Name (B)
+    - Premiums (C)
+    lignes:
+    - - '2'
+      - C01
+      - Awa
+      - '3200'
+    - - '3'
+      - C02
+      - Bruno
+      - '2600'
+    - - '4'
+      - C03
+      - Chloé
+      - '4100'
+    - - '5'
+      - C04
+      - Daniel
+      - '1500'
+    - - '6'
+      - C05
+      - Emma
+      - '2900'
+  champs:
+  - libelle: (1) C03
+  - libelle: (2) C05
+  - libelle: (3) C09
+  - libelle: (4) C01 + C04
+  solution: '(1) C03 is on row 4: 4100. $\quad$ (2) C05 is on row 6: 2900. $\quad$ (3) C09 is not found: the fourth argument is shown, 0. $\quad$ (4) $3200 + 1500 = 4700$.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

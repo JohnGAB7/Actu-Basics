@@ -16,11 +16,12 @@ from zoneinfo import ZoneInfo
 
 import yaml
 
-PLATEFORMES = {"youtube", "facebook", "facebook_reel", "instagram", "tiktok"}
+PLATEFORMES = {"youtube", "facebook", "facebook_reel", "facebook_story", "instagram", "tiktok"}
 CHAMPS_OBLIGATOIRES = {
     "youtube": ("titre", "description", "video"),
     "facebook": ("titre", "description", "video"),
     "facebook_reel": ("description", "video"),
+    "facebook_story": ("video",),  # une story ne prend pas de texte
     "instagram": ("legende", "video"),
     "tiktok": ("legende", "video"),
 }
@@ -122,7 +123,8 @@ def charger(texte: str) -> Lot:
         for champ in CHAMPS_OBLIGATOIRES[plat]:
             if not p.get(champ):
                 raise LotInvalide(f"{pid} : champ « {champ} » manquant")
-        pub = Publication(pid, plat, str(p["compte"]), lire_heure(p.get("quand"), fuseau), p)
+        quand = creneau_dec129(plat, str(p["compte"]), lire_heure(p.get("quand"), fuseau), fuseau)
+        pub = Publication(pid, plat, str(p["compte"]), quand, p)
         for nom in pub.fichiers():
             if nom not in fichiers:
                 raise LotInvalide(f"{pid} : le fichier {nom} n'est pas déclaré dans « fichiers »")
@@ -148,6 +150,12 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
     « publier » : publier tout de suite (Instagram, TikTok à l'heure, ou retard toléré) ;
     « attendre » : trop tôt ; « manquee » : trop tard, à voir avec JG.
     """
+    if pub.plateforme == "tiktok":
+        # Brouillon TikTok bien avant l'heure (JG, 19/12/2026 ; heures du 26/12/2026, DEC-128) : ceux du
+        # matin dès 6 h 30, ceux de l'après-midi et du soir dès 14 h 15 (heure de Bruxelles), jamais 30 min avant.
+        if maintenant - pub.quand > RETARD_TOLERE:
+            return "manquee"
+        return "publier" if maintenant >= depot_tiktok(pub.quand) else "attendre"
     ecart = pub.quand - maintenant
     if ecart < -RETARD_TOLERE:
         return "manquee"
@@ -158,6 +166,49 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
             return "programmer"
         return "publier" if ecart <= dt.timedelta(0) else "attendre"
     return "publier" if ecart <= dt.timedelta(0) else "attendre"
+
+
+def depot_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
+    """Heure de dépôt du brouillon TikTok : 6 h 30 pour une sortie avant 14 h 15, sinon 14 h 15 (heure
+    locale, même jour) ; jamais après l'heure prévue. JG publie à 8 h et à 16 h (DEC-128, JG, 26/12/2026 :
+    seules les heures de publication changent, les heures de dépôt restent)."""
+    local = quand.astimezone(ZoneInfo(fuseau))
+    h, m = (6, 30) if (local.hour, local.minute) < (14, 15) else (14, 15)
+    return min(quand, local.replace(hour=h, minute=m, second=0, microsecond=0))
+
+
+# Créneaux de 8 h et 16 h (DEC-129, JG, 26/12/2026) : à partir du 28/12, les vidéos longues YouTube et
+# Facebook sortent à la même heure que les Shorts (8 h et 16 h, heure de Bruxelles), en français et en
+# anglais, jamais après leur premier Short. Les lots écrits avant cette décision gardent leurs anciennes
+# heures dans leur manifeste (et donc leur empreinte) ; le robot les lit ici aux nouvelles heures.
+DEBUT_DEC129 = dt.date(2026, 12, 28)
+CRENEAUX_DEC129 = {  # JG, 26/12 18 h : surtout pour les prochaines vidéos ; celles déjà programmées gardent leur heure
+    ("youtube_fr", "10:00"): (8, 0), ("youtube_fr", "15:00"): (16, 0),
+    ("youtube_en", "16:00"): (8, 0), ("youtube_en", "21:00"): (16, 0),
+}
+
+
+def creneau_dec129(plateforme: str, compte: str, quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
+    """Nouvelle heure d'une vidéo longue YouTube ou Facebook à partir du 28/12/2026 (DEC-129)."""
+    if plateforme not in ("youtube", "facebook"):
+        return quand
+    local = quand.astimezone(ZoneInfo(fuseau))
+    if local.date() < DEBUT_DEC129:
+        return quand
+    hm = CRENEAUX_DEC129.get((compte, local.strftime("%H:%M")))
+    if not hm:
+        return quand
+    return local.replace(hour=hm[0], minute=hm[1], second=0, microsecond=0).astimezone(dt.timezone.utc)
+
+
+def publication_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
+    """Heure où JG publie le brouillon (DEC-128) : 8 h pour un brouillon du matin, 16 h pour celui de
+    l'après-midi ; une sortie prévue à 18 h ou plus tard (Short après une vidéo longue du soir) garde son heure."""
+    local = quand.astimezone(ZoneInfo(fuseau))
+    if (local.hour, local.minute) >= (18, 0):
+        return quand  # Short après une vidéo longue du soir déjà programmée (anglais 18 h)
+    h = 8 if (local.hour, local.minute) < (14, 15) else 16
+    return local.replace(hour=h, minute=0, second=0, microsecond=0)
 
 
 def heure_locale(moment: dt.datetime, fuseau: str = "Europe/Brussels") -> str:

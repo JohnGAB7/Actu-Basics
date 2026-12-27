@@ -1,0 +1,437 @@
+# English texts for session P02.01. Numbers, answers and tests live in contenus/probabilites/proba-02/s01.yaml.
+titre: "The multiplication rule, factorials, permutations and combinations"
+
+fiche:
+  vue_ensemble:
+    question: "How do you count, without writing them one by one, all the possible results of a choice made in several stages, a ranking or a draw?"
+    pourquoi: "Session 1 showed that, when outcomes are equally likely, a probability is a ratio of two numbers of cases. As soon as the sample space holds thousands of outcomes (card hands, committees, randomly drawn portfolios), you can no longer list them: you must count them. SOA Exam P asks counting questions every year, often hidden inside a probability calculation; the question \"does order matter?\" separates the right answer from the traps."
+    objectifs:
+      - "Apply the multiplication rule to a choice made in several stages."
+      - "Compute a factorial and count the permutations of $n$ items."
+      - "Count the k-permutations of $k$ items among $n$ when order matters."
+      - "Count the combinations of $k$ items among $n$ when order does not matter, and justify dividing by $k!$."
+      - "Choose the right formula (with or without replacement, with or without order) and use it in a probability calculation."
+    prerequis:
+      - "Session P01: sample space, equally likely outcomes, $P(A) = \\operatorname{card}(A)/\\operatorname{card}(\\Omega)$."
+      - "Multiply and divide whole numbers, simplify a fraction."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "Several stages? Multiply."
+      - "Order everything? $n!$."
+      - "Choose $k$ with order? k-permutations $A_n^k$."
+      - "Choose $k$ without order? Combinations $\\binom{n}{k}$: divide by $k!$."
+      - "Can an item come back? $n^k$."
+  cours_complet:
+    sections:
+      - titre: "1. The multiplication rule"
+        contenu: "Property. If a result is built in $r$ successive stages, with $n_1$ possibilities at the first stage and, whatever that first choice, $n_2$ possibilities at the second, and so on, the total number of results is $n_1 \\times n_2 \\times \\dots \\times n_r$. Reason: draw the tree of choices; each of the $n_1$ branches splits into $n_2$, giving $n_1 \\times n_2$ branches, then each splits again. Condition: the number of possibilities at a stage must not depend on the previous choice (only the number, not the options themselves). In plain words: \"then\" translates into \"times\"."
+        formules:
+          - explication: "3 coverage levels, 4 deductibles, 2 payment schedules: $3 \\times 4 \\times 2 = 24$ different policies."
+      - titre: "2. Factorials and permutations"
+        contenu: "Definition. For a whole number $n \\geq 1$, the factorial of $n$ is $n! = 1 \\times 2 \\times \\dots \\times n$; by convention, $0! = 1$. Property: there are $n!$ ways to put $n$ distinct items in an order (a permutation). Proof by the multiplication rule: $n$ choices for the first place, then $n - 1$ for the second (one item is already placed), and so on down to 1 for the last. The convention $0! = 1$ says there is a single way to order zero items: do nothing; it keeps the next formulas right even when $k = 0$ or $k = n$. In plain words: the factorial grows very fast ($10! = 3,628,800$)."
+        formules:
+          - explication: "5 files handled one at a time: $5! = 5 \\times 4 \\times 3 \\times 2 \\times 1 = 120$ possible orders."
+      - titre: "3. k-permutations: order matters"
+        contenu: "Definition. A k-permutation of $k$ items among $n$ ($k \\le n$) is an ordered list of $k$ distinct items taken from $n$. Their number is $A_n^k = n \\times (n-1) \\times \\dots \\times (n-k+1)$: $k$ factors, by the multiplication rule. Multiplying and dividing by $(n-k)!$ gives the compact form $A_n^k = \\frac{n!}{(n-k)!}$. When $k = n$, this is $n!$ again (since $0! = 1$). In plain words: you fill $k$ different seats (chair, treasurer…) without taking the same person twice."
+        formules:
+          - explication: "Chair and treasurer among 10 advisers: $A_{10}^2 = 10 \\times 9 = 90$."
+      - titre: "4. Combinations: order does not matter"
+        contenu: "Definition. A combination of $k$ items among $n$ is a subset of $k$ items, with no order (a committee, a hand of cards). Their number is written $\\binom{n}{k}$, read \"$n$ choose $k$\". Proof: each combination can be ordered in $k!$ ways (section 2), and each of those ways is a k-permutation; so $A_n^k = \\binom{n}{k} \\times k!$, hence $\\binom{n}{k} = \\frac{A_n^k}{k!} = \\frac{n!}{k! \\times (n-k)!}$. Symmetry: choosing the $k$ who are in is the same as choosing the $n - k$ who stay out, so $\\binom{n}{k} = \\binom{n}{n-k}$. In plain words: count with order, then divide by the number of orders of each group."
+        formules:
+          - explication: "Committees of 3 among 10: $\\frac{10 \\times 9 \\times 8}{3!} = \\frac{720}{6} = 120$. And $\\binom{8}{3} = \\binom{8}{5} = 56$."
+      - titre: "5. With replacement, and probabilities by counting"
+        contenu: "With replacement, the same item can come back: $k$ ordered draws among $n$ items give $n^k$ results (multiplication rule, $n$ choices at each draw). To pick the formula, ask two questions: does order matter? can an item come back? With order and replacement: $n^k$; with order, without replacement: $A_n^k$; without order or replacement: $\\binom{n}{k}$. For a probability, go back to session P01: if the draws are random, the outcomes of the chosen sample space are equally likely, and $P(A) = \\operatorname{card}(A)/\\operatorname{card}(\\Omega)$; numerator and denominator must be counted the same way (both with order, or both without). In plain words: count favourable and possible cases with the same rule."
+        formules:
+          - explication: "A committee of 3 drawn at random among 10: those that include Awa number $\\binom{9}{2} = 36$, so $P = 36/120 = 0.3$."
+  methodes:
+    methodes:
+      - titre: "Choose the right counting formula"
+        quand_utiliser: "Whenever you read \"how many ways…\"."
+        etapes:
+          - "Ask whether order matters: different roles, a ranking, a code → yes; a group, a hand, a committee → no."
+          - "Ask whether an item can come back: with or without replacement."
+          - "With order and replacement: $n^k$. With order, without replacement: $A_n^k$. Without order, without replacement: $\\binom{n}{k}$."
+        controles:
+          - "$\\binom{n}{k} \\le A_n^k \\le n^k$."
+        erreurs:
+          - "Using $A_n^k$ for a committee."
+      - titre: "Compute a combination by hand"
+        quand_utiliser: "For $\\binom{n}{k}$ with small numbers."
+        etapes:
+          - "Replace $k$ by $\\min(k, n-k)$, thanks to symmetry."
+          - "Write the $k$ largest factors of $n!$ on top: $n \\times (n-1) \\times \\dots$."
+          - "Divide by $k!$, simplifying as you go."
+        controles:
+          - "The result is a whole number."
+        erreurs:
+          - "Computing $n!$ in full, then dividing: pointless and error-prone."
+      - titre: "Compute a probability by counting"
+        quand_utiliser: "Random draws of cards, people, files."
+        etapes:
+          - "Choose a sample space of equally likely outcomes and count its outcomes."
+          - "Count the favourable outcomes with the same rule (order or not)."
+          - "Divide."
+        controles:
+          - "The probability is between 0 and 1."
+        erreurs:
+          - "Counting the numerator without order and the denominator with order."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · A file code"
+        enonce: "A file number is made of 2 letters (26 possible) then 3 digits (0 to 9), letters and digits may repeat. How many numbers? How many if the 3 digits must differ?"
+        raisonnement:
+          - "Five stages, with replacement: $26 \\times 26 \\times 10 \\times 10 \\times 10 = 676 \\times 1,000 = 676,000$."
+          - "Different digits: $26 \\times 26 \\times A_{10}^3 = 676 \\times (10 \\times 9 \\times 8) = 676 \\times 720 = 486,720$."
+        resultat: "676,000 numbers; 486,720 with different digits."
+        interpretation: "Forbidding repetition only changes the digit part: $10^3$ becomes $A_{10}^3$."
+        controles:
+          - "$486,720 < 676,000$, as expected."
+      - titre: "Example 2 · Podium and committee"
+        enonce: "Among 8 policyholders, how many podiums (gold, silver, bronze)? How many groups of 3? Explain the link."
+        raisonnement:
+          - "Podium, order matters: $A_8^3 = 8 \\times 7 \\times 6 = 336$."
+          - "Group, order does not matter: $\\binom{8}{3} = 336/3! = 336/6 = 56$."
+          - "Each group of 3 gives $3! = 6$ podiums."
+        resultat: "336 podiums; 56 groups."
+        interpretation: "k-permutations count each group 6 times."
+        controles:
+          - "$56 \\times 6 = 336$."
+      - titre: "Example 3 · A probability by counting"
+        enonce: "An office of 10 advisers, 4 of them women, draws a committee of 3 at random. What is the probability that the committee has exactly 2 women?"
+        raisonnement:
+          - "Sample space: $\\binom{10}{3} = 120$ equally likely committees."
+          - "Favourable: 2 women among 4 and 1 man among 6, multiplication rule: $\\binom{4}{2} \\times \\binom{6}{1} = 6 \\times 6 = 36$."
+          - "$P = 36/120 = 0.3$."
+        resultat: "$P = 0.3$."
+        interpretation: "Both counts are without order: the same rule on top and at the bottom."
+        controles:
+          - "Sum over 0, 1, 2, 3 women: $20 + 60 + 36 + 4 = 120$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Multiplication rule"
+        enonce: "A menu offers 4 starters, 5 mains and 3 desserts. How many full meals?"
+        corrige:
+          - "$4 \\times 5 \\times 3 = 60$ meals."
+        feedback: "Three successive stages: multiply, do not add."
+      - titre: "Exercise 2 · Factorials"
+        enonce: "Compute $6!$, then $\\frac{7!}{5!}$ without computing $7!$."
+        corrige:
+          - "$6! = 720$."
+          - "$\\frac{7!}{5!} = \\frac{7 \\times 6 \\times 5!}{5!} = 7 \\times 6 = 42$."
+        feedback: "In a ratio of factorials, simplify before computing."
+      - titre: "Exercise 3 · Order or not?"
+        enonce: "Out of 12 files, 4 are chosen. a) For an audit, with no order. b) To handle them on Monday, Tuesday, Wednesday and Thursday. Count in both cases."
+        corrige:
+          - "a) $\\binom{12}{4} = \\frac{12 \\times 11 \\times 10 \\times 9}{4!} = \\frac{11,880}{24} = 495$."
+          - "b) $A_{12}^4 = 12 \\times 11 \\times 10 \\times 9 = 11,880$."
+        feedback: "Different days are different roles: order matters."
+      - titre: "Exercise 4 · Card hands"
+        enonce: "In a 52-card deck, how many 5-card hands are there? How many contain only hearts (13 hearts)? What is the probability?"
+        corrige:
+          - "$\\binom{52}{5} = \\frac{52 \\times 51 \\times 50 \\times 49 \\times 48}{120} = 2,598,960$."
+          - "$\\binom{13}{5} = \\frac{13 \\times 12 \\times 11 \\times 10 \\times 9}{120} = 1,287$."
+          - "$P = 1,287 / 2,598,960 \\approx 0.000495$."
+        feedback: "Numerator and denominator are both without order."
+      - titre: "Exercise 5 · Exam style: auditing files"
+        enonce: "Actu-Basics Insurance, a fictitious company, has 20 files, 4 of which contain an error. An auditor draws 5 at random, without replacement. a) Probability of finding no error. b) Probability of finding at least one. c) Probability of finding exactly 2."
+        corrige:
+          - "Sample space: $\\binom{20}{5} = 15,504$ equally likely draws."
+          - "a) No error: 5 files among the 16 correct ones, $\\binom{16}{5} = 4,368$; $P = 4,368/15,504 \\approx 0.2817$."
+          - "b) Complement (session P01): $1 - 0.2817 \\approx 0.7183$."
+          - "c) $\\binom{4}{2} \\times \\binom{16}{3} = 6 \\times 560 = 3,360$; $P = 3,360/15,504 \\approx 0.2167$."
+        feedback: "This pattern (drawing without replacement from a population with two categories) keeps coming back in Exam P."
+  applications_labs:
+    applications:
+      - titre: "How many possible audits?"
+        contexte: "Actu-Basics Insurance, a fictitious company, wants to know how many samples of 5 files out of 20 an auditor can draw, and the chance of catching at least one error."
+        objectif: "Compute the numbers of cases and the probabilities of exercise 5, by hand, in Excel, then in Python."
+        entrees:
+          - "20 files, 4 with an error; 5 drawn without replacement."
+        hypotheses:
+          - "Random draw: all samples of 5 are equally likely."
+        procedure:
+          - "By hand: redo exercise 5."
+          - "In Excel: =COMBIN(20, 5), =COMBIN(16, 5)/COMBIN(20, 5), =1-COMBIN(16, 5)/COMBIN(20, 5)."
+          - |
+            ```python
+            from math import comb
+            total = comb(20, 5)
+            none = comb(16, 5) / total
+            print(total, round(none, 4), round(1 - none, 4))
+            ```
+        sorties:
+          - "15,504 samples; no error: 0.2817; at least one: 0.7183."
+        validation:
+          - "The three methods give the same values."
+        limites:
+          - "We assume a truly random draw; an auditor who picks \"the files that look odd\" does not follow this model."
+      - titre: "How many passwords?"
+        contexte: "The IT department compares two password rules."
+        objectif: "Count the 6-character passwords among 36 characters (letters and digits), with and without repetition."
+        entrees:
+          - "36 characters, length 6."
+        hypotheses:
+          - "The order of the characters matters."
+        procedure:
+          - "With repetition: $36^6$. Without repetition: $A_{36}^6$."
+          - "In Excel: =36^6 and =PERMUT(36, 6)."
+        sorties:
+          - "$36^6 = 2,176,782,336$; $A_{36}^6 = 1,402,410,240$."
+        validation:
+          - "$A_{36}^6 < 36^6$."
+        limites:
+          - "The number of passwords says nothing about how people choose them."
+  synthese_references:
+    memo:
+      - "Successive stages: $n_1 \\times n_2 \\times \\dots \\times n_r$."
+      - "$n! = n \\times (n-1) \\times \\dots \\times 1$, $0! = 1$: ordering $n$ items."
+      - "With order, without replacement: $A_n^k = \\frac{n!}{(n-k)!}$."
+      - "Without order, without replacement: $\\binom{n}{k} = \\frac{n!}{k! \\times (n-k)!} = \\binom{n}{n-k}$."
+      - "With order and replacement: $n^k$. Probability: the same rule on top and at the bottom."
+    glossaire:
+      - {definition: "The number of results of successive stages is the product of the numbers of choices."}
+      - {definition: "The product of the whole numbers from 1 to n; 0! = 1."}
+      - {definition: "One way of putting all the items in an order."}
+      - {definition: "An ordered list of k distinct items taken from n."}
+      - {definition: "A subset of k items among n, with no order."}
+      - {definition: "The number of combinations of k items among n."}
+      - {definition: "An item drawn can be drawn again."}
+      - {definition: "An item drawn cannot come back."}
+    maitrise:
+      - "I can apply the multiplication rule."
+      - "I can compute a factorial and simplify a ratio of factorials."
+      - "I know when to use $A_n^k$, $\\binom{n}{k}$ or $n^k$."
+      - "I can explain why we divide by $k!$."
+      - "I can compute a probability by counting."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 3 (free textbook)", detail: "Counting and probability."}
+      - {titre: "SOA, Exam P (Probability)", detail: "Official syllabus: general probability, counting."}
+      - {titre: "Grinstead and Snell, Introduction to Probability, chapter 3 (free textbook)", detail: "Permutations and combinations."}
+
+etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is 4 × 3 × 2 × 1?"
+        options: ["24", "10", "12"]
+        pourquoi:
+          rappel: >-
+            Multiply from left to right, one factor at a time.
+          formule: |-
+            4 \times 3 = 12, \quad 12 \times 2 = 24, \quad 24 \times 1 = 24
+          exemple: >-
+            In this session, this product will be written $4!$.
+          piege: >-
+            10 adds the numbers instead of multiplying them.
+      - q: "What is 720 divided by 6?"
+        options: ["120", "12", "102"]
+        pourquoi:
+          rappel: >-
+            Dividing by 6 means dividing by 2, then by 3.
+          formule: |-
+            \frac{720}{6} = \frac{360}{3} = 120
+          exemple: >-
+            Check: $120 \times 6 = 720$.
+          piege: >-
+            12 drops a zero; always check by multiplying.
+      - q: "In a random draw among 120 equally likely committees, 36 include Awa. What is the probability that Awa is chosen?"
+        options: ["0.3", "0.36", "3.33"]
+        pourquoi:
+          rappel: >-
+            Equally likely outcomes (session P01): favourable cases divided by possible cases.
+          formule: |-
+            P = \frac{36}{120} = \frac{3}{10}
+          exemple: >-
+            Simplify by 12: $36 = 3 \times 12$ and $120 = 10 \times 12$.
+          piege: >-
+            3.33 divides the wrong way round: a probability never exceeds 1.
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video (Probability path 2): the multiplication rule, factorials, permutations when order matters, combinations when it does not, with solved exercises. Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Multiplication rule</b> <i>(principe multiplicatif)</i>. If a choice is made in successive steps, with $n_1$
+          possibilities at the first, $n_2$ at the second, and so on, the total number of outcomes is
+          $n_1 \times n_2 \times \cdots \times n_r$. In plain words: a tree where each branch splits into that many branches.
+      - p: >-
+          <b>Factorial</b> <i>(factorielle)</i>. For an integer $n \geq 1$, $n! = 1 \times 2 \times \cdots \times n$, and by
+          convention $0! = 1$. It is the number of ways to put $n$ distinct objects in an order (<b>permutations</b>):
+          $n$ choices for the first place, $n - 1$ for the second, and so on.
+      - p: >-
+          <b>k-permutations</b> <i>(arrangements)</i>: choosing $k$ distinct objects among $n$ <b>when order matters</b>.
+          <b>Combinations</b> <i>(combinaisons)</i>: choosing $k$ distinct objects among $n$ <b>when order does not matter</b>.
+      - formule: |
+          A_n^k = \frac{n!}{(n-k)!} \qquad \binom{n}{k} = \frac{n!}{k!\,(n-k)!} = \frac{A_n^k}{k!}
+      - p: >-
+          <b>Why divide by $k!$?</b> Each group of $k$ objects can be ordered in $k!$ ways. k-permutations count these $k!$
+          orders separately; combinations count them once. Example: among 4 people, $A_4^2 = 4 \times 3 = 12$
+          (chair, treasurer) couples, but $\binom{4}{2} = 12 / 2 = 6$ pairs.
+      - p: >-
+          <b>With replacement</b> <i>(avec remise)</i>, the same object can come back: $k$ draws among $n$ give $n^k$
+          ordered outcomes (a 4-digit code: $10^4$). <b>Without replacement</b>, use $A_n^k$ or $\binom{n}{k}$.
+      - note: >-
+          Before computing, ask two questions: does order matter? Can an object come back? The answer picks the formula.
+          Common mistake: using $A_n^k$ for a committee, where order does not matter.
+      - sources:
+          - {titre: "Probability path, plan of video 2", detail: "Multiplication rule, permutations and combinations"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Counting is part of the general probability syllabus"}
+
+  - titre: "Check"
+    intro: "Four questions. First ask yourself: does order matter? Can an object come back?"
+    questions:
+      - q: "A policy is built from 3 coverage levels, 4 deductibles and 2 payment schedules. How many different policies?"
+        pourquoi:
+          rappel: >-
+            Three successive choices: multiply the numbers of possibilities.
+          exemple: >-
+            $3 \times 4 = 12$, then $12 \times 2 = 24$.
+          piege: >-
+            9 adds instead of multiplying.
+      - q: "A claims handler must process 5 files, one at a time. In how many orders can they do it?"
+        pourquoi:
+          rappel: >-
+            Putting $n$ distinct objects in an order: $n!$ ways.
+          exemple: >-
+            $5 \times 4 = 20$, $20 \times 3 = 60$, $60 \times 2 = 120$.
+          piege: >-
+            25 is $5^2$: neither the right formula nor the right number of places.
+      - q: "A committee of 3 is formed among 8 underwriters. How many committees are possible?"
+        pourquoi:
+          rappel: >-
+            In a committee, order does not matter: it is a combination.
+          exemple: >-
+            $8 \times 7 \times 6 = 336$, then $336 / 6 = 56$.
+          piege: >-
+            336 counts each committee 6 times, once per order: those are k-permutations.
+      - q: "An access code has 4 digits, from 0 to 9, and a digit can repeat. How many codes?"
+        options: ["5,040", "10,000", "210"]
+        pourquoi:
+          rappel: >-
+            With replacement and with order: $n^k$ outcomes.
+          exemple: >-
+            10 choices for each of the 4 positions: $10 \times 10 \times 10 \times 10 = 10{,}000$.
+          piege: >-
+            5,040 is $A_{10}^4$: it forbids a digit from repeating. 210 is $\binom{10}{4}$ and also ignores order.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, has a branch of 10 advisers. Compute: (1) the number of ways to elect a
+      chair and a treasurer (two different people); (2) the number of committees of 3 advisers; (3) the number of
+      rankings of the branch contest's 4 finalists; (4) the probability that Awa, one of the advisers, is in a committee
+      of 3 drawn at random.
+    donnees:
+      entetes: ['Quantity', 'Value']
+      lignes: [['Advisers', '10'], ['Committee size', '3'], ['Finalists', '4']]
+    champs:
+      - {libelle: '(1) Chair and treasurer'}
+      - {libelle: '(2) Committees of 3'}
+      - {libelle: '(3) Rankings'}
+      - {libelle: '(4) P(Awa on the committee)'}
+    solution: |
+      (1) Order matters: $A_{10}^2 = 10 \times 9 = 90$. $\quad$ (2) Order does not matter: $\binom{10}{3} = \frac{10 \times 9 \times 8}{3!} = \frac{720}{6} = 120$.
+      (3) $4! = 4 \times 3 \times 2 \times 1 = 24$.
+      (4) The 120 committees are equally likely. Those with Awa: choose her 2 partners among the 9 others, $\binom{9}{2} = \frac{9 \times 8}{2} = 36$. So $P = \frac{36}{120} = 0.3$, that is $\frac{3}{10}$: 3 seats for 10 people.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python count rankings, k-permutations and committees. If you have never coded, read the user guide
+      below first: everything you need is there. Write without AI and without the <code>math</code> module; the hints
+      are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, has an office of 10 advisers (“By hand” step):
+      - donnees:
+          entetes: ['Question', 'Order?', 'Formula', 'Answer']
+          lignes: [['Rank 5 files', 'yes, all', '5!', '120'], ['Chair and treasurer among 10', 'yes', 'A(10, 2)', '90'], ['Committee of 3 among 10', 'no', 'C(10, 3)', '120']]
+      - p: >-
+          You will write one function per row of the table. In Python, a division between whole numbers that comes out
+          exact is written <code>//</code>: <code>720 // 6</code> is <code>120</code>, a whole number, whereas
+          <code>720 / 6</code> is <code>120.0</code>.
+    fonctions:
+      - role: "Computes $n! = 1 \\times 2 \\times \\dots \\times n$, with $0! = 1$."
+        recoit: "<code>n</code>, a whole number, zero or more."
+        renvoie: "The whole number $n!$."
+        exemple: "<code>factorial(5)</code> returns <code>120</code>; <code>factorial(0)</code> returns <code>1</code>."
+      - role: "Counts the ordered choices of $k$ distinct items among $n$."
+        recoit: "<code>n</code> and <code>k</code>, two whole numbers with $k \\le n$."
+        renvoie: "The whole number $A_n^k = \\frac{n!}{(n-k)!}$."
+        exemple: "<code>arrangements(10, 2)</code> returns <code>90</code>."
+      - role: "Counts the unordered choices of $k$ distinct items among $n$."
+        recoit: "<code>n</code> and <code>k</code>, two whole numbers with $k \\le n$."
+        renvoie: "The whole number $\\binom{n}{k} = \\frac{n!}{k! \\times (n-k)!}$."
+        exemple: "<code>combinations_count(10, 3)</code> returns <code>120</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the multiplication rule (the product of a list of numbers of choices) and the
+        number of results with replacement, $n^k$.
+      python: |
+        def multiply_choices(choices):
+            """Multiplication rule: product of the numbers of choices at each stage."""
+            result = 1                   # start from 1, the neutral element of multiplication
+            for n in choices:
+                result = result * n
+            return result
+
+        def with_replacement(n, k):
+            """Number of sequences of k ordered draws, with replacement, among n items: n multiplied k times."""
+            result = 1
+            for i in range(k):           # the loop runs k times
+                result = result * n
+            return result
+
+        print(multiply_choices([3, 4, 2]))   # 24 policies
+        print(with_replacement(10, 4))       # 10000 codes of 4 digits
+      explication:
+        - "<code>result</code> starts at 1, not 0: multiplying by 0 would always give 0."
+        - "For <code>[3, 4, 2]</code>, <code>result</code> is 1, then 3, then 12, then 24."
+        - "<code>range(k)</code> gives 0, 1, …, $k - 1$: the loop runs exactly $k$ times, even if <code>i</code> is not used in the calculation."
+        - "A loop over <code>range(1, n + 1)</code> gives 1, 2, …, $n$: exactly what a factorial needs."
+    depart: |
+      def factorial(n):
+          """n! = 1 x 2 x ... x n, with 0! = 1. Use a loop."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def arrangements(n, k):
+          """Ordered choices of k distinct items among n: n! / (n - k)!."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def combinations_count(n, k):
+          """Unordered choices of k distinct items among n: n! / (k! (n - k)!)."""
+          raise NotImplementedError   # delete this line and write your calculation
+    tests:
+      - {nom: '0! is 1 and 5! is 120'}
+      - {nom: 'Chair and treasurer among 10: 90 ways'}
+      - {nom: 'Committees of 3 among 10: 120'}
+      - {nom: 'Choosing 3 among 8 is leaving 5 among 8'}
+      - {nom: '5-card hands from a 52-card deck: 2,598,960'}
+    indices:
+      - "<code>factorial</code> follows the pattern of <code>multiply_choices</code>: <code>result = 1</code>, then a loop <code>for i in range(1, n + 1)</code> that multiplies by <code>i</code>. For <code>n = 0</code>, the loop does not run and 1 is returned."
+      - "<code>arrangements</code> can call your function: <code>factorial(n) // factorial(n - k)</code>."
+      - "<code>combinations_count</code>: <code>factorial(n) // (factorial(k) * factorial(n - k))</code>. The brackets around the product matter."
+      - "If the 52-card test fails with a decimal number, replace <code>/</code> with <code>//</code>."
+    solution:
+      python: |
+        def factorial(n):
+            """n! = 1 x 2 x ... x n, with 0! = 1. Use a loop."""
+            result = 1
+            for i in range(1, n + 1):
+                result = result * i
+            return result
+
+        def arrangements(n, k):
+            """Ordered choices of k distinct items among n: n! / (n - k)!."""
+            return factorial(n) // factorial(n - k)
+
+        def combinations_count(n, k):
+            """Unordered choices of k distinct items among n: n! / (k! (n - k)!)."""
+            return factorial(n) // (factorial(k) * factorial(n - k))
+      explication:
+        - "<code>factorial(5)</code>: <code>result</code> is 1, then 1, 2, 6, 24 and 120. For <code>factorial(0)</code>, <code>range(1, 1)</code> is empty: 1 is returned, as the convention $0! = 1$ requires."
+        - "<code>arrangements(10, 2)</code>: $10!/8! = 10 \\times 9 = 90$; Python computes both factorials exactly, because its whole numbers have no limit."
+        - "<code>combinations_count(10, 3)</code>: $\\frac{3,628,800}{6 \\times 5,040} = 120$. Dividing by <code>factorial(k)</code> removes the $k!$ orders of each committee, as proved in the summary sheet."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

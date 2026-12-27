@@ -31,12 +31,12 @@ class GitHub:
 
     # --- lots -------------------------------------------------------------
     def lots(self) -> list[dict]:
-        """Versions brouillon « lot-… » (100 dernières versions, page par page)."""
+        """Versions brouillon « lot-… », toutes les pages (100 par page, 50 pages au plus)."""
         trouves, page = [], 1
         while True:
             lot = self._get("/releases", per_page=100, page=page)
             trouves += [r for r in lot if r.get("draft") and r.get("name", "").startswith(PREFIXE)]
-            if len(lot) < 100 or page >= 5:
+            if len(lot) < 100 or page >= 50:
                 return trouves
             page += 1
 
@@ -83,6 +83,23 @@ class GitHub:
         r.raise_for_status()
         return r.json()
 
+    def version_etat(self, nom: str) -> dict:
+        """Version brouillon « nom » (hors lots) qui garde un état du robot ; créée au besoin."""
+        page = 1
+        while True:
+            lot = self._get("/releases", per_page=100, page=page)
+            for r in lot:
+                if r.get("draft") and r.get("name") == nom:
+                    return r
+            if len(lot) < 100 or page >= 50:
+                break
+            page += 1
+        r = self.s.post(f"{API}/repos/{self.depot}/releases", json={
+            "tag_name": nom, "name": nom, "draft": True, "prerelease": True,
+            "body": "État du robot de publication (ne pas supprimer ni publier)."}, timeout=60)
+        r.raise_for_status()
+        return r.json()
+
     def supprimer_lot(self, version: dict) -> None:
         self.s.delete(f"{API}/repos/{self.depot}/releases/{version['id']}", timeout=60).raise_for_status()
 
@@ -101,6 +118,10 @@ class GitHub:
                         json={"ref": ref, "inputs": entrees}, timeout=60)
         r.raise_for_status()
 
+    def commenter(self, issue: int, texte: str) -> None:
+        r = self.s.post(f"{API}/repos/{self.depot}/issues/{issue}/comments", json={"body": texte}, timeout=60)
+        r.raise_for_status()
+
     # --- état -------------------------------------------------------------
     def lire_etat(self, version: dict) -> dict:
         a = self.actif(version, "etat.json")
@@ -115,16 +136,34 @@ class GitHub:
         """Adresse du passage de validation approuvé par JG pour ce lot et cette empreinte, sinon None.
 
         Le titre du passage porte le lot et l'empreinte (« Validation lot <id> · <empreinte> ») ;
-        le passage doit avoir réussi, et son environnement « validation-jg » avoir été approuvé
-        par le compte de JG.
+        le passage doit avoir réussi. Si l'environnement « validation-jg » a demandé une
+        approbation, elle doit venir du compte de JG. Depuis DEC-103 (JG, 18/12/2026), JG a retiré
+        le relecteur obligatoire : un passage réussi sans aucune demande d'approbation vaut
+        validation d'office (DEC-101), le contrôle du lot (premier travail) ayant réussi.
         """
         marque = f"lot {lot_id} · {empreinte}"
-        runs = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs",
-                         status="success", per_page=100).get("workflow_runs", [])
+        # Toutes les pages (100 passages par page) : le 25/12/2026, avec plus de 100 validations réussies,
+        # les lots validés les plus anciens n'étaient plus trouvés et le robot les croyait « pas approuvés ».
+        runs = getattr(self, "_validations", None)
+        if runs is None:
+            runs, page = [], 1
+            while True:
+                # Sans le filtre « status=success » de l'API : son index a du retard et oubliait des passages
+                # réussis (25/12/2026) ; on garde nous-mêmes ceux qui ont réussi.
+                lot = self._get(f"/actions/workflows/{FLUX_VALIDATION}/runs",
+                                per_page=100, page=page).get("workflow_runs", [])
+                runs += [r for r in lot if r.get("conclusion", "success") == "success"]
+                if len(lot) < 100 or page >= 50:
+                    break
+                page += 1
+            self._validations = runs
         for run in runs:
             if marque not in run.get("display_title", ""):
                 continue
-            for ap in self._get(f"/actions/runs/{run['id']}/approvals"):
+            approbations = self._get(f"/actions/runs/{run['id']}/approvals")
+            if not approbations:  # aucun relecteur demandé : validation d'office (DEC-103)
+                return run["html_url"]
+            for ap in approbations:
                 envs = {e.get("name") for e in ap.get("environments", [])}
                 if (ap.get("state") == "approved" and ap.get("user", {}).get("login") == APPROBATEUR
                         and ENVIRONNEMENT_VALIDATION in envs):

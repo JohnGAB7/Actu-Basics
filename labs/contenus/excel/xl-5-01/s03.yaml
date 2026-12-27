@@ -1,0 +1,170 @@
+# Séance 03 du module E5.01 (Tableaux croisés dynamiques), Parcours Excel (25/12/2026).
+# Suit la leçon 3 du Niveau 5 du dépôt Actu-Basics-Excel (video-production/level-5/N5-tableaux-croises/), avec des questions neuves sur la table de 8 contrats du classeur d'exemple.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-5-01/s03
+module: xl-5-01
+titre: Les champs calculés
+en: Calculated fields
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> Un <b>champ calculé</b> <i>(calculated field)</i> est un nouveau champ du tableau croisé dynamique, défini par une formule. On le crée dans l'onglet Analyse du tableau croisé dynamique, bouton Champs, éléments et jeux, puis Champ calculé. La formule utilise les noms des champs, par exemple <code>= Sinistres / Prime</code>, et non des cellules.
+  - p: 'En clair : Excel additionne d''abord chaque groupe, puis il applique la formule aux sommes. Un ratio sinistres sur primes se calcule donc sur les sommes du groupe, jamais comme la moyenne des ratios de chaque ligne.'
+  - p: '<b>Exemple.</b> Produit en lignes et le champ calculé Ratio : Auto $1\,400 / 5\,000 = 28{,}0\,\%$, Habitation $200 / 1\,500 \approx 13{,}3\,\%$, Santé $1\,900 / 4\,400 \approx 43{,}2\,\%$, total $3\,500 / 10\,900 \approx 32{,}1\,\%$.'
+  - note: 'Erreur fréquente : faire la moyenne des ratios des lignes. Un petit contrat très sinistré pèse alors autant qu''un gros contrat, et le ratio du groupe est faux.'
+  - sources:
+    - titre: Parcours Excel, Niveau 5, leçon 3. Les champs calculés
+      detail: Vidéo et fiche-résumé du Niveau 5, Tableaux croisés dynamiques
+    - titre: Microsoft, créer un tableau croisé dynamique pour analyser des données
+      url: https://support.microsoft.com/fr-fr/office/cr%C3%A9er-un-tableau-crois%C3%A9-dynamique-pour-analyser-des-donn%C3%A9es-de-feuille-de-calcul-a9a84538-bfe9-40a9-a8e9-f99134456576
+      detail: Zones, calculs, actualisation
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Où crées-tu un champ calculé ?
+    options:
+    - Analyse du tableau croisé dynamique, Champs, éléments et jeux, Champ calculé
+    - Insertion, Fonction
+    - Accueil, Somme automatique
+    reponse: 0
+    pourquoi:
+      rappel: 'Le champ calculé appartient au tableau croisé : il se crée dans son onglet Analyse.'
+      formule: \text{Ratio} = \frac{\text{Sinistres}}{\text{Prime}}
+      exemple: Tu nommes le champ Ratio, tu écris la formule avec les noms des champs, puis tu l'affiches en pourcentage.
+      piege: Une formule écrite à côté du tableau ne suit pas les groupes quand le tableau change.
+  - q: 'Région en lignes et le champ calculé Ratio : que vaut le ratio du Nord ?'
+    options:
+    - 32,1 %
+    - 27,1 %
+    - 47,1 %
+    reponse: 0
+    pourquoi:
+      rappel: Excel additionne d'abord les sinistres et les primes du Nord, puis divise.
+      formule: \frac{300 + 0 + 900 + 500}{1\,200 + 800 + 2\,000 + 1\,300} = \frac{1\,700}{5\,300}
+      exemple: $1\,700 / 5\,300 \approx 0{,}321$, soit 32,1 %.
+      piege: 27,1 % est la moyenne des quatre ratios des lignes du Nord, qui donne le même poids à chaque contrat ; 47,1 % est le ratio de l'Est.
+  - q: Dans la formule d'un champ calculé, tu écris…
+    options:
+    - les noms des champs, comme Sinistres et Prime
+    - des cellules, comme F2 et E2
+    - les numéros des colonnes
+    reponse: 0
+    pourquoi:
+      rappel: 'La formule s''applique à chaque groupe : elle vise des champs, pas des cellules précises.'
+      formule: \text{= Sinistres / Prime}
+      exemple: La même formule donne le ratio de chaque région, de chaque mois et du total.
+      piege: Une référence de cellule ne viserait qu'une seule ligne de la table.
+  - q: Que vaut le ratio sur la ligne Total général ?
+    options:
+    - 32,1 %
+    - 34,9 %
+    - 100 %
+    reponse: 0
+    pourquoi:
+      rappel: 'Sur le total, Excel applique aussi la formule aux sommes : total des sinistres sur total des primes.'
+      formule: \frac{3\,500}{10\,900}
+      exemple: $3\,500 / 10\,900 \approx 0{,}321$, soit 32,1 %.
+      piege: 34,9 % est la moyenne des ratios des trois régions ; 100 % serait un affichage en % du total.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a la table de 8 contrats ci-dessous. Date en lignes, groupée par mois, et le champ calculé <code>Ratio = Sinistres / Prime</code>, affiché en pourcentage. Donne, en pourcentage à une décimale (par exemple 12,5) : (1) janvier ; (2) février ; (3) mars ; (4) le total général.'
+  donnees:
+    entetes:
+    - Contrat
+    - Date
+    - Région
+    - Produit
+    - Prime (€)
+    - Sinistres (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - Nord
+      - Auto
+      - 1 200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - Sud
+      - Santé
+      - 2 400
+      - 1 000
+    - - P-203
+      - '2026-01-28'
+      - Nord
+      - Habitation
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - Est
+      - Auto
+      - 1 000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - Sud
+      - Auto
+      - 1 500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - Nord
+      - Santé
+      - 2 000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - Est
+      - Habitation
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - Nord
+      - Auto
+      - 1 300
+      - '500'
+  champs:
+  - cle: jan
+    libelle: (1) Janvier
+    valeur: 29.545
+    tolerance: 0.06
+  - cle: fev
+    libelle: (2) Février
+    valeur: 33.333
+    tolerance: 0.06
+  - cle: mar
+    libelle: (3) Mars
+    valeur: 35.0
+    tolerance: 0.06
+  - cle: total
+    libelle: (4) Total général
+    valeur: 32.11
+    tolerance: 0.06
+  solution: '(1) Janvier : $1\,300 / 4\,400 \approx 29{,}5\,\%$. $\quad$ (2) Février : $1\,500 / 4\,500 \approx 33{,}3\,\%$. $\quad$ (3) Mars : $700 / 2\,000 = 35{,}0\,\%$.
+
+    (4) Total : $3\,500 / 10\,900 \approx 32{,}1\,\%$, et non la moyenne des trois mois, $(29{,}5 + 33{,}3 + 35{,}0) / 3 \approx 32{,}6\,\%$.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Champ calculé
+    - calculated field
+    - I added a calculated field for the loss ratio.
+  - - Ratio sinistres sur primes
+    - loss ratio
+    - The loss ratio of the East region is 47%.
+  - - Champs, éléments et jeux
+    - Fields, Items, & Sets
+    - The calculated field is under Fields, Items, & Sets.
+  - - Moyenne pondérée
+    - weighted average
+    - A ratio of sums is a weighted average of the row ratios.

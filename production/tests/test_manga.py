@@ -81,6 +81,13 @@ def test_glyphe_absent_de_la_police_bd_refuse(tmp_path):
         charger(ecrire(tmp_path, b))
 
 
+def test_glyphe_absent_de_la_miniature_refuse(tmp_path):
+    b = brut()
+    b["editions"]["fr"]["miniature"] = "200 € → 297 € ?"                    # → : absent de Bangers
+    with pytest.raises(FicheMangaInvalide, match="miniature.*U\\+2192"):
+        charger(ecrire(tmp_path, b))
+
+
 def test_texte_sans_traduction_refuse(tmp_path):
     b = brut()
     del b["pages"][1]["bulle"]["en"]
@@ -431,7 +438,7 @@ def test_definition_au_tableau():
         avant, apres = (np.asarray(r.image(p, t).convert("L")) for t in (p.debuts[0] + 0.05, p.duree - 0.1))
         assert apres.shape == (1080, 1920)
         assert (apres > 200).sum() > (avant > 200).sum()      # la craie s'est posée sur l'ardoise
-        assert any(e.son == "craie" for e in p.elements)
+        assert all(e.son is None for e in p.elements if e.anim in ("balayage", "aucun"))   # écriture silencieuse (DEC-123)
 
 
 def test_definition_au_tableau_hypotheses_reparties():
@@ -442,7 +449,7 @@ def test_definition_au_tableau_hypotheses_reparties():
          "voix": {lg: ["Une première phrase assez longue.", "Une deuxième phrase assez longue.",
                        "Une troisième phrase assez longue."] for lg in ("fr", "en")}}
     p = pages.construire(d, "fr")
-    craies = [e.t[0] for e in p.elements if e.son == "craie"]
+    craies = [e.t[0] for e in p.elements if e.anim == "balayage" and e.t[0] >= 0]
     assert craies[:3] == [0, 0, 1] and craies[3] == 2          # hypothèses sur les répliques 0 et 1, formule en 2
     with pytest.raises(pages.PageInvalide):
         pages.construire({**d, "reponse_formule": 3}, "fr")
@@ -457,6 +464,17 @@ def test_trace_avec_crayon():
     assert s(0.5).size == s(5.0).size and s(5.0).width > im.width     # toile élargie, le crayon peut dépasser
     d = effets.trace(im, 2.0, deborde=False)
     assert d(0.5).size == im.size
+
+
+def test_ni_craie_ni_crayon():
+    """DEC-123 : l'écriture est silencieuse ; ces deux sons ne reviennent ni par le moteur, ni par une fiche."""
+    from lmec.manga import scene
+    for nom in ("craie", "crayon"):
+        assert not scene.bruitage(nom).any()
+        with pytest.raises(pages.PageInvalide, match="bruitage introuvable"):
+            pages.construire({"type": "definition", "style": "tableau", "formule": "a=b", "bruitages": [{"nom": nom}],
+                              "hypotheses": {"fr": "Soit a.", "en": "Let a."},
+                              "voix": {lg: ["Une première phrase assez longue."] * 2 for lg in ("fr", "en")}}, "fr")
 
 
 def test_jingle_pauses_et_bruitages():
@@ -521,3 +539,86 @@ def test_echantillons_calcule_la_moyenne_et_le_biais():
     with pytest.raises(pages.PageInvalide):
         pages.construire({"type": "echantillons", "unites": [{"nom": "A"}], "taille": 1,
                           "voix": {"fr": ["Une phrase de test ici."], "en": ["One test sentence here."]}}, "fr")
+
+
+def test_terme_en_couleur_isole_dans_la_formule():
+    from lmec import formules
+    tex = r"a\times\bar{x}+a^2=\dfrac{\sigma_x\times a}{\sigma_x^2}"
+    assert len(formules.rangs_terme(tex, "a")) == 3       # « a » isolé, jamais le a de \\bar
+    assert len(formules.rangs_terme(tex, r"\sigma_x")) == 1              # \\sigma_x^2 se déclare en entier
+    im, boites = formules.formule_en_couleurs(tex, 50, (255, 255, 255), ((r"\bar{x}", (255, 0, 0)),))
+    x0, y0, x1, y1 = boites[r"\bar{x}"][0]
+    rouge = [(x, y) for x in range(im.width) for y in range(im.height)
+             if im.getpixel((x, y))[3] > 200 and im.getpixel((x, y))[1] < 60]
+    assert rouge and all(x0 - 2 <= x <= x1 + 2 and y0 - 2 <= y <= y1 + 2 for x, y in rouge)
+
+
+def test_demonstration_au_tableau_ecrite_a_la_main():
+    """Règle de JG du 24/12/2026 : démonstration à la craie, ligne après ligne, et calcul écrit au crayon."""
+    from lmec.manga import effets
+    page = {"type": "demonstration", "enonce": {"fr": "On cherche q.", "en": "We look for q."},
+            "lignes": [{"tex": "1-e^{-q}=p"}, {"texte": {"fr": "Donc :", "en": "So:"}}, {"tex": "q=-\\ln(1-p)", "encadre": True}],
+            "croquis": [{"forme": "axes"}, {"forme": "courbe", "points": [[0, 0], [40, 70], [100, 95]], "couleur": "jaune"},
+                        {"forme": "fleche", "de": [40, 70], "vers": [40, 0]}, {"forme": "texte", "texte": "q", "position": [40, 8]}],
+            "voix": {"fr": ["Voici la question posée.", "On écrit la fonction de répartition.", "On isole la variable cherchée.",
+                            "Et voici le résultat final."],
+                     "en": ["Here is the question asked.", "We write the distribution function.", "We isolate the unknown variable.",
+                            "And here is the final result."]}}
+    for lg in ("fr", "en"):
+        p = pages.construire(page, lg)
+        p.caler([3.0] * 4)
+        ecrits = [e for e in p.elements if e.anim == "aucun" and callable(e.sprite)]
+        assert len(ecrits) >= 3 + 1 + 4                    # trois lignes, le cadre, quatre éléments du croquis
+        assert [e.t[0] for e in ecrits[:3]] == [1, 2, 3]   # une ligne par réplique, après l'énoncé
+    with pytest.raises(pages.PageInvalide):
+        pages.construire({**page, "croquis": [{"forme": "triangle"}]}, "fr")
+    # Suivi du raisonnement (25/12/2026) : but affiché, acquis, terme en couleur, terme barré, formule en morceaux.
+    suivi = {**page, "but": "q", "croquis": [], "termes": [{"tex": "e^{-q}", "couleur": "bleu"}],
+             "lignes": [{"tex": "p<1", "deja": True}, {"tex": ["1-e^{-q}", "=p"], "note": "vidéo 9"},
+                        {"tex": "e^{-q}=1-p+q-q", "barre": [{"tex": "+q-q", "a": [3, 0.1], "note": "0"}]},
+                        {"tex": "q=-\\ln(1-p)", "encadre": True}]}
+    p = pages.construire(suivi, "fr")
+    p.caler([3.0] * 4)
+    ecrits = [e.t[0] for e in p.elements if e.anim == "aucun" and callable(e.sprite)]
+    assert ecrits == [1, 1, 2, 3, 3, 3]                      # l'acquis ne s'écrit pas et ne prend pas de réplique
+    assert not p.alertes and Rendu([p]).image(p, p.duree - 0.1).size == (1920, 1080)
+    with pytest.raises(pages.PageInvalide):                  # terme à barrer absent de la formule
+        pages.construire({**suivi, "lignes": [{"tex": "a=b", "barre": [{"tex": "c"}]}]}, "fr")
+    calc = {"type": "calcul", "ecriture": "main", "lignes": [{"tex": "1+1=2"}], "resultat": {"tex": "2"},
+            "voix": {"fr": ["On additionne les deux nombres.", "Le résultat est bien deux."],
+                     "en": ["We add the two numbers.", "The result is indeed two."]}}
+    p = pages.construire(calc, "fr")
+    ecrits = [e for e in p.elements if e.anim == "aucun" and callable(e.sprite)]
+    assert ecrits and all(e.son is None for e in ecrits)      # écrit à la main, sans bruit (DEC-123)
+    from PIL import Image, ImageDraw
+    im = Image.new("RGBA", (200, 40), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rectangle([10, 10, 30, 30], fill=(0, 0, 0, 255))
+    d.rectangle([150, 10, 170, 30], fill=(0, 0, 0, 255))
+    r = effets.ordre_ecriture(im)
+    assert r[20, 20] < r[20, 160]                        # écrit de gauche à droite
+
+
+def test_signe_fois_entre_expressions():
+    """DEC-120 : « E[N] E[X] » est signalé, « E[N] × E[X] », « E[N] · E[X] » (précision du 24/12), « 2x », « 5\\,000 » et « \\,dt » ne le sont pas."""
+    from lmec.manga.production import controler_produits
+    page = lambda tex: {"pages": [{"type": "calcul", "lignes": [{"tex": tex}]}]}
+    assert controler_produits(page(r"E[S]=E[N]\,E[X]"))
+    assert controler_produits(page(r"\mathrm{Var}(S)=\left(E[N^{2}]-E[N]^{2}\right)(E[X])^{2}"))
+    assert controler_produits(page({"fr": r"P(A)\,P(B)", "en": r"P(A)\,P(B)"}))
+    for propre in (r"E[S]=E[N]\times E[X]", r"2\theta^{2}", r"5\,000\times 2", r"\int_{0}^{x}f(t)\,dt",
+                   r"0{,}3\,e^{-0{,}3}", r"50\,000\ \text{€}", r"\mathcal{N}\left(n\mu,\,n\sigma^{2}\right)",
+                   r"E[X]=2\,000\qquad E[N]=5", r"E[S]=E[N]\cdot E[X]", r"n\cdot p\cdot(1-p)"):
+        assert not controler_produits(page(propre)), propre
+
+
+def test_qcm_calcul_a_droite_des_choix():
+    """`taille` agrandit les choix ; `lignes` écrit le calcul de la correction, et refuse de déborder."""
+    voix = {l: ["Une phrase de test ici.", "Une autre phrase de test."] for l in ("fr", "en")}
+    base = {"type": "qcm", "voix": voix, "enonce": "Question ?", "choix": ["1", "2"], "bonne": 1}
+    sans = pages.construire(base, "fr")
+    avec = pages.construire({**base, "taille": 56, "lignes": [{"tex": "x=2", "a": [1, 0.1]}]}, "fr")
+    assert len(avec.elements) == len(sans.elements) + 1
+    with pytest.raises(pages.PageInvalide):
+        pages.construire({**base, "choix": ["un choix beaucoup trop long pour laisser une place au calcul à droite", "2"],
+                    "taille": 56, "lignes": [{"tex": "x=2"}]}, "fr")

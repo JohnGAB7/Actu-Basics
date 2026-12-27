@@ -1,0 +1,595 @@
+# Parcours actuariel (DEC-086), vidéo 11 : séance A2 s04 « Mutualisation et loi des grands nombres ».
+# BROUILLON. Écrite le 24/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris, consigne de JG du 23/12).
+# Source de la matière : labs/contenus/actuariat/a2/s04.yaml (cours, exemples guidés, exercices corrigés) ; chiffres
+# repris : 10 000 contrats à 1 % et 10 000 € (100 sinistres attendus, écart-type 9,95 ; coût moyen 100 € à 9,95 €
+# près) ; 100 contrats à 2 % et 5 000 € ; au moins 120 sinistres par la normale (2,50 %) ; 1 000 risques corrélés à
+# 5 % (316,23 € contre 2 257,21 €) ; 100 risques corrélés à 10 % (500 € contre 1 650,76 €). Exemples neufs : un seul
+# contrat, coefficient de variation et taille de portefeuille (39 600 contrats), au moins 115 sinistres, oubli de la
+# correction de continuité, prime de 110 € (problème d'examen).
+# Compétences : espérance et variance d'une somme et d'une moyenne ; loi des grands nombres ; coefficient de
+# variation ; loi normale, centrage-réduction et théorème central limite (avec correction de continuité) ;
+# corrélation et risque systématique.
+# Prérequis enseignés avant : vidéo 8 (indépendance), vidéo 9 (espérance, variance, binomiale), vidéo 10 (densité,
+# fonction de répartition, survie, quantile). La loi normale est définie ici. Vidéo suivante : « Fréquence, sévérité
+# et charge totale » (A2 s05).
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2s04-mutualisation-grands-nombres
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Mesurer l'effet de la mutualisation : espérance et variance d'une somme et d'une moyenne de risques, loi des grands nombres, approximation normale par le théorème central limite et limite due à la corrélation"
+  en: "Measure the effect of risk pooling: mean and variance of a sum and an average of risks, law of large numbers, normal approximation by the central limit theorem and the limit caused by correlation"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Mutualisation et loi des grands nombres : somme de risques, théorème central limite, corrélation | Parcours actuariel 11"
+    miniature: "10 000 CONTRATS, RISQUE ÷ 100"
+    description: >-
+      Séance A2 s04 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P de la
+      Society of Actuaries). Un contrat seul est imprévisible ; dix mille contrats le sont beaucoup moins. Tu apprends
+      à calculer l'espérance et la variance d'une somme et d'une moyenne de risques, à comprendre la loi des grands
+      nombres sur un graphique animé, à utiliser la loi normale et le théorème central limite pour un portefeuille, et
+      à voir pourquoi la corrélation empêche la mutualisation d'effacer tout le risque. Exemples fictifs. Définitions
+      formelles, exemples résolus pas à pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#probabilites", "#loidesgrandsnombres", "#examenP", "#manga"]
+  en:
+    titre: "Risk pooling and the law of large numbers: sum of risks, central limit theorem, correlation | Actuarial path 11"
+    miniature: "10,000 POLICIES, RISK ÷ 100"
+    description: >-
+      Session A2 s04 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P). A single policy is unpredictable; ten thousand policies are much less so. You learn to compute the mean
+      and variance of a sum and an average of risks, to understand the law of large numbers on an animated chart, to
+      use the normal distribution and the central limit theorem for a portfolio, and to see why correlation stops
+      pooling from removing all the risk. Fictional examples. Formal definitions, worked examples step by step, common
+      mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#probability", "#lawoflargenumbers", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: tirelire, x: 1000, y: 600, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: andrea-perplexe, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Un contrat : 0 € ou 10 000 €… et 10 000 contrats ?", en: "One policy: €0 or €10,000… and 10,000 policies?"}, x: 1000, y: 210, largeur: 600, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "La force du nombre", en: "Strength in numbers"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module sur les probabilités pour l'assurance.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, un contrat d'habitation a une chance sur cent d'avoir un sinistre dans l'année, qui coûte alors dix mille euros.",
+           "Andrea s'inquiète. Pour un seul contrat, l'assureur paie soit zéro, soit dix mille euros. Comment fixer un prix avec une telle incertitude ?",
+           "John lui répond que tout change avec dix mille contrats. Dans cette séance, tu découvres pourquoi, avec la loi des grands nombres et le théorème central limite, et où s'arrête cette magie."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on probability for insurance.",
+           "At Actu-Basics Insurance, a fictional company, a home policy has a one in a hundred chance of a claim during the year, which then costs ten thousand euros.",
+           "Andrea is worried. For a single policy, the insurer pays either zero or ten thousand euros. How can you set a price with so much uncertainty?",
+           "John answers that everything changes with ten thousand policies. In this session, you discover why, with the law of large numbers and the central limit theorem, and where this magic stops."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "10 000 contrats, 1 % de sinistre, 10 000 € par sinistre", en: "10,000 policies, 1% claim rate, €10,000 per claim"}, a: [0, 0.4]}
+      - {texte: {fr: "Prime : 110 € par contrat", en: "Premium: €110 per policy"}, a: [0, 0.9]}
+      - {texte: {fr: "Probabilité que les sinistres dépassent les primes ?", en: "Probability that claims exceed premiums?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Dix mille contrats indépendants ont chacun un pour cent de risque de sinistre, à dix mille euros le sinistre. Chaque contrat paie une prime de cent dix euros.",
+           "Quelle est la probabilité que le coût des sinistres dépasse le total des primes ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. Ten thousand independent policies each have a one percent risk of a claim, at ten thousand euros per claim. Each policy pays a premium of one hundred and ten euros.",
+           "What is the probability that the cost of claims exceeds the total premiums? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : espérance, variance, binomiale, survie !", en: "Prerequisite: mean, variance, binomial, survival!"}, x: 960, y: 230, largeur: 660, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut l'indépendance de la vidéo huit, l'espérance, la variance et la loi binomiale de la vidéo neuf, et la densité et la fonction de répartition de la vidéo dix. La loi normale sera définie ici."]
+      en: ["For this session, you need independence from video eight, the expected value, variance and binomial distribution from video nine, and the density and distribution function from video ten. The normal distribution will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Somme et moyenne de risques", en: "Sum and average of risks"}, a: [1, 0.0]}
+      - {texte: {fr: "La loi des grands nombres", en: "The law of large numbers"}, a: [2, 0.0]}
+      - {texte: {fr: "Loi normale et théorème central limite", en: "Normal distribution and central limit theorem"}, a: [3, 0.0]}
+      - {texte: {fr: "Corrélation : la limite de la mutualisation", en: "Correlation: the limit of pooling"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, l'espérance et la variance d'une somme et d'une moyenne de risques.",
+           "Deux, la loi des grands nombres et la mutualisation.",
+           "Trois, la loi normale et le théorème central limite.",
+           "Quatre, la corrélation, qui limite la mutualisation."]
+      en: ["Here are the four chapters of this session.",
+           "One, the expected value and variance of a sum and an average of risks.",
+           "Two, the law of large numbers and risk pooling.",
+           "Three, the normal distribution and the central limit theorem.",
+           "Four, correlation, which limits risk pooling."]
+
+  # ------------------------------------------------------------------ chapitre 1 · somme et moyenne
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "somme et moyenne de risques", en: "sum and average of risks"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: maison, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "D'abord, un seul contrat.", en: "First, a single policy."}, x: 1320, y: 320, largeur: 460, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, somme et moyenne de risques. John commence par un seul contrat. Son coût X vaut dix mille euros avec la probabilité zéro virgule zéro un, et zéro sinon.",
+           "Son espérance vaut dix mille fois zéro virgule zéro un, soit cent euros. Sa variance vaut dix mille au carré, fois zéro virgule zéro un, fois zéro virgule quatre-vingt-dix-neuf, soit neuf cent quatre-vingt-dix mille. Son écart-type est d'environ neuf cent quatre-vingt-quinze euros, presque dix fois la moyenne. Un contrat seul est très imprévisible."]
+      en: ["Let us move on to chapter one, sum and average of risks. John starts with a single policy. Its cost X is ten thousand euros with probability zero point zero one, and zero otherwise.",
+           "Its expected value is ten thousand times zero point zero one, which is one hundred euros. Its variance is ten thousand squared, times zero point zero one, times zero point nine nine, which is nine hundred and ninety thousand. Its standard deviation is about nine hundred and ninety-five euros, almost ten times the mean. A single policy is very unpredictable."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉS", en: "PROPERTIES"}
+    sous_titre: {fr: "somme et moyenne de n risques indépendants", en: "sum and average of n independent risks"}
+    hypotheses:
+      fr: "X1, …, Xn sont indépendantes, de même espérance mu et de même variance sigma². Leur somme est S n = X1 + … + Xn\net leur moyenne est S n / n. Les espérances s'additionnent toujours ; les variances, grâce à l'indépendance :"
+      en: "X1, …, Xn are independent, with the same mean mu and the same variance sigma². Their sum is S n = X1 + … + Xn\nand their average is S n / n. Expected values always add up; variances do too, thanks to independence:"
+    formule: 'E[S_{n}]=n\mu\qquad \mathrm{Var}(S_{n})=n\sigma^{2}\qquad E[\bar{X}_{n}]=\mu\qquad \sigma_{\bar{X}_{n}}=\dfrac{\sigma}{\sqrt{n}}'
+    lecture: {fr: "Écart-type de la moyenne : divisé par racine de n", en: "Standard deviation of the average: divided by the square root of n"}
+    voix:
+      fr: ["Propriétés. Soit n variables indépendantes, de même espérance mu et de même variance sigma au carré. L'espérance de leur somme vaut n mu, et sa variance vaut n sigma au carré. Leur moyenne a pour espérance mu, et pour variance sigma au carré sur n. Son écart-type vaut donc sigma sur racine de n.",
+           "Dit simplement, l'additivité des variances vient de l'indépendance. Les mauvaises surprises d'un contrat ne sont pas liées à celles des autres, alors elles se compensent en partie. Pour la moyenne, on divise la somme par n, ce qui divise la variance par n au carré. Il reste sigma au carré sur n, et la racine donne sigma sur racine de n."]
+      en: ["Properties. Take n independent variables, with the same mean mu and the same variance sigma squared. The expected value of their sum is n mu, and its variance is n sigma squared. Their average has expected value mu, and variance sigma squared over n. So its standard deviation is sigma over the square root of n.",
+           "Put simply, variances add up because of independence. The bad surprises of one policy are not linked to those of the others, so they partly offset each other. For the average, we divide the sum by n, which divides the variance by n squared. What remains is sigma squared over n, and the square root gives sigma over the square root of n."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "10 000 contrats à 1 %, 10 000 € par sinistre", en: "10,000 policies at 1%, €10,000 per claim"}
+    cartouche: {fr: "Un contrat : moyenne 100 €, écart-type 994,99 €", en: "One policy: mean €100, standard deviation €994.99"}
+    lignes:
+      - {tex: {fr: 'E[N]=10\,000\times 0{,}01=100\qquad \mathrm{Var}(N)=100\times 0{,}99=99', en: 'E[N]=10{,}000\times 0.01=100\qquad \mathrm{Var}(N)=100\times 0.99=99'}, a: [0, 0.6]}
+      - {largeur: 640, tex: {fr: 'E[S]=10\,000\times 100=1\,000\,000\ \text{€}', en: 'E[S]=10{,}000\times 100=1{,}000{,}000'}, a: [1, 0.3]}
+      - {largeur: 640, tex: {fr: '\sigma_{S}=\sqrt{10\,000}\times 994{,}99=99\,498{,}74\ \text{€}', en: '\sigma_{S}=\sqrt{10{,}000}\times 994.99=99{,}498.74'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\sigma_{\bar{X}}=\dfrac{994{,}99}{\sqrt{10\,000}}=9{,}95\ \text{€}', en: '\sigma_{\bar{X}}=\dfrac{994.99}{\sqrt{10{,}000}}=9.95'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "100 € par contrat, à 10 € près !", en: "€100 per policy, give or take €10!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Dix mille contrats indépendants à un pour cent. Le nombre N de sinistres suit une loi binomiale. On attend dix mille fois zéro virgule zéro un, soit cent sinistres, avec une variance de cent fois zéro virgule quatre-vingt-dix-neuf, soit quatre-vingt-dix-neuf.",
+           "Le coût total S est la somme des dix mille coûts. Son espérance vaut dix mille fois cent euros, soit un million d'euros.",
+           "Sa variance vaut n sigma au carré, donc son écart-type vaut racine de dix mille, soit cent, fois neuf cent quatre-vingt-quatorze virgule quatre-vingt-dix-neuf. Il vaut quatre-vingt-dix-neuf mille quatre cent quatre-vingt-dix-huit euros.",
+           "Le coût moyen par contrat garde l'espérance de cent euros, mais son écart-type vaut neuf cent quatre-vingt-quatorze virgule quatre-vingt-dix-neuf, divisé par cent. Il vaut neuf euros et quatre-vingt-quinze centimes.",
+           "Un contrat seul varie de près de mille euros autour de sa moyenne. Le coût moyen de dix mille contrats ne varie que d'environ dix euros. C'est la mutualisation."]
+      en: ["Worked example, taken from the site's session. Ten thousand independent policies at one percent. The number N of claims follows a binomial distribution. We expect ten thousand times zero point zero one, which is one hundred claims, with a variance of one hundred times zero point nine nine, which is ninety-nine.",
+           "The total cost S is the sum of the ten thousand costs. Its expected value is ten thousand times one hundred euros, which is one million euros.",
+           "Its variance is n sigma squared, so its standard deviation is the square root of ten thousand, which is one hundred, times nine hundred and ninety-four point nine nine. It equals ninety-nine thousand four hundred and ninety-eight euros.",
+           "The average cost per policy keeps the expected value of one hundred euros, but its standard deviation is nine hundred and ninety-four point nine nine, divided by one hundred. It equals nine euros and ninety-five cents.",
+           "A single policy varies by almost one thousand euros around its mean. The average cost of ten thousand policies varies by only about ten euros. That is risk pooling."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Écart-type de la moyenne : sigma sur n ?", en: "Standard deviation of the average: sigma over n?"}
+    faux: {fr: '\sigma_{\bar{X}}=\dfrac{994{,}99}{10\,000}=0{,}0995\ \text{€}', en: '\sigma_{\bar{X}}=\dfrac{994.99}{10{,}000}=0.0995'}
+    explication: {fr: '\text{c''est la variance qu''on divise par }n', en: '\text{it is the variance that is divided by }n'}
+    cartouche: {fr: "Variance divisée par n, écart-type divisé par racine de n.", en: "Variance divided by n, standard deviation divided by the square root of n."}
+    correction: {fr: '\sigma_{\bar{X}}=\dfrac{994{,}99}{\sqrt{10\,000}}=9{,}95\ \text{€}', en: '\sigma_{\bar{X}}=\dfrac{994.99}{\sqrt{10{,}000}}=9.95'}
+    voix:
+      fr: ["Erreur fréquente, diviser l'écart-type par n. On trouverait moins de dix centimes, comme si le coût moyen était presque certain.",
+           "C'est la variance qui est divisée par n. L'écart-type est donc divisé par racine de n, ici cent, et l'on trouve neuf euros quatre-vingt-quinze. Pour diviser l'incertitude par dix, il faut cent fois plus de contrats."]
+      en: ["A common mistake is dividing the standard deviation by n. We would find less than ten cents, as if the average cost were almost certain.",
+           "It is the variance that is divided by n. So the standard deviation is divided by the square root of n, here one hundred, and we find nine euros ninety-five. To divide the uncertainty by ten, you need one hundred times more policies."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · fondamental", en: "exercise 1.1 · fundamental"}
+    pause: 7
+    enonce:
+      fr: "100 contrats, 2 % de sinistre, 5 000 € le sinistre.\nMoyenne et écart-type du nombre, puis du coût total ?"
+      en: "100 policies, 2% claim rate, €5,000 per claim.\nMean and standard deviation of the number, then of the total cost?"
+    lignes:
+      - {tex: {fr: 'E[N]=100\times 0{,}02=2\qquad \mathrm{Var}(N)=2\times 0{,}98=1{,}96\qquad \sigma_{N}=1{,}4', en: 'E[N]=100\times 0.02=2\qquad \mathrm{Var}(N)=2\times 0.98=1.96\qquad \sigma_{N}=1.4'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'E[5\,000\,N]=10\,000\ \text{€}\qquad \sigma=5\,000\times 1{,}4', en: 'E[5{,}000\,N]=10{,}000\qquad \sigma=5{,}000\times 1.4'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '10\,000\ \text{€}\ \text{et}\ 7\,000\ \text{€}', en: '10{,}000\ \text{and}\ 7{,}000'}}
+    voix:
+      fr: ["À toi de jouer ! Cent contrats indépendants ont chacun deux pour cent de risque de sinistre, à cinq mille euros le sinistre. Calcule le nombre moyen de sinistres et son écart-type, puis le coût total moyen et son écart-type. Mets la vidéo sur pause.",
+           "Le nombre de sinistres suit une binomiale. Sa moyenne vaut cent fois zéro virgule zéro deux, soit deux. Sa variance vaut deux fois zéro virgule quatre-vingt-dix-huit, soit un virgule quatre-vingt-seize, et son écart-type un virgule quatre.",
+           "Le coût total vaut cinq mille fois N. Sa moyenne vaut cinq mille fois deux, soit dix mille euros, et son écart-type cinq mille fois un virgule quatre.",
+           "Le coût total moyen vaut dix mille euros, avec un écart-type de sept mille euros. Avec seulement cent contrats, l'incertitude reste énorme, soixante-dix pour cent de la moyenne."]
+      en: ["Your turn! One hundred independent policies each have a two percent risk of a claim, at five thousand euros per claim. Compute the average number of claims and its standard deviation, then the average total cost and its standard deviation. Pause the video.",
+           "The number of claims follows a binomial distribution. Its mean is one hundred times zero point zero two, which is two. Its variance is two times zero point nine eight, which is one point nine six, and its standard deviation is one point four.",
+           "The total cost is five thousand times N. Its mean is five thousand times two, which is ten thousand euros, and its standard deviation is five thousand times one point four.",
+           "The average total cost is ten thousand euros, with a standard deviation of seven thousand euros. With only one hundred policies, the uncertainty remains huge, seventy percent of the mean."]
+
+  # ------------------------------------------------------------------ chapitre 2 · loi des grands nombres
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la loi des grands nombres", en: "the law of large numbers"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Et si on ajoutait les contrats un par un ?", en: "What if we added the policies one by one?"}, x: 1320, y: 330, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, la loi des grands nombres. Marvette veut voir la mutualisation à l'œuvre.",
+           "Elle ajoute les contrats du portefeuille un par un, et calcule à chaque fois le coût moyen par contrat. Que devient cette moyenne quand le nombre de contrats grandit ?"]
+      en: ["Let us move on to chapter two, the law of large numbers. Marvette wants to see risk pooling at work.",
+           "She adds the policies of the portfolio one by one, and each time computes the average cost per policy. What happens to this average as the number of policies grows?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "loi des grands nombres", en: "law of large numbers"}
+    hypotheses:
+      fr: "Si X1, X2, … sont indépendantes, de même loi, d'espérance mu (et de variance finie), alors pour tout écart epsilon > 0,\nla probabilité que la moyenne s'écarte de mu de plus de epsilon tend vers 0 quand n grandit."
+      en: "If X1, X2, … are independent, with the same distribution, mean mu (and finite variance), then for every gap epsilon > 0,\nthe probability that the average strays from mu by more than epsilon tends to 0 as n grows."
+    formule: 'P\left(\left|\bar{X}_{n}-\mu\right|>\varepsilon\right)\ \longrightarrow\ 0\qquad \mathrm{CV}(S_{n})=\dfrac{\sigma_{S_{n}}}{E[S_{n}]}=\dfrac{\sigma}{\mu\sqrt{n}}'
+    lecture: {fr: "CV : coefficient de variation, le risque relatif", en: "CV: coefficient of variation, the relative risk"}
+    voix:
+      fr: ["Théorème, la loi des grands nombres. Si les variables sont indépendantes, de même loi et d'espérance mu, avec une variance finie, alors pour tout écart epsilon strictement positif, la probabilité que la moyenne s'écarte de mu de plus de epsilon tend vers zéro quand n grandit. On définit aussi le coefficient de variation du coût total, son écart-type divisé par son espérance. Il vaut sigma sur mu racine de n.",
+           "Dit simplement, plus il y a de contrats, plus le coût moyen se rapproche de l'espérance. Le coefficient de variation mesure le risque relatif, l'incertitude rapportée à la taille. Il baisse en racine de n. C'est pour cela qu'un assureur peut fixer un prix."]
+      en: ["Theorem, the law of large numbers. If the variables are independent, with the same distribution and mean mu, with a finite variance, then for every gap epsilon strictly positive, the probability that the average strays from mu by more than epsilon tends to zero as n grows. We also define the coefficient of variation of the total cost, its standard deviation divided by its expected value. It equals sigma over mu times the square root of n.",
+           "Put simply, the more policies there are, the closer the average cost gets to the expected value. The coefficient of variation measures the relative risk, the uncertainty compared with the size. It falls with the square root of n. That is why an insurer can set a price."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le coût moyen se stabilise", en: "the average cost settles down"}
+    animation: grands_nombres
+    donnees: {probabilite: 1, cout: 10000, n: 10000, graine: 7}
+    perso: cubo-montre
+    bulle: {fr: "De 995 € à 9,95 € d'écart-type !", en: "From €995 to €9.95 standard deviation!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Voici une simulation du portefeuille. En abscisse, le nombre de contrats, de un à dix mille, sur une échelle où chaque graduation multiplie par dix. En ordonnée, le coût moyen par contrat. La ligne pointillée marque l'espérance, cent euros.",
+           "Ajoutons les contrats un par un. Au début, aucun sinistre, et la moyenne vaut zéro. Puis un premier sinistre de dix mille euros la fait bondir. Elle oscille fortement, puis de moins en moins, et se rapproche de cent euros.",
+           "Les courbes orange forment un entonnoir, cent euros plus ou moins deux fois sigma sur racine de n. La moyenne reste presque toujours à l'intérieur, et l'entonnoir se resserre quand n grandit.",
+           "L'écart-type de la moyenne vaut quatre-vingt-dix-neuf euros cinquante pour cent contrats, trente et un euros quarante-six pour mille, et neuf euros quatre-vingt-quinze pour dix mille. Chaque fois qu'on multiplie les contrats par cent, il est divisé par dix."]
+      en: ["Here is a simulation of the portfolio. On the horizontal axis, the number of policies, from one to ten thousand, on a scale where each tick multiplies by ten. On the vertical axis, the average cost per policy. The dotted line marks the expected value, one hundred euros.",
+           "Let us add the policies one by one. At first, no claim, and the average is zero. Then a first claim of ten thousand euros makes it jump. It swings widely, then less and less, and gets closer to one hundred euros.",
+           "The orange curves form a funnel, one hundred euros plus or minus two times sigma over the square root of n. The average almost always stays inside, and the funnel narrows as n grows.",
+           "The standard deviation of the average is ninety-nine euros fifty for one hundred policies, thirty-one euros forty-six for one thousand, and nine euros ninety-five for ten thousand. Each time the number of policies is multiplied by one hundred, it is divided by ten."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Risque total en baisse ?", en: "Total risk goes down?"}
+    faux: {fr: '\sigma_{S}\ \text{diminue quand }n\text{ augmente}', en: '\sigma_{S}\ \text{decreases as }n\text{ grows}'}
+    explication: {fr: '\sigma_{S}=\sqrt{n}\,\sigma\ \text{augmente ; c''est le CV qui baisse}', en: '\sigma_{S}=\sqrt{n}\,\sigma\ \text{grows; it is the CV that falls}'}
+    cartouche: {fr: "La mutualisation réduit le risque relatif, pas le risque total.", en: "Pooling reduces the relative risk, not the total risk."}
+    correction: {fr: 'n=10\,000:\ \sigma_{S}=99\,499\ \text{€},\ \mathrm{CV}=9{,}95\,\%', en: 'n=10{,}000:\ \sigma_{S}=99{,}499,\ \mathrm{CV}=9.95\,\%'}
+    voix:
+      fr: ["Erreur fréquente, croire que la mutualisation réduit le risque total en euros. Avec cent contrats, l'écart-type du coût total vaut environ neuf mille neuf cent cinquante euros. Avec dix mille contrats, il vaut quatre-vingt-dix-neuf mille cinq cents euros. Il augmente, en racine de n.",
+           "Ce qui baisse, c'est le risque relatif. Le coefficient de variation passe de quatre-vingt-dix-neuf virgule cinq pour cent à neuf virgule quatre-vingt-quinze pour cent. Le coût total grandit plus vite que son incertitude."]
+      en: ["A common mistake is believing that pooling reduces the total risk in euros. With one hundred policies, the standard deviation of the total cost is about nine thousand nine hundred and fifty euros. With ten thousand policies, it is ninety-nine thousand five hundred euros. It grows, with the square root of n.",
+           "What falls is the relative risk. The coefficient of variation goes from ninety-nine point five percent to nine point nine five percent. The total cost grows faster than its uncertainty."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Moyenne 100 €, sigma² = 990 000 par contrat.\nCombien de contrats pour un CV d'au plus 5 % ?"
+      en: "Mean €100, sigma² = 990,000 per policy.\nHow many policies for a CV of at most 5%?"
+    lignes:
+      - {tex: {fr: '\dfrac{\sigma}{\mu\sqrt{n}}\leq 0{,}05\ \Leftrightarrow\ \sqrt{n}\geq\dfrac{\sigma}{0{,}05\,\mu}\ \Leftrightarrow\ n\geq\dfrac{\sigma^{2}}{0{,}05^{2}\,\mu^{2}}', en: '\dfrac{\sigma}{\mu\sqrt{n}}\leq 0.05\ \Leftrightarrow\ \sqrt{n}\geq\dfrac{\sigma}{0.05\,\mu}\ \Leftrightarrow\ n\geq\dfrac{\sigma^{2}}{0.05^{2}\,\mu^{2}}'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'n\geq\dfrac{990\,000}{0{,}0025\times 10\,000}=\dfrac{990\,000}{25}', en: 'n\geq\dfrac{990{,}000}{0.0025\times 10{,}000}=\dfrac{990{,}000}{25}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: 'n\geq 39\,600', en: 'n\geq 39{,}600'}}
+    voix:
+      fr: ["À toi de jouer ! Chaque contrat a un pour cent de risque de sinistre à dix mille euros, soit une moyenne de cent euros et une variance de neuf cent quatre-vingt-dix mille. Combien faut-il de contrats pour que le coefficient de variation du coût total soit d'au plus cinq pour cent ? Mets la vidéo sur pause.",
+           "On écrit sigma sur mu racine de n, au plus zéro virgule zéro cinq. On isole racine de n, puis on élève au carré. Il faut n au moins égal à sigma au carré, divisé par zéro virgule zéro cinq au carré, fois mu au carré.",
+           "Zéro virgule zéro cinq au carré fait zéro virgule zéro zéro deux cinq, et mu au carré fait dix mille. Le dénominateur vaut vingt-cinq. On divise neuf cent quatre-vingt-dix mille par vingt-cinq.",
+           "Il faut au moins trente-neuf mille six cents contrats. Un risque rare et coûteux demande un très grand portefeuille pour devenir prévisible."]
+      en: ["Your turn! Each policy has a one percent risk of a claim at ten thousand euros, so a mean of one hundred euros and a variance of nine hundred and ninety thousand. How many policies are needed for the coefficient of variation of the total cost to be at most five percent? Pause the video.",
+           "We write sigma over mu times the square root of n, at most zero point zero five. We isolate the square root of n, then square. We need n at least equal to sigma squared, divided by zero point zero five squared, times mu squared.",
+           "Zero point zero five squared is zero point zero zero two five, and mu squared is ten thousand. The denominator is twenty-five. We divide nine hundred and ninety thousand by twenty-five.",
+           "You need at least thirty-nine thousand six hundred policies. A rare and costly risk needs a very large portfolio to become predictable."]
+
+  # ------------------------------------------------------------------ chapitre 3 · loi normale et TCL
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "loi normale et théorème central limite", en: "normal distribution and central limit theorem"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "120 sinistres au lieu de 100 : est-ce probable ?", en: "120 claims instead of 100: is it likely?"}, x: 1320, y: 330, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, la loi normale et le théorème central limite. Lina connaît la moyenne et l'écart-type du nombre de sinistres, cent et environ dix.",
+           "Mais elle veut une probabilité, par exemple celle d'avoir au moins cent vingt sinistres. Calculer la binomiale terme à terme serait très long. Le théorème central limite donne un raccourci, grâce à la loi normale."]
+      en: ["Let us move on to chapter three, the normal distribution and the central limit theorem. Lina knows the mean and standard deviation of the number of claims, one hundred and about ten.",
+           "But she wants a probability, for instance that of at least one hundred and twenty claims. Computing the binomial term by term would take very long. The central limit theorem gives a shortcut, thanks to the normal distribution."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "loi normale et centrage-réduction", en: "normal distribution and standardisation"}
+    hypotheses:
+      fr: "La loi normale N(mu, sigma²) est continue, de densité en cloche symétrique autour de mu, d'écart-type sigma. Si X suit N(mu, sigma²),\nZ = (X - mu) / sigma suit la loi normale centrée réduite N(0, 1), de fonction de répartition Phi, lue dans une table."
+      en: "The normal distribution N(mu, sigma²) is continuous, with a bell-shaped density symmetric about mu, with standard deviation sigma. If X\nfollows N(mu, sigma²), Z = (X - mu) / sigma follows the standard normal N(0, 1), with distribution function Phi, read in a table."
+    formule: 'f(x)=\dfrac{1}{\sigma\sqrt{2\pi}}\,e^{-\frac{(x-\mu)^{2}}{2\sigma^{2}}}\qquad P(X>x)=1-\Phi\left(\dfrac{x-\mu}{\sigma}\right)'
+    lecture: {fr: "Table : Phi(1,645) = 0,95 · Phi(1,96) = 0,975", en: "Table: Phi(1.645) = 0.95 · Phi(1.96) = 0.975"}
+    voix:
+      fr: ["Définition. La loi normale de paramètres mu et sigma au carré est une loi continue dont la densité, en forme de cloche, est symétrique autour de mu. Sa formule fait intervenir e puissance moins x moins mu au carré, sur deux sigma au carré. Si X suit cette loi, Z égal X moins mu, sur sigma, suit la loi normale centrée réduite, de moyenne zéro et d'écart-type un. Sa fonction de répartition s'appelle grand Phi, et ses valeurs se lisent dans une table.",
+           "Dit simplement, pour une probabilité normale, on ramène toujours le seuil en nombre d'écarts-types au-dessus de la moyenne, puis on lit la table. À retenir, grand Phi de un virgule soixante-quatre cinq vaut zéro virgule quatre-vingt-quinze, et grand Phi de un virgule quatre-vingt-seize vaut zéro virgule neuf sept cinq. Environ quatre-vingt-quinze pour cent des valeurs sont à moins de deux écarts-types de la moyenne."]
+      en: ["Definition. The normal distribution with parameters mu and sigma squared is a continuous distribution whose bell-shaped density is symmetric about mu. Its formula involves e to the power minus x minus mu squared, over two sigma squared. If X follows this distribution, Z equal to X minus mu, over sigma, follows the standard normal distribution, with mean zero and standard deviation one. Its distribution function is called capital Phi, and its values are read in a table.",
+           "Put simply, for a normal probability, we always express the threshold as a number of standard deviations above the mean, then read the table. To remember, capital Phi of one point six four five is zero point nine five, and capital Phi of one point nine six is zero point nine seven five. About ninety-five percent of values lie within two standard deviations of the mean."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "THÉORÈME", en: "THEOREM"}
+    sous_titre: {fr: "théorème central limite", en: "central limit theorem"}
+    hypotheses:
+      fr: "Si X1, …, Xn sont indépendantes, de même loi, d'espérance mu et de variance sigma² finie, alors pour n grand la somme S n\nsuit approximativement la loi normale de même moyenne et de même variance, quelle que soit la loi des X i :"
+      en: "If X1, …, Xn are independent, with the same distribution, mean mu and finite variance sigma², then for large n the sum S n\napproximately follows the normal distribution with the same mean and variance, whatever the distribution of the X i:"
+    formule: '\dfrac{S_{n}-n\mu}{\sigma\sqrt{n}}\approx\mathcal{N}(0,1)\qquad S_{n}\approx\mathcal{N}\left(n\mu,\,n\sigma^{2}\right)'
+    lecture: {fr: "Correction de continuité : au moins 120 devient plus de 119,5", en: "Continuity correction: at least 120 becomes more than 119.5"}
+    voix:
+      fr: ["Théorème central limite. Si n variables sont indépendantes, de même loi, d'espérance mu et de variance finie sigma au carré, alors pour n grand, leur somme suit approximativement une loi normale de moyenne n mu et de variance n sigma au carré. Autrement dit, la somme centrée et réduite suit approximativement la loi normale centrée réduite. Et cela, quelle que soit la loi de départ.",
+           "Dit simplement, même si chaque contrat ne vaut que zéro ou dix mille euros, la somme de milliers de contrats prend la forme d'une cloche. Quand on approche un nombre entier, comme un nombre de sinistres, on fait une correction de continuité. Au moins cent vingt devient plus de cent dix-neuf virgule cinq."]
+      en: ["Central limit theorem. If n variables are independent, with the same distribution, mean mu and finite variance sigma squared, then for large n, their sum approximately follows a normal distribution with mean n mu and variance n sigma squared. In other words, the standardised sum approximately follows the standard normal distribution. And that holds whatever the starting distribution.",
+           "Put simply, even if each policy is worth only zero or ten thousand euros, the sum of thousands of policies takes the shape of a bell. When we approximate a whole number, such as a number of claims, we apply a continuity correction. At least one hundred and twenty becomes more than one hundred and nineteen point five."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "au moins 120 sinistres sur 10 000 contrats", en: "at least 120 claims out of 10,000 policies"}
+    cartouche: {fr: "N : moyenne 100, écart-type racine de 99 = 9,9499", en: "N: mean 100, standard deviation square root of 99 = 9.9499"}
+    lignes:
+      - {tex: {fr: 'P(N\geq 120)\approx P(N>119{,}5)', en: 'P(N\geq 120)\approx P(N>119.5)'}, a: [0, 0.6]}
+      - {tex: {fr: 'z=\dfrac{119{,}5-100}{9{,}9499}=1{,}96', en: 'z=\dfrac{119.5-100}{9.9499}=1.96'}, a: [1, 0.3]}
+      - {largeur: 900, tex: {fr: 'P(Z>1{,}96)=1-0{,}975', en: 'P(Z>1.96)=1-0.975'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}025', en: '0.025'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "Une année sur 40 environ !", en: "About one year in 40!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Le nombre de sinistres a pour moyenne cent et pour écart-type racine de quatre-vingt-dix-neuf, soit neuf virgule neuf quatre neuf neuf. Au moins cent vingt sinistres, avec la correction de continuité, devient plus de cent dix-neuf virgule cinq.",
+           "On centre et on réduit. Cent dix-neuf virgule cinq moins cent, soit dix-neuf virgule cinq, divisé par neuf virgule neuf quatre neuf neuf. On trouve un virgule quatre-vingt-seize.",
+           "La probabilité de dépasser un virgule quatre-vingt-seize vaut un moins grand Phi de un virgule quatre-vingt-seize, soit un moins zéro virgule neuf sept cinq.",
+           "Elle vaut zéro virgule zéro deux cinq, soit deux virgule cinq pour cent.",
+           "Vingt sinistres de plus que prévu n'arrivent qu'environ une année sur quarante. L'assureur peut s'y préparer."]
+      en: ["Worked example, taken from the site's session. The number of claims has mean one hundred and standard deviation the square root of ninety-nine, which is nine point nine four nine nine. At least one hundred and twenty claims, with the continuity correction, becomes more than one hundred and nineteen point five.",
+           "We standardise. One hundred and nineteen point five minus one hundred, which is nineteen point five, divided by nine point nine four nine nine. We find one point nine six.",
+           "The probability of exceeding one point nine six is one minus capital Phi of one point nine six, which is one minus zero point nine seven five.",
+           "It equals zero point zero two five, which is two point five percent.",
+           "Twenty more claims than expected happen only about one year in forty. The insurer can prepare for it."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Pas besoin du 119,5 ?", en: "No need for 119.5?"}
+    faux: {fr: 'z=\dfrac{120-100}{9{,}9499}=2{,}01\ \Rightarrow\ 2{,}22\,\%', en: 'z=\dfrac{120-100}{9.9499}=2.01\ \Rightarrow\ 2.22\,\%'}
+    explication: {fr: '\text{la valeur 120 elle-même est oubliée}', en: '\text{the value 120 itself is left out}'}
+    cartouche: {fr: "Pour un nombre entier, au moins 120 : on part de 119,5.", en: "For a whole number, at least 120: start from 119.5."}
+    correction: {fr: 'z=\dfrac{119{,}5-100}{9{,}9499}=1{,}96\ \Rightarrow\ 2{,}50\,\%', en: 'z=\dfrac{119.5-100}{9.9499}=1.96\ \Rightarrow\ 2.50\,\%'}
+    voix:
+      fr: ["Erreur fréquente, oublier la correction de continuité. En partant de cent vingt, on trouve z égal deux virgule zéro un, et une probabilité de deux virgule vingt-deux pour cent.",
+           "Mais la loi normale est continue, et le nombre de sinistres est entier. La valeur cent vingt elle-même compte dans au moins cent vingt. On part de cent dix-neuf virgule cinq, et l'on trouve deux virgule cinq pour cent."]
+      en: ["A common mistake is forgetting the continuity correction. Starting from one hundred and twenty, we find z equal to two point zero one, and a probability of two point two two percent.",
+           "But the normal distribution is continuous, and the number of claims is a whole number. The value one hundred and twenty itself counts in at least one hundred and twenty. We start from one hundred and nineteen point five, and we find two point five percent."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "N : moyenne 100, écart-type 9,9499.\nP(au moins 115 sinistres) ? Table : Phi(1,46) = 0,9279"
+      en: "N: mean 100, standard deviation 9.9499.\nP(at least 115 claims)? Table: Phi(1.46) = 0.9279"
+    lignes:
+      - {tex: {fr: 'z=\dfrac{114{,}5-100}{9{,}9499}=1{,}46', en: 'z=\dfrac{114.5-100}{9.9499}=1.46'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: 'P(N\geq 115)\approx 1-\Phi(1{,}46)=1-0{,}9279', en: 'P(N\geq 115)\approx 1-\Phi(1.46)=1-0.9279'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '0{,}0721', en: '0.0721'}}
+    voix:
+      fr: ["À toi de jouer ! Même portefeuille, avec cent sinistres attendus et un écart-type de neuf virgule neuf quatre neuf neuf. Quelle est la probabilité d'au moins cent quinze sinistres ? La table donne grand Phi de un virgule quarante-six, égal à zéro virgule neuf deux sept neuf. Mets la vidéo sur pause.",
+           "Correction de continuité, on part de cent quatorze virgule cinq. Quatorze virgule cinq divisé par neuf virgule neuf quatre neuf neuf donne un virgule quarante-six.",
+           "La probabilité vaut un moins grand Phi de un virgule quarante-six, soit un moins zéro virgule neuf deux sept neuf.",
+           "Elle vaut zéro virgule zéro sept deux un, soit environ sept pour cent."]
+      en: ["Your turn! Same portfolio, with one hundred expected claims and a standard deviation of nine point nine four nine nine. What is the probability of at least one hundred and fifteen claims? The table gives capital Phi of one point four six, equal to zero point nine two seven nine. Pause the video.",
+           "Continuity correction, we start from one hundred and fourteen point five. Fourteen point five divided by nine point nine four nine nine gives one point four six.",
+           "The probability is one minus capital Phi of one point four six, which is one minus zero point nine two seven nine.",
+           "It equals zero point zero seven two one, about seven percent."]
+
+  # ------------------------------------------------------------------ chapitre 4 · corrélation
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "corrélation : la limite de la mutualisation", en: "correlation: the limit of pooling"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: parapluie, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Une tempête touche toutes les maisons du quartier !", en: "A storm hits every house in the area!"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la corrélation. Andrea remarque que tout ce qui précède suppose l'indépendance.",
+           "Or une tempête frappe toutes les maisons d'une région en même temps. Les sinistres ne sont plus indépendants, ils sont corrélés. Que reste-t-il alors de la mutualisation ?"]
+      en: ["Let us move on to chapter four, correlation. Andrea notices that everything so far assumes independence.",
+           "But a storm hits every house in a region at the same time. Claims are no longer independent, they are correlated. What is left of risk pooling then?"]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "corrélation et risque systématique", en: "correlation and systematic risk"}
+    hypotheses:
+      fr: "Le coefficient de corrélation rho, entre -1 et 1, mesure à quel point deux risques varient ensemble (0 : aucun lien linéaire).\nPour n risques de même variance sigma² et de corrélation commune rho, on admet :"
+      en: "The correlation coefficient rho, between -1 and 1, measures how much two risks move together (0: no linear link).\nFor n risks with the same variance sigma² and a common correlation rho, we accept:"
+    formule: '\mathrm{Var}(\bar{X}_{n})=\dfrac{\sigma^{2}}{n}+\dfrac{n-1}{n}\,\rho\,\sigma^{2}\ \longrightarrow\ \rho\,\sigma^{2}'
+    lecture: {fr: "Rho = 0 : sigma² / n · rho > 0 : un plancher rho sigma²", en: "Rho = 0: sigma² / n · rho > 0: a floor rho sigma²"}
+    voix:
+      fr: ["Définition. Le coefficient de corrélation rho, compris entre moins un et un, mesure à quel point deux risques varient ensemble. Il vaut zéro s'il n'y a aucun lien linéaire, et il est positif si les risques ont tendance à être élevés en même temps. Pour n risques de même variance sigma au carré et de corrélation commune rho, on admet que la variance de la moyenne vaut sigma au carré sur n, plus n moins un sur n, fois rho sigma au carré.",
+           "Dit simplement, le premier terme est la partie individuelle, qui disparaît quand n grandit. Le second est la partie systématique, commune à tous, qui tend vers rho sigma au carré. Avec rho égal zéro, on retrouve sigma au carré sur n. Avec rho positif, il reste un plancher, quel que soit le nombre de contrats."]
+      en: ["Definition. The correlation coefficient rho, between minus one and one, measures how much two risks move together. It is zero if there is no linear link, and positive if the risks tend to be high at the same time. For n risks with the same variance sigma squared and a common correlation rho, we accept that the variance of the average equals sigma squared over n, plus n minus one over n, times rho sigma squared.",
+           "Put simply, the first term is the individual part, which vanishes as n grows. The second is the systematic part, common to all, which tends to rho sigma squared. With rho equal to zero, we get back sigma squared over n. With rho positive, a floor remains, whatever the number of policies."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "1 000 risques, sigma = 10 000 €, rho = 5 %", en: "1,000 risks, sigma = €10,000, rho = 5%"}
+    cartouche: {fr: "Écart-type de la moyenne, sans puis avec corrélation", en: "Standard deviation of the average, without then with correlation"}
+    lignes:
+      - {largeur: 640, tex: {fr: '\rho=0:\ \sigma_{\bar{X}}=\dfrac{10\,000}{\sqrt{1\,000}}=316{,}23\ \text{€}', en: '\rho=0:\ \sigma_{\bar{X}}=\dfrac{10{,}000}{\sqrt{1{,}000}}=316.23'}, a: [0, 0.6]}
+      - {largeur: 640, tex: {fr: '\mathrm{Var}=10\,000^{2}\left(\dfrac{1}{1\,000}+\dfrac{999}{1\,000}\times 0{,}05\right)=5\,095\,000', en: '\mathrm{Var}=10{,}000^{2}\left(\dfrac{1}{1{,}000}+\dfrac{999}{1{,}000}\times 0.05\right)=5{,}095{,}000'}, a: [1, 0.3]}
+      - {largeur: 640, tex: {fr: '\text{plancher}:\ 10\,000\sqrt{0{,}05}=2\,236{,}07\ \text{€}', en: '\text{floor}:\ 10{,}000\sqrt{0.05}=2{,}236.07'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\sigma_{\bar{X}}=\sqrt{5\,095\,000}=2\,257{,}21\ \text{€}', en: '\sigma_{\bar{X}}=\sqrt{5{,}095{,}000}=2{,}257.21'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "7 fois plus de risque avec 5 % de corrélation !", en: "7 times the risk with 5% correlation!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Mille risques ont chacun un écart-type de dix mille euros. Sans corrélation, l'écart-type de la moyenne vaut dix mille sur racine de mille, soit trois cent seize euros et vingt-trois centimes.",
+           "Avec une corrélation commune de cinq pour cent, la variance vaut dix mille au carré, fois un sur mille, plus neuf cent quatre-vingt-dix-neuf sur mille fois zéro virgule zéro cinq. Elle vaut cinq millions quatre-vingt-quinze mille.",
+           "Le plancher, quand n devient immense, vaut dix mille fois racine de zéro virgule zéro cinq, soit deux mille deux cent trente-six euros.",
+           "L'écart-type de la moyenne vaut la racine, deux mille deux cent cinquante-sept euros et vingt et un centimes.",
+           "Avec seulement cinq pour cent de corrélation, le risque de la moyenne est environ sept fois plus grand. Et ajouter des contrats n'y change presque rien, car on est déjà près du plancher."]
+      en: ["Worked example, taken from the site's session. One thousand risks each have a standard deviation of ten thousand euros. Without correlation, the standard deviation of the average is ten thousand over the square root of one thousand, which is three hundred and sixteen euros and twenty-three cents.",
+           "With a common correlation of five percent, the variance is ten thousand squared, times one over one thousand, plus nine hundred and ninety-nine over one thousand times zero point zero five. It equals five million and ninety-five thousand.",
+           "The floor, as n becomes huge, is ten thousand times the square root of zero point zero five, which is two thousand two hundred and thirty-six euros.",
+           "The standard deviation of the average is the square root, two thousand two hundred and fifty-seven euros and twenty-one cents.",
+           "With only five percent correlation, the risk of the average is about seven times larger. And adding policies barely changes it, because we are already close to the floor."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Avec assez de contrats, le risque tempête disparaît ?", en: "With enough policies, the storm risk disappears?"}
+    faux: {fr: 'n\to\infty\ \Rightarrow\ \sigma_{\bar{X}}\to 0', en: 'n\to\infty\ \Rightarrow\ \sigma_{\bar{X}}\to 0'}
+    explication: {fr: '\text{vrai seulement si }\rho=0', en: '\text{true only if }\rho=0'}
+    cartouche: {fr: "Le risque systématique ne se diversifie pas : on le réassure.", en: "Systematic risk cannot be diversified away: it is reinsured."}
+    correction: {fr: 'n\to\infty\ \Rightarrow\ \sigma_{\bar{X}}\to\sigma\sqrt{\rho}', en: 'n\to\infty\ \Rightarrow\ \sigma_{\bar{X}}\to\sigma\sqrt{\rho}'}
+    voix:
+      fr: ["Erreur fréquente, croire que la mutualisation efface tout le risque quand le portefeuille est assez grand. C'est vrai seulement sous l'indépendance.",
+           "Avec une corrélation positive, l'écart-type de la moyenne tend vers sigma racine de rho, pas vers zéro. Un événement commun, comme une tempête, touche tout le portefeuille à la fois. L'assureur le gère autrement, par exemple en se réassurant ou en évitant de concentrer ses contrats dans une seule région."]
+      en: ["A common mistake is believing that pooling wipes out all the risk when the portfolio is large enough. That is true only under independence.",
+           "With a positive correlation, the standard deviation of the average tends to sigma times the square root of rho, not to zero. A common event, such as a storm, hits the whole portfolio at once. The insurer handles it differently, for instance by buying reinsurance or by avoiding concentrating its policies in a single region."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.1 · avancé", en: "exercise 4.1 · advanced"}
+    pause: 8
+    enonce:
+      fr: "100 risques, sigma = 5 000 €, rho = 10 %.\nÉcart-type de la moyenne, sans puis avec corrélation ?"
+      en: "100 risks, sigma = €5,000, rho = 10%.\nStandard deviation of the average, without then with correlation?"
+    lignes:
+      - {tex: {fr: '\rho=0:\ \dfrac{5\,000}{\sqrt{100}}=500\ \text{€}', en: '\rho=0:\ \dfrac{5{,}000}{\sqrt{100}}=500'}, a: [1, 0.4]}
+      - {tex: {fr: '\mathrm{Var}=5\,000^{2}\,(0{,}01+0{,}99\times 0{,}10)=2\,725\,000', en: '\mathrm{Var}=5{,}000^{2}\,(0.01+0.99\times 0.10)=2{,}725{,}000'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '500\ \text{€ contre }1\,650{,}76\ \text{€}', en: '500\ \text{versus }1{,}650.76'}}
+    voix:
+      fr: ["À toi de jouer ! Cent risques ont un écart-type de cinq mille euros et une corrélation commune de dix pour cent. Compare l'écart-type de leur moyenne à celui qu'on aurait sous l'indépendance. Mets la vidéo sur pause.",
+           "Sous l'indépendance, cinq mille sur racine de cent, soit cinq cents euros.",
+           "Avec la corrélation, cinq mille au carré, fois zéro virgule zéro un plus zéro virgule quatre-vingt-dix-neuf fois zéro virgule dix. La variance vaut deux millions sept cent vingt-cinq mille.",
+           "L'écart-type vaut sa racine, mille six cent cinquante euros et soixante-seize centimes, plus de trois fois l'écart-type sous l'indépendance."]
+      en: ["Your turn! One hundred risks have a standard deviation of five thousand euros and a common correlation of ten percent. Compare the standard deviation of their average with what it would be under independence. Pause the video.",
+           "Under independence, five thousand over the square root of one hundred, which is five hundred euros.",
+           "With correlation, five thousand squared, times zero point zero one plus zero point nine nine times zero point one. The variance is two million seven hundred and twenty-five thousand.",
+           "The standard deviation is its square root, one thousand six hundred and fifty euros and seventy-six cents, more than three times the standard deviation under independence."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.2 · type examen", en: "exercise 4.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "10 000 contrats à 1 %, 10 000 € le sinistre, prime 110 €.\nP(sinistres > primes) ? Table : Phi(1,06) = 0,8554"
+      en: "10,000 policies at 1%, €10,000 per claim, premium €110.\nP(claims > premiums)? Table: Phi(1.06) = 0.8554"
+    lignes:
+      - {tex: {fr: '10\,000\times 110=1\,100\,000\ \text{€}\ \Leftrightarrow\ 10\,000\,N>1\,100\,000\ \Leftrightarrow\ N\geq 111', en: '10{,}000\times 110=1{,}100{,}000\ \Leftrightarrow\ 10{,}000\,N>1{,}100{,}000\ \Leftrightarrow\ N\geq 111'}, a: [1, 0.4]}
+      - {tex: {fr: 'z=\dfrac{110{,}5-100}{9{,}9499}=1{,}06', en: 'z=\dfrac{110.5-100}{9.9499}=1.06'}, a: [2, 0.3]}
+      - {largeur: 820, tex: {fr: 'P(N\geq 111)\approx 1-\Phi(1{,}06)=1-0{,}8554', en: 'P(N\geq 111)\approx 1-\Phi(1.06)=1-0.8554'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}1446', en: '0.1446'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Dix mille contrats indépendants à un pour cent, dix mille euros par sinistre, et une prime de cent dix euros par contrat. Quelle est la probabilité que les sinistres dépassent les primes ? La table donne grand Phi de un virgule zéro six, égal à zéro virgule huit cinq cinq quatre. Mets la vidéo sur pause.",
+           "Les primes rapportent dix mille fois cent dix euros, soit un million cent mille euros. Le coût des sinistres vaut dix mille euros fois N. Il dépasse les primes si N dépasse cent dix, c'est-à-dire si N vaut au moins cent onze.",
+           "Correction de continuité, on part de cent dix virgule cinq. Dix virgule cinq divisé par neuf virgule neuf quatre neuf neuf donne environ un virgule zéro six.",
+           "La probabilité vaut un moins grand Phi de un virgule zéro six, soit un moins zéro virgule huit cinq cinq quatre.",
+           "Elle vaut zéro virgule un quatre quatre six, environ quatorze virgule cinq pour cent. Avec une marge de dix pour cent sur la prime pure, l'assureur perd de l'argent environ une année sur sept. C'est pourquoi il garde aussi des fonds propres."]
+      en: ["Here is the exam-style problem from the start. Ten thousand independent policies at one percent, ten thousand euros per claim, and a premium of one hundred and ten euros per policy. What is the probability that claims exceed premiums? The table gives capital Phi of one point zero six, equal to zero point eight five five four. Pause the video.",
+           "Premiums bring in ten thousand times one hundred and ten euros, which is one million one hundred thousand euros. The cost of claims is ten thousand euros times N. It exceeds premiums if N exceeds one hundred and ten, that is, if N is at least one hundred and eleven.",
+           "Continuity correction, we start from one hundred and ten point five. Ten point five divided by nine point nine four nine nine gives about one point zero six.",
+           "The probability is one minus capital Phi of one point zero six, which is one minus zero point eight five five four.",
+           "It equals zero point one four four six, about fourteen point five percent. With a ten percent margin over the pure premium, the insurer loses money about one year in seven. That is why it also holds capital."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Somme : moyenne n mu, variance n sigma²", en: "Sum: mean n mu, variance n sigma²"}, a: [0, 0.3]}
+      - {texte: {fr: "Moyenne : écart-type sigma / racine de n", en: "Average: standard deviation sigma / square root of n"}, a: [0, 0.8]}
+      - {texte: {fr: "Grands nombres : la moyenne se stabilise", en: "Large numbers: the average settles down"}, a: [1, 0.3]}
+      - {texte: {fr: "TCL : somme presque normale, correction 0,5", en: "CLT: sum nearly normal, 0.5 correction"}, a: [2, 0.3]}
+      - {texte: {fr: "Corrélation : plancher rho sigma²", en: "Correlation: floor rho sigma²"}, a: [3, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Pour n risques indépendants, la somme a pour moyenne n mu et pour variance n sigma au carré. La moyenne garde l'espérance mu, et son écart-type vaut sigma sur racine de n.",
+           "La loi des grands nombres dit que la moyenne se rapproche de l'espérance. Le risque relatif baisse, même si le risque total en euros augmente.",
+           "Le théorème central limite permet d'approcher la somme par une loi normale. Pour un nombre entier, on n'oublie pas la correction de continuité.",
+           "Enfin, avec une corrélation positive, une partie du risque ne disparaît jamais. La variance de la moyenne tend vers rho sigma au carré."]
+      en: ["Let us sum up. For n independent risks, the sum has mean n mu and variance n sigma squared. The average keeps the expected value mu, and its standard deviation is sigma over the square root of n.",
+           "The law of large numbers says that the average gets closer to the expected value. The relative risk falls, even if the total risk in euros grows.",
+           "The central limit theorem lets us approximate the sum by a normal distribution. For a whole number, do not forget the continuity correction.",
+           "Finally, with a positive correlation, part of the risk never disappears. The variance of the average tends to rho sigma squared."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\sigma_{\bar{X}}=\dfrac{\sigma}{\sqrt{n}}'
+    phrase:
+      fr: "Mutualiser rend le coût moyen prévisible, en racine de n, tant que les risques sont indépendants."
+      en: "Pooling makes the average cost predictable, with the square root of n, as long as the risks are independent."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Fréquence, sévérité et charge totale", en: "Next video: Frequency, severity and aggregate loss"}
+    voix:
+      fr: ["À retenir, mutualiser rend le coût moyen prévisible, avec un écart-type qui baisse en racine de n, tant que les risques sont indépendants.",
+           "Et toi, voici ta question. Un contrat a un écart-type de neuf cent quatre-vingt-quinze euros. Combien de contrats faut-il pour que l'écart-type du coût moyen tombe à environ cinq euros ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, fréquence, sévérité et charge totale, tu réuniras le nombre et le montant des sinistres dans un seul modèle. À très bientôt !"]
+      en: ["Key takeaway, pooling makes the average cost predictable, with a standard deviation that falls with the square root of n, as long as the risks are independent.",
+           "Now here is your question. A policy has a standard deviation of nine hundred and ninety-five euros. How many policies are needed for the standard deviation of the average cost to drop to about five euros? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done for making it to the end! In the next video, frequency, severity and aggregate loss, you will combine the number and the amount of claims in a single model. See you very soon!"]
+
+verifier:
+  - {expression: "10000 * 0.01", attendu: 100, tolerance: 0.000001, libelle: "Un contrat : moyenne"}
+  - {expression: "10000 ** 2 * 0.01 * 0.99", attendu: 990000, tolerance: 0.01, libelle: "Un contrat : variance"}
+  - {expression: "990000 ** 0.5", attendu: 994.99, tolerance: 0.005, libelle: "Un contrat : écart-type"}
+  - {expression: "10000 * 0.01 * 0.99", attendu: 99, tolerance: 0.000001, libelle: "Ex. 1.1 : Var(N)"}
+  - {expression: "10000 * 100", attendu: 1000000, tolerance: 0.001, libelle: "Ex. 1.1 : coût total moyen"}
+  - {expression: "10000 ** 0.5 * 990000 ** 0.5", attendu: 99498.74, tolerance: 0.01, libelle: "Ex. 1.1 : écart-type du total"}
+  - {expression: "990000 ** 0.5 / 10000 ** 0.5", attendu: 9.95, tolerance: 0.005, libelle: "Ex. 1.1 : écart-type de la moyenne"}
+  - {expression: "990000 ** 0.5 / 10000", attendu: 0.0995, tolerance: 0.00005, libelle: "Erreur : sigma / n"}
+  - {expression: "100 * 0.02", attendu: 2, tolerance: 0.000001, libelle: "Exercice 1.1 : E[N]"}
+  - {expression: "2 * 0.98", attendu: 1.96, tolerance: 0.000001, libelle: "Exercice 1.1 : Var(N)"}
+  - {expression: "1.96 ** 0.5", attendu: 1.4, tolerance: 0.000001, libelle: "Exercice 1.1 : écart-type"}
+  - {expression: "5000 * 1.4", attendu: 7000, tolerance: 0.001, libelle: "Exercice 1.1 : écart-type du coût"}
+  - {expression: "990000 ** 0.5 / 100 ** 0.5", attendu: 99.50, tolerance: 0.005, libelle: "Ex. 2.1 : n = 100"}
+  - {expression: "990000 ** 0.5 / 1000 ** 0.5", attendu: 31.46, tolerance: 0.005, libelle: "Ex. 2.1 : n = 1 000"}
+  - {expression: "100 ** 0.5 * 990000 ** 0.5", attendu: 9949.87, tolerance: 0.01, libelle: "Erreur : écart-type du total, n = 100"}
+  - {expression: "100 * 990000 ** 0.5 / (100 * 100 ** 0.5)", attendu: 99.50, tolerance: 0.005, libelle: "Erreur : CV n = 100 (%)"}
+  - {expression: "100 * 990000 ** 0.5 / (100 * 10000 ** 0.5)", attendu: 9.95, tolerance: 0.005, libelle: "Erreur : CV n = 10 000 (%)"}
+  - {expression: "0.05 ** 2 * 100 ** 2", attendu: 25, tolerance: 0.000001, libelle: "Exercice 2.1 : dénominateur"}
+  - {expression: "990000 / 25", attendu: 39600, tolerance: 0.001, libelle: "Exercice 2.1 : n minimal"}
+  - {expression: "99 ** 0.5", attendu: 9.9499, tolerance: 0.00005, libelle: "Ex. 3.1 : écart-type de N"}
+  - {expression: "(119.5 - 100) / 99 ** 0.5", attendu: 1.96, tolerance: 0.005, libelle: "Ex. 3.1 : z"}
+  - {expression: "1 - 0.975", attendu: 0.025, tolerance: 0.000001, libelle: "Ex. 3.1 : probabilité"}
+  - {expression: "1 - 0.5 * (1 + erf(1.96 / 2 ** 0.5))", attendu: 0.025, tolerance: 0.00005, libelle: "Ex. 3.1 : contrôle par erf"}
+  - {expression: "(120 - 100) / 99 ** 0.5", attendu: 2.01, tolerance: 0.005, libelle: "Erreur : z sans correction"}
+  - {expression: "1 - 0.5 * (1 + erf(2.01 / 2 ** 0.5))", attendu: 0.0222, tolerance: 0.00005, libelle: "Erreur : 2,22 %"}
+  - {expression: "(114.5 - 100) / 99 ** 0.5", attendu: 1.46, tolerance: 0.005, libelle: "Exercice 3.1 : z"}
+  - {expression: "0.5 * (1 + erf(1.46 / 2 ** 0.5))", attendu: 0.9279, tolerance: 0.00005, libelle: "Exercice 3.1 : Phi(1,46)"}
+  - {expression: "1 - 0.9279", attendu: 0.0721, tolerance: 0.000001, libelle: "Exercice 3.1 : probabilité"}
+  - {expression: "10000 / 1000 ** 0.5", attendu: 316.23, tolerance: 0.005, libelle: "Ex. 4.1 : indépendance"}
+  - {expression: "10000 ** 2 * (1 / 1000 + 999 / 1000 * 0.05)", attendu: 5095000, tolerance: 0.5, libelle: "Ex. 4.1 : variance corrélée"}
+  - {expression: "5095000 ** 0.5", attendu: 2257.21, tolerance: 0.005, libelle: "Ex. 4.1 : écart-type corrélé"}
+  - {expression: "10000 * 0.05 ** 0.5", attendu: 2236.07, tolerance: 0.005, libelle: "Ex. 4.1 : plancher"}
+  - {expression: "5095000 ** 0.5 / (10000 / 1000 ** 0.5)", attendu: 7.14, tolerance: 0.005, libelle: "Ex. 4.1 : environ 7 fois"}
+  - {expression: "5000 / 100 ** 0.5", attendu: 500, tolerance: 0.000001, libelle: "Exercice 4.1 : indépendance"}
+  - {expression: "5000 ** 2 * (0.01 + 0.99 * 0.10)", attendu: 2725000, tolerance: 0.5, libelle: "Exercice 4.1 : variance corrélée"}
+  - {expression: "2725000 ** 0.5", attendu: 1650.76, tolerance: 0.005, libelle: "Exercice 4.1 : écart-type corrélé"}
+  - {expression: "10000 * 110", attendu: 1100000, tolerance: 0.001, libelle: "Exercice 4.2 : primes"}
+  - {expression: "(110.5 - 100) / 99 ** 0.5", attendu: 1.06, tolerance: 0.005, libelle: "Exercice 4.2 : z"}
+  - {expression: "0.5 * (1 + erf(1.06 / 2 ** 0.5))", attendu: 0.8554, tolerance: 0.00005, libelle: "Exercice 4.2 : Phi(1,06)"}
+  - {expression: "1 - 0.8554", attendu: 0.1446, tolerance: 0.000001, libelle: "Exercice 4.2 : probabilité"}
+  - {expression: "(995 / 5) ** 2", attendu: 39601, tolerance: 0.5, libelle: "Question du public : environ 40 000 contrats"}

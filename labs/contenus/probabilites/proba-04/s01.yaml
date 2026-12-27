@@ -1,0 +1,503 @@
+# Séance 1 du module P04 (Probabilité conditionnelle et indépendance), Parcours probabilités (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: proba-04/s01
+module: proba-04
+titre: "Probabilité conditionnelle, règle du produit et indépendance"
+en: "Conditional probability, the multiplication rule and independence"
+duree: 38
+
+actu_basics:
+  episode: "P04 · Conditional probability"
+  statut: "vidéo manga programmée sur YouTube le 29/12/2026 (FR 15 h, EN 21 h, heure de Bruxelles)"
+  accroche_fr: "Un sinistre est déclaré : la probabilité change-t-elle ?"
+  accroche_en: "A claim is reported: does the probability change?"
+  videos:
+    - {id: "kOlRuqRF_3w", langue: fr, titre: "Probabilité conditionnelle et indépendance", duree: "15:35", sortie: "2026-12-29T15:00:00+01:00"}
+    - {id: "AVnF6Gj9HmY", langue: en, titre: "Conditional probability and independence", duree: "15:28", sortie: "2026-12-29T21:00:00+01:00"}
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Comment une information nouvelle (l'assuré est jeune, une première carte est un as) change-t-elle une probabilité, et quand ne la change-t-elle pas ?"
+    pourquoi: "La tarification d'assurance est une suite de probabilités conditionnelles : la probabilité de sinistre sachant l'âge, la zone, le véhicule. Confondre « sinistre sachant jeune » et « jeune sachant sinistre » mène à des primes absurdes ; supposer à tort l'indépendance entre des risques (des maisons voisines face à une tempête) sous-estime les pertes extrêmes. Ces notions sont au cœur de l'examen P de la SOA et préparent la formule de Bayes (séance P05)."
+    objectifs:
+      - "Calculer une probabilité conditionnelle $P(A \\mid B)$ par la définition ou dans un tableau croisé."
+      - "Appliquer la règle du produit, y compris à des tirages successifs sans remise."
+      - "Distinguer $P(A \\mid B)$ et $P(B \\mid A)$."
+      - "Tester l'indépendance de deux événements, et distinguer indépendants et incompatibles."
+      - "Utiliser l'indépendance d'essais répétés pour calculer « au moins un »."
+    prerequis:
+      - "Séance P01 : événements, contraire, intersection."
+      - "Séance P03 : formule de l'union, règle du complément."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "On sait que $B$ est arrivé : l'univers se réduit à $B$."
+      - "« Et » successifs : on multiplie les conditionnelles."
+      - "$P(A \\mid B)$ n'est pas $P(B \\mid A)$."
+      - "Indépendants : savoir $B$ ne change rien à $A$."
+      - "Essais indépendants : « aucun » est un produit."
+    duree_minutes: 38
+  cours_complet:
+    sections:
+      - titre: "1. Probabilité conditionnelle"
+        contenu: "Définition. Pour un événement $B$ tel que $P(B) > 0$, la probabilité de $A$ sachant $B$ est $P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$. Sens : on sait que $B$ s'est produit ; les issues hors de $B$ deviennent impossibles, l'univers se réduit à $B$, et on mesure la part de $B$ qui est aussi dans $A$. La division par $P(B)$ remet le total à 1 : $P(B \\mid B) = 1$. Avec des issues équiprobables, $P(A \\mid B) = \\frac{\\operatorname{card}(A \\cap B)}{\\operatorname{card}(B)}$ ; dans un tableau croisé d'effectifs, on lit la case de l'intersection et on divise par le total de la ligne (ou de la colonne) de $B$. En clair : « sachant $B$ » veut dire « parmi les $B$ »."
+        formules:
+          - formule: "P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}, \\qquad P(B) > 0"
+            explication: "Étape « À la main » : parmi les 200 jeunes, 30 ont un sinistre, donc $P(S \\mid J) = \\frac{30}{200} = 0{,}15$, ou encore $\\frac{0{,}03}{0{,}2}$."
+      - titre: "2. La règle du produit"
+        contenu: "Propriété. En multipliant la définition par $P(B)$ : $P(A \\cap B) = P(B) \\times P(A \\mid B)$, et de même $P(A \\cap B) = P(A) \\times P(B \\mid A)$. Pour trois événements, on applique deux fois la règle : $P(A \\cap B \\cap C) = P(A) \\times P(B \\mid A) \\times P(C \\mid A \\cap B)$. Usage typique : des tirages successifs sans remise, où chaque tirage se fait parmi ce qui reste. Deux as en deux cartes : $\\frac{4}{52} \\times \\frac{3}{51} = \\frac{12}{2\\,652} = \\frac{1}{221}$. On retrouve le résultat du dénombrement de la séance P02 : $\\binom{4}{2}/\\binom{52}{2} = 6/1\\,326 = 1/221$. En clair : « et puis » se calcule en multipliant, chaque facteur tenant compte de ce qui s'est déjà passé."
+        formules:
+          - formule: "P(A \\cap B) = P(B) \\times P(A \\mid B) = P(A) \\times P(B \\mid A)"
+            explication: "Trois cœurs sans remise : $\\frac{13}{52} \\times \\frac{12}{51} \\times \\frac{11}{50} = \\frac{1\\,716}{132\\,600} = \\frac{11}{850} \\approx 0{,}0129$."
+      - titre: "3. Ne pas inverser la condition"
+        contenu: "$P(A \\mid B)$ et $P(B \\mid A)$ ont le même numérateur, $P(A \\cap B)$, mais pas le même dénominateur : l'une se lit « parmi les $B$ », l'autre « parmi les $A$ ». Elles sont égales seulement si $P(A) = P(B)$. Exemple de l'étape « À la main » : parmi les jeunes, 15 % ont un sinistre ($P(S \\mid J) = 0{,}15$) ; parmi les sinistrés, un tiers sont jeunes ($P(J \\mid S) = 30/90 \\approx 0{,}33$). Les deux chiffres sont justes et répondent à deux questions différentes. Le lien entre les deux est la formule de Bayes, objet de la séance P05. En clair : avant tout calcul, dire à voix haute « parmi qui ? »."
+        formules:
+          - formule: "P(B \\mid A) = \\frac{P(A \\cap B)}{P(A)} \\neq P(A \\mid B) \\quad \\text{en général}"
+            explication: "$P(J \\mid S) = \\frac{0{,}03}{0{,}09} \\approx 0{,}33$ alors que $P(S \\mid J) = \\frac{0{,}03}{0{,}2} = 0{,}15$."
+      - titre: "4. Indépendance de deux événements"
+        contenu: "Définition. $A$ et $B$ sont indépendants si $P(A \\cap B) = P(A) \\times P(B)$. Si $P(B) > 0$, c'est équivalent à $P(A \\mid B) = P(A)$ : en divisant la définition par $P(B)$. Sens : savoir que $B$ s'est produit ne change pas la chance de $A$. Propriété : si $A$ et $B$ sont indépendants, $A$ et $\\bar{B}$ le sont aussi. Démonstration : $A$ est la réunion incompatible de $A \\cap B$ et $A \\cap \\bar{B}$, donc $P(A \\cap \\bar{B}) = P(A) - P(A) \\times P(B) = P(A) \\times (1 - P(B)) = P(A) \\times P(\\bar{B})$. Piège : incompatibles n'est pas indépendants. Si $A \\cap B = \\varnothing$ avec $P(A) > 0$ et $P(B) > 0$, alors $P(A \\cap B) = 0 \\neq P(A) \\times P(B)$ : savoir $B$ rend $A$ impossible, c'est une information très forte. En clair : indépendant veut dire « sans influence », incompatible veut dire « jamais ensemble »."
+        formules:
+          - formule: "A, B \\text{ indépendants} \\iff P(A \\cap B) = P(A) \\times P(B)"
+            explication: "Étape « À la main » : $P(S) \\times P(J) = 0{,}09 \\times 0{,}2 = 0{,}018 \\neq 0{,}03 = P(S \\cap J)$ : sinistre et jeunesse ne sont pas indépendants."
+      - titre: "5. Essais indépendants et « au moins un »"
+        contenu: "Définition. Des événements $A_1, \\dots, A_n$ sont mutuellement indépendants si la probabilité de l'intersection de n'importe quel groupe d'entre eux est le produit de leurs probabilités. C'est le modèle d'essais répétés sans influence les uns sur les autres : lancers de dé, contrats dont les sinistres n'ont pas de cause commune. Conséquence, avec la section 4 (les contraires restent indépendants) : $P(\\text{aucun}) = (1 - p_1) \\times \\dots \\times (1 - p_n)$, donc $P(\\text{au moins un}) = 1 - (1 - p_1) \\times \\dots \\times (1 - p_n)$. Si tous les $p_i$ valent $p$ : $1 - (1 - p)^n$. Limite : des maisons voisines face à une même tempête ne sont pas indépendantes ; le produit sous-estime alors le risque de sinistres simultanés. En clair : l'indépendance transforme « aucun » en un simple produit."
+        formules:
+          - formule: "P(\\text{au moins un}) = 1 - (1 - p)^n \\quad \\text{(essais indépendants de même probabilité)}"
+            explication: "10 contrats indépendants, chacun avec une probabilité de sinistre de $0{,}05$ : $1 - 0{,}95^{10} \\approx 1 - 0{,}5987 = 0{,}4013$."
+  methodes:
+    methodes:
+      - titre: "Calculer une probabilité conditionnelle dans un tableau croisé"
+        quand_utiliser: "Quand les données sont un tableau d'effectifs à deux entrées."
+        etapes:
+          - "Repérer la condition (« sachant », « parmi ») : c'est le dénominateur."
+          - "Lire l'effectif de l'intersection."
+          - "Diviser par le total de la ligne ou de la colonne de la condition."
+        controles:
+          - "Les probabilités conditionnelles d'une même ligne ont une somme égale à 1."
+        erreurs:
+          - "Diviser par le total général au lieu du total de la condition."
+      - titre: "Appliquer la règle du produit à des tirages"
+        quand_utiliser: "Tirages successifs sans remise, étapes dépendantes."
+        etapes:
+          - "Écrire l'événement comme une suite : premier tirage, puis deuxième…"
+          - "Pour chaque étape, calculer la probabilité sachant les précédentes (ce qui reste)."
+          - "Multiplier."
+        controles:
+          - "Comparer avec un dénombrement (séance P02) quand c'est possible."
+        erreurs:
+          - "Garder le même dénominateur à chaque tirage (c'est le tirage avec remise)."
+      - titre: "Tester l'indépendance"
+        quand_utiliser: "Quand on se demande si un facteur influence un risque."
+        etapes:
+          - "Calculer $P(A)$, $P(B)$ et $P(A \\cap B)$."
+          - "Comparer $P(A \\cap B)$ et $P(A) \\times P(B)$, ou $P(A \\mid B)$ et $P(A)$."
+          - "Égalité : indépendants ; sinon, préciser dans quel sens $B$ modifie $A$."
+        controles:
+          - "Deux événements incompatibles de probabilités non nulles ne sont jamais indépendants."
+        erreurs:
+          - "Conclure à l'indépendance parce que les événements « n'ont rien à voir » en apparence."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Jeunes conducteurs et sinistres"
+        enonce: "Avec le tableau de l'étape « À la main » (1 000 clients d'Actu-Basics Assurance, une entreprise fictive), calcule $P(S \\mid \\bar{J})$, puis compare au $P(S \\mid J) = 0{,}15$."
+        raisonnement:
+          - "Parmi les 800 clients de 25 ans et plus, 60 ont un sinistre."
+          - "$P(S \\mid \\bar{J}) = \\frac{60}{800} = 0{,}075$."
+          - "$P(S \\mid J) = 0{,}15$ est deux fois plus grand."
+        resultat: "$P(S \\mid \\bar{J}) = 0{,}075$, deux fois moins que pour les jeunes."
+        interpretation: "C'est la justification statistique d'une surprime jeune conducteur."
+        controles:
+          - "$0{,}2 \\times 0{,}15 + 0{,}8 \\times 0{,}075 = 0{,}03 + 0{,}06 = 0{,}09 = P(S)$."
+      - titre: "Exemple 2 · Deux dossiers sans remise"
+        enonce: "Sur 20 dossiers, 4 contiennent une erreur. On en tire 2 sans remise. Probabilité que les deux soient corrects ? Probabilité qu'exactement un soit en erreur ?"
+        raisonnement:
+          - "Deux corrects : $\\frac{16}{20} \\times \\frac{15}{19} = \\frac{240}{380} = \\frac{12}{19} \\approx 0{,}632$."
+          - "Erreur puis correct : $\\frac{4}{20} \\times \\frac{16}{19} = \\frac{64}{380}$ ; correct puis erreur : $\\frac{16}{20} \\times \\frac{4}{19} = \\frac{64}{380}$."
+          - "Exactement un : $\\frac{128}{380} = \\frac{32}{95} \\approx 0{,}337$."
+        resultat: "$12/19 \\approx 0{,}632$ ; $32/95 \\approx 0{,}337$."
+        interpretation: "« Exactement un » réunit deux ordres incompatibles : on additionne les deux chemins."
+        controles:
+          - "Dénombrement : $\\binom{16}{2}/\\binom{20}{2} = 120/190 = 12/19$."
+      - titre: "Exemple 3 · Au moins un sinistre sur 3 contrats indépendants"
+        enonce: "Un client a 3 contrats dont les sinistres sont supposés indépendants, avec des probabilités annuelles $0{,}1$ ; $0{,}2$ et $0{,}05$. Probabilité d'au moins un sinistre dans l'année ?"
+        raisonnement:
+          - "Aucun sinistre : $(1 - 0{,}1) \\times (1 - 0{,}2) \\times (1 - 0{,}05) = 0{,}9 \\times 0{,}8 \\times 0{,}95 = 0{,}684$."
+          - "Au moins un : $1 - 0{,}684 = 0{,}316$."
+        resultat: "$0{,}316$."
+        interpretation: "Additionner donnerait $0{,}35$ : on compterait plusieurs fois les années avec plusieurs sinistres."
+        controles:
+          - "$0{,}316$ est plus grand que la plus grande des trois probabilités, $0{,}2$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Définition"
+        niveau: fondamental
+        enonce: "$P(A) = 0{,}5$, $P(B) = 0{,}25$ et $P(A \\cap B) = 0{,}1$. Calcule $P(A \\mid B)$ et $P(B \\mid A)$."
+        corrige:
+          - "$P(A \\mid B) = 0{,}1/0{,}25 = 0{,}4$."
+          - "$P(B \\mid A) = 0{,}1/0{,}5 = 0{,}2$."
+        feedback: "Même numérateur, dénominateurs différents."
+      - titre: "Exercice 2 · Indépendants ?"
+        niveau: fondamental
+        enonce: "$P(A) = 0{,}4$, $P(B) = 0{,}5$ et $P(A \\cap B) = 0{,}2$. $A$ et $B$ sont-ils indépendants ? Que vaut $P(A \\cup B)$ ?"
+        corrige:
+          - "$0{,}4 \\times 0{,}5 = 0{,}2 = P(A \\cap B)$ : indépendants."
+          - "$P(A \\cup B) = 0{,}4 + 0{,}5 - 0{,}2 = 0{,}7$ (séance P03)."
+        feedback: "L'indépendance donne l'intersection ; la formule de l'union fait le reste."
+      - titre: "Exercice 3 · Trois cartes"
+        niveau: intermediaire
+        enonce: "On tire 3 cartes sans remise dans un jeu de 52. Probabilité qu'aucune ne soit un as ?"
+        corrige:
+          - "$\\frac{48}{52} \\times \\frac{47}{51} \\times \\frac{46}{50} = \\frac{103\\,776}{132\\,600} \\approx 0{,}7826$."
+        feedback: "Par le complément, au moins un as a une probabilité d'environ $0{,}2174$."
+      - titre: "Exercice 4 · Un tableau croisé"
+        niveau: intermediaire
+        enonce: "Sur 500 contrats habitation, 120 sont en zone inondable ; 18 de ceux-ci et 19 des autres ont eu un sinistre. Calcule $P(\\text{sinistre} \\mid \\text{inondable})$, $P(\\text{sinistre} \\mid \\text{non inondable})$ et dis si la zone et le sinistre sont indépendants."
+        corrige:
+          - "$P(\\text{sin} \\mid \\text{inond}) = 18/120 = 0{,}15$."
+          - "$P(\\text{sin} \\mid \\text{non inond}) = 19/380 = 0{,}05$."
+          - "$P(\\text{sin}) = 37/500 = 0{,}074$ ; les conditionnelles diffèrent de $0{,}074$ : pas indépendants."
+        feedback: "Le risque est trois fois plus fort en zone inondable."
+      - titre: "Exercice 5 · Type examen : réassurance de trois immeubles"
+        niveau: avance
+        enonce: "Actu-Basics Assurance, une entreprise fictive, assure 3 immeubles. Chacun a une probabilité $0{,}1$ de sinistre dans l'année. a) Sous l'hypothèse d'indépendance, calcule la probabilité d'au moins un sinistre et celle d'exactement un. b) En réalité, les immeubles sont voisins : $P(\\text{les trois}) = 0{,}05$. Compare à la valeur sous indépendance et commente."
+        corrige:
+          - "a) Aucun : $0{,}9^3 = 0{,}729$, donc au moins un : $0{,}271$."
+          - "Exactement un : 3 choix de l'immeuble touché, chacun $0{,}1 \\times 0{,}9 \\times 0{,}9 = 0{,}081$, soit $3 \\times 0{,}081 = 0{,}243$."
+          - "b) Sous indépendance, $P(\\text{les trois}) = 0{,}1^3 = 0{,}001$. La valeur réelle, $0{,}05$, est 50 fois plus grande."
+          - "L'hypothèse d'indépendance sous-estime fortement le risque de sinistre simultané : c'est l'enjeu de la réassurance catastrophe."
+        feedback: "L'indépendance est une hypothèse de modèle, à justifier, jamais un réflexe."
+  applications_labs:
+    applications:
+      - titre: "Mesurer l'effet de l'âge sur la sinistralité"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, veut savoir si l'âge du conducteur influence la probabilité de sinistre."
+        objectif: "Calculer les probabilités conditionnelles du tableau croisé et tester l'indépendance, à la main, dans Excel puis en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Tableau : moins de 25 ans, 30 sinistres sur 200 ; 25 ans et plus, 60 sur 800."
+        hypotheses:
+          - "Un client est tiré au hasard parmi les 1 000."
+        procedure:
+          - "À la main : refaire l'étape « À la main » et l'exemple 1."
+          - "Dans Excel, effectifs en B2:C3 ; =B2/SOMME(B2:C2) pour $P(S \\mid J)$ ; =B2/SOMME(B2:B3) pour $P(J \\mid S)$."
+          - |
+            ```python
+            jeunes = (30, 170)
+            autres = (60, 740)
+            n = sum(jeunes) + sum(autres)
+            p_s = (jeunes[0] + autres[0]) / n
+            p_j = sum(jeunes) / n
+            print(jeunes[0] / sum(jeunes), autres[0] / sum(autres), round(p_s * p_j, 3), jeunes[0] / n)
+            ```
+        sorties:
+          - "$P(S \\mid J) = 0{,}15$ ; $P(S \\mid \\bar{J}) = 0{,}075$ ; $P(S) \\times P(J) = 0{,}018 \\neq 0{,}03$."
+        validation:
+          - "Les trois méthodes concordent ; $P(S)$ se retrouve par moyenne pondérée des conditionnelles."
+        limites:
+          - "Une différence observée sur 1 000 clients peut venir du hasard ; le Parcours statistique apprend à le tester."
+      - titre: "Comparer avec et sans remise"
+        contexte: "Un auditeur se demande si tirer ses dossiers avec ou sans remise change beaucoup le résultat."
+        objectif: "Calculer la probabilité de 3 dossiers corrects sur 3 parmi 20 (4 en erreur), avec et sans remise."
+        outils: [sans-code, excel]
+        entrees:
+          - "20 dossiers, 4 en erreur, 3 tirages."
+        hypotheses:
+          - "Tirages au hasard."
+        procedure:
+          - "Sans remise : $\\frac{16}{20} \\times \\frac{15}{19} \\times \\frac{14}{18}$."
+          - "Avec remise (tirages indépendants) : $0{,}8^3$."
+        sorties:
+          - "Sans remise : $\\frac{3\\,360}{6\\,840} \\approx 0{,}491$ ; avec remise : $0{,}512$."
+        validation:
+          - "L'écart diminue quand le nombre de dossiers augmente."
+        limites:
+          - "Avec une petite population, l'approximation par l'indépendance est grossière."
+  synthese_references:
+    memo:
+      - "$P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)}$ : « parmi les $B$ »."
+      - "Règle du produit : $P(A \\cap B) = P(B) \\times P(A \\mid B)$ ; tirages : « parmi ce qui reste »."
+      - "$P(A \\mid B) \\neq P(B \\mid A)$ en général."
+      - "Indépendants : $P(A \\cap B) = P(A) \\times P(B)$ ; incompatibles n'est pas indépendants."
+      - "Essais indépendants : $P(\\text{au moins un}) = 1 - (1 - p)^n$."
+    glossaire:
+      - {terme_fr: "Probabilité conditionnelle", terme_en: "Conditional probability", definition: "Probabilité de A quand on sait que B s'est produit : P(A ∩ B)/P(B)."}
+      - {terme_fr: "Règle du produit", terme_en: "Multiplication rule", definition: "P(A ∩ B) = P(B) × P(A | B)."}
+      - {terme_fr: "Indépendants", terme_en: "Independent", definition: "Événements tels que P(A ∩ B) = P(A) × P(B)."}
+      - {terme_fr: "Tableau croisé", terme_en: "Contingency table", definition: "Tableau d'effectifs selon deux caractères."}
+      - {terme_fr: "Sans remise", terme_en: "Without replacement", definition: "Chaque tirage se fait parmi ce qui reste."}
+      - {terme_fr: "Mutuellement indépendants", terme_en: "Mutually independent", definition: "Tout groupe d'événements a une intersection de probabilité égale au produit."}
+      - {terme_fr: "Incompatibles", terme_en: "Mutually exclusive", definition: "Qui ne peuvent pas se produire ensemble ; à ne pas confondre avec indépendants."}
+    maitrise:
+      - "Je sais calculer $P(A \\mid B)$ par la définition et dans un tableau croisé."
+      - "Je sais appliquer la règle du produit à des tirages sans remise."
+      - "Je ne confonds pas $P(A \\mid B)$ et $P(B \\mid A)$."
+      - "Je sais tester l'indépendance et la distinguer de l'incompatibilité."
+      - "Je sais calculer « au moins un » pour des essais indépendants."
+    references:
+      - {titre: "OpenIntro Statistics, chapitre 3 (manuel libre)", detail: "Probabilité conditionnelle, tableaux croisés, indépendance.", url: "https://www.openintro.org/book/os/"}
+      - {titre: "SOA, examen P (Probability)", detail: "Programme officiel : probabilité conditionnelle et indépendance.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
+      - {titre: "Grinstead et Snell, Introduction to Probability, chapitre 4 (manuel libre)", detail: "Probabilité conditionnelle et indépendance."}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 0,03 divisé par 0,2 ?"
+        options: ["0,15", "0,006", "1,5"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Pour diviser par un nombre décimal, on multiplie les deux nombres par 10 jusqu'à ce que le diviseur soit entier.
+          formule: |-
+            \frac{0{,}03}{0{,}2} = \frac{0{,}3}{2} = 0{,}15
+          exemple: >-
+            Contrôle : $0{,}15 \times 0{,}2 = 0{,}03$.
+          piege: >-
+            0,006 multiplie au lieu de diviser ; 1,5 décale la virgule d'un rang de trop.
+      - q: "Que vaut 4/52 × 3/51 ?"
+        options: ["12/2652, soit 1/221", "7/103", "12/52"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On multiplie les numérateurs entre eux et les dénominateurs entre eux.
+          formule: |-
+            \frac{4}{52} \times \frac{3}{51} = \frac{4 \times 3}{52 \times 51} = \frac{12}{2\,652}
+          exemple: >-
+            $2\,652 = 12 \times 221$, donc la fraction vaut $\frac{1}{221}$.
+          piege: >-
+            7/103 additionne les numérateurs et les dénominateurs : ce n'est jamais la règle.
+      - q: "P(A) = 0,5, P(B) = 0,4 et P(A ∩ B) = 0,2. Que vaut P(A ∪ B) ?"
+        options: ["0,7", "0,9", "0,2"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Séance P03 : on additionne et on retire l'intersection comptée deux fois.
+          formule: |-
+            0{,}5 + 0{,}4 - 0{,}2 = 0{,}7
+          exemple: >-
+            La zone commune, 0,2, n'est comptée qu'une fois.
+          piege: >-
+            0,9 oublie de retirer l'intersection.
+
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 16
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics (Parcours probabilités 4) : la probabilité conditionnelle, la règle du produit et l'indépendance, avec des exercices corrigés. Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 8
+    blocs:
+      - p: >-
+          <b>Définition.</b> Pour un événement $B$ de probabilité non nulle, la <b>probabilité de $A$ sachant $B$</b>
+          <i>(conditional probability)</i> est :
+      - formule: |
+          P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+      - p: >-
+          En clair : on sait que $B$ s'est produit, donc l'univers se réduit à $B$, et on regarde quelle part de $B$ est
+          aussi dans $A$. Avec des issues équiprobables, c'est $\frac{\text{issues dans } A \cap B}{\text{issues dans } B}$.
+      - p: >-
+          <b>Règle du produit</b> <i>(multiplication rule)</i>. En retournant la définition :
+          $P(A \cap B) = P(B) \times P(A \mid B)$. Exemple : tirer 2 cartes sans remise dans un jeu de 52 ; la probabilité de deux
+          as vaut $\frac{4}{52} \times \frac{3}{51} = \frac{12}{2\,652} = \frac{1}{221}$, car après un as il en reste 3 sur 51 cartes.
+      - p: >-
+          <b>Indépendance</b> <i>(independence)</i>. $A$ et $B$ sont indépendants si $P(A \cap B) = P(A) \times P(B)$. Quand
+          $P(B) > 0$, cela revient à $P(A \mid B) = P(A)$ : savoir que $B$ s'est produit ne change pas la chance de $A$.
+      - note: >-
+          Erreurs fréquentes : confondre $P(A \mid B)$ et $P(B \mid A)$ (la part des jeunes parmi les sinistrés n'est pas la
+          part des sinistrés parmi les jeunes) ; et croire que des événements incompatibles sont indépendants. Si $A$ et $B$
+          sont incompatibles et de probabilités non nulles, $P(A \cap B) = 0 \neq P(A) \times P(B)$ : savoir que $B$ s'est produit
+          rend $A$ impossible.
+      - sources:
+          - {titre: "Parcours probabilités, plan de la vidéo 4", detail: "Probabilité conditionnelle et indépendance"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Probabilité conditionnelle et indépendance, au programme des probabilités générales"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "P(A ∩ B) = 0,12 et P(B) = 0,4. Que vaut P(A | B) ?"
+        options: ["0,048", "0,3", "0,52"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            On divise la probabilité de l'intersection par celle de l'événement connu.
+          formule: |-
+            P(A \mid B) = \frac{P(A \cap B)}{P(B)}
+          exemple: >-
+            $0{,}12 / 0{,}4 = 0{,}3$.
+          piege: >-
+            0,048 multiplie au lieu de diviser ; 0,52 additionne.
+      - q: "On tire 2 cartes sans remise dans un jeu de 52. Quelle est la probabilité d'avoir deux as ?"
+        options: ["1/221", "1/169", "2/13"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Règle du produit : la deuxième carte se tire parmi ce qui reste.
+          formule: |-
+            \frac{4}{52} \times \frac{3}{51}
+          exemple: >-
+            $\frac{12}{2\,652} = \frac{1}{221}$.
+          piege: >-
+            1/169 vaut $\frac{4}{52} \times \frac{4}{52}$ : c'est le tirage avec remise.
+      - q: "A et B sont indépendants, P(A) = 0,3 et P(B) = 0,5. Que vaut P(A ∩ B) ?"
+        options: ["0,8", "0,15", "0,65"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Indépendants : la probabilité de l'intersection est le produit des probabilités.
+          formule: |-
+            P(A \cap B) = P(A) \times P(B)
+          exemple: >-
+            $0{,}3 \times 0{,}5 = 0{,}15$.
+          piege: >-
+            0,8 additionne ; 0,65 applique la formule de l'union.
+      - q: "A et B sont incompatibles, avec P(A) > 0 et P(B) > 0. Sont-ils indépendants ?"
+        options: ["Oui, toujours", "Non, car P(A ∩ B) = 0 alors que P(A) × P(B) > 0", "Seulement si P(A) = P(B)"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Indépendance veut dire $P(A \cap B) = P(A) \times P(B)$ ; incompatibles veut dire $P(A \cap B) = 0$.
+          formule: |-
+            0 \neq P(A) \times P(B)
+          exemple: >-
+            Si un client a eu 0 sinistre, il ne peut pas en avoir eu 2 : savoir l'un change tout pour l'autre.
+          piege: >-
+            Incompatible et indépendant sont deux idées différentes, et ici elles s'excluent.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, a 1 000 clients auto. On en tire un au hasard. $J$ : il a moins de
+      25 ans. $S$ : il a eu un sinistre cette année. Calcule $P(S)$, $P(S \mid J)$, $P(J \mid S)$ et le produit
+      $P(S) \times P(J)$. $S$ et $J$ sont-ils indépendants ?
+    donnees:
+      entetes: ['Âge', 'Sinistre', 'Pas de sinistre', 'Total']
+      lignes: [['Moins de 25 ans', '30', '170', '200'], ['25 ans et plus', '60', '740', '800'], ['Total', '90', '910', '1000']]
+    champs:
+      - {cle: p_s, libelle: '$P(S)$', valeur: 0.09, tolerance: 0.005}
+      - {cle: s_sachant_j, libelle: '$P(S \mid J)$', valeur: 0.15, tolerance: 0.005}
+      - {cle: j_sachant_s, libelle: '$P(J \mid S)$', valeur: 0.333333, tolerance: 0.005}
+      - {cle: produit, libelle: '$P(S) \times P(J)$', valeur: 0.018, tolerance: 0.0005}
+    solution: |
+      $P(S) = \frac{90}{1\,000} = 0{,}09$. $\quad$ $P(S \mid J) = \frac{30}{200} = 0{,}15$ : parmi les jeunes, 15 % ont un sinistre.
+      $P(J \mid S) = \frac{30}{90} \approx 0{,}33$ : parmi les sinistrés, un tiers sont jeunes. Ce n'est pas la même question.
+      $P(S) \times P(J) = 0{,}09 \times 0{,}2 = 0{,}018$, alors que $P(S \cap J) = \frac{30}{1\,000} = 0{,}03$. Comme $0{,}03 \neq 0{,}018$ (et $P(S \mid J) = 0{,}15 \neq 0{,}09$), $S$ et $J$ ne sont pas indépendants.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une probabilité conditionnelle, un test d'indépendance et une règle du produit
+      pour des tirages sans remise. Si tu n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as
+      besoin y est. Écris sans IA ; les indices sont là si tu bloques.
+    fichier: exercices/proba_04/s01_conditionnelle.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, a 1 000 clients auto (étape « À la main ») :
+      - donnees:
+          entetes: ['Âge', 'Sinistre', 'Pas de sinistre', 'Total']
+          lignes: [['Moins de 25 ans', '30', '170', '200'], ['25 ans et plus', '60', '740', '800'], ['Total', '90', '910', '1000']]
+      - p: >-
+          En probabilités : $P(J) = 0{,}2$, $P(S) = 0{,}09$ et $P(S \cap J) = 0{,}03$. Un ordinateur calcule avec de
+          petits arrondis : <code>0.1 + 0.2</code> donne <code>0.30000000000000004</code>. Pour tester une égalité entre
+          nombres à virgule, on vérifie donc que leur écart est minuscule, avec <code>abs(x - y) < tol</code>.
+    fonctions:
+      - signature: "conditional(p_a_and_b, p_b)"
+        role: "Calcule $P(A \\mid B)$ par la définition."
+        recoit: "$P(A \\cap B)$ et $P(B)$, avec $P(B) > 0$."
+        renvoie: "Le quotient $\\frac{P(A \\cap B)}{P(B)}$."
+        exemple: "<code>conditional(0.03, 0.2)</code> renvoie <code>0.15</code> (à l'arrondi près) : $P(S \\mid J)$."
+      - signature: "is_independent(p_a, p_b, p_a_and_b, tol=1e-9)"
+        role: "Dit si $A$ et $B$ sont indépendants."
+        recoit: "$P(A)$, $P(B)$, $P(A \\cap B)$ et une tolérance <code>tol</code> pour les arrondis."
+        renvoie: "<code>True</code> si $P(A \\cap B) = P(A) \\times P(B)$ à <code>tol</code> près, sinon <code>False</code>."
+        exemple: "<code>is_independent(0.09, 0.2, 0.03)</code> renvoie <code>False</code> : $0{,}018 \\neq 0{,}03$."
+      - signature: "all_good_without_replacement(good, total, k)"
+        role: "Calcule la probabilité que $k$ tirages sans remise tombent tous parmi les « bons » objets."
+        recoit: "<code>good</code>, le nombre de bons objets, <code>total</code>, le nombre d'objets, et <code>k</code>, le nombre de tirages."
+        renvoie: "Le produit $\\frac{good}{total} \\times \\frac{good - 1}{total - 1} \\times \\dots$ ($k$ facteurs)."
+        exemple: "<code>all_good_without_replacement(4, 52, 2)</code> renvoie $\\frac{1}{221}$ : deux as."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : la règle du produit pour une intersection, et « au moins un » pour
+        $n$ essais indépendants de même probabilité.
+      python: |
+        def joint(p_b, p_a_given_b):
+            """Règle du produit : P(A et B) = P(B) x P(A | B)."""
+            return p_b * p_a_given_b
+
+        def at_least_one_independent(p, n):
+            """P(au moins un succès en n essais indépendants de probabilité p) = 1 - (1 - p)**n."""
+            none = 1
+            for i in range(n):            # un facteur (1 - p) par essai
+                none = none * (1 - p)
+            return 1 - none
+
+        print(joint(0.2, 0.15))                    # 0.03 : jeune ET sinistre
+        print(at_least_one_independent(0.05, 10))  # 0.4012... : au moins un sinistre sur 10 contrats
+        print(abs(0.1 + 0.2 - 0.3) < 1e-9)         # True : égaux à un arrondi près
+      explication:
+        - "<code>joint(0.2, 0.15)</code> retrouve $P(S \\cap J) = 0{,}2 \\times 0{,}15 = 0{,}03$ à partir de $P(J)$ et de $P(S \\mid J)$."
+        - "Dans <code>at_least_one_independent</code>, chaque tour multiplie <code>none</code> par $1 - p$ : c'est l'indépendance des essais qui permet ce produit."
+        - "La dernière ligne montre comment comparer deux nombres à virgule : l'écart est de l'ordre de $10^{-17}$, bien moins que $10^{-9}$, donc <code>True</code>."
+        - "<code>tol=1e-9</code> dans une signature veut dire : si on ne donne pas <code>tol</code>, il vaut $10^{-9}$."
+    depart: |
+      def conditional(p_a_and_b, p_b):
+          """P(A | B) = P(A et B) / P(B), avec P(B) > 0."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def is_independent(p_a, p_b, p_a_and_b, tol=1e-9):
+          """True si P(A et B) = P(A) x P(B), à tol près."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def all_good_without_replacement(good, total, k):
+          """Probabilité que k tirages sans remise tombent tous parmi les bons objets."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: 'P(S | J) = 0,03 / 0,2 = 0,15', expr: "abs(conditional(0.03, 0.2) - 0.15) < 1e-12"}
+      - {nom: '0,3 et 0,5 avec une intersection de 0,15 : indépendants', expr: "is_independent(0.3, 0.5, 0.15)"}
+      - {nom: 'Sinistre et âge des 1 000 clients : pas indépendants', expr: "not is_independent(0.09, 0.2, 0.03)"}
+      - {nom: 'Deux as sans remise : 1/221', expr: "abs(all_good_without_replacement(4, 52, 2) - 1 / 221) < 1e-12"}
+      - {nom: 'Trois cœurs sans remise : 11/850', expr: "abs(all_good_without_replacement(13, 52, 3) - 11 / 850) < 1e-12"}
+    indices:
+      - "<code>conditional</code> tient en une ligne : <code>return p_a_and_b / p_b</code>."
+      - "<code>is_independent</code> : renvoie directement la comparaison <code>abs(p_a_and_b - p_a * p_b) < tol</code>, qui vaut <code>True</code> ou <code>False</code>."
+      - "<code>all_good_without_replacement</code> suit le modèle de <code>at_least_one_independent</code> : une variable <code>p = 1</code>, puis <code>for i in range(k)</code>."
+      - "Au tour <code>i</code>, il reste <code>good - i</code> bons objets parmi <code>total - i</code> : multiplie par <code>(good - i) / (total - i)</code>."
+    solution:
+      python: |
+        def conditional(p_a_and_b, p_b):
+            """P(A | B) = P(A et B) / P(B), avec P(B) > 0."""
+            return p_a_and_b / p_b
+
+        def is_independent(p_a, p_b, p_a_and_b, tol=1e-9):
+            """True si P(A et B) = P(A) x P(B), à tol près."""
+            return abs(p_a_and_b - p_a * p_b) < tol
+
+        def all_good_without_replacement(good, total, k):
+            """Probabilité que k tirages sans remise tombent tous parmi les bons objets."""
+            p = 1
+            for i in range(k):
+                p = p * (good - i) / (total - i)
+            return p
+      explication:
+        - "<code>conditional(0.03, 0.2)</code> applique la définition : $\\frac{0{,}03}{0{,}2} = 0{,}15$."
+        - "<code>is_independent(0.09, 0.2, 0.03)</code> : $0{,}09 \\times 0{,}2 = 0{,}018$, et $|0{,}03 - 0{,}018| = 0{,}012$ dépasse largement $10^{-9}$, donc <code>False</code>."
+        - "<code>all_good_without_replacement(13, 52, 3)</code> : $\\frac{13}{52} \\times \\frac{12}{51} \\times \\frac{11}{50} = \\frac{11}{850}$, la règle du produit avec « ce qui reste » à chaque tirage."
+
+  - type: vocabulaire
+    titre: "Vocabulaire anglais"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Probabilité conditionnelle", "conditional probability", "The conditional probability of a claim given a young driver is 15%."]
+      - ["Sachant", "given", "P of S given J is not the same as P of J given S."]
+      - ["Règle du produit", "multiplication rule", "By the multiplication rule, two aces have probability 4/52 times 3/51."]
+      - ["Indépendance", "independence", "Under independence, the joint probability is the product."]
+      - ["Sans remise", "without replacement", "Drawing without replacement changes the odds for the second card."]
+      - ["Tableau croisé", "contingency table", "I built a contingency table of age band against claims."]

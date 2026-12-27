@@ -1,0 +1,107 @@
+"""Contrôle des animations d'assurances.py (capital différé, paiements d'une assurance décès, sensibilité au taux),
+sans Manim. Même contrat que catalogue.py : PageInvalide si les données sont incohérentes, sinon le nombre d'étapes."""
+from __future__ import annotations
+
+from ..pages import PageInvalide
+from .catalogue import _exiger
+
+
+def _reel(d: dict, cle: str, quoi: str, mini: float, maxi: float) -> float:
+    v = d[cle]
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not mini < v < maxi:
+        raise PageInvalide(f"vecto {quoi} : {cle} doit être un nombre dans ]{mini} ; {maxi}[")
+    return float(v)
+
+
+def _entier(d: dict, cle: str, quoi: str, mini: int, maxi: int) -> int:
+    v = d[cle]
+    if isinstance(v, bool) or not isinstance(v, int) or not mini <= v <= maxi:
+        raise PageInvalide(f"vecto {quoi} : {cle} doit être un entier de {mini} à {maxi}")
+    return v
+
+
+def capital_differe(d: dict) -> int:
+    """`assures` (multiple de 100, 100 à 100 000), `survie` dans ]0 ; 1[, `taux` en % (0 à 15), `duree` (1 à 60),
+    `age` (0 à 110), `montant` facultatif (> 0). Étapes : groupe ; survivants ; actualisation ; par assuré."""
+    _exiger(d, "assures", "survie", "taux", "duree", "age")
+    n = _entier(d, "assures", "capital_differe", 100, 100_000)
+    if n % 100:
+        raise PageInvalide("vecto capital_differe : assures multiple de 100 (un point pour assures ÷ 100)")
+    _reel(d, "survie", "capital_differe", 0, 1)
+    _reel(d, "taux", "capital_differe", -0.001, 15)
+    _entier(d, "duree", "capital_differe", 1, 60)
+    _entier(d, "age", "capital_differe", 0, 110)
+    if "montant" in d:
+        _reel(d, "montant", "capital_differe", 0, 10_000_000)
+    return 4
+
+
+def flux_deces(d: dict) -> int:
+    """Petite table `l` (3 à 7 survivants décroissants, le premier positif), `taux` en % (0 à 15), `duree` facultative
+    (1 à len(l) − 1, toute la table par défaut), `age` facultatif, `mixte` facultatif (booléen). Étapes : frise ;
+    probabilités ; actualisation ; somme ; et mixte si demandé."""
+    _exiger(d, "l", "taux")
+    l = d["l"]
+    if not isinstance(l, list) or not 3 <= len(l) <= 7 or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                                                              for v in l):
+        raise PageInvalide("vecto flux_deces : l, 3 à 7 nombres")
+    if l[0] <= 0 or any(b > a for a, b in zip(l, l[1:])) or l[-1] < 0:
+        raise PageInvalide("vecto flux_deces : l décroissante, positive")
+    _reel(d, "taux", "flux_deces", -0.001, 15)
+    n = d.get("duree", len(l) - 1)
+    if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= len(l) - 1:
+        raise PageInvalide("vecto flux_deces : duree entière de 1 à len(l) − 1")
+    if "age" in d and (isinstance(d["age"], bool) or not isinstance(d["age"], int) or d["age"] < 0):
+        raise PageInvalide("vecto flux_deces : age entier positif")
+    m = d.get("mixte", False)
+    if not isinstance(m, bool):
+        raise PageInvalide("vecto flux_deces : mixte vaut true ou false")
+    return 5 if m else 4
+
+
+def sensibilite_taux(d: dict) -> int:
+    """Table de Makeham (`k`, `s`, `g`, `c`, `omega`), `age`, `taux` (1 à 3 taux en %, entre 0 et `tmax`), `tmax`
+    facultatif (2 à 12, 6 par défaut). Étapes : axes ; courbe ; points ; carte."""
+    _exiger(d, "k", "s", "g", "c", "omega", "age", "taux")
+    _reel(d, "k", "sensibilite_taux", 0, 1e9)
+    _reel(d, "s", "sensibilite_taux", 0, 1)
+    _reel(d, "g", "sensibilite_taux", 0, 1)
+    _reel(d, "c", "sensibilite_taux", 1, 2)
+    om = _entier(d, "omega", "sensibilite_taux", 50, 130)
+    a = d["age"]
+    if isinstance(a, bool) or not isinstance(a, int) or not 0 <= a < om - 1:
+        raise PageInvalide("vecto sensibilite_taux : age entier, inférieur à omega − 1")
+    tmax = d.get("tmax", 6)
+    if isinstance(tmax, bool) or not isinstance(tmax, int) or not 2 <= tmax <= 12:
+        raise PageInvalide("vecto sensibilite_taux : tmax entier de 2 à 12")
+    t = d["taux"]
+    if not isinstance(t, list) or not 2 <= len(t) <= 3 or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                                                              or not 0 < v <= tmax for v in t):
+        raise PageInvalide("vecto sensibilite_taux : taux, 2 ou 3 taux en % entre 0 et tmax")
+    return 4
+
+
+def rente_barres(d: dict) -> int:
+    """Petite table `l` (3 à 7 survivants décroissants, le premier positif, au moins deux positifs), `taux` en % (0 à
+    15), `age` facultatif, `differe` facultatif (entier de 1 au nombre de dates de paiement moins 1). Étapes : frise ;
+    survies ; actualisation ; somme ; et découpage si `differe`."""
+    _exiger(d, "l", "taux")
+    l = d["l"]
+    if not isinstance(l, list) or not 3 <= len(l) <= 7 or any(isinstance(v, bool) or not isinstance(v, (int, float))
+                                                              for v in l):
+        raise PageInvalide("vecto rente_barres : l, 3 à 7 nombres")
+    if l[0] <= 0 or l[1] <= 0 or any(b > a for a, b in zip(l, l[1:])) or l[-1] < 0:
+        raise PageInvalide("vecto rente_barres : l décroissante, positive, au moins deux survivants")
+    _reel(d, "taux", "rente_barres", -0.001, 15)
+    if "age" in d and (isinstance(d["age"], bool) or not isinstance(d["age"], int) or d["age"] < 0):
+        raise PageInvalide("vecto rente_barres : age entier positif")
+    m = next((k for k, v in enumerate(l) if v <= 0), len(l))
+    if "differe" in d:
+        n = d["differe"]
+        if isinstance(n, bool) or not isinstance(n, int) or not 1 <= n <= m - 1:
+            raise PageInvalide("vecto rente_barres : differe entier de 1 au nombre de paiements moins 1")
+        return 5
+    return 4
+
+
+ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres)}

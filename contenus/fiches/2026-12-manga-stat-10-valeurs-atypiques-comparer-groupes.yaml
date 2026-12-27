@@ -1,0 +1,802 @@
+# Parcours statistique, vidéo 10 (DEC-053, DEC-054) : « Valeurs atypiques et comparaison de groupes ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Valeurs atypiques »).
+# Compétences : S2.09 (valeurs atypiques : erreur ou information ?), S3.01 (comparer des groupes).
+# Prérequis : vidéos 1 à 9 (quartiles et boîte à moustaches : vidéo 8 ; écart-type et score z : vidéo 9).
+# Conventions reprises : quantiles de la vidéo 8 (np arrondi au-dessus, ou moyenne de deux voisines si np est entier) ;
+# notations de la vidéo 9 : moyenne x̄, écart-type σ d'une série complète (division par n), score z = (x − x̄) / σ.
+# Fil rouge : les dix mangues de Marvette (une faute de frappe), puis les délais de trois agences. Exemples neufs (DEC-054).
+# Démonstration : avec n valeurs et la division par n, |z| ≤ racine de n − 1 ; à dix valeurs, le seuil 3 ne sert à rien.
+# Images : banque existante et plan d'ouverture marche-marvette de JG (décors marche, bureau-assurance, salle-de-classe ; objets panier-mangues,
+# dossiers-sinistres, loupe, chronometre). Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-stat-10-valeurs-atypiques-comparer-groupes
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Repérer une valeur atypique avec les limites ou le score z, décider de la corriger, de la garder ou de l'analyser à part, recalculer une moyenne, puis comparer des groupes avec leur centre, leur dispersion et leurs valeurs atypiques"
+  en: "Detect an outlier with the fences or the z-score, decide whether to correct it, keep it or analyse it separately, update a mean, then compare groups using their centre, their spread and their outliers"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Valeurs atypiques et comparaison de groupes : cours et exercices corrigés | Parcours statistique 10"
+    miniature: "FAUT-IL L'EFFACER ?"
+    description: >-
+      Dixième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Dix mangues, une moyenne de
+      661 grammes, et aucune mangue qui pèse autant : une seule valeur a tout faussé. Tu apprends à repérer une valeur
+      atypique avec les limites et avec le score z, à savoir quand le score z devient aveugle (avec la démonstration), à
+      décider s'il faut corriger, garder ou analyser à part, et à recalculer une moyenne sans tout reprendre. Tu compares
+      ensuite plusieurs groupes : centre, dispersion, valeurs atypiques. Définitions formelles, démonstrations, exemples
+      résolus pas à pas, graphiques animés, erreurs fréquentes et exercices corrigés jusqu'au type examen. Actu-Basics
+      Assurance est une entreprise fictive.
+    hashtags: ["#statistiques", "#valeursatypiques", "#boiteamoustaches", "#bac", "#manga"]
+  en:
+    titre: "Outliers and comparing groups: lesson and solved exercises | Statistics path 10"
+    miniature: "SHOULD YOU DELETE IT?"
+    description: >-
+      Tenth episode of the Statistics path, from high school to actuarial exams. Ten mangoes, a mean of 661 grams, and not
+      a single mango that heavy: one value has spoiled everything. You learn to detect an outlier with the fences and with
+      the z-score, to know when the z-score goes blind (with the proof), to decide whether to correct, keep or analyse
+      separately, and to update a mean without starting over. You then compare several groups: centre, spread, outliers.
+      Formal definitions, proofs, worked examples step by step, animated charts, common mistakes and solved exercises up
+      to exam level. Actu-Basics Insurance is a fictional company.
+    hashtags: ["#statistics", "#outliers", "#boxplot", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor_video: marche-marvette
+    ambiance: marche
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.9
+    persos: [{nom: cubo-face, x: 1600, hauteur: 420, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "661 grammes en moyenne ?", en: "661 grams on average?"}, x: 760, y: 200, largeur: 420, a: [1, 0.2], queue: [0.05, 1.3]}
+    cartouche: {texte: {fr: "Neuf mangues sur dix pèsent moins de 400 grammes.", en: "Nine mangoes out of ten weigh less than 400 grams."}, a: [2, 0.2]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Au marché, Marvette pèse dix mangues, et note chaque masse dans son carnet.",
+           "Elle calcule la moyenne, et trouve six cent soixante et un grammes. Bizarre.",
+           "Neuf de ses mangues pèsent moins de quatre cents grammes. Une seule valeur a suffi pour fausser le résultat. Faut-il l'effacer ?",
+           "Dans cet épisode, on apprend à repérer une valeur atypique, à décider quoi en faire, puis à comparer des groupes. À la fin, tu sauras résoudre une question d'examen complète. Dire si un sinistre est atypique, corriger la moyenne, et désigner l'agence la plus coûteuse."]
+      en: ["Hello and welcome to Actu-Basics! At the market, Marvette weighs ten mangoes, and writes each mass in her notebook.",
+           "She computes the mean, and finds six hundred and sixty-one grams. That is strange.",
+           "Nine of her mangoes weigh less than four hundred grams. A single value was enough to spoil the result. Should she delete it?",
+           "In this episode, we learn to detect an outlier, to decide what to do with it, and then to compare groups. By the end, you will solve a full exam question. Say whether a claim is an outlier, correct the mean, and name the more expensive branch."]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 8 et 9 !", en: "Prerequisite: videos 8 and 9!"}, x: 960, y: 230, largeur: 680, a: [0, 0.2]}]
+    voix:
+      fr: ["Ceci est le dixième épisode du parcours statistique. Tu as surtout besoin de la vidéo huit, pour les quartiles et la boîte à moustaches, et de la vidéo neuf, pour l'écart-type et le score z."]
+      en: ["This is the tenth episode of the statistics path. You mostly need video eight, for the quartiles and the box plot, and video nine, for the standard deviation and the z-score."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Repérer une valeur atypique", en: "Detecting an outlier"}, a: [1, 0.0]}
+      - {texte: {fr: "Corriger, garder ou analyser à part", en: "Correct, keep or analyse separately"}, a: [2, 0.0]}
+      - {texte: {fr: "Comparer des groupes", en: "Comparing groups"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, repérer une valeur atypique, avec les limites, puis avec le score z.",
+           "Deux, décider s'il faut la corriger, la garder ou l'analyser à part, et recalculer la moyenne.",
+           "Trois, comparer plusieurs groupes, avec leur centre, leur dispersion et leurs valeurs atypiques."]
+      en: ["Here are the three chapters of this episode.",
+           "One, detect an outlier, with the fences, then with the z-score.",
+           "Two, decide whether to correct it, keep it or analyse it separately, and update the mean.",
+           "Three, compare several groups, using their centre, their spread and their outliers."]
+
+  # ------------------------------------------------------------------ chapitre 1 · repérer (S2.09)
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "repérer une valeur atypique", en: "detecting an outlier"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: loupe, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Loin… mais à partir de quand ?", en: "Far… but how far?"}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. Dans son carnet, Marvette relit ses dix masses. L'une d'elles saute aux yeux, trois mille cinq cents grammes.",
+           "Mais dire qu'une valeur est loin des autres ne suffit pas. Il faut une règle, la même pour tout le monde. On en utilise deux."]
+      en: ["Chapter one. In her notebook, Marvette reads her ten masses again. One of them jumps out, three thousand five hundred grams.",
+           "But saying that a value is far from the others is not enough. We need a rule, the same for everyone. Two are in common use."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "valeur atypique", en: "outlier"}
+    hypotheses:
+      fr: "Une valeur x est atypique si elle est anormalement éloignée des autres.\nRègle des limites : x est hors de [Q1 − 1,5 EI ; Q3 + 1,5 EI].\nRègle du score z : x est à plus de 3 écarts-types de la moyenne."
+      en: "A value x is an outlier if it lies abnormally far from the others.\nFence rule: x is outside [Q1 − 1.5 IQR, Q3 + 1.5 IQR].\nZ-score rule: x is more than 3 standard deviations from the mean."
+    formule: {fr: 'EI=Q_3-Q_1\qquad |z|=\dfrac{|x-\bar{x}|}{\sigma}>3', en: 'IQR=Q_3-Q_1\qquad |z|=\dfrac{|x-\bar{x}|}{\sigma}>3'}
+    lecture: {fr: "Deux règles, deux façons de mesurer « loin »", en: "Two rules, two ways to measure “far”"}
+    voix:
+      fr: ["Définition. Une valeur est atypique si elle est anormalement éloignée des autres. La règle des limites la compare aux quartiles. Elle est atypique si elle dépasse le troisième quartile de plus d'un écart interquartile et demi, ou si elle descend d'autant sous le premier. La règle du score z la compare à la moyenne. Elle est atypique à plus de trois écarts-types.",
+           "L'écart interquartile est le troisième quartile moins le premier. Le score z est l'écart entre la valeur et la moyenne, divisé par l'écart-type. Certains cours prennent un seuil de deux ou de deux et demi, donc lis toujours l'énoncé."]
+      en: ["Definition. A value is an outlier if it lies abnormally far from the others. The fence rule compares it with the quartiles. It is an outlier if it goes beyond the third quartile by more than one and a half interquartile ranges, or falls as far below the first. The z-score rule compares it with the mean. It is an outlier beyond three standard deviations.",
+           "The interquartile range is the third quartile minus the first. The z-score is the gap between the value and the mean, divided by the standard deviation. Some courses use a threshold of two or two and a half, so always read the question."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les mangues, règle des limites", en: "the mangoes, fence rule"}
+    cartouche: {fr: "310, 320, 330, 340, 350, 350, 360, 370, 380, 3 500 g", en: "310, 320, 330, 340, 350, 350, 360, 370, 380, 3,500 g"}
+    lignes:
+      - {largeur: 860, tex: {fr: '10\times 0{,}25=2{,}5\ \rightarrow\ Q_1=x_{(3)}=330', en: '10\times 0.25=2.5\ \rightarrow\ Q_1=x_{(3)}=330'}, a: [1, 0.1]}
+      - {largeur: 860, tex: {fr: '10\times 0{,}75=7{,}5\ \rightarrow\ Q_3=x_{(8)}=370', en: '10\times 0.75=7.5\ \rightarrow\ Q_3=x_{(8)}=370'}, a: [1, 0.55]}
+      - {largeur: 860, tex: {fr: 'EI=370-330=40\qquad 1{,}5\times 40=60', en: 'IQR=370-330=40\qquad 1.5\times 40=60'}, a: [2, 0.1]}
+      - {largeur: 860, tex: '330-60=270\qquad 370+60=430', a: [3, 0.1]}
+    resultat: {tex: {fr: '3\,500>430', en: '3{,}500>430'}, a: [4, 0.1]}
+    voix:
+      fr: ["Exemple résolu. Voici les dix masses de Marvette, déjà rangées, de trois cent dix à trois mille cinq cents grammes.",
+           "Dix fois zéro virgule vingt-cinq égale deux virgule cinq. On arrondit au-dessus, rang trois, et le premier quartile vaut trois cent trente. Dix fois zéro virgule soixante-quinze égale sept virgule cinq, rang huit, et le troisième quartile vaut trois cent soixante-dix.",
+           "L'écart interquartile vaut trois cent soixante-dix moins trois cent trente, soit quarante grammes. Un virgule cinq fois quarante égale soixante.",
+           "La limite basse est trois cent trente moins soixante, soit deux cent soixante-dix. La limite haute est trois cent soixante-dix plus soixante, soit quatre cent trente grammes.",
+           "Trois mille cinq cents dépasse largement quatre cent trente. Cette masse est atypique. Les neuf autres sont entre les limites."]
+      en: ["Worked example. Here are Marvette's ten masses, already sorted, from three hundred and ten to three thousand five hundred grams.",
+           "Ten times zero point two five equals two point five. We round up, rank three, and the first quartile is three hundred and thirty. Ten times zero point seven five equals seven point five, rank eight, and the third quartile is three hundred and seventy.",
+           "The interquartile range is three hundred and seventy minus three hundred and thirty, which is forty grams. One point five times forty equals sixty.",
+           "The lower fence is three hundred and thirty minus sixty, which is two hundred and seventy. The upper fence is three hundred and seventy plus sixty, which is four hundred and thirty grams.",
+           "Three thousand five hundred is far beyond four hundred and thirty. This mass is an outlier. The nine others lie between the fences."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les mangues, règle du score z", en: "the mangoes, z-score rule"}
+    lignes:
+      - {largeur: 860, tex: {fr: '\bar{x}=\dfrac{3\,110+3\,500}{10}=\dfrac{6\,610}{10}=661', en: '\bar{x}=\dfrac{3{,}110+3{,}500}{10}=\dfrac{6{,}610}{10}=661'}, a: [0, 0.4]}
+      - {largeur: 960, tex: {fr: '\sigma^2=\dfrac{351^2+341^2+\cdots+281^2+2\,839^2}{10}=\dfrac{899\,769+8\,059\,921}{10}=895\,969', en: '\sigma^2=\dfrac{351^2+341^2+\cdots+281^2+2{,}839^2}{10}=\dfrac{899{,}769+8{,}059{,}921}{10}=895{,}969'}, a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: '\sigma=\sqrt{895\,969}\approx 946{,}6', en: '\sigma=\sqrt{895{,}969}\approx 946.6'}, a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: 'z=\dfrac{3\,500-661}{946{,}6}\approx 2{,}999', en: 'z=\dfrac{3{,}500-661}{946.6}\approx 2.999'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '2{,}999<3', en: '2.999<3'}, a: [3, 0.6]}
+    voix:
+      fr: ["Essayons maintenant le score z. Les neuf premières masses font trois mille cent dix grammes. Avec la dernière, on arrive à six mille six cent dix. On divise par dix, et la moyenne vaut six cent soixante et un.",
+           "Pour la variance, on additionne les carrés des écarts à la moyenne. Les neuf premières masses donnent huit cent quatre-vingt-dix-neuf mille sept cent soixante-neuf. La dernière s'écarte de deux mille huit cent trente-neuf, et son carré dépasse huit millions. On divise le total par dix.",
+           "L'écart-type est la racine carrée de ce nombre, environ neuf cent quarante-six virgule six grammes. Il est énorme, à cause d'une seule mangue.",
+           "Le score z vaut deux mille huit cent trente-neuf divisé par neuf cent quarante-six virgule six, soit environ deux virgule neuf cent quatre-vingt-dix-neuf. C'est moins que trois. D'après cette règle, rien à signaler ! Que se passe-t-il ?"]
+      en: ["Now let us try the z-score. The first nine masses add up to three thousand one hundred and ten grams. With the last one, we reach six thousand six hundred and ten. We divide by ten, and the mean is six hundred and sixty-one.",
+           "For the variance, we add the squared gaps to the mean. The first nine masses give eight hundred and ninety-nine thousand seven hundred and sixty-nine. The last one is two thousand eight hundred and thirty-nine away, and its square is over eight million. We divide the total by ten.",
+           "The standard deviation is the square root of this number, about nine hundred and forty-six point six grams. It is huge, because of a single mango.",
+           "The z-score is two thousand eight hundred and thirty-nine divided by nine hundred and forty-six point six, about two point nine nine nine. That is less than three. According to this rule, nothing to report! What is going on?"]
+
+  - type: vecto
+    titre: {fr: "L'EFFET DE MASQUE", en: "THE MASKING EFFECT"}
+    sous_titre: {fr: "la valeur déplace sa propre règle", en: "the value moves its own ruler"}
+    animation: masquage
+    pleine: true
+    donnees:
+      valeurs: [310, 320, 330, 340, 350, 350, 360, 370, 380]
+      depart: 500
+      arrivee: 3500
+      axe: {min: 0, max: 4000, pas: 500}
+      unite: {fr: "masse (grammes)", en: "mass (grams)"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.1]]
+    voix:
+      fr: ["Regardons ce qui se passe. Voici les neuf mangues normales, serrées à gauche, et une dixième valeur que l'on va éloigner. En jaune, les limites, deux cent soixante-dix et quatre cent trente.",
+           "En bleu, voici la moyenne, et le seuil du score z, la moyenne plus trois écarts-types.",
+           "La valeur s'éloigne. Elle tire la moyenne vers elle, et elle gonfle l'écart-type. Le seuil bleu recule devant elle, toujours un peu plus loin. Les limites jaunes, elles, ne bougent pas.",
+           "Avec dix valeurs, le score z ne peut jamais dépasser trois, même pour une mangue d'une tonne. La valeur atypique se cache derrière l'écart-type qu'elle a créé. On appelle cela l'effet de masque."]
+      en: ["Let us see what happens. Here are the nine normal mangoes, packed on the left, and a tenth value that we will move away. In yellow, the fences, two hundred and seventy and four hundred and thirty.",
+           "In blue, here is the mean, and the z-score threshold, the mean plus three standard deviations.",
+           "The value moves away. It pulls the mean towards it, and it inflates the standard deviation. The blue threshold retreats in front of it, always a little further. The yellow fences do not move.",
+           "With ten values, the z-score can never go beyond three, even for a one-ton mango. The outlier hides behind the standard deviation it has created. This is called the masking effect."]
+
+  - type: demonstration
+    sous_titre: {fr: "le plafond du score z", en: "the ceiling of the z-score"}
+    enonce: {fr: "n valeurs, de moyenne x̄. On note e l'écart de la valeur étudiée.", en: "n values, with mean x̄. We call e the gap of the value we study."}
+    largeur_croquis: 380
+    lignes:
+      - {tex: {fr: '\text{somme des autres écarts}=0-e=-e', en: '\text{sum of the other gaps}=0-e=-e'}, a: [1, 0.35]}
+      - {tex: {fr: '\text{moyenne des carrés}\geq(\text{moyenne})^2', en: '\text{mean of the squares}\geq(\text{mean})^2'}, a: [2, 0.55]}
+      - {tex: {fr: '\dfrac{\text{autres carrés}}{n-1}\geq\left(\dfrac{-e}{n-1}\right)^2=\dfrac{e^2}{(n-1)^2}', en: '\dfrac{\text{other squares}}{n-1}\geq\left(\dfrac{-e}{n-1}\right)^2=\dfrac{e^2}{(n-1)^2}'}, a: [3, 0.25]}
+      - {tex: {fr: '\text{autres carrés}\geq(n-1)\times\dfrac{e^2}{(n-1)^2}=\dfrac{e^2}{n-1}', en: '\text{other squares}\geq(n-1)\times\dfrac{e^2}{(n-1)^2}=\dfrac{e^2}{n-1}'}, encadre: true, largeur: 780, a: [4, 0.1]}
+    croquis:
+      - {forme: segment, de: [0, 40], vers: [100, 40], a: [0, 0.35]}
+      - {forme: cercle, centre: [6, 45], rayon: 2.5, plein: true, couleur: bleu, a: [0, 0.4]}
+      - {forme: cercle, centre: [13, 45], rayon: 2.5, plein: true, couleur: bleu, a: [0, 0.42]}
+      - {forme: cercle, centre: [20, 45], rayon: 2.5, plein: true, couleur: bleu, a: [0, 0.44]}
+      - {forme: segment, de: [32, 32], vers: [32, 62], pointille: true, a: [0, 0.5]}
+      - {forme: formule, tex: '\bar{x}', position: [32, 24], largeur: 60, hauteur: 60, a: [0, 0.52]}
+      - {forme: cercle, centre: [92, 45], rayon: 3.5, plein: true, couleur: orange, a: [0, 0.65]}
+      - {forme: fleche, de: [32, 58], vers: [91, 58], couleur: jaune, a: [0, 0.75]}
+      - {forme: formule, tex: 'e', position: [62, 67], largeur: 60, hauteur: 60, couleur: jaune, a: [0, 0.82]}
+    voix:
+      fr: ["Démontrons ce plafond, au tableau. On a n valeurs, et leur moyenne x barre. On note e l'écart entre la valeur étudiée et la moyenne.",
+           "La somme de tous les écarts à la moyenne est nulle, on l'a démontré dans la vidéo sept, sur la moyenne. Les autres écarts, au nombre de n moins un, ont donc pour somme moins e.",
+           "Dans la vidéo neuf, on a démontré que la variance est la moyenne des carrés, moins le carré de la moyenne. Or une variance n'est jamais négative. La moyenne des carrés est donc au moins égale au carré de la moyenne.",
+           "Appliquons ce résultat aux autres écarts. Leur moyenne est moins e, divisé par n moins un. Son carré vaut e au carré, divisé par le carré de n moins un.",
+           "On multiplie les deux côtés par n moins un. En haut, un facteur n moins un se simplifie avec un facteur du bas. La somme des autres carrés est donc au moins e au carré, divisé par n moins un."]
+      en: ["Let us prove this ceiling, on the board. We have n values, and their mean x bar. We call e the gap between the value we study and the mean.",
+           "All the gaps to the mean add up to zero, as proven in video seven, on the mean. So the other gaps, n minus one of them, add up to minus e.",
+           "In video nine, we proved that the variance is the mean of the squares, minus the square of the mean. But a variance is never negative. So the mean of the squares is at least the square of the mean.",
+           "Let us apply this result to the other gaps. Their mean is minus e, divided by n minus one. Its square is e squared, divided by the square of n minus one.",
+           "We multiply both sides by n minus one. One factor n minus one at the top cancels with one at the bottom. So the sum of the other squares is at least e squared, divided by n minus one."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION, SUITE", en: "PROOF, CONTINUED"}
+    sous_titre: {fr: "le plafond du score z", en: "the ceiling of the z-score"}
+    lignes:
+      - {tex: {fr: 'n\times\sigma^2=e^2+\text{autres carrés}\geq e^2+\dfrac{e^2}{n-1}', en: 'n\times\sigma^2=e^2+\text{other squares}\geq e^2+\dfrac{e^2}{n-1}'}, a: [0, 0.45]}
+      - {tex: 'e^2+\dfrac{e^2}{n-1}=\dfrac{(n-1)\times e^2+e^2}{n-1}=\dfrac{n\times e^2}{n-1}', a: [1, 0.15]}
+      - {tex: 'n\times\sigma^2\geq\dfrac{n\times e^2}{n-1}\quad\Rightarrow\quad\sigma^2\geq\dfrac{e^2}{n-1}', a: [2, 0.05]}
+      - {tex: 'z^2=\left(\dfrac{e}{\sigma}\right)^2=\dfrac{e^2}{\sigma^2}\leq n-1', a: [3, 0.3]}
+    largeur_croquis: 400
+    croquis:
+      - {forme: formule, tex: '|z|\leq\sqrt{n-1}', position: [50, 14], largeur: 330, hauteur: 110, couleur: jaune, a: [4, 0.05]}
+      - {forme: segment, de: [-6, 2], vers: [106, 2], couleur: jaune, a: [4, 0.3]}
+      - {forme: segment, de: [106, 2], vers: [106, 27], couleur: jaune, a: [4, 0.35]}
+      - {forme: segment, de: [106, 27], vers: [-6, 27], couleur: jaune, a: [4, 0.4]}
+      - {forme: segment, de: [-6, 27], vers: [-6, 2], couleur: jaune, a: [4, 0.45]}
+    voix:
+      fr: ["Par définition, la variance est la somme de tous les carrés, divisée par n. Cette somme vaut donc n fois sigma au carré. Elle réunit e au carré et les autres carrés, qui font au moins e au carré, divisé par n moins un.",
+           "On met tout sur le même dénominateur. On a n moins un fois e au carré, plus encore une fois e au carré. Cela fait n fois e au carré.",
+           "On divise les deux côtés par n. Sigma au carré est au moins égal à e au carré, divisé par n moins un.",
+           "Le score z est l'écart e divisé par sigma. On multiplie l'inégalité par n moins un, puis on divise par sigma au carré, qui est positif. Le carré du score z est au plus égal à n moins un.",
+           "On prend la racine carrée. Le score z ne dépasse jamais la racine de n moins un. Pour dix valeurs, c'est la racine de neuf, donc trois. Sur une petite série, préfère la règle des limites."]
+      en: ["By definition, the variance is the sum of all the squares, divided by n. So this sum is n times sigma squared. It is made of e squared and the other squares, which add up to at least e squared, divided by n minus one.",
+           "We put everything over the same denominator. We have n minus one times e squared, plus one more e squared. That makes n times e squared.",
+           "We divide both sides by n. Sigma squared is at least e squared, divided by n minus one.",
+           "The z-score is the gap e divided by sigma. We multiply the inequality by n minus one, then we divide by sigma squared, which is positive. The square of the z-score is at most n minus one.",
+           "We take the square root. The z-score never goes beyond the square root of n minus one. For ten values, it is the square root of nine, which is three. With a small data set, prefer the fence rule."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "z sous 3 ? Tout va bien !", en: "z below 3? All good!"}
+    faux: {fr: 'z=2{,}999<3\Rightarrow\text{valeur normale}', en: 'z=2.999<3\Rightarrow\text{normal value}'}
+    explication: {fr: '\text{avec 10 valeurs, }|z|\leq 3\text{ toujours}', en: '\text{with 10 values, }|z|\leq 3\text{ always}'}
+    cartouche: {fr: "Petite série : on calcule les limites, et on regarde le graphique.", en: "Small data set: compute the fences, and look at the chart."}
+    correction: {fr: '3\,500>430\Rightarrow\text{atypique}', en: '3{,}500>430\Rightarrow\text{outlier}'}
+    voix:
+      fr: ["Erreur fréquente, appliquer le seuil de trois sans regarder le nombre de valeurs. Lina voit un score inférieur à trois, et conclut que la masse est normale.",
+           "Mais avec dix valeurs, aucun score z ne peut dépasser trois. Le test ne peut rien détecter. Les limites, calculées avec les quartiles, donnent la bonne réponse. Trois mille cinq cents dépasse quatre cent trente."]
+      en: ["A common mistake is applying the threshold of three without checking the number of values. Lina sees a score below three, and concludes that the mass is normal.",
+           "But with ten values, no z-score can go beyond three. The test cannot detect anything. The fences, computed with the quartiles, give the right answer. Three thousand five hundred is beyond four hundred and thirty."]
+
+  - type: tableau
+    titre: {fr: "BON À SAVOIR", en: "GOOD TO KNOW"}
+    sous_titre: {fr: "atypique ne veut pas dire faux", en: "an outlier is not always a mistake"}
+    colonnes: [{fr: "Règle", en: "Rule"}, {fr: "Part marquée", en: "Share flagged"}, {fr: "Sur 1 000", en: "Out of 1,000"}]
+    lignes:
+      - [{fr: "limites à 1,5 écart", en: "fences at 1.5 ranges"}, {fr: "0,7 %", en: "0.7%"}, {fr: "7", en: "7"}]
+      - [{fr: "score z au-delà de 3", en: "z-score beyond 3"}, {fr: "0,3 %", en: "0.3%"}, {fr: "3", en: "3"}]
+      - [{fr: "score z au-delà de 2", en: "z-score beyond 2"}, {fr: "4,6 %", en: "4.6%"}, {fr: "46", en: "46"}]
+    a_lignes: {0: [1, 0.1], 1: [1, 0.5], 2: [2, 0.1]}
+    cartouche: {fr: "Données en cloche, sans aucune erreur : des valeurs sont marquées quand même.", en: "Bell-shaped data, with no mistake at all: some values are still flagged."}
+    a_cartouche: [2, 0.5]
+    taille: 54
+    perso: cubo-montre
+    voix:
+      fr: ["Bon à savoir. Ces seuils sont des conventions, pas des lois. Imaginons mille valeurs parfaitement correctes, dont l'histogramme a la forme d'une cloche.",
+           "La règle des limites en marque environ sept. Le score z au-delà de trois en marque environ trois.",
+           "Avec un seuil de deux, on en marque environ quarante-six. On admet ici ces nombres, ils viennent de la loi normale, étudiée plus loin dans le parcours. Pourtant, aucune n'est fausse. Une valeur atypique est donc une question à poser, pas une faute."]
+      en: ["Good to know. These thresholds are conventions, not laws. Imagine one thousand perfectly correct values, whose histogram is shaped like a bell.",
+           "The fence rule flags about seven of them. A z-score beyond three flags about three.",
+           "With a threshold of two, about forty-six are flagged. We take these numbers as given here, they come from the normal distribution, studied later in the path. Yet none of them is wrong. So an outlier is a question to ask, not a mistake."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Durée de sept appels, en minutes : 2, 3, 3, 4, 5, 6, 14.\n14 est-il atypique, avec la règle des limites ?"
+      en: "Length of seven calls, in minutes: 2, 3, 3, 4, 5, 6, 14.\nIs 14 an outlier, with the fence rule?"
+    lignes:
+      - {largeur: 820, tex: 'Q_1=x_{(2)}=3\qquad Q_3=x_{(6)}=6', a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'EI=6-3=3\qquad 1{,}5\times 3=4{,}5', en: 'IQR=6-3=3\qquad 1.5\times 3=4.5'}, a: [2, 0.2]}
+      - {largeur: 820, tex: {fr: '3-4{,}5=-1{,}5\qquad 6+4{,}5=10{,}5', en: '3-4.5=-1.5\qquad 6+4.5=10.5'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '14>10{,}5\ \text{: atypique}', en: '14>10.5\text{: outlier}'}}
+    voix:
+      fr: ["À toi ! Voici la durée de sept appels téléphoniques, en minutes. Deux, trois, trois, quatre, cinq, six et quatorze. L'appel de quatorze minutes est-il atypique ? Utilise la règle des limites. Mets la vidéo sur pause.",
+           "Sept fois zéro virgule vingt-cinq égale un virgule soixante-quinze, rang deux. Sept fois zéro virgule soixante-quinze égale cinq virgule vingt-cinq, rang six. Les quartiles valent trois et six.",
+           "L'écart interquartile vaut six moins trois, soit trois minutes. Un virgule cinq fois trois égale quatre virgule cinq.",
+           "Les limites sont moins un virgule cinq et dix virgule cinq. Quatorze dépasse dix virgule cinq, cet appel est donc atypique."]
+      en: ["Your turn! Here is the length of seven phone calls, in minutes. Two, three, three, four, five, six and fourteen. Is the fourteen-minute call an outlier? Use the fence rule. Pause the video.",
+           "Seven times zero point two five equals one point seven five, rank two. Seven times zero point seven five equals five point two five, rank six. The quartiles are three and six.",
+           "The interquartile range is six minus three, which is three minutes. One point five times three equals four point five.",
+           "The fences are minus one point five and ten point five. Fourteen is beyond ten point five, so this call is an outlier."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · intermédiaire", en: "exercise 1.2 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Test, 400 candidats : moyenne 50, écart-type 8.\nAu seuil de 3, 72 et 20 sont-ils atypiques ?"
+      en: "Test, 400 candidates: mean 50, standard deviation 8.\nWith a threshold of 3, are 72 and 20 outliers?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'z=\dfrac{72-50}{8}=\dfrac{22}{8}=2{,}75', en: 'z=\dfrac{72-50}{8}=\dfrac{22}{8}=2.75'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'z=\dfrac{20-50}{8}=\dfrac{-30}{8}=-3{,}75', en: 'z=\dfrac{20-50}{8}=\dfrac{-30}{8}=-3.75'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '72\ \text{: non}\qquad 20\ \text{: oui}', en: '72\text{: no}\qquad 20\text{: yes}'}}
+    voix:
+      fr: ["Exercice intermédiaire. Quatre cents candidats ont passé un test. La moyenne est de cinquante, et l'écart-type de huit. Au seuil de trois, les notes soixante-douze et vingt sont-elles atypiques ? Mets la vidéo sur pause.",
+           "Pour soixante-douze, l'écart à la moyenne est vingt-deux. On divise par huit, et le score z vaut deux virgule soixante-quinze. C'est moins que trois.",
+           "Pour vingt, l'écart est moins trente. On divise par huit, et le score z vaut moins trois virgule soixante-quinze. En valeur absolue, on dépasse trois.",
+           "Donc soixante-douze n'est pas atypique, et vingt est atypique. Avec quatre cents valeurs, le plafond du score z est très haut, la règle fonctionne bien."]
+      en: ["Intermediate exercise. Four hundred candidates took a test. The mean is fifty, and the standard deviation is eight. With a threshold of three, are the scores seventy-two and twenty outliers? Pause the video.",
+           "For seventy-two, the gap to the mean is twenty-two. We divide by eight, and the z-score is two point seven five. That is less than three.",
+           "For twenty, the gap is minus thirty. We divide by eight, and the z-score is minus three point seven five. In absolute value, it is beyond three.",
+           "So seventy-two is not an outlier, and twenty is an outlier. With four hundred values, the ceiling of the z-score is very high, and the rule works well."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.3 · type examen", en: "exercise 1.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "On calcule l'écart-type en divisant par n. Combien de valeurs faut-il au minimum pour qu'un score z puisse dépasser 3 ?"
+      en: "The standard deviation is computed by dividing by n. What is the smallest number of values for which a z-score can exceed 3?"
+    choix:
+      - {fr: "4 valeurs", en: "4 values"}
+      - {fr: "10 valeurs", en: "10 values"}
+      - {fr: "11 valeurs", en: "11 values"}
+      - {fr: "30 valeurs", en: "30 values"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.3]}, {choix: 1, a: [1, 0.75]}, {choix: 3, a: [2, 0.7]}]
+    a_bonne: [2, 0.3]
+    voix:
+      fr: ["Exercice de type examen. On calcule l'écart-type en divisant par n. Combien de valeurs faut-il, au minimum, pour qu'un score z puisse dépasser trois ? Quatre, dix, onze ou trente ? Mets la vidéo sur pause.",
+           "Le plafond est la racine de n moins un. Avec quatre valeurs, c'est la racine de trois, environ un virgule sept. Avec dix valeurs, c'est exactement trois. On peut atteindre trois, mais pas le dépasser.",
+           "Avec onze valeurs, le plafond est la racine de dix, environ trois virgule seize. On l'atteint quand les dix autres valeurs sont égales, car la variance de leurs écarts est alors nulle. La bonne réponse est C, onze. Trente convient aussi, mais ce n'est pas le minimum."]
+      en: ["Exam-style exercise. The standard deviation is computed by dividing by n. What is the smallest number of values for which a z-score can exceed three? Four, ten, eleven or thirty? Pause the video.",
+           "The ceiling is the square root of n minus one. With four values, it is the square root of three, about one point seven. With ten values, it is exactly three. We can reach three, but not exceed it.",
+           "With eleven values, the ceiling is the square root of ten, about three point one six. It is reached when the ten other values are equal, because the variance of their gaps is then zero. The right answer is C, eleven. Thirty also works, but it is not the smallest."]
+
+  # ------------------------------------------------------------------ chapitre 2 · erreur ou information (S2.09)
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "erreur ou information ?", en: "mistake or information?"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-presente, x: 330, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "On enquête d'abord, on décide ensuite.", en: "First investigate, then decide."}, x: 1320, y: 340, largeur: 460, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre deux. On a repéré une valeur atypique. Que faut-il en faire ? John, l'actuaire, a une règle d'or.",
+           "On n'efface jamais une valeur seulement parce qu'elle dérange. On cherche d'abord d'où elle vient. Ensuite, on décide."]
+      en: ["Chapter two. We have detected an outlier. What should we do with it? John, the actuary, has a golden rule.",
+           "Never delete a value just because it is inconvenient. First, find out where it comes from. Then, decide."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "que faire d'une valeur atypique ?", en: "what to do with an outlier?"}
+    reponse_formule: 3
+    hypotheses:
+      fr: "1. Erreur prouvée (saisie, unité, appareil) : corriger, ou retirer si c'est irréparable.\n2. Valeur vraie, même population : garder, et ajouter la médiane.\n3. Valeur vraie, autre population : analyser à part."
+      en: "1. Proven mistake (typing, unit, device): correct it, or remove it if it cannot be fixed.\n2. True value, same population: keep it, and add the median.\n3. True value, other population: analyse it separately."
+    formule: {fr: '\text{vérifier}\ \rightarrow\ \text{décider}\ \rightarrow\ \text{écrire}', en: '\text{check}\ \rightarrow\ \text{decide}\ \rightarrow\ \text{write down}'}
+    lecture: {fr: "Toujours dire ce qu'on a fait, et pourquoi", en: "Always say what you did, and why"}
+    voix:
+      fr: ["Voici la méthode, avec trois cas. Premier cas, l'erreur est prouvée. C'est une faute de frappe, une mauvaise unité ou un appareil en panne. On corrige la valeur, ou on la retire si on ne peut pas retrouver la bonne.",
+           "Deuxième cas, la valeur est vraie, et elle appartient bien à la population étudiée. On la garde. On ajoute la médiane et l'écart interquartile, qui résistent aux valeurs extrêmes.",
+           "Troisième cas, la valeur est vraie, mais elle vient d'une autre population. On l'analyse à part.",
+           "Dans tous les cas, on vérifie, on décide, puis on écrit ce qu'on a fait. Quand il y a un doute, on donne les résultats avec et sans la valeur."]
+      en: ["Here is the method, with three cases. First case, the mistake is proven. It is a typing error, a wrong unit or a broken device. We correct the value, or we remove it if the right one cannot be found.",
+           "Second case, the value is true, and it does belong to the population we study. We keep it. We add the median and the interquartile range, which resist extreme values.",
+           "Third case, the value is true, but it comes from another population. We analyse it separately.",
+           "In every case, we check, we decide, then we write down what we did. When there is a doubt, we give the results with and without the value."]
+
+  - type: tri
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "cinq valeurs atypiques à classer", en: "five outliers to sort"}
+    enonce: true
+    cases: [{fr: "CORRIGER", en: "CORRECT"}, {fr: "GARDER", en: "KEEP"}, {fr: "À PART", en: "SEPARATE"}]
+    cartes:
+      - {texte: {fr: "Fièvre : 378 °C", en: "Fever: 378 °C"}, case: 0, a: [1, 0.1]}
+      - {texte: {fr: "Incendie réel, bien payé", en: "Real fire, really paid"}, case: 1, a: [2, 0.1]}
+      - {texte: {fr: "Un camion parmi les motos", en: "A truck among motorbikes"}, case: 2, a: [3, 0.1]}
+      - {texte: {fr: "Âge du client : −4 ans", en: "Customer's age: −4"}, case: 0, a: [1, 0.6]}
+      - {texte: {fr: "Pluie record, jour d'orage", en: "Record rain, stormy day"}, case: 1, a: [2, 0.6]}
+    perso: lina-reflechie
+    voix:
+      fr: ["Classons cinq valeurs atypiques. Une fièvre de trois cent soixante-dix-huit degrés. Un gros incendie, réel et payé. Un camion dans une étude sur les motos. Un client âgé de moins quatre ans. Une pluie record, un jour d'orage.",
+           "Trois cent soixante-dix-huit degrés, c'est trente-sept virgule huit sans la virgule. On corrige. Un âge négatif est impossible. On cherche la vraie date de naissance.",
+           "L'incendie a vraiment eu lieu, c'est justement le risque que l'assureur couvre. On le garde. La pluie record a bien été mesurée. On la garde aussi.",
+           "Le camion existe, mais il n'est pas une moto. Ce n'est pas la population étudiée. On l'analyse à part."]
+      en: ["Let us sort five outliers. A fever of three hundred and seventy-eight degrees. A large fire, real and paid. A truck in a study about motorbikes. A customer aged minus four. A record rainfall, on a stormy day.",
+           "Three hundred and seventy-eight degrees is thirty-seven point eight without the decimal point. We correct it. A negative age is impossible. We look for the true date of birth.",
+           "The fire really happened, and it is precisely the risk that the insurer covers. We keep it. The record rainfall was properly measured. We keep it too.",
+           "The truck exists, but it is not a motorbike. It is not the population we study. We analyse it separately."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "la mangue de 3 500 grammes", en: "the 3,500-gram mango"}
+    animation: correction_valeur
+    pleine: true
+    donnees:
+      valeurs: [310, 320, 330, 340, 350, 350, 360, 370, 380]
+      fausse: 3500
+      juste: 350
+      axe: {min: 0, max: 4000, pas: 500}
+      unite: {fr: "masse (grammes)", en: "mass (grams)"}
+    etapes: [[0, 0.3], [1, 0.0], [2, 0.1], [3, 0.0]]
+    voix:
+      fr: ["Revenons aux mangues. Marvette repose la dixième sur la balance, et lit trois cent cinquante grammes. Elle avait tapé un zéro de trop. C'est une erreur prouvée.",
+           "Avant la correction, la moyenne vaut six cent soixante et un grammes. La médiane, moyenne des rangs cinq et six, vaut trois cent cinquante.",
+           "On corrige. La valeur revient parmi les autres, et la moyenne redescend avec elle. La médiane reste immobile.",
+           "La moyenne passe de six cent soixante et un à trois cent quarante-six grammes. La médiane n'a pas changé. Elle est robuste."]
+      en: ["Back to the mangoes. Marvette puts the tenth one on the scale again, and reads three hundred and fifty grams. She had typed one zero too many. The mistake is proven.",
+           "Before the correction, the mean is six hundred and sixty-one grams. The median, the average of ranks five and six, is three hundred and fifty.",
+           "We correct it. The value comes back among the others, and the mean drops with it. The median stays still.",
+           "The mean goes from six hundred and sixty-one to three hundred and forty-six grams. The median has not changed. It is robust."]
+
+  - type: demonstration
+    sous_titre: {fr: "corriger la moyenne sans tout reprendre", en: "updating the mean without starting over"}
+    enonce: {fr: "On connaît n, la moyenne x̄ et la valeur x à changer.", en: "We know n, the mean x̄ and the value x to change."}
+    lignes:
+      - {tex: {fr: '\bar{x}=\dfrac{\text{somme}}{n}\quad\Rightarrow\quad\text{somme}=n\times\bar{x}', en: '\bar{x}=\dfrac{\text{sum}}{n}\quad\Rightarrow\quad\text{sum}=n\times\bar{x}'}, a: [0, 0.6]}
+      - {tex: {fr: '\text{x remplacé par y :}\ \ \dfrac{n\times\bar{x}-x+y}{n}=\dfrac{n\times\bar{x}}{n}+\dfrac{y-x}{n}', en: '\text{x replaced by y:}\ \ \dfrac{n\times\bar{x}-x+y}{n}=\dfrac{n\times\bar{x}}{n}+\dfrac{y-x}{n}'}, a: [1, 0.1]}
+      - {tex: {fr: '\text{nouvelle moyenne}=\bar{x}+\dfrac{y-x}{n}', en: '\text{new mean}=\bar{x}+\dfrac{y-x}{n}'}, encadre: true, a: [2, 0.1]}
+      - {tex: {fr: '\text{x retiré :}\ \ \text{nouvelle moyenne}=\dfrac{n\times\bar{x}-x}{n-1}', en: '\text{x removed:}\ \ \text{new mean}=\dfrac{n\times\bar{x}-x}{n-1}'}, encadre: true, a: [3, 0.35]}
+    voix:
+      fr: ["Peut-on retrouver ce résultat sans refaire toute l'addition ? Oui. La moyenne est la somme divisée par n. La somme des valeurs est donc égale à n fois la moyenne.",
+           "On remplace x par y. On enlève x à la somme, on ajoute y, puis on divise par n. On coupe ensuite la fraction en deux.",
+           "Dans la première, n se simplifie, et il reste x barre. La nouvelle moyenne est donc l'ancienne, plus la différence y moins x, divisée par n.",
+           "Et si on retire x au lieu de le corriger ? On enlève x à la somme, mais il ne reste que n moins une valeurs. On divise donc par n moins un."]
+      en: ["Can we find this result without redoing the whole addition? Yes. The mean is the sum divided by n. So the sum of the values equals n times the mean.",
+           "We replace x with y. We take x out of the sum, we add y, then we divide by n. Then we split the fraction in two.",
+           "In the first one, n cancels, and x bar is left. So the new mean is the old one, plus the difference y minus x, divided by n.",
+           "What if we remove x instead of correcting it? We take x out of the sum, but only n minus one values remain. So we divide by n minus one."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2, SUITE", en: "EXAMPLE 2.2, CONTINUED"}
+    sous_titre: {fr: "la formule, sur les mangues", en: "the formula, on the mangoes"}
+    lignes:
+      - {largeur: 860, tex: {fr: '\bar{x}+\dfrac{y-x}{n}=661+\dfrac{350-3\,500}{10}', en: '\bar{x}+\dfrac{y-x}{n}=661+\dfrac{350-3{,}500}{10}'}, a: [0, 0.05]}
+      - {largeur: 860, tex: '=661-315=346', a: [0, 0.55]}
+      - {largeur: 860, tex: {fr: '\dfrac{n\times\bar{x}-x}{n-1}=\dfrac{10\times 661-3\,500}{10-1}=\dfrac{3\,110}{9}', en: '\dfrac{n\times\bar{x}-x}{n-1}=\dfrac{10\times 661-3{,}500}{10-1}=\dfrac{3{,}110}{9}'}, a: [1, 0.05]}
+    resultat: {tex: {fr: '\approx 345{,}6', en: '\approx 345.6'}, a: [1, 0.75]}
+    voix:
+      fr: ["Pour les mangues, trois cent cinquante moins trois mille cinq cents égale moins trois mille cent cinquante. Divisé par dix, cela fait moins trois cent quinze. Six cent soixante et un moins trois cent quinze donne trois cent quarante-six.",
+           "Sans la dixième mangue, on obtient trois mille cent dix divisé par neuf, soit environ trois cent quarante-cinq virgule six grammes."]
+      en: ["For the mangoes, three hundred and fifty minus three thousand five hundred equals minus three thousand one hundred and fifty. Divided by ten, this is minus three hundred and fifteen. Six hundred and sixty-one minus three hundred and fifteen gives three hundred and forty-six.",
+           "Without the tenth mango, we get three thousand one hundred and ten divided by nine, about three hundred and forty-five point six grams."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "l'incendie qu'on voulait effacer", en: "the fire they wanted to delete"}
+    cartouche: {fr: "40, 50, 50, 60, 60, 70, 70, 80, 90, 930 (milliers de F CFA)", en: "40, 50, 50, 60, 60, 70, 70, 80, 90, 930 (thousand CFA F)"}
+    lignes:
+      - {largeur: 860, tex: {fr: '80+1{,}5\times(80-50)=125<930', en: '80+1.5\times(80-50)=125<930'}, a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: '\bar{x}=\dfrac{1\,500}{10}=150\qquad Me=\dfrac{60+70}{2}=65', en: '\bar{x}=\dfrac{1{,}500}{10}=150\qquad Me=\dfrac{60+70}{2}=65'}, a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: '\text{sans 930 :}\ \ \dfrac{1\,500-930}{9}=\dfrac{570}{9}\approx 63{,}3', en: '\text{without 930:}\ \ \dfrac{1{,}500-930}{9}=\dfrac{570}{9}\approx 63.3'}, a: [3, 0.2]}
+      - {largeur: 460, tex: {fr: '10\times 63{,}3=633', en: '10\times 63.3=633'}, a: [4, 0.1]}
+    resultat: {tex: {fr: '1\,500-633=867', en: '1{,}500-633=867'}, a: [4, 0.5]}
+    voix:
+      fr: ["Autre exemple. L'entreprise fictive Actu-Basics Assurance a payé dix sinistres, en milliers de francs CFA. Le dernier, neuf cent trente, est un incendie.",
+           "Les quartiles sont aux rangs trois et huit, cinquante et quatre-vingts. La limite haute est quatre-vingts plus un virgule cinq fois trente, soit cent vingt-cinq. L'incendie est bien atypique.",
+           "Le total est mille cinq cents, donc la moyenne vaut cent cinquante. La médiane est la moyenne de soixante et soixante-dix, soit soixante-cinq.",
+           "Un employé propose d'effacer l'incendie. La moyenne tomberait à cinq cent soixante-dix divisé par neuf, environ soixante-trois virgule trois.",
+           "Mais si l'assureur ne prévoit que soixante-trois virgule trois par sinistre, il réunit six cent trente-trois pour en payer mille cinq cents. Il lui manque huit cent soixante-sept mille francs. L'incendie est vrai, il fait partie du risque. On le garde."]
+      en: ["Another example. The fictional company Actu-Basics Insurance paid ten claims, in thousands of CFA francs. The last one, nine hundred and thirty, is a fire.",
+           "The quartiles are at ranks three and eight, fifty and eighty. The upper fence is eighty plus one point five times thirty, which is one hundred and twenty-five. The fire is indeed an outlier.",
+           "The total is one thousand five hundred, so the mean is one hundred and fifty. The median is the average of sixty and seventy, which is sixty-five.",
+           "An employee suggests deleting the fire. The mean would fall to five hundred and seventy divided by nine, about sixty-three point three.",
+           "But if the insurer only plans for sixty-three point three per claim, it collects six hundred and thirty-three to pay one thousand five hundred. It is short of eight hundred and sixty-seven thousand francs. The fire is real, it is part of the risk. We keep it."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Elle gêne ? J'efface !", en: "It's ugly? Delete it!"}
+    faux: {fr: '\text{atypique}\Rightarrow\text{on supprime}', en: '\text{outlier}\Rightarrow\text{delete}'}
+    explication: {fr: '\text{une valeur vraie est une information}', en: '\text{a true value is information}'}
+    cartouche: {fr: "Sans erreur prouvée, on garde, et on montre aussi la médiane.", en: "Without a proven mistake, keep it, and show the median too."}
+    correction: {fr: '\text{atypique}\Rightarrow\text{on vérifie}', en: '\text{outlier}\Rightarrow\text{check}'}
+    voix:
+      fr: ["Erreur fréquente, supprimer toute valeur atypique pour obtenir un plus beau résultat.",
+           "Une valeur vraie est une information, parfois la plus importante de toutes. Effacer sans raison, c'est tricher avec les données. On vérifie d'abord, et sans erreur prouvée, on garde."]
+      en: ["A common mistake is deleting every outlier to get a nicer result.",
+           "A true value is information, sometimes the most important of all. Deleting without a reason is cheating with the data. We check first, and without a proven mistake, we keep it."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Huit valeurs ont pour moyenne 25.\n18 a été saisi 98 : quelle est la vraie moyenne ?"
+      en: "Eight values have a mean of 25.\n18 was typed as 98: what is the true mean?"
+    lignes:
+      - {largeur: 820, tex: '\dfrac{y-x}{n}=\dfrac{18-98}{8}=\dfrac{-80}{8}=-10', a: [1, 0.2]}
+    resultat: {tex: '25-10=15'}
+    voix:
+      fr: ["À toi ! Huit valeurs ont pour moyenne vingt-cinq. On découvre qu'une valeur, dix-huit, a été saisie quatre-vingt-dix-huit. Quelle est la vraie moyenne ? Mets la vidéo sur pause.",
+           "La bonne valeur moins la mauvaise, c'est dix-huit moins quatre-vingt-dix-huit, soit moins quatre-vingts. On divise par huit, et on trouve moins dix.",
+           "La vraie moyenne est vingt-cinq moins dix, soit quinze. On peut vérifier. La somme passe de deux cents à cent vingt, et cent vingt divisé par huit donne bien quinze."]
+      en: ["Your turn! Eight values have a mean of twenty-five. It turns out that one value, eighteen, was typed as ninety-eight. What is the true mean? Pause the video.",
+           "The right value minus the wrong one is eighteen minus ninety-eight, which is minus eighty. We divide by eight, and we find minus ten.",
+           "The true mean is twenty-five minus ten, which is fifteen. We can check. The sum goes from two hundred to one hundred and twenty, and one hundred and twenty divided by eight is indeed fifteen."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 8
+    enonce:
+      fr: "20 sinistres ont pour moyenne 60 (milliers de F CFA).\nCelui de 440 vient d'un camion : on l'analyse à part.\nMoyenne des 19 autres ?"
+      en: "20 claims have a mean of 60 (thousand CFA F).\nOne, of 440, is a truck claim: analyse it separately.\nMean of the 19 others?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'n\times\bar{x}=20\times 60=1\,200', en: 'n\times\bar{x}=20\times 60=1{,}200'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '1\,200-440=760', en: '1{,}200-440=760'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '\dfrac{760}{19}=40\ \text{milliers de F}', en: '\dfrac{760}{19}=40\ \text{thousand F}'}}
+    voix:
+      fr: ["Exercice de type examen. Vingt sinistres de motos ont pour moyenne soixante, en milliers de francs CFA. L'un d'eux, de quatre cent quarante, vient en fait d'un camion. On l'analyse à part. Quelle est la moyenne des dix-neuf autres ? Mets la vidéo sur pause.",
+           "On retrouve d'abord la somme. Vingt fois soixante égale mille deux cents.",
+           "On retire le camion. Mille deux cents moins quatre cent quarante égale sept cent soixante.",
+           "Il reste dix-neuf sinistres. Sept cent soixante divisé par dix-neuf donne quarante, donc quarante mille francs. Le piège serait de diviser encore par vingt."]
+      en: ["Exam-style exercise. Twenty motorbike claims have a mean of sixty, in thousands of CFA francs. One of them, of four hundred and forty, actually comes from a truck. It is analysed separately. What is the mean of the nineteen others? Pause the video.",
+           "First, we recover the sum. Twenty times sixty equals one thousand two hundred.",
+           "We take the truck out. One thousand two hundred minus four hundred and forty equals seven hundred and sixty.",
+           "Nineteen claims remain. Seven hundred and sixty divided by nineteen gives forty, so forty thousand francs. The trap would be to divide by twenty again."]
+
+  # ------------------------------------------------------------------ chapitre 3 · comparer des groupes (S3.01)
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "comparer des groupes", en: "comparing groups"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "15 jours et 15 jours : égalité ?", en: "15 days and 15 days: a tie?"}, x: 1320, y: 340, largeur: 460, a: [1, 0.3]}]
+    voix:
+      fr: ["Chapitre trois. L'entreprise fictive Actu-Basics Assurance veut savoir laquelle de ses agences rembourse le plus vite ses clients.",
+           "Dans l'agence Nord et dans l'agence Sud, on a mesuré onze délais. Dans les deux cas, la moyenne est de quinze jours. Sont-elles aussi rapides l'une que l'autre ?"]
+      en: ["Chapter three. The fictional company Actu-Basics Insurance wants to know which of its branches pays its customers back the fastest.",
+           "In the North branch and in the South branch, eleven delays were measured. In both cases, the mean is fifteen days. Is one as fast as the other?"]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "comparer des groupes", en: "comparing groups"}
+    reponse_formule: 1
+    hypotheses:
+      fr: "Comparer des groupes, c'est comparer les distributions d'une même variable, mesurée de la même façon, dans la même unité et sur le même axe.\nQuatre questions : le centre, la dispersion, la forme, les valeurs atypiques."
+      en: "Comparing groups means comparing the distributions of the same variable, measured in the same way, in the same unit and on the same axis.\nFour questions: the centre, the spread, the shape, the outliers."
+    formule: {fr: 'Me_A-Me_B\qquad EI_A\ \text{et}\ EI_B', en: 'Me_A-Me_B\qquad IQR_A\ \text{and}\ IQR_B'}
+    lecture: {fr: "L'écart entre les centres se lit face à la dispersion", en: "Read the gap between centres against the spread"}
+    voix:
+      fr: ["Voici la méthode. Comparer des groupes, c'est comparer les distributions d'une même variable. Elle est mesurée de la même façon, dans la même unité, et dessinée sur le même axe. On se pose ensuite quatre questions, sur le centre, la dispersion, la forme et les valeurs atypiques.",
+           "On calcule l'écart entre les médianes, puis on le compare aux écarts interquartiles. Trois jours d'écart, c'est beaucoup si chaque groupe est très régulier. C'est peu si les délais varient de trente jours dans chaque groupe."]
+      en: ["Here is the method. Comparing groups means comparing the distributions of the same variable. It is measured in the same way, in the same unit, and drawn on the same axis. We then ask four questions, about the centre, the spread, the shape and the outliers.",
+           "We compute the gap between the medians, then we compare it with the interquartile ranges. A gap of three days is large if each group is very regular. It is small if the delays vary by thirty days within each group."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "même moyenne, deux agences", en: "same mean, two branches"}
+    animation: boites_groupes
+    pleine: true
+    donnees:
+      series:
+        - {nom: {fr: "agence Nord", en: "North branch"}, valeurs: [8, 9, 10, 11, 12, 12, 13, 14, 14, 15, 47]}
+        - {nom: {fr: "agence Sud", en: "South branch"}, valeurs: [9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21]}
+      moyennes: true
+      axe: {min: 0, max: 50, pas: 5}
+      unite: {fr: "délai de remboursement (jours)", en: "payment delay (days)"}
+    etapes: [[0, 0.1], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Exemple résolu. Dans l'agence Nord, les quartiles sont dix, douze et quatorze jours. La limite haute est quatorze plus six, soit vingt jours. Un dossier de quarante-sept jours est donc atypique.",
+           "Dans l'agence Sud, les quartiles sont douze, quinze et dix-huit jours. Les limites sont trois et vingt-sept jours. Aucun dossier n'est atypique.",
+           "Plaçons les moyennes, avec des losanges blancs. Elles tombent toutes les deux sur quinze jours. Au nord, le losange est sorti de la boîte, tiré par un seul dossier.",
+           "Les médianes, elles, racontent autre chose. Douze jours au nord, quinze jours au sud. Le client habituel du nord attend trois jours de moins, et ses délais sont plus réguliers, avec un écart interquartile de quatre jours contre six."]
+      en: ["Worked example. In the North branch, the quartiles are ten, twelve and fourteen days. The upper fence is fourteen plus six, which is twenty days. So a file that took forty-seven days is an outlier.",
+           "In the South branch, the quartiles are twelve, fifteen and eighteen days. The fences are three and twenty-seven days. No file is an outlier.",
+           "Let us place the means, with white diamonds. Both land on fifteen days. In the North, the diamond has left the box, pulled by a single file.",
+           "The medians tell another story. Twelve days in the North, fifteen days in the South. The usual customer of the North waits three days less, and the delays are more regular, with an interquartile range of four days against six."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1, SUITE", en: "EXAMPLE 3.1, CONTINUED"}
+    sous_titre: {fr: "que dire au directeur ?", en: "what to tell the manager?"}
+    lignes:
+      - {largeur: 860, tex: {fr: '\text{Nord sans 47 :}\ \ \dfrac{11\times 15-47}{10}=\dfrac{118}{10}=11{,}8', en: '\text{North without 47:}\ \ \dfrac{11\times 15-47}{10}=\dfrac{118}{10}=11.8'}, a: [0, 0.3]}
+      - {largeur: 860, tex: {fr: 'Me_{Nord}-Me_{Sud}=12-15=-3\ \text{jours}', en: 'Me_{North}-Me_{South}=12-15=-3\ \text{days}'}, a: [1, 0.1]}
+      - {largeur: 860, tex: {fr: 'Q_3(\text{Nord})=14<15=Me(\text{Sud})', en: 'Q_3(\text{North})=14<15=Me(\text{South})'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '\text{Nord : plus rapide}', en: '\text{North: faster}'}, a: [3, 0.3]}
+    voix:
+      fr: ["Que faut-il dire au directeur ? D'abord, sans le dossier de quarante-sept jours, la moyenne du nord serait de onze virgule huit jours. La somme cent soixante-cinq moins quarante-sept donne cent dix-huit, divisée par dix.",
+           "Ensuite, la médiane du nord est inférieure de trois jours à celle du sud.",
+           "Enfin, le troisième quartile du nord, quatorze jours, est sous la médiane du sud, quinze jours. Au moins trois quarts des dossiers du nord sont payés en quatorze jours ou moins. Au sud, au moins la moitié demande quinze jours ou plus.",
+           "Conclusion, l'agence Nord est plus rapide pour le client habituel. Et le dossier de quarante-sept jours ne s'efface pas. On cherche pourquoi ce client a attendu si longtemps."]
+      en: ["What should we tell the manager? First, without the file that took forty-seven days, the mean in the North would be eleven point eight days. The sum of one hundred and sixty-five minus forty-seven gives one hundred and eighteen, divided by ten.",
+           "Next, the median in the North is three days below the median in the South.",
+           "Finally, the third quartile in the North, fourteen days, is below the median in the South, fifteen days. At least three quarters of the files in the North are paid within fourteen days. In the South, at least half take fifteen days or more.",
+           "In conclusion, the North branch is faster for the usual customer. And the file of forty-seven days is not deleted. We find out why this customer waited so long."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "trois agences d'un coup d'œil", en: "three branches at a glance"}
+    animation: boites_groupes
+    pleine: true
+    donnees:
+      series:
+        - {nom: {fr: "agence Nord", en: "North branch"}, valeurs: [8, 9, 10, 11, 12, 12, 13, 14, 14, 15, 47]}
+        - {nom: {fr: "agence Sud", en: "South branch"}, valeurs: [9, 11, 12, 13, 14, 15, 16, 17, 18, 19, 21]}
+        - {nom: {fr: "agence Centre", en: "Central branch"}, valeurs: [10, 14, 17, 19, 20, 22, 23, 25, 27, 30, 35]}
+      axe: {min: 0, max: 50, pas: 5}
+      unite: {fr: "délai de remboursement (jours)", en: "payment delay (days)"}
+    etapes: [[0, 0.0], [0, 0.5], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Ajoutons une troisième agence. C'est là que la boîte à moustaches montre sa force. On retrouve l'agence Nord, puis l'agence Sud.",
+           "Voici l'agence Centre. Ses quartiles sont dix-sept, vingt-deux et vingt-sept jours. Un virgule cinq fois dix égale quinze, donc les limites sont deux et quarante-deux. Trente-cinq jours n'est pas atypique ici.",
+           "On compare d'un seul regard. Le centre glisse vers la droite, douze, quinze, puis vingt-deux jours. La dispersion augmente aussi, quatre, six, puis dix jours. L'agence Centre est la plus lente, et la moins régulière."]
+      en: ["Let us add a third branch. This is where the box plot shows its strength. Here is the North branch again, then the South branch.",
+           "Here is the Central branch. Its quartiles are seventeen, twenty-two and twenty-seven days. One point five times ten equals fifteen, so the fences are two and forty-two. Thirty-five days is not an outlier here.",
+           "We compare at a single glance. The centre moves to the right, twelve, fifteen, then twenty-two days. The spread grows too, four, six, then ten days. The Central branch is the slowest, and the least regular."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Nord ? Tous plus vite !", en: "North? All faster!"}
+    faux: {fr: '12<15\Rightarrow\text{tous plus rapides}', en: '12<15\Rightarrow\text{all are faster}'}
+    explication: {fr: '\text{Nord : 47 jours}\qquad\text{Sud : 9 jours}', en: '\text{North: 47 days}\qquad\text{South: 9 days}'}
+    cartouche: {fr: "Une médiane décrit le groupe, jamais chaque individu.", en: "A median describes the group, never each individual."}
+    correction: {fr: '12<15\Rightarrow\text{plus rapide en général}', en: '12<15\Rightarrow\text{faster in general}'}
+    voix:
+      fr: ["Erreur fréquente, passer du groupe à l'individu. La médiane du nord est plus petite, et Lina conclut que chaque client du nord est payé plus vite.",
+           "C'est faux. Un client du nord a attendu quarante-sept jours, et un client du sud seulement neuf. Les deux boîtes se chevauchent. On compare les groupes en général, jamais chaque personne."]
+      en: ["A common mistake is jumping from the group to the individual. The median in the North is smaller, and Lina concludes that every customer in the North is paid faster.",
+           "That is false. One customer in the North waited forty-seven days, and one in the South only nine. The two boxes overlap. We compare the groups in general, never each person."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 7
+    enonce:
+      fr: "Attente à midi, en minutes. Cantine 1 : quartiles 4, 6 et 8. Cantine 2 : quartiles 2, 6 et 13. Quelle phrase est vraie ?"
+      en: "Lunch queue, in minutes. Canteen 1: quartiles 4, 6 and 8. Canteen 2: quartiles 2, 6 and 13. Which statement is true?"
+    choix:
+      - {fr: "L'attente médiane est plus longue à la cantine 2.", en: "The median wait is longer at canteen 2."}
+      - {fr: "La cantine 1 est la plus régulière.", en: "Canteen 1 is the more regular one."}
+      - {fr: "Personne n'attend plus de 8 minutes à la cantine 1.", en: "Nobody waits more than 8 minutes at canteen 1."}
+    bonne: 1
+    barrer: [{choix: 0, a: [1, 0.1]}, {choix: 2, a: [1, 0.6]}]
+    a_bonne: [2, 0.1]
+    voix:
+      fr: ["À toi ! Voici l'attente à midi dans deux cantines, en minutes. Dans la première, les quartiles sont quatre, six et huit. Dans la seconde, deux, six et treize. Quelle phrase est vraie ? Mets la vidéo sur pause.",
+           "La phrase A est fausse, car les deux médianes sont égales à six minutes. La phrase C est fausse aussi. Huit est le troisième quartile, pas le maximum. Jusqu'à un quart des élèves peut attendre plus longtemps.",
+           "La bonne réponse est B. L'écart interquartile vaut huit moins quatre, soit quatre minutes, à la cantine un. Il vaut treize moins deux, soit onze minutes, à la cantine deux."]
+      en: ["Your turn! Here is the lunch queue in two canteens, in minutes. In the first one, the quartiles are four, six and eight. In the second one, two, six and thirteen. Which statement is true? Pause the video.",
+           "Statement A is false, because both medians are equal to six minutes. Statement C is false too. Eight is the third quartile, not the maximum. Up to a quarter of the students may wait longer.",
+           "The right answer is B. The interquartile range is eight minus four, which is four minutes, at canteen one. It is thirteen minus two, which is eleven minutes, at canteen two."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Primes (milliers de F). A : Q1 = 30, Q3 = 54, max 95.\nB : Q1 = 42, Q3 = 58, max 84.\nCes maximums sont-ils atypiques dans leur ville ?"
+      en: "Premiums (thousand F). A: Q1 = 30, Q3 = 54, max 95.\nB: Q1 = 42, Q3 = 58, max 84.\nAre these maximums outliers in their own town?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'A:\ \ 54+1{,}5\times 24=90<95', en: 'A:\ \ 54+1.5\times 24=90<95'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'B:\ \ 58+1{,}5\times 16=82<84', en: 'B:\ \ 58+1.5\times 16=82<84'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '95\ \text{et}\ 84\ \text{: les deux}', en: '95\ \text{and}\ 84\text{: both}'}}
+    voix:
+      fr: ["Exercice intermédiaire. Voici les primes payées dans deux villes, en milliers de francs CFA. Dans la ville A, le premier et le troisième quartile sont trente et cinquante-quatre, et le maximum quatre-vingt-quinze. Dans la ville B, ils sont quarante-deux et cinquante-huit, et le maximum quatre-vingt-quatre. Ces maximums sont-ils atypiques dans leur ville ? Mets la vidéo sur pause.",
+           "Dans la ville A, l'écart interquartile vaut vingt-quatre. Un virgule cinq fois vingt-quatre égale trente-six. La limite haute est cinquante-quatre plus trente-six, soit quatre-vingt-dix. Quatre-vingt-quinze la dépasse.",
+           "Dans la ville B, l'écart interquartile vaut seize. Un virgule cinq fois seize égale vingt-quatre. La limite haute est cinquante-huit plus vingt-quatre, soit quatre-vingt-deux. Quatre-vingt-quatre la dépasse aussi.",
+           "Les deux maximums sont donc atypiques. Remarque bien que quatre-vingt-quatre serait une prime ordinaire dans la ville A. Une valeur est atypique par rapport à son groupe, jamais toute seule."]
+      en: ["Intermediate exercise. Here are the premiums paid in two towns, in thousands of CFA francs. In town A, the first and third quartiles are thirty and fifty-four, and the maximum is ninety-five. In town B, they are forty-two and fifty-eight, and the maximum is eighty-four. Are these maximums outliers in their own town? Pause the video.",
+           "In town A, the interquartile range is twenty-four. One point five times twenty-four equals thirty-six. The upper fence is fifty-four plus thirty-six, which is ninety. Ninety-five is beyond it.",
+           "In town B, the interquartile range is sixteen. One point five times sixteen equals twenty-four. The upper fence is fifty-eight plus twenty-four, which is eighty-two. Eighty-four is beyond it too.",
+           "So both maximums are outliers. Notice that eighty-four would be an ordinary premium in town A. A value is an outlier with respect to its group, never on its own."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 10
+    enonce:
+      fr: "Est : 20, 30, 35, 40, 45, 50, 55, 60, 65, 70, 190.\nOuest : quartiles 45, 60, 75. Les deux moyennes : 60.\n190 atypique ? C'était 80 : qui coûte le plus ?"
+      en: "East: 20, 30, 35, 40, 45, 50, 55, 60, 65, 70, 190.\nWest: quartiles 45, 60, 75. Both means: 60.\nIs 190 an outlier? It was 80: which costs more?"
+    lignes:
+      - {largeur: 820, tex: 'Q_1=x_{(3)}=35\qquad Q_3=x_{(9)}=65', a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '65+1{,}5\times 30=110<190', en: '65+1.5\times 30=110<190'}, a: [2, 0.2]}
+      - {largeur: 820, tex: '60+\dfrac{80-190}{11}=60-10', a: [3, 0.1]}
+    resultat: {tex: '=50'}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. L'entreprise fictive Actu-Basics Assurance compare les sinistres de deux agences, en milliers de francs CFA. À l'est, onze montants, affichés à l'écran, de moyenne soixante. À l'ouest, les quartiles sont quarante-cinq, soixante et soixante-quinze, et la moyenne aussi vaut soixante. Le montant de cent quatre-vingt-dix est-il atypique ? On découvre ensuite que c'était quatre-vingts, mal saisi. Corrige la moyenne, et dis quelle agence coûte le plus par sinistre. Mets la vidéo sur pause.",
+           "Avec onze valeurs, les quartiles sont aux rangs trois et neuf. Ils valent trente-cinq et soixante-cinq.",
+           "L'écart interquartile vaut trente. La limite haute est soixante-cinq plus quarante-cinq, soit cent dix. Cent quatre-vingt-dix la dépasse, ce montant est donc atypique.",
+           "On corrige la moyenne. Quatre-vingts moins cent quatre-vingt-dix égale moins cent dix. Divisé par onze, cela donne moins dix. La vraie moyenne de l'est est cinquante."]
+      en: ["Here is the exam question announced at the start. The fictional company Actu-Basics Insurance compares the claims of two branches, in thousands of CFA francs. In the East, eleven amounts, shown on screen, with a mean of sixty. In the West, the quartiles are forty-five, sixty and seventy-five, and the mean is also sixty. Is the amount of one hundred and ninety an outlier? We then learn that it was eighty, mistyped. Correct the mean, and say which branch costs more per claim. Pause the video.",
+           "With eleven values, the quartiles are at ranks three and nine. They are thirty-five and sixty-five.",
+           "The interquartile range is thirty. The upper fence is sixty-five plus forty-five, which is one hundred and ten. One hundred and ninety is beyond it, so this amount is an outlier.",
+           "We correct the mean. Eighty minus one hundred and ninety equals minus one hundred and ten. Divided by eleven, this gives minus ten. The true mean in the East is fifty."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "Est corrigé contre Ouest", en: "corrected East against West"}
+    animation: boites_groupes
+    pleine: true
+    donnees:
+      series:
+        - {nom: {fr: "agence Est, corrigée", en: "East branch, corrected"}, valeurs: [20, 30, 35, 40, 45, 50, 55, 60, 65, 70, 80]}
+        - {nom: {fr: "agence Ouest", en: "West branch"}, valeurs: [25, 40, 45, 50, 55, 60, 65, 70, 75, 85, 90]}
+      moyennes: true
+      axe: {min: 0, max: 100, pas: 10}
+      unite: {fr: "montant (milliers de F CFA)", en: "amount (thousand CFA F)"}
+    etapes: [[0, 0.0], [0, 0.55], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Comparons maintenant les deux agences, avec la valeur corrigée. À l'est, les quartiles restent trente-cinq, cinquante et soixante-cinq, car aucun de ces rangs n'a changé. À l'ouest, ils valent quarante-cinq, soixante et soixante-quinze.",
+           "Les moyennes ne sont plus égales. Cinquante à l'est, et soixante à l'ouest. L'égalité du départ venait d'une faute de frappe.",
+           "Les médianes confirment, avec dix de moins à l'est. Les écarts interquartiles sont égaux, trente de chaque côté. L'agence Ouest coûte donc environ dix mille francs de plus par sinistre, avec la même dispersion."]
+      en: ["Now let us compare the two branches, with the corrected value. In the East, the quartiles are still thirty-five, fifty and sixty-five, because none of these ranks has changed. In the West, they are forty-five, sixty and seventy-five.",
+           "The means are no longer equal. Fifty in the East, and sixty in the West. The initial tie came from a typing mistake.",
+           "The medians confirm it, with ten less in the East. The interquartile ranges are equal, thirty on each side. So the West branch costs about ten thousand francs more per claim, with the same spread."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Repérer : les limites, ou le score z si n est grand", en: "Detect: the fences, or the z-score if n is large"}, a: [0, 0.2]}
+      - {texte: {fr: "Petite série : le score z est plafonné", en: "Small data set: the z-score has a ceiling"}, a: [0, 0.7]}
+      - {texte: {fr: "Décider : corriger, garder, ou analyser à part", en: "Decide: correct, keep, or analyse separately"}, a: [1, 0.1]}
+      - {texte: {fr: "Comparer : centre, dispersion, forme, atypiques", en: "Compare: centre, spread, shape, outliers"}, a: [2, 0.1]}
+    persos: [{nom: marvette-pouce, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Pour repérer une valeur atypique, on calcule les limites à un écart interquartile et demi des quartiles. Le score z marche aussi, mais seulement si la série est assez longue, car il ne dépasse jamais la racine de n moins un.",
+           "Ensuite, on enquête. Une erreur prouvée se corrige. Une valeur vraie se garde. Une valeur d'une autre population s'analyse à part. Et la moyenne se met à jour sans tout recalculer.",
+           "Enfin, pour comparer des groupes, on les dessine sur le même axe. On regarde le centre, la dispersion, la forme et les valeurs atypiques, jamais la moyenne seule."]
+      en: ["Let us sum up. To detect an outlier, we compute the fences, one and a half interquartile ranges away from the quartiles. The z-score works too, but only if the data set is long enough, because it never goes beyond the square root of n minus one.",
+           "Then, we investigate. A proven mistake is corrected. A true value is kept. A value from another population is analysed separately. And the mean is updated without starting over.",
+           "Finally, to compare groups, we draw them on the same axis. We look at the centre, the spread, the shape and the outliers, never at the mean alone."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: {fr: 'x>Q_3+1{,}5\times EI\qquad |z|\leq\sqrt{n-1}', en: 'x>Q_3+1.5\times IQR\qquad |z|\leq\sqrt{n-1}'}
+    phrase:
+      fr: "Une valeur atypique est une question à poser, pas une valeur à effacer."
+      en: "An outlier is a question to ask, not a value to delete."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 11 : Tableaux croisés et paradoxe de Simpson", en: "Video 11: Contingency tables and Simpson's paradox"}
+    voix:
+      fr: ["À retenir, une valeur atypique est une question à poser, pas une valeur à effacer.",
+           "Et toi, voici ta question. Un coureur termine dix kilomètres en deux minutes. Erreur ou information ? Dis-le en commentaire, et explique ce que tu ferais de cette valeur ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on croisera deux variables dans un tableau, et on verra comment une conclusion peut s'inverser, avec le paradoxe de Simpson. À très bientôt !"]
+      en: ["Key takeaway, an outlier is a question to ask, not a value to delete.",
+           "Now here is your question. A runner finishes ten kilometres in two minutes. Mistake or information? Tell us in the comments, and explain what you would do with this value! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will cross two variables in a table, and see how a conclusion can be reversed, with Simpson's paradox. See you very soon!"]
+
+verifier:
+  - {expression: "(310 + 320 + 330 + 340 + 350 + 350 + 360 + 370 + 380 + 3500) / 10", attendu: 661, tolerance: 0.000001, libelle: "Mangues : moyenne fausse"}
+  - {expression: "10 * 0.25", attendu: 2.5, tolerance: 0.000001, libelle: "Ex. 1.1 : np pour Q1, rang 3"}
+  - {expression: "10 * 0.75", attendu: 7.5, tolerance: 0.000001, libelle: "Ex. 1.1 : np pour Q3, rang 8"}
+  - {expression: "330 - 1.5 * (370 - 330)", attendu: 270, tolerance: 0.000001, libelle: "Ex. 1.1 : limite basse"}
+  - {expression: "370 + 1.5 * (370 - 330)", attendu: 430, tolerance: 0.000001, libelle: "Ex. 1.1 : limite haute"}
+  - {expression: "351*351 + 341*341 + 331*331 + 321*321 + 311*311 + 311*311 + 301*301 + 291*291 + 281*281", attendu: 899769, libelle: "Ex. 1.2 : carrés des neuf premiers écarts"}
+  - {expression: "(899769 + 2839 * 2839) / 10", attendu: 895969, tolerance: 0.000001, libelle: "Ex. 1.2 : variance"}
+  - {expression: "895969 ** 0.5", attendu: 946.6, tolerance: 0.05, libelle: "Ex. 1.2 : écart-type"}
+  - {expression: "2839 / 895969 ** 0.5", attendu: 2.9993, tolerance: 0.0001, libelle: "Ex. 1.2 : score z"}
+  - {expression: "3 - 1.5 * 3", attendu: -1.5, tolerance: 0.000001, libelle: "Exercice 1.1 : limite basse"}
+  - {expression: "6 + 1.5 * 3", attendu: 10.5, tolerance: 0.000001, libelle: "Exercice 1.1 : limite haute"}
+  - {expression: "(72 - 50) / 8", attendu: 2.75, tolerance: 0.000001, libelle: "Exercice 1.2 : score z de 72"}
+  - {expression: "(20 - 50) / 8", attendu: -3.75, tolerance: 0.000001, libelle: "Exercice 1.2 : score z de 20"}
+  - {expression: "10 ** 0.5", attendu: 3.16, tolerance: 0.005, libelle: "Exercice 1.3 : plafond pour n = 11"}
+  - {expression: "3 ** 0.5", attendu: 1.73, tolerance: 0.005, libelle: "Exercice 1.3 : plafond pour n = 4"}
+  - {expression: "661 + (350 - 3500) / 10", attendu: 346, tolerance: 0.000001, libelle: "Ex. 2.2 : moyenne corrigée"}
+  - {expression: "(6610 - 3500) / 9", attendu: 345.56, tolerance: 0.01, libelle: "Démonstration : moyenne sans la dixième mangue"}
+  - {expression: "(40 + 50 + 50 + 60 + 60 + 70 + 70 + 80 + 90 + 930) / 10", attendu: 150, tolerance: 0.000001, libelle: "Ex. 2.3 : moyenne"}
+  - {expression: "80 + 1.5 * (80 - 50)", attendu: 125, tolerance: 0.000001, libelle: "Ex. 2.3 : limite haute"}
+  - {expression: "(1500 - 930) / 9", attendu: 63.33, tolerance: 0.01, libelle: "Ex. 2.3 : moyenne sans l'incendie"}
+  - {expression: "1500 - 10 * 63.3", attendu: 867, tolerance: 0.000001, libelle: "Ex. 2.3 : ce qui manque"}
+  - {expression: "25 + (18 - 98) / 8", attendu: 15, tolerance: 0.000001, libelle: "Exercice 2.1"}
+  - {expression: "(20 * 60 - 440) / 19", attendu: 40, tolerance: 0.000001, libelle: "Exercice 2.2"}
+  - {expression: "(8 + 9 + 10 + 11 + 12 + 12 + 13 + 14 + 14 + 15 + 47) / 11", attendu: 15, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne Nord"}
+  - {expression: "(9 + 11 + 12 + 13 + 14 + 15 + 16 + 17 + 18 + 19 + 21) / 11", attendu: 15, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne Sud"}
+  - {expression: "14 + 1.5 * 4", attendu: 20, tolerance: 0.000001, libelle: "Ex. 3.1 : limite haute Nord"}
+  - {expression: "18 + 1.5 * 6", attendu: 27, tolerance: 0.000001, libelle: "Ex. 3.1 : limite haute Sud"}
+  - {expression: "(11 * 15 - 47) / 10", attendu: 11.8, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne Nord sans 47"}
+  - {expression: "27 + 1.5 * 10", attendu: 42, tolerance: 0.000001, libelle: "Ex. 3.2 : limite haute Centre"}
+  - {expression: "54 + 1.5 * (54 - 30)", attendu: 90, tolerance: 0.000001, libelle: "Exercice 3.2 : limite haute A"}
+  - {expression: "58 + 1.5 * (58 - 42)", attendu: 82, tolerance: 0.000001, libelle: "Exercice 3.2 : limite haute B"}
+  - {expression: "(20 + 30 + 35 + 40 + 45 + 50 + 55 + 60 + 65 + 70 + 190) / 11", attendu: 60, tolerance: 0.000001, libelle: "Synthèse : moyenne Est fausse"}
+  - {expression: "65 + 1.5 * 30", attendu: 110, tolerance: 0.000001, libelle: "Synthèse : limite haute"}
+  - {expression: "60 + (80 - 190) / 11", attendu: 50, tolerance: 0.000001, libelle: "Synthèse : moyenne Est corrigée"}
+  - {expression: "(25 + 40 + 45 + 50 + 55 + 60 + 65 + 70 + 75 + 85 + 90) / 11", attendu: 60, tolerance: 0.000001, libelle: "Synthèse : moyenne Ouest"}

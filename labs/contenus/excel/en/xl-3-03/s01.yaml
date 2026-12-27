@@ -1,0 +1,228 @@
+# English texts for session xl-3-03/s01. Numbers, answers and tests live in contenus/excel/xl-3-03/s01.yaml.
+titre: Conditional formatting
+fiche:
+  vue_ensemble:
+    question: How do you automatically highlight the values that need attention?
+    pourquoi: In plain words, it is a highlighter that works on its own. You give it the rule only once. After that, Excel highlights the right cells, and it updates the colours at every new entry.
+    objectifs:
+    - 'Define: Conditional formatting colours a cell when a rule is true.'
+    - Redo example 1 · Premiums above €3,000 on your own.
+    - Redo example 2 · Colours that update themselves on your own.
+    - Redo example 3 · Colouring the whole row on your own.
+    - 'Avoid the common mistake: The rule without a dollar.'
+    prerequis:
+    - 'Level 2: the SUM, COUNT and IF functions and absolute references.'
+    - 'Level 3, lesson 2: Structured tables.'
+    carte:
+    - The colour follows the rule, at every entry
+    - Greater Than excludes the boundary, ≥ includes it
+    - Several rules can apply to the same range
+    - 'Whole row: formula =$D2>=… with the dollar'
+  cours_complet:
+    sections:
+    - titre: Definition · Conditional formatting colours a cell when a rule is true
+      contenu: 'Conditional formatting applies a colour to a cell when a rule is true. You find it on the Home tab. The rule is tested on every cell of the chosen range, and it is recalculated whenever a value changes. Finally, a rule written as a formula can colour a whole row. On screen: Home · Conditional Formatting ; The rule is tested on every cell of the range ; It is recalculated whenever a value changes ; A formula rule can colour a whole row.'
+    - titre: In plain words · A highlighter that works on its own
+      contenu: 'In plain words, it is a highlighter that works on its own. You give it the rule only once. After that, Excel highlights the right cells, and it updates the colours at every new entry. On screen: You give the rule once ; Excel highlights, and updates at every entry.'
+    - titre: Common mistake · The rule without a dollar
+      contenu: 'Now here is the common mistake, the missing dollar. On the same range, we type the rule =D2>=3000. Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 4: Chloé · North · Health · €4,500 / 5: Daniel · East · Car · €1,800 / 6: Emma · South · Car · €2,700 / 7: Farid · East · Health · €3,000. Enter =D2>=3000. In B2, the rule becomes =E2>=3000: E2 is empty. Enter =$D2>=3000. $D locks the column, the row stays free. Result: Whole row: $ before the letter. The column stays fixed, and whole rows are coloured.'
+    - titre: Key points · The colour follows the rule, at every entry
+      contenu: 'Conditional formatting colours cells by a rule, recalculated at every entry. Greater Than excludes the boundary, while greater than or equal to includes it. Several rules can apply to the same range. And to colour a whole row, write a formula with the dollar before the column letter. On screen: Greater Than excludes the boundary, ≥ includes it ; Several rules can apply to the same range ; Whole row: formula =$D2>=… with the dollar.'
+  methodes:
+    methodes:
+    - titre: Method · Conditional formatting
+      quand_utiliser: Conditional formatting colours a cell when a rule is true.
+      etapes:
+      - Home · Conditional Formatting
+      - The rule is tested on every cell of the range
+      - It is recalculated whenever a value changes
+      - A formula rule can colour a whole row
+      controles:
+      - Greater Than excludes the boundary, ≥ includes it
+      - Several rules can apply to the same range
+      - 'Whole row: formula =$D2>=… with the dollar'
+      erreurs:
+      - 'The rule without a dollar: Now here is the common mistake, the missing dollar. On the same range, we type the rule =D2>=3000.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · Premiums above €3,000
+      enonce: 'We select the premiums column, from D2 to D7. In Conditional Formatting, we choose Highlight Cells Rules, then Greater Than. Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 4: Chloé · North · Health · €4,500 / 5: Daniel · East · Car · €1,800 / 6: Emma · South · Car · €2,700 / 7: Farid · East · Health · €3,000.'
+      raisonnement:
+      - Highlight Cells Rules · Greater Than · 3,000 · green.
+      - '3,600 > 3,000 and 4,500 > 3,000: TRUE.'
+      - '3,000 > 3,000: FALSE, so no colour.'
+      resultat: 2 premiums in green
+      interpretation: Watch the case of Farid.
+      controles:
+      - Highlight Cells Rules · Greater Than · 3,000 · green
+    - titre: Example 2 · Colours that update themselves
+      enonce: 'Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 4: Chloé · North · Health · €4,500 / 5: Daniel · East · Car · €1,800 / 6: Emma · South · Car · €2,700 / 7: Farid · East · Health · €3,000.'
+      raisonnement:
+      - '3,200 > 3,000: the cell turns green.'
+      - Second rule · Less Than · 2,000 · red.
+      - '1,800 < 2,000: red.'
+      resultat: Two rules on the same range
+      interpretation: So one range can carry several rules.
+      controles:
+      - Second rule · Less Than · 2,000 · red
+    - titre: Example 3 · Colouring the whole row
+      enonce: 'We select the whole table, from A2 to D7, then choose New Rule, and Use a formula. We then type the rule =$D2>=3000. Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 4: Chloé · North · Health · €4,500 / 5: Daniel · East · Car · €1,800 / 6: Emma · South · Car · €2,700 / 7: Farid · East · Health · €3,000.'
+      raisonnement:
+      - Enter =$D2>=3000.
+      - 'Row 2: 3,600 ≥ 3,000, the whole row in green.'
+      - 'Row 7: 3,000 ≥ 3,000 is TRUE.'
+      resultat: 3 rows in green · Awa, Chloé, Farid
+      interpretation: This time, Farid is green too, because the rule says greater than or equal to.
+      controles:
+      - This time, Farid is green too, because the rule says greater than or equal to.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 3 · Conditional formatting
+      enonce: 'We apply the rule Greater Than three thousand, in green, to the range B2:B7. How many cells turn green, and which ones? Cells (columns A to B), row by row — 1: Advisor · Premiums / 2: Gaël · €3,300 / 3: Hana · €2,100 / 4: Ibrahim · €4,200 / 5: Jade · €3,000 / 6: Kofi · €2,400 / 7: Lou · €1,800.'
+      corrige:
+      - 3,300 > 3,000 and 4,200 > 3,000.
+      - 'Jade: 3,000 > 3,000 is FALSE.'
+      - 'Result: 2 green cells · Gaël and Ibrahim.'
+      feedback: So there are two green cells.
+    - titre: Spot the mistake · The rule without a dollar
+      enonce: 'Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Awa · North · Car · €3,600 / 3: Bruno · South · Home · €2,400 / 4: Chloé · North · Health · €4,500 / 5: Daniel · East · Car · €1,800 / 6: Emma · South · Car · €2,700 / 7: Farid · East · Health · €3,000. What does =D2>=3000 return, and why is it wrong? Give the right formula.'
+      corrige:
+      - Enter =D2>=3000.
+      - 'In B2, the rule becomes =E2>=3000: E2 is empty.'
+      - Enter =$D2>=3000.
+      - $D locks the column, the row stays free.
+      - 'Result: Whole row: $ before the letter.'
+      feedback: The column stays fixed, and whole rows are coloured.
+  applications_labs:
+    applications:
+    - titre: Level 3 project · From a raw table to a chart
+      contexte: Starting from this raw table, there are four steps. One, turn the range into a table named Sales. Two, sort by premiums, from highest to lowest. Three, colour in green the premiums greater than or equal to three thousand. Four, work out the total of each region, and choose the chart that compares them.
+      objectif: Bring every lesson of Level 3 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Gaël · North · Car · €3,300 / 3: Hana · South · Health · €2,100 / 4: Ibrahim · North · Health · €4,200 / 5: Jade · East · Car · €3,000 / 6: Kofi · South · Home · €2,400 / 7: Lou · East · Health · €1,800.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - The East makes four thousand eight hundred, and the South four thousand five hundred.
+      sorties:
+      - The East makes four thousand eight hundred, and the South four thousand five hundred.
+      validation:
+      - 4,200 > 3,300 > 3,000 > 2,400 > 2,100 > 1,800.
+      - Jade is included, because 3,000 ≥ 3,000.
+      - North 3,300 + 4,200 = 7,500 · East 3,000 + 1,800 = 4,800 · South 2,100 + 2,400 = 4,500.
+      limites:
+      - The project assumes the Level 3 lessons were done in order.
+  synthese_references:
+    memo:
+    - Conditional formatting colours cells by a rule, recalculated at every entry.
+    - Greater Than excludes the boundary, while greater than or equal to includes it.
+    - Several rules can apply to the same range.
+    - And to colour a whole row, write a formula with the dollar before the column letter.
+    glossaire:
+    - definition: Colour applied when a rule is true, recalculated at every entry.
+    - definition: Test applied to each cell of the chosen range.
+    - definition: Formula with a $ before the column, to colour a whole row.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “Conditional formatting” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 3 (Data analysis), lesson 3: Conditional formatting'
+      detail: Level 3 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> Conditional formatting applies a colour to a cell when a rule is true. You find it on the Home tab. The rule is tested on every cell of the chosen range, and it is recalculated whenever a value changes. Finally, a rule written as a formula can colour a whole row.
+  - p: In plain words, it is a highlighter that works on its own. You give it the rule only once. After that, Excel highlights the right cells, and it updates the colours at every new entry.
+  - note: <b>Common mistake · The rule without a dollar.</b> Now here is the common mistake, the missing dollar. On the same range, we type the rule <code>=D2>=3000</code>. Only column A gets coloured! Excel writes the rule for cell <code>A2</code>, then shifts it like a copied formula. In <code>B2</code>, it becomes <code>=E2>=3000</code>, and cell <code>E2</code> is empty. We put the dollar back before the letter D. The column stays fixed, and whole rows are coloured.
+  - sources:
+    - titre: Stand-alone sheet of lesson 3
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: A “Greater than 3000” rule is applied. Is the cell holding 3000 coloured?
+    options:
+    - 'Yes'
+    - 'No'
+    - Only after a recalculation
+    pourquoi:
+      rappel: “Greater than” excludes the boundary; “greater than or equal to” includes it.
+      formule: 3000 > 3000 \ \text{FALSE}
+      exemple: You need a formula rule with ≥ to include 3000.
+  - q: A premium changes from 2600 to 3100 with the “Greater than 3000” rule. What does the colour do?
+    options:
+    - Nothing, you must reapply the rule
+    - It appears at once
+    - It appears when the file is closed
+    pourquoi:
+      rappel: The rule is recalculated as soon as a value changes.
+      exemple: The cell turns green as soon as it is entered.
+  - q: To colour the whole row when the premium in D is at least 3000, which rule do you write on A2:D7?
+    options:
+    - <code>=D2>=3000</code>
+    - <code>=$D2>=3000</code>
+    - <code>=$D$2>=3000</code>
+    pourquoi:
+      rappel: The $ before the letter locks column D for every cell of the row; the row stays free.
+      exemple: In B2, the rule still tests D2, and in B3, D3.
+      piege: Without $, in B2 the rule tests E2, which is empty; with $D$2, every row tests the same cell.
+  - q: Can you put two rules on the same range, green above 3000 and red below 2000?
+    options:
+    - 'Yes'
+    - No, only one rule per range
+    - Only in a structured table
+    pourquoi:
+      rappel: Several rules can apply to the same range; each one is tested on every cell.
+      formule: \text{rule 1} + \text{rule 2}
+      exemple: '1500 < 2000: red; 4100 > 3000: green.'
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, tracks the premiums of six advisers (rows 2 to 7). How many cells or rows are coloured by: (1) the “Greater than 3000” rule on D2:D7; (2) the “Greater than 3500” rule; (3) the formula rule <code>=$D2<2000</code> on A2:D7 (in rows); (4) the rule <code>=$D2>=2900</code> (in rows)?'
+  donnees:
+    entetes:
+    - Row
+    - Adviser (A)
+    - Region (B)
+    - Product (C)
+    - Premiums (D)
+    lignes:
+    - - '2'
+      - Awa
+      - North
+      - Auto
+      - '3200'
+    - - '3'
+      - Bruno
+      - South
+      - Home
+      - '2600'
+    - - '4'
+      - Chloé
+      - North
+      - Health
+      - '4100'
+    - - '5'
+      - Daniel
+      - East
+      - Auto
+      - '1500'
+    - - '6'
+      - Emma
+      - South
+      - Auto
+      - '2900'
+    - - '7'
+      - Farid
+      - East
+      - Health
+      - '3500'
+  champs:
+  - libelle: (1) Greater than 3000
+  - libelle: (2) Greater than 3500
+  - libelle: (3) Rows below 2000
+  - libelle: (4) Rows at 2900 or more
+  solution: '(1) 3200, 4100 and 3500 exceed 3000: 3 cells. $\quad$ (2) Only 4100 exceeds 3500; 3500 is not greater than 3500: 1 cell. $\quad$ (3) Only 1500 < 2000: 1 row (Daniel). $\quad$ (4) 3200, 4100, 2900 and 3500: 4 rows; the 2900 boundary is included.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

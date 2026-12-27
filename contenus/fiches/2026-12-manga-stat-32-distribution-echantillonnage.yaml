@@ -1,0 +1,752 @@
+# Parcours statistique, vidéo 32 (DEC-053, DEC-054) : « Paramètre, statistique et distribution d'échantillonnage ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Produire la vidéo Distribution d'échantillonnage »).
+# Compétences : S6.01 (paramètre et statistique), S6.02 (distribution d'échantillonnage). La suite (erreur standard,
+# marge d'erreur) est la vidéo 33 : ici la dispersion est seulement observée et calculée sur un cas.
+# Les vidéos 17 à 30 (Parcours probabilités) sont rappelées en une page : loi, espérance, tirages indépendants.
+# Notations communes aux vidéos 32 à 36 : N et n, mu et x-barre, p et p-chapeau, sigma ; majuscule = variable aléatoire.
+# DEC-119 : démonstrations écrites à la craie, calculs au crayon, graphiques chiffrés en vectoriel (lois exactes).
+# Exemples neufs, données inventées, dites comme telles. Actu-Basics Assurance / Insurance : entreprise fictive.
+id: 2026-12-manga-stat-32-distribution-echantillonnage
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Distinguer un paramètre d'une statistique, construire la distribution d'échantillonnage d'une statistique et l'utiliser pour calculer une probabilité"
+  en: "Tell a parameter from a statistic, build the sampling distribution of a statistic and use it to compute a probability"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Distribution d'échantillonnage, paramètre et statistique : cours et exercices | Parcours statistique 32"
+    miniature: "2 SONDAGES, 2 RÉSULTATS ?"
+    description: >-
+      Trente-deuxième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Deux sondages, le même
+      jour, dans la même ville, et deux résultats différents : qui a raison ? Tu apprends à distinguer un paramètre d'une
+      statistique, à construire la distribution d'échantillonnage de la moyenne en listant tous les échantillons, à
+      démontrer que cette loi est centrée sur la vraie moyenne, et à voir comment elle se resserre quand la taille de
+      l'échantillon augmente. Définitions formelles, démonstrations écrites au tableau, exemples résolus pas à pas,
+      graphiques animés, erreurs fréquentes et exercices corrigés jusqu'au type examen. Les données sont inventées pour le
+      cours. Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#statistiques", "#echantillonnage", "#sondage", "#actuariat", "#manga"]
+  en:
+    titre: "Sampling distribution, parameter and statistic: lesson and exercises | Statistics path 32"
+    miniature: "2 POLLS, 2 RESULTS?"
+    description: >-
+      Thirty-second episode of the Statistics path, from high school to actuarial exams. Two polls, on the same day, in the
+      same town, and two different results: who is right? You learn to tell a parameter from a statistic, to build the
+      sampling distribution of the mean by listing every sample, to prove that this distribution is centred on the true
+      mean, and to see how it tightens as the sample size grows. Formal definitions, proofs written on the board, worked
+      examples step by step, animated charts, common mistakes and solved exercises up to exam level. The data are made up
+      for the lesson. Actu-Basics Insurance is a fictional company.
+    hashtags: ["#statistics", "#samplingdistribution", "#polls", "#actuary", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: kiosque-journaux
+    decor_video: kiosque-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    objets: [{nom: journal, x: 960, y: 690, hauteur: 240, a: [1, 0.05]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 560}, {nom: marvette-reflechie, x: 1590, hauteur: 560, a: [1, 0.3]}]
+    bulles:
+      - {texte: {fr: "Mon journal dit 40 % !", en: "My paper says 40%!"}, x: 660, y: 230, largeur: 540, a: [1, 0.25], queue: [0.1, 1.2]}
+      - {texte: {fr: "Le mien dit 60 % !", en: "Mine says 60%!"}, x: 1270, y: 330, largeur: 420, a: [1, 0.5], queue: [0.9, 1.2]}
+    cartouche: {texte: {fr: "Même ville, même jour, même question.", en: "Same town, same day, same question."}, a: [2, 0.1]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Aujourd'hui, on découvre l'idée qui se cache derrière tous les sondages, la distribution d'échantillonnage.",
+           "Ce matin, au kiosque, Lina et Marvette achètent deux journaux. Dans le premier, quarante pour cent des habitants vont au travail à pied. Dans le second, soixante pour cent.",
+           "Pourtant, c'est la même ville, le même jour, et la même question. L'un des deux journaux a-t-il menti ? Pas forcément.",
+           "À la fin, tu sauras résoudre une question d'examen complète. Trouver la loi de la moyenne d'un échantillon, et la probabilité qu'elle tombe tout près de la vraie moyenne."]
+      en: ["Hello and welcome to Actu-Basics! Today, we discover the idea hidden behind every poll, the sampling distribution.",
+           "This morning, at the newsstand, Lina and Marvette buy two newspapers. In the first one, forty percent of the residents walk to work. In the second one, sixty percent.",
+           "And yet it is the same town, the same day, and the same question. Did one of the two newspapers lie? Not necessarily.",
+           "By the end, you will solve a full exam question. Find the distribution of the mean of a sample, and the probability that it lands very close to the true mean."]
+
+  - type: scene
+    decor: kiosque-journaux
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Un rappel t'attend au chapitre 2 !", en: "A quick reminder awaits you in chapter 2!"}, x: 960, y: 220, largeur: 620, a: [0, 0.3]}]
+    voix:
+      fr: ["Ceci est le trente-deuxième épisode du parcours statistique. Tu as besoin de la moyenne, de la variance, et de la notion d'échantillon. Pour les probabilités, un petit rappel est prévu au chapitre deux."]
+      en: ["This is the thirty-second episode of the statistics path. You need the mean, the variance, and the notion of a sample. For probability, a short reminder is planned in chapter two."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 780
+    liste:
+      - {texte: {fr: "Distinguer un paramètre et une statistique", en: "Tell a parameter from a statistic"}, a: [1, 0.0]}
+      - {texte: {fr: "Construire une distribution d'échantillonnage", en: "Build a sampling distribution"}, a: [2, 0.0]}
+      - {texte: {fr: "La lire, et voir l'effet de la taille n", en: "Read it, and see the effect of the size n"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, distinguer le nombre qu'on cherche, le paramètre, du nombre qu'on observe, la statistique.",
+           "Deux, construire la distribution d'échantillonnage, en listant tous les échantillons possibles.",
+           "Trois, lire cette distribution, et comprendre pourquoi un grand échantillon est plus fiable qu'un petit."]
+      en: ["Here are the three chapters of this episode.",
+           "One, tell the number we are looking for, the parameter, from the number we observe, the statistic.",
+           "Two, build the sampling distribution, by listing every possible sample.",
+           "Three, read this distribution, and understand why a large sample is more reliable than a small one."]
+
+  # ------------------------------------------------------------------ chapitre 1 · paramètre et statistique
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "paramètre et statistique", en: "parameter and statistic"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: questionnaires, x: 1000, y: 620, hauteur: 240, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Et si je n'en interroge que 5 ?", en: "What if I only ask 5 of them?"}, x: 1330, y: 340, largeur: 480, a: [1, 0.2]}]
+    voix:
+      fr: ["Chapitre un. Pour comprendre, réduisons la ville à une classe de vingt élèves. Lina veut savoir quelle part vient à l'école à pied.",
+           "Elle peut demander à tout le monde. Ou bien, pour aller plus vite, elle peut n'interroger que cinq élèves, tirés au hasard."]
+      en: ["Chapter one. To understand, let us shrink the town to a class of twenty students. Lina wants to know what share of them walk to school.",
+           "She can ask everyone. Or, to go faster, she can ask only five students, drawn at random."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "paramètre", en: "parameter"}
+    hypotheses:
+      fr: "Une population compte N individus. Un paramètre est un nombre calculé sur TOUTE la population.\nIl est fixe, et le plus souvent inconnu."
+      en: "A population has N individuals. A parameter is a number computed on the WHOLE population.\nIt is fixed, and most often unknown."
+    formule: '\mu=\dfrac{1}{N}\sum_{i=1}^{N}x_i\qquad p=\dfrac{K}{N}'
+    lecture: {fr: "Moyenne et proportion de la population", en: "Mean and proportion of the population"}
+    voix:
+      fr: ["Définition. On étudie une population de grand N individus. Un paramètre est un nombre calculé sur toute la population. Il est fixe, il ne dépend d'aucun tirage. Mais il est le plus souvent inconnu, parce qu'on ne peut pas interroger tout le monde.",
+           "Deux exemples. La moyenne de la population, notée mu, est la somme de toutes les valeurs, divisée par grand N. La proportion, notée p, est le nombre d'individus qui ont le caractère étudié, noté K, divisé par grand N."]
+      en: ["Definition. We study a population of capital N individuals. A parameter is a number computed on the whole population. It is fixed, it does not depend on any draw. But it is most often unknown, because we cannot ask everyone.",
+           "Two examples. The population mean, written mu, is the sum of all the values, divided by capital N. The proportion, written p, is the number of individuals who have the feature we study, written K, divided by capital N."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "statistique", en: "statistic"}
+    hypotheses:
+      fr: "On tire un échantillon de n individus. Une statistique est un nombre calculé avec les SEULES valeurs de l'échantillon.\nElle est connue, mais elle change d'un échantillon à l'autre."
+      en: "We draw a sample of n individuals. A statistic is a number computed with the values of the sample ONLY.\nIt is known, but it changes from one sample to another."
+    formule: '\bar{x}=\dfrac{1}{n}\sum_{i=1}^{n}x_i\qquad \hat{p}=\dfrac{k}{n}'
+    lecture: {fr: "Moyenne et proportion de l'échantillon", en: "Mean and proportion of the sample"}
+    voix:
+      fr: ["Définition. On tire maintenant un échantillon de petit n individus. Une statistique est un nombre calculé avec les seules valeurs de l'échantillon. On la connaît, puisqu'on a les données. Mais elle change d'un échantillon à l'autre.",
+           "La moyenne de l'échantillon se note x barre. La proportion observée se note p chapeau, c'est petit k divisé par petit n. Le chapeau veut dire que c'est une estimation de p."]
+      en: ["Definition. Now we draw a sample of small n individuals. A statistic is a number computed with the values of the sample only. We know it, since we have the data. But it changes from one sample to another.",
+           "The sample mean is written x bar. The observed proportion is written p hat, it is small k divided by small n. The hat means that it is an estimate of p."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "trois échantillons de la même classe", en: "three samples from the same class"}
+    animation: parametre_statistique
+    pleine: true
+    donnees:
+      nom: {fr: "élèves", en: "students"}
+      legende: {fr: "vient à pied", en: "walks to school"}
+      caractere: [0, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 1, 0, 1, 0]
+      echantillons: [[0, 2, 6, 12, 19], [3, 5, 9, 14, 17], [1, 7, 10, 13, 18]]
+    etapes: [[0, 0.05], [1, 0.05], [2, 0.05], [3, 0.05]]
+    voix:
+      fr: ["Exemple résolu. Voici les vingt élèves. Les points jaunes viennent à pied, il y en a huit. Le paramètre vaut huit sur vingt, soit p égale zéro virgule quatre. Dans la vraie vie, Lina ne le connaît pas.",
+           "Elle tire un premier échantillon de cinq élèves. Un seul vient à pied. La statistique vaut un cinquième, soit zéro virgule deux.",
+           "Elle recommence avec cinq autres élèves. Cette fois, trois viennent à pied. P chapeau vaut trois cinquièmes, soit zéro virgule six.",
+           "Troisième échantillon, deux élèves sur cinq, soit zéro virgule quatre. Regarde l'axe. La ligne orange, le paramètre, n'a jamais bougé. Ce sont les points bleus, les statistiques, qui se promènent autour. Voilà pourquoi deux sondages honnêtes donnent deux résultats différents."]
+      en: ["Worked example. Here are the twenty students. The yellow dots walk to school, there are eight of them. The parameter is eight over twenty, so p equals zero point four. In real life, Lina does not know it.",
+           "She draws a first sample of five students. Only one of them walks. The statistic is one fifth, which is zero point two.",
+           "She starts again with five other students. This time, three of them walk. P hat is three fifths, which is zero point six.",
+           "Third sample, two students out of five, which is zero point four. Look at the axis. The orange line, the parameter, never moved. The blue dots, the statistics, are the ones wandering around it. That is why two honest polls give two different results."]
+
+  - type: demonstration
+    titre: {fr: "NOTATIONS", en: "NOTATION"}
+    sous_titre: {fr: "la population à gauche, l'échantillon à droite", en: "population on the left, sample on the right"}
+    taille: 76
+    lignes:
+      - {tex: {fr: '\text{taille :}\quad N\ \longleftrightarrow\ n', en: '\text{size:}\quad N\ \longleftrightarrow\ n'}, a: [0, 0.35]}
+      - {tex: {fr: '\text{moyenne :}\quad \mu\ \longleftrightarrow\ \bar{x}', en: '\text{mean:}\quad \mu\ \longleftrightarrow\ \bar{x}'}, a: [1, 0.05]}
+      - {tex: {fr: '\text{proportion :}\quad p\ \longleftrightarrow\ \hat{p}', en: '\text{proportion:}\quad p\ \longleftrightarrow\ \hat{p}'}, a: [2, 0.05]}
+      - {tex: {fr: '\text{erreur d''échantillonnage :}\ \ \bar{x}-\mu\ \ \text{ou}\ \ \hat{p}-p', en: '\text{sampling error:}\ \ \bar{x}-\mu\ \ \text{or}\ \ \hat{p}-p'}, encadre: true, a: [3, 0.1]}
+    voix:
+      fr: ["Rangeons les notations au tableau. À gauche, la population. À droite, l'échantillon. La taille se note grand N, puis petit n.",
+           "La moyenne se note mu dans la population, et x barre dans l'échantillon.",
+           "La proportion se note p dans la population, et p chapeau dans l'échantillon.",
+           "Enfin, l'écart entre la statistique et le paramètre s'appelle l'erreur d'échantillonnage. Ce n'est pas une faute de calcul. C'est l'effet du hasard, parce qu'on n'a vu qu'une partie de la population."]
+      en: ["Let us write the notation on the board. On the left, the population. On the right, the sample. The size is written capital N, then small n.",
+           "The mean is written mu in the population, and x bar in the sample.",
+           "The proportion is written p in the population, and p hat in the sample.",
+           "Finally, the gap between the statistic and the parameter is called the sampling error. It is not a computing mistake. It is the effect of chance, because we only saw a part of the population."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "3 sur 5, donc c'est 60 % !", en: "3 out of 5, so it is 60%!"}
+    faux: {fr: 'p=0{,}6', en: 'p=0.6'}
+    explication: {fr: '\text{c''est la valeur de l''échantillon}', en: '\text{this is the value of the sample}'}
+    cartouche: {fr: "La statistique estime le paramètre, elle ne le remplace pas.", en: "The statistic estimates the parameter, it does not replace it."}
+    correction: {fr: '\hat{p}=0{,}6\qquad p=0{,}4', en: '\hat{p}=0.6\qquad p=0.4'}
+    voix:
+      fr: ["Erreur fréquente. On interroge cinq élèves, trois viennent à pied, et on affirme que soixante pour cent de la classe vient à pied.",
+           "Non. Soixante pour cent, c'est p chapeau, la proportion de l'échantillon. La proportion de la classe, p, vaut quarante pour cent. Il faut dire que, d'après cet échantillon, on estime p à soixante pour cent."]
+      en: ["A common mistake. We ask five students, three of them walk, and we claim that sixty percent of the class walks to school.",
+           "No. Sixty percent is p hat, the proportion of the sample. The proportion of the class, p, is forty percent. We should say that, based on this sample, we estimate p at sixty percent."]
+
+  - type: tri
+    titre: {fr: "À TOI !", en: "YOUR TURN!"}
+    sous_titre: {fr: "exercice 1.1 · paramètre ou statistique ?", en: "exercise 1.1 · parameter or statistic?"}
+    enonce: true
+    pauses: {0: 7}
+    cases: [{fr: "PARAMÈTRE", en: "PARAMETER"}, {fr: "STATISTIQUE", en: "STATISTIC"}]
+    cartes:
+      - {texte: {fr: "Âge moyen d'un pays, d'après un recensement complet", en: "Mean age of a country, from a full census"}, case: 0, a: [1, 0.3]}
+      - {texte: {fr: "Note moyenne de 30 copies tirées au hasard", en: "Mean mark of 30 papers drawn at random"}, case: 1, a: [2, 0.3]}
+      - {texte: {fr: "Loyer médian de 200 logements sondés", en: "Median rent of 200 surveyed homes"}, case: 1, a: [3, 0.3]}
+      - {texte: {fr: "Part de sinistrés parmi tous les clients", en: "Share of claimants among all customers"}, case: 0, a: [4, 0.3]}
+    bulle: {fr: "Mets sur pause !", en: "Pause the video!"}
+    a_bulle: [0, 0.8]
+    voix:
+      fr: ["À toi ! Voici quatre nombres. L'âge moyen d'un pays d'après un recensement complet. La note moyenne de trente copies tirées au hasard. Le loyer médian de deux cents logements sondés. La part de sinistrés parmi tous les clients d'un assureur. Paramètre, ou statistique ? Mets la vidéo sur pause.",
+           "Un recensement complet interroge toute la population. L'âge moyen est donc un paramètre.",
+           "Trente copies tirées au hasard forment un échantillon. Leur moyenne est une statistique.",
+           "Même chose pour les deux cents logements sondés. Leur loyer médian est une statistique. Toute formule calculée sur l'échantillon en est une, pas seulement la moyenne.",
+           "Tous les clients de l'assureur, c'est la population entière. Cette part est un paramètre."]
+      en: ["Your turn! Here are four numbers. The mean age of a country from a full census. The mean mark of thirty papers drawn at random. The median rent of two hundred surveyed homes. The share of claimants among all the customers of an insurer. Parameter, or statistic? Pause the video.",
+           "A full census asks the whole population. So the mean age is a parameter.",
+           "Thirty papers drawn at random form a sample. Their mean is a statistic.",
+           "The same goes for the two hundred surveyed homes. Their median rent is a statistic. Any formula computed on the sample is one, not only the mean.",
+           "All the customers of the insurer are the whole population. This share is a parameter."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · application", en: "exercise 1.2 · direct application"}
+    taille: 64
+    pause: 8
+    enonce:
+      fr: "Actu-Basics Assurance (entreprise fictive) :\n600 contrats sur 4 000 ont eu un sinistre. Un audit tire\n50 contrats : 9 sinistrés. Erreur d'échantillonnage ?"
+      en: "Actu-Basics Insurance (fictional company):\n600 policies out of 4,000 had a claim. An audit draws\n50 policies: 9 had a claim. Sampling error?"
+    lignes:
+      - {largeur: 900, tex: {fr: 'p=\dfrac{600}{4\,000}=0{,}15', en: 'p=\dfrac{600}{4{,}000}=0.15'}, a: [1, 0.2]}
+      - {largeur: 900, tex: {fr: '\hat{p}=\dfrac{9}{50}=0{,}18', en: '\hat{p}=\dfrac{9}{50}=0.18'}, a: [2, 0.2]}
+      - {largeur: 640, tex: {fr: '\hat{p}-p=0{,}18-0{,}15', en: '\hat{p}-p=0.18-0.15'}, a: [3, 0.1]}
+    resultat: {largeur: 420, tex: {fr: '+0{,}03', en: '+0.03'}, a: [3, 0.5]}
+    voix:
+      fr: ["Deuxième exercice. Chez Actu-Basics Assurance, une entreprise fictive, six cents contrats sur quatre mille ont eu un sinistre. Un audit tire cinquante contrats au hasard, et neuf ont eu un sinistre. Calcule le paramètre, la statistique, puis l'erreur d'échantillonnage. Mets la vidéo sur pause.",
+           "Le paramètre porte sur tous les contrats. Six cents sur quatre mille donne zéro virgule quinze.",
+           "La statistique porte sur l'audit. Neuf sur cinquante donne zéro virgule dix-huit.",
+           "L'erreur d'échantillonnage vaut zéro virgule dix-huit moins zéro virgule quinze, soit plus zéro virgule zéro trois. L'audit surestime la proportion de trois points de pourcentage."]
+      en: ["Second exercise. At Actu-Basics Insurance, a fictional company, six hundred policies out of four thousand had a claim. An audit draws fifty policies at random, and nine of them had a claim. Compute the parameter, the statistic, then the sampling error. Pause the video.",
+           "The parameter covers all the policies. Six hundred over four thousand gives zero point one five.",
+           "The statistic covers the audit. Nine over fifty gives zero point one eight.",
+           "The sampling error is zero point one eight minus zero point one five, which is plus zero point zero three. The audit overestimates the proportion by three percentage points."]
+
+  # ------------------------------------------------------------------ chapitre 2 · distribution d'échantillonnage
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "construire la distribution d'échantillonnage", en: "building the sampling distribution"}
+    decor: gare-routiere
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: moto-taxi, x: 1000, y: 640, hauteur: 280, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Et si on listait tout ?", en: "What if we listed them all?"}, x: 1330, y: 340, largeur: 460, a: [1, 0.6]}]
+    voix:
+      fr: ["Chapitre deux. Si la statistique change à chaque échantillon, est-ce le désordre complet ? Non, et John va le montrer avec quatre motos-taxis.",
+           "Ce matin, elles ont fait deux, quatre, six et huit courses. On tire deux motos au hasard, et on calcule la moyenne de leurs courses. Combien de résultats différents peut-on obtenir ? La population est si petite qu'on peut tout lister."]
+      en: ["Chapter two. If the statistic changes with every sample, is it complete chaos? No, and John will show it with four motorcycle taxis.",
+           "This morning, they made two, four, six and eight rides. We draw two motorcycles at random, and we compute the mean of their rides. How many different results can we get? The population is so small that we can list everything."]
+
+  - type: demonstration
+    titre: {fr: "RAPPEL", en: "REMINDER"}
+    sous_titre: {fr: "loi et espérance d'une variable aléatoire", en: "distribution and expected value"}
+    enonce: {fr: "Une variable aléatoire X est un nombre qui dépend du hasard.", en: "A random variable X is a number that depends on chance."}
+    taille: 70
+    lignes:
+      - {tex: {fr: '\text{Loi : les valeurs }x\text{ et les }\mathrm{P}(X=x)', en: '\text{Distribution: the values }x\text{ and the }\mathrm{P}(X=x)'}}
+      - {tex: '\mathrm{E}(X)=\sum x\times\mathrm{P}(X=x)'}
+      - {tex: {fr: '\text{Dé :}\ \ \mathrm{E}(X)=\dfrac{1+2+3+4+5+6}{6}=3{,}5', en: '\text{Die:}\ \ \mathrm{E}(X)=\dfrac{1+2+3+4+5+6}{6}=3.5'}, couleur: jaune}
+    voix:
+      fr: ["D'abord, un rappel de probabilités. Une variable aléatoire, notée grand X, est un nombre qui dépend du hasard, comme le résultat d'un dé.",
+           "Sa loi de probabilité donne la liste des valeurs possibles, avec la probabilité de chacune. Ces probabilités ont pour somme un.",
+           "Son espérance, notée E de X, est la moyenne des valeurs, chacune multipliée par sa probabilité. C'est la moyenne à long terme.",
+           "Pour un dé, chaque face a une chance sur six. Un plus deux, et ainsi de suite jusqu'à six, donne vingt et un. On divise par six, et l'espérance vaut trois virgule cinq."]
+      en: ["First, a reminder of probability. A random variable, written capital X, is a number that depends on chance, like the result of a die.",
+           "Its probability distribution gives the list of possible values, with the probability of each one. These probabilities add up to one.",
+           "Its expected value, written E of X, is the mean of the values, each one multiplied by its probability. It is the long-run average.",
+           "For a die, each face has one chance in six. One plus two, and so on up to six, gives twenty-one. We divide by six, and the expected value is three point five."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "distribution d'échantillonnage", en: "sampling distribution"}
+    hypotheses:
+      fr: "Avant le tirage, l'échantillon est aléatoire : X1, …, Xn.\nUne statistique T est donc une variable aléatoire.\nSa loi, sur tous les échantillons possibles de taille n, est la distribution d'échantillonnage de T."
+      en: "Before the draw, the sample is random: X1, …, Xn.\nSo a statistic T is a random variable.\nIts distribution, over all possible samples of size n, is the sampling distribution of T."
+    formule: 'T=f(X_1,\ldots,X_n)\qquad \bar{X}=\dfrac{X_1+\ldots+X_n}{n}'
+    lecture: {fr: "Majuscule : avant le tirage. Minuscule : valeur observée", en: "Capital: before the draw. Lowercase: observed value"}
+    voix:
+      fr: ["Définition. Avant le tirage, on ne sait pas quels individus vont sortir. Les valeurs de l'échantillon sont donc des variables aléatoires, notées X un jusqu'à X n. Une statistique, calculée à partir d'elles, est aussi une variable aléatoire. Sa loi de probabilité, sur tous les échantillons possibles de taille n, s'appelle la distribution d'échantillonnage.",
+           "En clair, on imagine tous les échantillons qu'on aurait pu tirer, on calcule la statistique de chacun, et on regarde comment ces résultats se répartissent. Pour la moyenne, on écrit grand X barre avant le tirage, et petit x barre pour la valeur observée après."]
+      en: ["Definition. Before the draw, we do not know which individuals will come out. So the values of the sample are random variables, written X one up to X n. A statistic, computed from them, is also a random variable. Its probability distribution, over all possible samples of size n, is called the sampling distribution.",
+           "In plain words, we imagine every sample we could have drawn, we compute the statistic of each one, and we look at how these results are spread. For the mean, we write capital X bar before the draw, and lowercase x bar for the value observed after it."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "deux motos tirées sans remise", en: "two motorcycles drawn without replacement"}
+    animation: tous_les_echantillons
+    pleine: true
+    donnees: {valeurs: [2, 4, 6, 8]}
+    etapes: [[0, 0.05], [1, 0.05], [2, 0.05], [3, 0.0]]
+    voix:
+      fr: ["Exemple résolu. La population est deux, quatre, six et huit courses. Sa moyenne, mu, vaut vingt divisé par quatre, soit cinq. C'est le paramètre.",
+           "On tire deux motos différentes. Il y a six échantillons possibles. Deux et quatre, deux et six, deux et huit, quatre et six, quatre et huit, six et huit. Pour chacun, on calcule la moyenne. Trois, quatre, cinq, cinq, six et sept.",
+           "Maintenant, on empile ces résultats sur un axe. Chaque échantillon devient un bloc, posé au-dessus de sa moyenne. Le cinq reçoit deux blocs, car deux échantillons différents donnent cinq.",
+           "Les six échantillons ont la même chance d'être tirés. La probabilité d'obtenir trois est donc un sixième, et celle d'obtenir cinq est deux sixièmes. Voilà la distribution d'échantillonnage de la moyenne. Et regarde où elle s'équilibre. En cinq, exactement sur la vraie moyenne."]
+      en: ["Worked example. The population is two, four, six and eight rides. Its mean, mu, is twenty divided by four, which is five. This is the parameter.",
+           "We draw two different motorcycles. There are six possible samples. Two and four, two and six, two and eight, four and six, four and eight, six and eight. For each one, we compute the mean. Three, four, five, five, six and seven.",
+           "Now, we stack these results on an axis. Each sample becomes a block, placed above its mean. The five receives two blocks, because two different samples give five.",
+           "The six samples have the same chance of being drawn. So the probability of getting three is one sixth, and the probability of getting five is two sixths. This is the sampling distribution of the mean. And look where it balances. At five, exactly on the true mean."]
+
+  - type: demonstration
+    sous_titre: {fr: "la moyenne de l'échantillon vise juste", en: "the sample mean aims at the right target"}
+    enonce: {fr: "À montrer : en moyenne, l'échantillon donne la vraie moyenne.", en: "To prove: on average, the sample gives the true mean."}
+    taille: 72
+    lignes:
+      - {tex: '\mathrm{E}(\bar{X})=\mathrm{E}\left(\dfrac{X_1+X_2+\ldots+X_n}{n}\right)'}
+      - {tex: '=\dfrac{1}{n}\times\left(\mathrm{E}(X_1)+\mathrm{E}(X_2)+\ldots+\mathrm{E}(X_n)\right)'}
+      - {tex: '\mathrm{E}(X_i)=x_1\times\dfrac{1}{N}+\ldots+x_N\times\dfrac{1}{N}=\mu', a: [3, 0.05], couleur: bleu}
+      - {tex: '\mathrm{E}(\bar{X})=\dfrac{1}{n}\times(\mu+\mu+\ldots+\mu)=\dfrac{n\times\mu}{n}=\mu', a: [3, 0.62], encadre: true}
+    voix:
+      fr: ["Est-ce un hasard ? Non, et on va le démontrer. On veut prouver que l'espérance de la moyenne de l'échantillon est égale à la moyenne de la population.",
+           "On écrit la définition. X barre est la somme des n valeurs tirées, divisée par n.",
+           "Deux règles, montrées dans le Parcours probabilités. L'espérance d'une somme est la somme des espérances, et un facteur constant sort devant. On obtient un sur n, fois la somme des espérances de chaque valeur.",
+           "Que vaut l'espérance d'un tirage ? Chaque individu a la même chance de sortir, un sur grand N. On multiplie chaque valeur par un sur grand N, on additionne, et on retrouve la moyenne de la population, mu. Chaque terme de la somme vaut donc mu. Il y en a petit n, ce qui fait petit n fois mu, divisé par petit n.",
+           "Il reste mu. C'est démontré ! La preuve n'utilise pas l'indépendance, elle marche donc avec ou sans remise. On dit que la moyenne de l'échantillon est sans biais. Elle ne tombe pas toujours sur mu, mais en moyenne, elle vise juste."]
+      en: ["Is it a coincidence? No, and we are going to prove it. We want to show that the expected value of the sample mean equals the population mean.",
+           "We write the definition. X bar is the sum of the n values drawn, divided by n.",
+           "Two rules, shown in the Probability path. The expected value of a sum is the sum of the expected values, and a constant factor comes out in front. We get one over n, times the sum of the expected values.",
+           "What is the expected value of one draw? Each individual has the same chance of coming out, one over capital N. We multiply each value by one over capital N, we add them up, and we find the population mean again, mu. So each term of the sum equals mu. There are small n of them, which makes small n times mu, divided by small n.",
+           "What is left is mu. It is proven! The proof does not use independence, so it works with or without replacement. We say that the sample mean is unbiased. It does not always land on mu, but on average, it aims at the right target."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "les mêmes motos, avec remise", en: "the same motorcycles, with replacement"}
+    animation: tous_les_echantillons
+    pleine: true
+    donnees: {valeurs: [2, 4, 6, 8], remise: true}
+    etapes: [[0, 0.05], [1, 0.05], [2, 0.05], [3, 0.0]]
+    voix:
+      fr: ["Deuxième exemple. Cette fois, on remet la première moto dans le lot avant de tirer la seconde. La même moto peut donc sortir deux fois. Les deux tirages sont indépendants.",
+           "Il y a quatre choix pour le premier tirage, et quatre pour le second. Quatre fois quatre, cela fait seize échantillons, en tenant compte de l'ordre. On calcule chaque moyenne, de deux jusqu'à huit.",
+           "On empile les seize blocs. Une forme apparaît, haute au milieu, et basse sur les bords. Une seule façon d'obtenir deux, mais quatre façons d'obtenir cinq.",
+           "Les valeurs proches de mu sont les plus probables, quatre chances sur seize pour cinq. Les valeurs extrêmes sont rares, une chance sur seize pour deux ou pour huit. Et l'espérance vaut encore cinq, comme la preuve l'annonçait."]
+      en: ["Second example. This time, we put the first motorcycle back before we draw the second one. So the same motorcycle can come out twice. The two draws are independent.",
+           "There are four choices for the first draw, and four for the second. Four times four makes sixteen samples, taking the order into account. We compute each mean, from two up to eight.",
+           "We stack the sixteen blocks. A shape appears, high in the middle, and low at the edges. There is only one way to get two, but four ways to get five.",
+           "The values close to mu are the most likely, four chances in sixteen for five. The extreme values are rare, one chance in sixteen for two or for eight. And the expected value is five again, as the proof announced."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "une autre statistique : le maximum", en: "another statistic: the maximum"}
+    animation: tous_les_echantillons
+    pleine: true
+    donnees: {valeurs: [2, 4, 6, 8], statistique: maximum}
+    etapes: [[0, 0.05], [1, 0.05], [2, 0.05], [3, 0.0]]
+    voix:
+      fr: ["Chaque statistique a sa propre distribution d'échantillonnage. Essayons avec le maximum. Dans la population, la plus grande valeur est huit courses. C'est le paramètre visé.",
+           "On reprend les six échantillons sans remise. Au lieu de la moyenne, on note la plus grande des deux valeurs. Quatre, six, huit, six, huit et huit.",
+           "On empile. Un bloc sur quatre, deux blocs sur six, et trois blocs sur huit.",
+           "Le maximum vaut huit dans la moitié des cas seulement. Dans les autres cas, il est trop petit, et il n'est jamais trop grand. Son espérance est donc plus petite que huit. Calculons-la."]
+      en: ["Every statistic has its own sampling distribution. Let us try with the maximum. In the population, the largest value is eight rides. This is the parameter we aim at.",
+           "We take the six samples without replacement again. Instead of the mean, we write down the larger of the two values. Four, six, eight, six, eight and eight.",
+           "We stack them. One block on four, two blocks on six, and three blocks on eight.",
+           "The maximum equals eight in only half of the cases. In the other cases, it is too small, and it is never too large. So its expected value is smaller than eight. Let us compute it."]
+
+  - type: demonstration
+    titre: {fr: "CALCUL", en: "COMPUTATION"}
+    sous_titre: {fr: "l'espérance du maximum", en: "the expected value of the maximum"}
+    taille: 74
+    lignes:
+      - {tex: '\mathrm{E}(M)=4\times\dfrac{1}{6}+6\times\dfrac{2}{6}+8\times\dfrac{3}{6}', a: [0, 0.05]}
+      - {tex: '=\dfrac{4+12+24}{6}=\dfrac{40}{6}', a: [1, 0.05]}
+      - {tex: {fr: '\mathrm{E}(M)\approx 6{,}67\ <\ 8', en: '\mathrm{E}(M)\approx 6.67\ <\ 8'}, encadre: true, a: [2, 0.05]}
+    largeur_croquis: 400
+    croquis:
+      - {forme: segment, de: [0, 30], vers: [100, 30], a: [2, 0.35]}
+      - {forme: formule, tex: '8', position: [85, 18], a: [2, 0.4]}
+      - {forme: segment, de: [85, 30], vers: [85, 62], couleur: orange, a: [2, 0.45]}
+      - {forme: formule, tex: '\mathrm{E}(M)', position: [38, 16], couleur: jaune, a: [2, 0.5]}
+      - {forme: segment, de: [52, 30], vers: [52, 54], couleur: jaune, a: [2, 0.55]}
+      - {forme: fleche, de: [83, 58], vers: [55, 50], couleur: jaune, a: [2, 0.65]}
+      - {forme: texte, texte: {fr: "biais", en: "bias"}, position: [68, 76], couleur: jaune, a: [2, 0.75]}
+    voix:
+      fr: ["On multiplie chaque valeur par sa probabilité. Quatre fois un sixième, plus six fois deux sixièmes, plus huit fois trois sixièmes.",
+           "Quatre, plus douze, plus vingt-quatre, donne quarante. On divise par six.",
+           "L'espérance du maximum vaut environ six virgule soixante-sept, et non huit. Cette statistique vise trop bas. Ce décalage s'appelle un biais. Retiens l'idée. La distribution d'échantillonnage nous dit si une statistique vise juste ou non."]
+      en: ["We multiply each value by its probability. Four times one sixth, plus six times two sixths, plus eight times three sixths.",
+           "Four, plus twelve, plus twenty-four, gives forty. We divide by six.",
+           "The expected value of the maximum is about six point six seven, and not eight. This statistic aims too low. This gap is called a bias. Keep the idea in mind. The sampling distribution tells us whether a statistic aims at the right target or not."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    taille: 62
+    pause: 9
+    enonce:
+      fr: "Trois agences ont reçu 1, 3 et 8 réclamations.\nOn en tire deux, sans remise. Donne la loi de la\nmoyenne de l'échantillon et son espérance."
+      en: "Three branches received 1, 3 and 8 complaints.\nWe draw two of them, without replacement. Give the\ndistribution of the sample mean and its expected value."
+    lignes:
+      - {largeur: 1080, tex: {fr: '\dfrac{1+3}{2}=2\qquad \dfrac{1+8}{2}=4{,}5\qquad \dfrac{3+8}{2}=5{,}5', en: '\dfrac{1+3}{2}=2\qquad \dfrac{1+8}{2}=4.5\qquad \dfrac{3+8}{2}=5.5'}, a: [1, 0.2]}
+      - {largeur: 1080, tex: {fr: '\mathrm{P}=\dfrac{1}{3}\ \ \text{pour chaque valeur}', en: '\mathrm{P}=\dfrac{1}{3}\ \ \text{for each value}'}, a: [2, 0.1]}
+      - {largeur: 720, tex: {fr: '\mathrm{E}(\bar{X})=\dfrac{2+4{,}5+5{,}5}{3}', en: '\mathrm{E}(\bar{X})=\dfrac{2+4.5+5.5}{3}'}, a: [3, 0.05]}
+    resultat: {largeur: 420, tex: '4=\mu', a: [3, 0.4]}
+    voix:
+      fr: ["À toi ! Trois agences ont reçu une, trois et huit réclamations. On en tire deux au hasard, sans remise. Donne la loi de la moyenne de l'échantillon, puis son espérance. Mets la vidéo sur pause.",
+           "Il y a trois échantillons possibles. Un et trois donne deux. Un et huit donne quatre virgule cinq. Trois et huit donne cinq virgule cinq.",
+           "Les trois échantillons ont la même chance. Chaque moyenne a donc une probabilité d'un tiers.",
+           "L'espérance est la somme des trois moyennes, douze, divisée par trois, soit quatre. On vérifie avec la population. Un plus trois plus huit donne douze, divisé par trois, mu vaut bien quatre."]
+      en: ["Your turn! Three branches received one, three and eight complaints. We draw two of them at random, without replacement. Give the distribution of the sample mean, then its expected value. Pause the video.",
+           "There are three possible samples. One and three gives two. One and eight gives four point five. Three and eight gives five point five.",
+           "The three samples have the same chance. So each mean has a probability of one third.",
+           "The expected value is the sum of the three means, twelve, divided by three, which is four. We check with the population. One plus three plus eight gives twelve, divided by three, so mu is indeed four."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    taille: 62
+    pause: 10
+    enonce:
+      fr: "Un sinistre coûte 1, 2 ou 3 milliers de francs, avec les\nprobabilités 0,5 ; 0,3 ; 0,2. On observe deux sinistres\nindépendants. Probabilité que leur moyenne vaille 2 ?"
+      en: "A claim costs 1, 2 or 3 thousand francs, with\nprobabilities 0.5, 0.3, 0.2. We observe two independent\nclaims. Probability that their mean equals 2?"
+    lignes:
+      - {largeur: 1080, tex: {fr: '(2\,;2)\ :\ \ 0{,}3\times 0{,}3=0{,}09', en: '(2,2):\ \ 0.3\times 0.3=0.09'}, a: [1, 0.3]}
+      - {largeur: 1080, tex: {fr: '(1\,;3)\ \text{et}\ (3\,;1)\ :\ \ 2\times 0{,}5\times 0{,}2=0{,}20', en: '(1,3)\ \text{and}\ (3,1):\ \ 2\times 0.5\times 0.2=0.20'}, a: [2, 0.1]}
+      - {largeur: 700, tex: {fr: '\mathrm{P}(\bar{X}=2)=0{,}09+0{,}20', en: '\mathrm{P}(\bar{X}=2)=0.09+0.20'}, a: [3, 0.05]}
+    resultat: {largeur: 420, tex: {fr: '0{,}29', en: '0.29'}, a: [3, 0.4]}
+    voix:
+      fr: ["Exercice intermédiaire. Le coût d'un sinistre est de un, deux ou trois milliers de francs, avec les probabilités zéro virgule cinq, zéro virgule trois et zéro virgule deux. On observe deux sinistres indépendants. Quelle est la probabilité que leur moyenne soit égale à deux ? Mets la vidéo sur pause.",
+           "La moyenne vaut deux quand la somme vaut quatre. Premier cas, deux et deux. Les sinistres sont indépendants, donc on multiplie. Zéro virgule trois fois zéro virgule trois, soit zéro virgule zéro neuf.",
+           "Deuxième cas, un puis trois, ou bien trois puis un. Il y a deux ordres. Deux fois zéro virgule cinq, fois zéro virgule deux, donne zéro virgule vingt.",
+           "On additionne, et la probabilité vaut zéro virgule vingt-neuf. L'erreur classique est d'oublier l'un des deux ordres."]
+      en: ["Intermediate exercise. The cost of a claim is one, two or three thousand francs, with probabilities zero point five, zero point three and zero point two. We observe two independent claims. What is the probability that their mean equals two? Pause the video.",
+           "The mean equals two when the sum equals four. First case, two and two. The claims are independent, so we multiply. Zero point three times zero point three, which is zero point zero nine.",
+           "Second case, one then three, or three then one. There are two orders. Two times zero point five, times zero point two, gives zero point two.",
+           "We add them up, and the probability is zero point two nine. The classic mistake is to forget one of the two orders."]
+
+  - type: tableau
+    titre: {fr: "LA LOI COMPLÈTE", en: "THE FULL DISTRIBUTION"}
+    sous_titre: {fr: "moyenne de deux sinistres", en: "mean of two claims"}
+    colonnes: [{fr: "Moyenne", en: "Mean"}, {fr: "Couples possibles", en: "Possible pairs"}, {fr: "Probabilité", en: "Probability"}]
+    lignes:
+      - ["1", {fr: "(1 ; 1)", en: "(1, 1)"}, {fr: "0,25", en: "0.25"}]
+      - [{fr: "1,5", en: "1.5"}, {fr: "(1 ; 2) (2 ; 1)", en: "(1, 2) (2, 1)"}, {fr: "0,30", en: "0.30"}]
+      - ["2", {fr: "(1 ; 3) (2 ; 2) (3 ; 1)", en: "(1, 3) (2, 2) (3, 1)"}, {fr: "0,29", en: "0.29"}]
+      - [{fr: "2,5", en: "2.5"}, {fr: "(2 ; 3) (3 ; 2)", en: "(2, 3) (3, 2)"}, {fr: "0,12", en: "0.12"}]
+      - ["3", {fr: "(3 ; 3)", en: "(3, 3)"}, {fr: "0,04", en: "0.04"}]
+    reponses: [2]
+    a_reponses: {0: [1, 0.1], 1: [1, 0.35], 2: [1, 0.6], 3: [1, 0.75], 4: [1, 0.88]}
+    cartouche: {fr: "0,25 + 0,30 + 0,29 + 0,12 + 0,04 = 1", en: "0.25 + 0.30 + 0.29 + 0.12 + 0.04 = 1"}
+    a_cartouche: [2, 0.1]
+    taille: 48
+    perso: john-tablette
+    voix:
+      fr: ["Avec la même méthode, on obtient toute la distribution d'échantillonnage. On range les couples selon leur moyenne, de un jusqu'à trois.",
+           "Un et un donne zéro virgule vingt-cinq. Un et deux, dans les deux ordres, donne zéro virgule trente. On vient de trouver zéro virgule vingt-neuf pour la moyenne deux. Deux et trois, dans les deux ordres, donne zéro virgule douze. Trois et trois donne zéro virgule zéro quatre.",
+           "Vérification indispensable, la somme des probabilités fait un. Le jour de l'examen, ce contrôle te fait repérer un couple oublié."]
+      en: ["With the same method, we get the whole sampling distribution. We sort the pairs by their mean, from one up to three.",
+           "One and one gives zero point two five. One and two, in both orders, gives zero point three. We have just found zero point two nine for the mean two. Two and three, in both orders, gives zero point one two. Three and three gives zero point zero four.",
+           "One check you must never skip, the probabilities add up to one. On exam day, this check helps you spot a forgotten pair."]
+
+  # ------------------------------------------------------------------ chapitre 3 · lire la distribution, effet de n
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "lire la distribution et choisir n", en: "reading the distribution and choosing n"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: centre-sante, x: 1000, y: 610, hauteur: 290, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: andrea-tablette, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "25 habitants, ça suffit ?", en: "Are 25 residents enough?"}, x: 1340, y: 340, largeur: 460, a: [1, 0.4]}]
+    voix:
+      fr: ["Chapitre trois. Andrea étudie le nombre de visites au centre de santé, par habitant et par an, dans un quartier.",
+           "Impossible de lister tous les échantillons, il y en a des milliards. Mais la distribution d'échantillonnage existe toujours, et on sait la calculer. Que va-t-elle lui apprendre ?"]
+      en: ["Chapter three. Andrea studies the number of visits to the health centre, per resident and per year, in a neighbourhood.",
+           "Listing all the samples is impossible, there are billions of them. But the sampling distribution still exists, and we know how to compute it. What will it teach her?"]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "trois distributions à ne pas confondre", en: "three distributions not to be confused"}
+    animation: trois_distributions
+    pleine: true
+    donnees:
+      probas: [0.20, 0.26, 0.20, 0.15, 0.10, 0.05, 0.04]
+      effectifs: [5, 5, 5, 4, 3, 2, 1]
+      nom: {fr: "visites par habitant et par an", en: "visits per resident and per year"}
+    etapes: [[0, 0.05], [1, 0.05], [2, 0.05], [3, 0.05]]
+    voix:
+      fr: ["Première distribution, la population. Elle dit comment se répartissent les habitants. Vingt pour cent n'ont fait aucune visite, vingt-six pour cent en ont fait une, et quelques-uns vont jusqu'à six. Elle est étirée vers la droite, et sa moyenne, mu, vaut deux.",
+           "Deuxième distribution, un échantillon de vingt-cinq habitants tirés au hasard. Il ressemble un peu à la population, sans la copier exactement. Sa moyenne, x barre, vaut deux virgule deux.",
+           "Troisième distribution, la loi de la moyenne. Ici, un point n'est plus un habitant, c'est la moyenne d'un échantillon entier de vingt-cinq habitants. Notre deux virgule deux est un seul point parmi tous ceux qui étaient possibles.",
+           "Compare les trois. La population et l'échantillon s'étalent de zéro à six. La loi de la moyenne est centrée sur deux, elle aussi, mais elle est beaucoup plus serrée, et presque symétrique, en forme de cloche."]
+      en: ["First distribution, the population. It tells how the residents are spread. Twenty percent made no visit, twenty-six percent made one, and a few go up to six. It is stretched to the right, and its mean, mu, is two.",
+           "Second distribution, one sample of twenty-five residents drawn at random. It looks a bit like the population, without copying it exactly. Its mean, x bar, is two point two.",
+           "Third distribution, the distribution of the mean. Here, a point is no longer a resident, it is the mean of a whole sample of twenty-five residents. Our two point two is one single point among all those that were possible.",
+           "Compare the three. The population and the sample spread from zero to six. The distribution of the mean is also centred on two, but it is much tighter, and almost symmetric, shaped like a bell."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "C'est mon histogramme !", en: "It is my histogram!"}
+    faux: {fr: '\text{loi de }\bar{X}=\text{mes données}', en: '\text{distribution of }\bar{X}=\text{my data}'}
+    explication: {fr: '\text{un seul échantillon, une seule moyenne}', en: '\text{one sample, one single mean}'}
+    cartouche: {fr: "La distribution d'échantillonnage porte sur tous les échantillons possibles.", en: "The sampling distribution covers all possible samples."}
+    correction: {fr: '\text{un point}=\text{un échantillon}', en: '\text{one point}=\text{one sample}'}
+    voix:
+      fr: ["Erreur fréquente, très souvent vue aux examens. On confond la distribution de l'échantillon, c'est-à-dire l'histogramme des données, avec la distribution d'échantillonnage.",
+           "Dans l'histogramme des données, un point est un individu. Dans la distribution d'échantillonnage, un point est un échantillon entier, résumé par sa moyenne. Les noms se ressemblent, les objets sont très différents."]
+      en: ["A common mistake, very often seen in exams. People confuse the distribution of the sample, which is the histogram of the data, with the sampling distribution.",
+           "In the histogram of the data, a point is one individual. In the sampling distribution, a point is a whole sample, summed up by its mean. The names look alike, the objects are very different."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "quand la taille de l'échantillon augmente", en: "when the sample size grows"}
+    animation: taille_echantillon
+    pleine: true
+    donnees:
+      probas: [0.20, 0.26, 0.20, 0.15, 0.10, 0.05, 0.04]
+      tailles: [1, 4, 25, 100]
+      tolerance: 0.5
+      nom: {fr: "moyenne de l'échantillon (visites par an)", en: "sample mean (visits per year)"}
+    etapes: [[0, 0.05], [1, 0.05], [2, 0.05], [3, 0.05]]
+    voix:
+      fr: ["Faisons varier la taille de l'échantillon, avec des tirages indépendants. Quelle est la chance de tomber à moins d'une demi-visite de la vraie moyenne, entre un virgule cinq et deux virgule cinq ? Avec un seul habitant, on retrouve la population. La chance n'est que de vingt pour cent.",
+           "Avec quatre habitants, la moyenne peut prendre plus de valeurs, et elle se concentre déjà. La chance passe à cinquante-quatre pour cent.",
+           "Avec vingt-cinq habitants, la cloche apparaît. Quatre-vingt-sept pour cent des échantillons donnent une moyenne dans la bande jaune.",
+           "Avec cent habitants, on atteint quatre-vingt-dix-neuf virgule huit pour cent. Le centre n'a jamais bougé, c'est toujours mu. Ce qui change, c'est la largeur. Plus l'échantillon est grand, plus la moyenne reste près de la vérité."]
+      en: ["Let us change the sample size, with independent draws. What is the chance of landing within half a visit of the true mean, between one point five and two point five? With a single resident, we get the population again. The chance is only twenty percent.",
+           "With four residents, the mean can take more values, and it already gathers around the centre. The chance rises to fifty-four percent.",
+           "With twenty-five residents, the bell appears. Eighty-seven percent of the samples give a mean inside the yellow band.",
+           "With one hundred residents, we reach ninety-nine point eight percent. The centre never moved, it is always mu. What changes is the width. The larger the sample, the closer the mean stays to the truth."]
+
+  - type: demonstration
+    titre: {fr: "VÉRIFICATION", en: "CHECK"}
+    sous_titre: {fr: "la dispersion diminue vraiment", en: "the spread really shrinks"}
+    enonce: {fr: "Les quatre motos : 2, 4, 6, 8, de moyenne 5. Deux tirages avec remise.", en: "Motorcycles: 2, 4, 6, 8, mean 5. Two draws with replacement."}
+    taille: 62
+    largeur_croquis: 400
+    lignes:
+      - {tex: '\mathrm{V}(X)=\dfrac{(-3)^2+(-1)^2+1^2+3^2}{4}=\dfrac{20}{4}=5'}
+      - {tex: '\mathrm{V}(\bar{X})=\dfrac{9+2\times 4+3\times 1+0+3\times 1+2\times 4+9}{16}'}
+      - {tex: {fr: '\mathrm{V}(\bar{X})=\dfrac{40}{16}=2{,}5=\dfrac{5}{2}', en: '\mathrm{V}(\bar{X})=\dfrac{40}{16}=2.5=\dfrac{5}{2}'}, encadre: true}
+    croquis:
+      - {forme: axes, a: [1, 0.1]}
+      - {forme: courbe, points: [[4, 12], [25, 26], [50, 34], [75, 26], [98, 12]], couleur: bleu, a: [1, 0.4]}
+      - {forme: formule, tex: 'X', position: [90, 36], couleur: bleu, a: [1, 0.6]}
+      - {forme: courbe, points: [[18, 3], [36, 28], [50, 82], [64, 28], [82, 3]], couleur: jaune, a: [3, 0.1]}
+      - {forme: formule, tex: '\bar{X}', position: [72, 74], couleur: jaune, a: [3, 0.3]}
+    voix:
+      fr: ["Mesurons ce resserrement par la variance, avec nos quatre motos. Leur moyenne vaut cinq, et on tire deux fois avec remise.",
+           "Dans la population, les écarts à cinq sont moins trois, moins un, un et trois. Les carrés sont neuf, un, un et neuf. Leur somme vaut vingt. On divise par quatre, et la variance vaut cinq.",
+           "Pour la moyenne de deux tirages, on reprend les seize échantillons. Deux est à trois de la moyenne, carré neuf, une fois. Trois donne quatre, deux fois. Quatre donne un, trois fois. Cinq donne zéro. Et c'est symétrique de l'autre côté.",
+           "Le total vaut quarante. Quarante sur seize, cela fait deux virgule cinq. C'est la moitié de cinq ! Avec deux tirages, la variance est divisée par deux. Est-ce toujours vrai, variance divisée par n ? Oui pour des tirages indépendants, et la démonstration générale est dans la prochaine vidéo."]
+      en: ["Let us measure this tightening with the variance, using our four motorcycles. Their mean is five, and we draw twice with replacement.",
+           "In the population, the deviations from five are minus three, minus one, one and three. The squares are nine, one, one and nine. Their sum is twenty. We divide by four, and the variance is five.",
+           "For the mean of two draws, we take the sixteen samples again. Two is three away from the mean, square nine, once. Three gives four, twice. Four gives one, three times. Five gives zero. And it is symmetric on the other side.",
+           "The total is forty. Forty over sixteen makes two point five. It is half of five! With two draws, the variance is divided by two. Is it always true, variance divided by n? Yes for independent draws, and the general proof is in the next video."]
+
+  - type: demonstration
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "la distribution d'une proportion", en: "the distribution of a proportion"}
+    enonce: {fr: "20 % des clients ont un sinistre. On observe 3 clients indépendants.", en: "20% of customers have a claim. We observe 3 independent customers."}
+    taille: 58
+    lignes:
+      - {tex: {fr: '\mathrm{P}(\hat{p}=0)=0{,}8^3=0{,}512', en: '\mathrm{P}(\hat{p}=0)=0.8^3=0.512'}}
+      - {tex: {fr: '\mathrm{P}\left(\hat{p}=\frac{1}{3}\right)=3\times 0{,}2\times 0{,}8^2=0{,}384', en: '\mathrm{P}\left(\hat{p}=\frac{1}{3}\right)=3\times 0.2\times 0.8^2=0.384'}}
+      - {tex: {fr: '\mathrm{P}\left(\hat{p}=\frac{2}{3}\right)=3\times 0{,}2^2\times 0{,}8=0{,}096', en: '\mathrm{P}\left(\hat{p}=\frac{2}{3}\right)=3\times 0.2^2\times 0.8=0.096'}}
+      - {tex: {fr: '\mathrm{P}(\hat{p}=1)=0{,}2^3=0{,}008', en: '\mathrm{P}(\hat{p}=1)=0.2^3=0.008'}}
+      - {tex: {fr: '\mathrm{E}(\hat{p})=\frac{1}{3}\times 0{,}384+\frac{2}{3}\times 0{,}096+0{,}008=0{,}2', en: '\mathrm{E}(\hat{p})=\frac{1}{3}\times 0.384+\frac{2}{3}\times 0.096+0.008=0.2'}, encadre: true}
+    voix:
+      fr: ["Une proportion a aussi sa distribution d'échantillonnage. Chez Actu-Basics Assurance, entreprise fictive, vingt pour cent des clients ont un sinistre dans l'année. On observe trois clients indépendants. Quelle est la loi de p chapeau ?",
+           "Aucun sinistre, c'est trois fois de suite la probabilité zéro virgule huit. Zéro virgule huit au cube donne zéro virgule cinq cent douze.",
+           "Un sinistre sur trois. Il y a trois places possibles pour le client sinistré. Trois fois zéro virgule deux, fois zéro virgule huit au carré, donne zéro virgule trois cent quatre-vingt-quatre.",
+           "Deux sinistres sur trois. Trois fois zéro virgule deux au carré, fois zéro virgule huit, donne zéro virgule zéro quatre-vingt-seize.",
+           "Trois sinistres sur trois. Zéro virgule deux au cube donne zéro virgule zéro zéro huit. La somme des quatre probabilités fait bien un.",
+           "L'espérance vaut zéro virgule cent vingt-huit, plus zéro virgule zéro soixante-quatre, plus zéro virgule zéro zéro huit, soit exactement zéro virgule deux. La proportion observée est sans biais. Mais attention, plus d'un échantillon sur deux ne voit aucun sinistre. Trois clients, c'est bien trop peu."]
+      en: ["A proportion also has its sampling distribution. At Actu-Basics Insurance, a fictional company, twenty percent of customers have a claim during the year. We observe three independent customers. What is the distribution of p hat?",
+           "No claim at all means the probability zero point eight, three times in a row. Zero point eight cubed gives zero point five one two.",
+           "One claim out of three. There are three possible places for the customer with a claim. Three times zero point two, times zero point eight squared, gives zero point three eight four.",
+           "Two claims out of three. Three times zero point two squared, times zero point eight, gives zero point zero nine six.",
+           "Three claims out of three. Zero point two cubed gives zero point zero zero eight. The four probabilities do add up to one.",
+           "The expected value is zero point one two eight, plus zero point zero six four, plus zero point zero zero eight, which is exactly zero point two. The observed proportion is unbiased. But be careful, more than one sample in two sees no claim at all. Three customers are far too few."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    taille: 62
+    pause: 9
+    enonce:
+      fr: "Dans une ville, la moitié des habitants est pour un projet.\nOn interroge 4 habitants indépendants. Probabilité que\nla proportion observée soit entre 0,25 et 0,75 ?"
+      en: "In a town, half of the residents support a project.\nWe ask 4 independent residents. Probability that\nthe observed proportion is between 0.25 and 0.75?"
+    lignes:
+      - {largeur: 1080, tex: {fr: '\mathrm{P}(\hat{p}=0)=\mathrm{P}(\hat{p}=1)=\left(\frac{1}{2}\right)^4=\frac{1}{16}', en: '\mathrm{P}(\hat{p}=0)=\mathrm{P}(\hat{p}=1)=\left(\frac{1}{2}\right)^4=\frac{1}{16}'}, a: [1, 0.4]}
+      - {largeur: 700, tex: '1-\dfrac{1}{16}-\dfrac{1}{16}=\dfrac{14}{16}', a: [2, 0.1]}
+    resultat: {largeur: 420, tex: {fr: '0{,}875', en: '0.875'}, a: [2, 0.5]}
+    voix:
+      fr: ["À toi ! Dans une ville, la moitié des habitants est favorable à un projet. On interroge quatre habitants, de façon indépendante. Quelle est la probabilité que la proportion observée soit entre zéro virgule vingt-cinq et zéro virgule soixante-quinze, bornes comprises ? Mets la vidéo sur pause.",
+           "Avec quatre personnes, p chapeau vaut zéro, un quart, un demi, trois quarts ou un. Le plus rapide est de passer par le contraire. Zéro, c'est quatre fois non. Un, c'est quatre fois oui. Chacun a une chance sur seize.",
+           "On enlève ces deux cas. Un moins deux seizièmes donne quatorze seizièmes, soit zéro virgule huit cent soixante-quinze. Un sondage sur huit donne donc quand même un résultat unanime, dans une ville partagée en deux !"]
+      en: ["Your turn! In a town, half of the residents support a project. We ask four residents, independently. What is the probability that the observed proportion is between zero point two five and zero point seven five, bounds included? Pause the video.",
+           "With four people, p hat is zero, one quarter, one half, three quarters or one. The fastest way is to use the complement. Zero means four times no. One means four times yes. Each has one chance in sixteen.",
+           "We remove these two cases. One minus two sixteenths gives fourteen sixteenths, which is zero point eight seven five. So one poll in eight still gives a unanimous result, in a town split in half!"]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · l'effet de la taille", en: "exercise 3.2 · the effect of the size"}
+    pause: 7
+    enonce:
+      fr: "On passe d'échantillons de 25 à des échantillons de 100, tirés au hasard. Que devient la distribution de la moyenne ?"
+      en: "We go from samples of 25 to samples of 100, drawn at random. What happens to the distribution of the mean?"
+    choix:
+      - {fr: "Son centre se rapproche de la vraie moyenne", en: "Its centre moves closer to the true mean"}
+      - {fr: "Elle s'élargit, car il y a plus de données", en: "It widens, because there are more data"}
+      - {fr: "Elle se resserre, sans changer de centre", en: "It tightens, without changing its centre"}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.2]}, {choix: 1, a: [2, 0.2]}]
+    a_bonne: [3, 0.2]
+    voix:
+      fr: ["Une question de compréhension. On passe d'échantillons de vingt-cinq personnes à des échantillons de cent personnes, tirés au hasard. Que devient la distribution de la moyenne ? A, son centre se rapproche de la vraie moyenne. B, elle s'élargit. C, elle se resserre sans changer de centre. Mets la vidéo sur pause.",
+           "La réponse A est un piège. Le centre était déjà exactement sur mu, avec vingt-cinq comme avec cent. On l'a démontré.",
+           "La réponse B est fausse. Avec plus de données, les valeurs trop hautes et trop basses se compensent mieux, donc la moyenne varie moins.",
+           "La bonne réponse est C. Même centre, mais une distribution plus serrée. C'est tout l'intérêt d'un grand échantillon."]
+      en: ["A question to check your understanding. We go from samples of twenty-five people to samples of one hundred people, drawn at random. What happens to the distribution of the mean? A, its centre moves closer to the true mean. B, it widens. C, it tightens without changing its centre. Pause the video.",
+           "Answer A is a trap. The centre was already exactly on mu, with twenty-five as well as with one hundred. We proved it.",
+           "Answer B is false. With more data, the values that are too high and too low cancel out better, so the mean varies less.",
+           "The right answer is C. Same centre, but a tighter distribution. That is the whole point of a large sample."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "synthèse type examen · questions 1 et 2", en: "exam-style exercise · questions 1 and 2"}
+    taille: 62
+    pause: 10
+    enonce:
+      fr: "Cinq agences ont traité 10, 20, 30, 40 et 50 sinistres.\nOn en tire deux au hasard, sans remise.\n1. Moyenne de la population ?   2. Loi de la moyenne ?"
+      en: "Five branches handled 10, 20, 30, 40 and 50 claims.\nWe draw two of them at random, without replacement.\n1. Population mean?   2. Distribution of the mean?"
+    lignes:
+      - {largeur: 1080, tex: '\mu=(10+20+30+40+50)/5=150/5=30', a: [1, 0.2]}
+      - {largeur: 700, tex: '\binom{5}{2}=\dfrac{5\times 4}{2}', a: [2, 0.2]}
+    resultat: {largeur: 420, tex: '10', a: [2, 0.55]}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. Cinq agences de l'entreprise fictive Actu-Basics Assurance ont traité dix, vingt, trente, quarante et cinquante sinistres. On en tire deux au hasard, sans remise. Calcule la moyenne de la population, puis la loi de la moyenne de l'échantillon. Mets la vidéo sur pause.",
+           "Première question. La somme vaut cent cinquante. On divise par cinq, et mu vaut trente sinistres.",
+           "Deuxième question, on compte d'abord les échantillons. Cinq choix, puis quatre, et on divise par deux, car l'ordre ne compte pas. Il y a dix échantillons, tous de même probabilité. Listons-les."]
+      en: ["Here is the exam question announced at the start. Five branches of the fictional company Actu-Basics Insurance handled ten, twenty, thirty, forty and fifty claims. We draw two of them at random, without replacement. Compute the population mean, then the distribution of the sample mean. Pause the video.",
+           "First question. The sum is one hundred and fifty. We divide by five, and mu is thirty claims.",
+           "Second question, we first count the samples. Five choices, then four, and we divide by two, because the order does not matter. There are ten samples, all with the same probability. Let us list them."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "question 2 · les dix échantillons", en: "question 2 · the ten samples"}
+    animation: tous_les_echantillons
+    pleine: true
+    donnees: {valeurs: [10, 20, 30, 40, 50]}
+    etapes: [[0, 0.05], [1, 0.05], [2, 0.05], [3, 0.0]]
+    voix:
+      fr: ["Voici la population des cinq agences, et sa moyenne, trente.",
+           "Voici les dix échantillons, avec leur moyenne. Dix et vingt donne quinze, dix et trente donne vingt, et ainsi de suite, jusqu'à quarante et cinquante, qui donne quarante-cinq.",
+           "On empile les résultats. Un bloc sur quinze et sur vingt, deux blocs sur vingt-cinq, sur trente et sur trente-cinq, puis un bloc sur quarante et sur quarante-cinq.",
+           "On divise par dix. Un dixième pour quinze, vingt, quarante et quarante-cinq. Deux dixièmes pour vingt-cinq, trente et trente-cinq. Le total fait bien dix dixièmes, et l'espérance vaut trente, comme prévu."]
+      en: ["Here is the population of the five branches, and its mean, thirty.",
+           "Here are the ten samples, with their mean. Ten and twenty gives fifteen, ten and thirty gives twenty, and so on, up to forty and fifty, which gives forty-five.",
+           "We stack the results. One block on fifteen and on twenty, two blocks on twenty-five, on thirty and on thirty-five, then one block on forty and on forty-five.",
+           "We divide by ten. One tenth for fifteen, twenty, forty and forty-five. Two tenths for twenty-five, thirty and thirty-five. The total is ten tenths, and the expected value is thirty, as expected."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "synthèse type examen · question 3", en: "exam-style exercise · question 3"}
+    taille: 62
+    pause: 8
+    enonce:
+      fr: "Même tirage de deux agences parmi cinq.\n3. Quelle est la probabilité que la moyenne observée\nsoit à 5 sinistres au plus de la vraie moyenne ?"
+      en: "Same draw of two branches out of five.\n3. What is the probability that the observed mean\nis at most 5 claims away from the true mean?"
+    lignes:
+      - {largeur: 1080, tex: '\mathrm{P}(25\leq\bar{X}\leq 35)', a: [1, 0.3]}
+      - {largeur: 700, tex: '=\dfrac{2}{10}+\dfrac{2}{10}+\dfrac{2}{10}', a: [2, 0.05]}
+    resultat: {largeur: 420, tex: {fr: '\dfrac{6}{10}=0{,}6', en: '\dfrac{6}{10}=0.6'}, a: [2, 0.4]}
+    voix:
+      fr: ["Troisième question. Quelle est la probabilité que la moyenne observée soit à cinq sinistres au plus de la vraie moyenne ? Mets la vidéo sur pause.",
+           "À cinq au plus de trente, cela veut dire entre vingt-cinq et trente-cinq, bornes comprises.",
+           "On lit la loi et on additionne. Deux dixièmes, plus deux dixièmes, plus deux dixièmes, donne six dixièmes. Il y a soixante pour cent de chances de tomber près de la vérité. Bravo, tu viens de résoudre l'exercice complet !"]
+      en: ["Third question. What is the probability that the observed mean is at most five claims away from the true mean? Pause the video.",
+           "At most five away from thirty means between twenty-five and thirty-five, bounds included.",
+           "We read the distribution and we add. Two tenths, plus two tenths, plus two tenths, gives six tenths. There is a sixty percent chance of landing close to the truth. Well done, you have just solved the full exercise!"]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Paramètre : fixe, sur toute la population", en: "Parameter: fixed, whole population"}, a: [0, 0.1]}
+      - {texte: {fr: "Statistique : varie avec l'échantillon", en: "Statistic: varies with the sample"}, a: [0, 0.5]}
+      - {texte: {fr: "Sa loi : la distribution d'échantillonnage", en: "Its distribution: the sampling distribution"}, a: [1, 0.1]}
+      - {texte: {fr: "Centre fixe, largeur qui diminue avec n", en: "Fixed centre, width that shrinks with n"}, a: [2, 0.1]}
+    persos: [{nom: marvette-pouce, x: 330, hauteur: 540}]
+    voix:
+      fr: ["Résumons. Un paramètre est un nombre fixe, calculé sur toute la population. Une statistique est calculée sur l'échantillon, et elle change d'un échantillon à l'autre.",
+           "La loi de cette statistique, sur tous les échantillons possibles, s'appelle la distribution d'échantillonnage. Pour la construire, on liste les échantillons, on calcule la statistique de chacun, et on regroupe les valeurs égales.",
+           "La loi de la moyenne est centrée sur la vraie moyenne, quelle que soit la taille. Et quand la taille augmente, elle se resserre. Les deux journaux du début n'ont donc pas menti, ils ont tiré deux échantillons différents."]
+      en: ["Let us sum up. A parameter is a fixed number, computed on the whole population. A statistic is computed on the sample, and it changes from one sample to another.",
+           "The distribution of this statistic, over all possible samples, is called the sampling distribution. To build it, we list the samples, we compute the statistic of each one, and we group the equal values.",
+           "The distribution of the mean is centred on the true mean, whatever the size. And when the size grows, it tightens. So the two newspapers of the start did not lie, they drew two different samples."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\bar{X}=\dfrac{X_1+\ldots+X_n}{n}\qquad \mathrm{E}(\bar{X})=\mu'
+    phrase:
+      fr: "Un échantillon donne un seul point d'une distribution."
+      en: "One sample gives a single point of a distribution."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 33 : Erreur standard et marge d'erreur d'un sondage", en: "Video 33: Standard error and the margin of error of a poll"}
+    voix:
+      fr: ["À retenir, ton échantillon ne donne qu'un seul point, parmi tous ceux que le hasard aurait pu te donner.",
+           "Et toi, voici ta question. Lance une pièce dix fois, et note la proportion de piles. Combien trouves-tu ? Écris ton résultat en commentaire, et compare-le aux autres. Ensemble, nous allons construire une vraie distribution d'échantillonnage ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on mesurera la largeur de cette distribution, avec l'erreur standard et la marge d'erreur d'un sondage. À très bientôt !"]
+      en: ["Key takeaway, your sample gives you one single point, among all those that chance could have given you.",
+           "Now here is your question. Toss a coin ten times, and write down the proportion of heads. What do you get? Post your result in the comments, and compare it with the others. Together, we will build a real sampling distribution! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will measure the width of this distribution, with the standard error and the margin of error of a poll. See you very soon!"]
+
+verifier:
+  - {expression: "8 / 20", attendu: 0.4, libelle: "Ex. 1.1 : paramètre"}
+  - {expression: "1 / 5", attendu: 0.2, libelle: "Ex. 1.1 : échantillon 1"}
+  - {expression: "3 / 5", attendu: 0.6, libelle: "Ex. 1.1 : échantillon 2"}
+  - {expression: "2 / 5", attendu: 0.4, libelle: "Ex. 1.1 : échantillon 3"}
+  - {expression: "600 / 4000", attendu: 0.15, libelle: "Exercice 1.2 : paramètre"}
+  - {expression: "9 / 50 - 600 / 4000", attendu: 0.03, tolerance: 0.000001, libelle: "Exercice 1.2 : erreur d'échantillonnage"}
+  - {expression: "(1+2+3+4+5+6) / 6", attendu: 3.5, libelle: "Rappel : espérance d'un dé"}
+  - {expression: "(2+4+6+8) / 4", attendu: 5, libelle: "Ex. 2.1 : moyenne de la population"}
+  - {expression: "(3+4+5+5+6+7) / 6", attendu: 5, libelle: "Ex. 2.1 : espérance de la moyenne"}
+  - {expression: "(2*1 + 3*2 + 4*3 + 5*4 + 6*3 + 7*2 + 8*1) / 16", attendu: 5, libelle: "Ex. 2.2 : espérance avec remise"}
+  - {expression: "1+2+3+4+3+2+1", attendu: 16, libelle: "Ex. 2.2 : nombre d'échantillons"}
+  - {expression: "(4*1 + 6*2 + 8*3) / 6", attendu: 6.6667, tolerance: 0.0001, libelle: "Ex. 2.3 : espérance du maximum"}
+  - {expression: "(2 + 4.5 + 5.5) / 3", attendu: 4, libelle: "Exercice 2.1 : espérance"}
+  - {expression: "(1 + 3 + 8) / 3", attendu: 4, libelle: "Exercice 2.1 : moyenne de la population"}
+  - {expression: "0.3*0.3 + 2*0.5*0.2", attendu: 0.29, tolerance: 0.000001, libelle: "Exercice 2.2"}
+  - {expression: "0.5*0.5", attendu: 0.25, libelle: "Loi complète : moyenne 1"}
+  - {expression: "2*0.5*0.3", attendu: 0.30, tolerance: 0.000001, libelle: "Loi complète : moyenne 1,5"}
+  - {expression: "2*0.3*0.2", attendu: 0.12, tolerance: 0.000001, libelle: "Loi complète : moyenne 2,5"}
+  - {expression: "0.2*0.2", attendu: 0.04, tolerance: 0.000001, libelle: "Loi complète : moyenne 3"}
+  - {expression: "0.25 + 0.30 + 0.29 + 0.12 + 0.04", attendu: 1, tolerance: 0.000001, libelle: "Loi complète : somme"}
+  - {expression: "0.26*1 + 0.20*2 + 0.15*3 + 0.10*4 + 0.05*5 + 0.04*6", attendu: 2, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne de la population"}
+  - {expression: "(5*0 + 5*1 + 5*2 + 4*3 + 3*4 + 2*5 + 1*6) / 25", attendu: 2.2, tolerance: 0.000001, libelle: "Ex. 3.1 : moyenne de l'échantillon"}
+  - {expression: "(9 + 1 + 1 + 9) / 4", attendu: 5, libelle: "Vérification : variance de la population"}
+  - {expression: "(9 + 2*4 + 3*1 + 0 + 3*1 + 2*4 + 9) / 16", attendu: 2.5, libelle: "Vérification : variance de la moyenne"}
+  - {expression: "0.8**3", attendu: 0.512, tolerance: 0.000001, libelle: "Ex. 3.3 : aucune"}
+  - {expression: "3*0.2*0.8**2", attendu: 0.384, tolerance: 0.000001, libelle: "Ex. 3.3 : un sur trois"}
+  - {expression: "3*0.2**2*0.8", attendu: 0.096, tolerance: 0.000001, libelle: "Ex. 3.3 : deux sur trois"}
+  - {expression: "0.2**3", attendu: 0.008, tolerance: 0.000001, libelle: "Ex. 3.3 : trois sur trois"}
+  - {expression: "0.384/3 + 2*0.096/3 + 0.008", attendu: 0.2, tolerance: 0.000001, libelle: "Ex. 3.3 : espérance"}
+  - {expression: "1 - 2/16", attendu: 0.875, libelle: "Exercice 3.1"}
+  - {expression: "(10+20+30+40+50) / 5", attendu: 30, libelle: "Synthèse 1 : moyenne"}
+  - {expression: "5*4/2", attendu: 10, libelle: "Synthèse 2 : nombre d'échantillons"}
+  - {expression: "(15+20+2*25+2*30+2*35+40+45) / 10", attendu: 30, libelle: "Synthèse 2 : espérance"}
+  - {expression: "(2+2+2) / 10", attendu: 0.6, tolerance: 0.000001, libelle: "Synthèse 3"}

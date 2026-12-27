@@ -1,0 +1,546 @@
+# Séance 1 du module S02 (D'où viennent les données), deuxième séance du Parcours statistique (JG, 23/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: stat-02/s01
+module: stat-02
+titre: "Sources des données, échantillon au hasard et biais de sélection"
+en: "Data sources, random samples and selection bias"
+duree: 49
+
+actu_basics:
+  # Vidéo manga 2 du Parcours statistique (DEC-086 : une vidéo par séance).
+  episode: "S02 · Where data come from"
+  statut: "vidéo manga publiée sur YouTube"
+  accroche_fr: "Dix mille réponses à un formulaire en ligne : est-ce mieux que cent clients tirés au sort ?"
+  accroche_en: "Ten thousand answers to an online form: is that better than a hundred clients drawn at random?"
+  videos:
+    - {id: "TxfdRgb3RKc", langue: fr, titre: "Échantillonnage et biais de sélection : cours et exercices corrigés"}
+    - {id: "-phGtwAFBHQ", langue: en, titre: "Sampling and selection bias explained, with solved exercises"}
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "D'où vient un chiffre, et un échantillon plus grand donne-t-il toujours une meilleure estimation ?"
+    pourquoi: "Un calcul juste sur de mauvaises données donne une réponse fausse avec beaucoup d'assurance. Dix mille réponses à un formulaire peuvent se tromper plus que cent clients tirés au sort, et aucune formule ne le corrige après coup. En assurance, un portefeuille construit sur des clients faciles à joindre ou sur les seuls sinistres déclarés décale les fréquences, donc les primes. Juger la méthode avant la taille est le réflexe que supposent les examens SOA et CAS et tout travail d'actuaire."
+    objectifs:
+      - "Reconnaître les quatre sources d'un chiffre (recensement, enquête par sondage, données administratives, données de transaction) et le point faible de chacune."
+      - "Définir un échantillon aléatoire simple et compter ses échantillons possibles avec $\\binom{N}{n}$."
+      - "Reconnaître un échantillon de convenance ou de volontaires et dire quelles unités il oublie."
+      - "Calculer le biais d'une méthode en énumérant tous les échantillons qu'elle peut donner."
+      - "Expliquer, chiffres à l'appui, pourquoi la taille réduit la dispersion des estimations mais jamais le biais."
+    prerequis:
+      - "Séance S01 : population, unité statistique, échantillon, taux de sondage."
+      - "Moyenne de quelques nombres, pourcentages."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "D'où vient le chiffre ? Les quatre sources et leurs points faibles."
+      - "Comment choisir l'échantillon ? L'échantillon aléatoire simple et le nombre d'échantillons possibles."
+      - "Qu'oublie un échantillon commode ? Convenance, volontaires, base de sondage incomplète."
+      - "La méthode se trompe-t-elle en moyenne ? Le biais, calculé par énumération."
+      - "Et la taille ? Elle resserre les estimations, elle ne les recentre pas."
+    duree_minutes: 45
+  cours_complet:
+    sections:
+      - titre: "1. Les quatre sources d'un chiffre"
+        contenu: "Définitions. Un recensement observe toutes les unités de la population ($n = N$). Une enquête par sondage n'en interroge qu'une partie, l'échantillon. Des données administratives sont tenues pour gérer un service : contrats, sinistres déclarés, inscriptions. Des données de transaction enregistrent des actes : paiements, validations, achats. En clair : chaque source répond à sa propre question. Le recensement est complet mais vite daté ; le fichier administratif ne contient que ce qui est déclaré (un sinistre jamais déclaré n'y est pas) ; une transaction compte des actes, pas des personnes, car un même client peut payer dix fois. Avant de comparer deux chiffres, compare leurs sources et leurs définitions."
+      - titre: "2. L'échantillon aléatoire simple"
+        contenu: "Définition. Un échantillon aléatoire simple de taille $n$ est tiré au sort dans la liste complète de la population, de sorte que chaque groupe de $n$ unités distinctes a la même chance d'être choisi. Cette liste s'appelle la base de sondage. Pour savoir combien de groupes sont possibles, on utilise la factorielle : $k! = 1 \\times 2 \\times \\dots \\times k$, avec $0! = 1$ ; par exemple $4! = 1 \\times 2 \\times 3 \\times 4 = 24$. Le nombre de groupes de $n$ unités parmi $N$, sans tenir compte de l'ordre, se note $\\binom{N}{n}$ et se lit « $n$ parmi $N$ ». D'où vient la formule : on peut ranger les $N$ unités de $N!$ façons ; les $n$ premières forment le groupe. Chaque groupe apparaît $n!$ fois (ordre à l'intérieur du groupe) multiplié par $(N-n)!$ fois (ordre des autres), d'où la division. En clair : tirer au sort, c'est donner à chacun de ces groupes la même chance."
+        formules:
+          - formule: "\\binom{N}{n} = \\frac{N!}{n! \\times (N-n)!}"
+            explication: "Avec les 4 clients A, B, C, D et $n = 2$ : $\\binom{4}{2} = \\frac{24}{2 \\times 2} = 6$ paires (AB, AC, AD, BC, BD, CD). Avec 10 unités et $n = 3$ : $\\frac{10!}{3! \\times 7!} = \\frac{10 \\times 9 \\times 8}{6} = 120$ groupes."
+      - titre: "3. Échantillons de convenance et de volontaires"
+        contenu: "Définitions. Un échantillon de convenance prend les unités faciles à joindre : les premiers clients de l'agence, les gens présents à un arrêt de bus. Un échantillon de volontaires laisse les unités se choisir elles-mêmes : formulaire en ligne, appel à témoignages. Une base de sondage incomplète oublie une partie de la population : un annuaire sans les clients sans téléphone fixe. Dans les trois cas, certaines unités n'ont aucune chance, ou beaucoup moins de chances, d'être observées. Si ces unités diffèrent des autres sur ce qu'on mesure, l'estimation est décalée. En clair : la question à poser est « qui ne peut pas entrer dans mon échantillon ? »."
+      - titre: "4. Le biais d'une méthode"
+        contenu: "Définition. Une méthode d'échantillonnage associée à un calcul (par exemple la moyenne de l'échantillon) peut produire $K$ échantillons possibles, donc $K$ estimations $\\hat\\theta_1, \\dots, \\hat\\theta_K$. Quand ces échantillons ont tous la même chance, son biais est la moyenne de ces estimations moins la vraie valeur $\\theta$. Quand le biais vient de la façon de choisir les unités, on parle de biais de sélection. Un biais nul ne veut pas dire que chaque estimation est juste : il veut dire que la méthode ne se trompe pas en moyenne, ni vers le haut ni vers le bas. En clair : le biais mesure de combien la méthode vise à côté de la cible."
+        formules:
+          - formule: "\\text{biais} = \\frac{1}{K} \\sum_{k=1}^{K} \\hat\\theta_k - \\theta"
+            explication: "Étape « À la main » : la méthode au téléphone ne joint jamais D. Ses 3 paires donnent $0{,}5$, $1$ et $1{,}5$, de moyenne $3/3 = 1$ ; la vraie moyenne vaut $2$ ; biais $= 1 - 2 = -1$ sinistre. Le tirage au sort, avec ses 6 paires, a une moyenne de $12/6 = 2$ : biais nul."
+      - titre: "5. La taille resserre, elle ne recentre pas"
+        contenu: "Propriété. Agrandir l'échantillon d'une méthode sans biais resserre ses estimations autour de la vraie valeur. Agrandir l'échantillon d'une méthode biaisée les resserre aussi, mais autour d'une mauvaise valeur. Démonstration sur les 4 clients (0, 1, 2 et 5 sinistres, vraie moyenne 2). Tirage au sort de 2 clients : les 6 moyennes vont de $0{,}5$ à $3{,}5$. Tirage au sort de 3 clients : les $\\binom{4}{3} = 4$ groupes donnent ABC $3/3 = 1$, ABD $6/3 = 2$, ACD $7/3 \\approx 2{,}33$ et BCD $8/3 \\approx 2{,}67$ ; leur moyenne vaut $(3 + 6 + 7 + 8)/12 = 24/12 = 2$, toujours sans biais, et l'écart entre la plus petite et la plus grande estimation passe de 3 à environ $1{,}67$. Au téléphone, sans D, un groupe de 3 ne peut être que ABC : estimation 1, biais toujours $-1$. En clair : le hasard disperse, le biais décale ; la taille ne règle que la dispersion."
+        formules:
+          - formule: "\\frac{3 + 6 + 7 + 8}{3 \\times 4} = \\frac{24}{12} = 2"
+            explication: "Moyenne des 4 estimations de taille 3 : on additionne les 4 sommes de groupes, puis on divise par 3 (taille du groupe) et par 4 (nombre de groupes)."
+  methodes:
+    methodes:
+      - titre: "Juger la source d'un chiffre"
+        quand_utiliser: "Avant de comparer deux chiffres ou de s'appuyer sur un chiffre publié."
+        etapes:
+          - "Nommer la source : recensement, enquête, fichier administratif ou transactions."
+          - "Dire ce qu'une ligne compte : une personne, un contrat, un acte."
+          - "Chercher ce que la source ne voit pas : non-déclarés, non-répondants, actes répétés."
+          - "Vérifier la date et la définition avant toute comparaison."
+        controles:
+          - "Deux chiffres comparés ont la même unité et la même définition."
+        erreurs:
+          - "Compter des paiements en croyant compter des clients."
+          - "Prendre les sinistres déclarés pour tous les sinistres."
+      - titre: "Calculer le biais d'une méthode par énumération"
+        quand_utiliser: "Quand la population est assez petite pour lister tous les échantillons possibles, en exercice ou pour vérifier un raisonnement."
+        etapes:
+          - "Calculer la vraie valeur $\\theta$ sur toute la population."
+          - "Lister toutes les unités que la méthode peut atteindre."
+          - "Lister tous les groupes de $n$ unités parmi elles ; vérifier leur nombre avec $\\binom{N}{n}$."
+          - "Calculer l'estimation de chaque groupe, puis la moyenne des estimations."
+          - "Soustraire : biais $=$ moyenne des estimations $- \\theta$."
+        controles:
+          - "Le nombre de groupes listés est égal à $\\binom{\\text{unités atteignables}}{n}$."
+          - "Avec un tirage au sort dans toute la population, le biais de la moyenne vaut 0."
+        erreurs:
+          - "Compter AB et BA comme deux groupes."
+          - "Confondre l'estimation moyenne et le biais."
+      - titre: "Choisir entre un grand échantillon et un bon échantillon"
+        quand_utiliser: "Quand on hésite entre beaucoup de réponses volontaires et peu d'unités tirées au sort."
+        etapes:
+          - "Pour chaque méthode, écrire qui ne peut pas entrer dans l'échantillon."
+          - "Si ces unités diffèrent sur ce qu'on mesure, la méthode est biaisée, quelle que soit sa taille."
+          - "Entre deux méthodes sans biais, préférer la plus grande : ses estimations sont plus resserrées."
+        controles:
+          - "Doubler la taille d'une méthode biaisée ne change pas son biais."
+        erreurs:
+          - "Croire que 10 000 réponses valent forcément mieux que 100."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Reconnaître la source et son point faible"
+        enonce: "Actu-Basics Assurance, une entreprise fictive, dispose de quatre chiffres : a) le nombre de contrats en cours au 1er janvier ; b) les réponses de 400 clients tirés au sort à un questionnaire ; c) le nombre de paiements de primes par mobile money en mars ; d) la population du pays au dernier recensement national. Donne la source de chacun et son point faible."
+        raisonnement:
+          - "a) Fichier administratif, tenu pour gérer les contrats. Point faible : il ne contient que ce qui est enregistré, par exemple pas les contrats résiliés oralement."
+          - "b) Enquête par sondage : 400 clients sur toute la clientèle. Point faible : seuls les répondants sont observés."
+          - "c) Données de transaction : une ligne par paiement. Point faible : un client qui paie chaque mois compte plusieurs fois."
+          - "d) Recensement : toute la population. Point faible : il date de l'année où il a été fait."
+        resultat: "a) administratif ; b) enquête ; c) transaction ; d) recensement."
+        interpretation: "Comparer le nombre de paiements de mars au nombre de contrats en cours n'a pas de sens sans savoir combien de paiements fait chaque client."
+        controles:
+          - "Chaque point faible dit ce que la source ne voit pas."
+      - titre: "Exemple 2 · Un fichier d'e-mails qui oublie un client"
+        enonce: "Cinq clients ont eu 0, 0, 1, 1 et 3 sinistres. On veut leur nombre moyen de sinistres en interrogeant 2 clients. Méthode A : tirage au sort parmi les 5. Méthode B : tirage parmi les clients qui ont une adresse e-mail, ce qui exclut le client à 3 sinistres. Calcule le biais de chaque méthode."
+        raisonnement:
+          - "Vraie moyenne : $(0 + 0 + 1 + 1 + 3)/5 = 5/5 = 1$ sinistre."
+          - "Méthode A : $\\binom{5}{2} = \\frac{120}{2 \\times 6} = 10$ paires. Chaque client est dans 4 paires, donc la somme des 10 totaux de paires vaut $4 \\times 5 = 20$ et la moyenne des 10 moyennes vaut $20/(2 \\times 10) = 1$ : biais nul."
+          - "Méthode B : 4 clients atteignables (0, 0, 1, 1), $\\binom{4}{2} = 6$ paires : une paire (0, 0) de moyenne 0, quatre paires (0, 1) de moyenne $0{,}5$, une paire (1, 1) de moyenne 1."
+          - "Moyenne des estimations de B : $(0 + 4 \\times 0{,}5 + 1)/6 = 3/6 = 0{,}5$."
+          - "Biais de B : $0{,}5 - 1 = -0{,}5$ sinistre."
+        resultat: "Méthode A : biais 0 ; méthode B : biais $-0{,}5$ sinistre."
+        interpretation: "La méthode B divise par deux le nombre moyen de sinistres, parce que le client qui en a le plus n'a pas d'adresse e-mail."
+        controles:
+          - "La méthode B ne peut jamais donner plus de 1 : toutes ses estimations sont trop basses ou justes."
+      - titre: "Exemple 3 · Passer de 2 à 3 clients interrogés"
+        enonce: "Reprends les 4 clients de l'étape « À la main » (0, 1, 2 et 5 sinistres, vraie moyenne 2). Calcule les estimations possibles avec un tirage au sort de 3 clients, leur moyenne et leur étendue, puis le biais de la méthode au téléphone (D ne répond jamais) avec 3 clients."
+        raisonnement:
+          - "Nombre de groupes de 3 parmi 4 : $\\binom{4}{3} = \\frac{24}{6 \\times 1} = 4$."
+          - "ABC : $(0 + 1 + 2)/3 = 1$ ; ABD : $(0 + 1 + 5)/3 = 2$ ; ACD : $7/3 \\approx 2{,}33$ ; BCD : $8/3 \\approx 2{,}67$."
+          - "Moyenne : $(3 + 6 + 7 + 8)/12 = 2$ : biais nul."
+          - "Étendue : $8/3 - 1 = 5/3 \\approx 1{,}67$, contre $3{,}5 - 0{,}5 = 3$ avec 2 clients."
+          - "Au téléphone, sans D, le seul groupe de 3 est ABC : estimation 1, biais $1 - 2 = -1$."
+        resultat: "Tirage au sort : biais 0, étendue réduite de 3 à environ 1,67 ; téléphone : biais toujours $-1$."
+        interpretation: "Un client de plus resserre les estimations du tirage au sort ; il ne change rien au biais de la méthode au téléphone."
+        controles:
+          - "Le biais du téléphone est le même avec 2 et avec 3 clients."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Quelle source ?"
+        niveau: fondamental
+        enonce: "Donne la source de chaque chiffre : a) le nombre de sinistres déclarés à Actu-Basics Assurance, une entreprise fictive, en 2026 ; b) le nombre de passages aux caisses d'un supermarché en une journée ; c) la part de ménages équipés d'une voiture, estimée sur 3 000 ménages tirés au sort ; d) le nombre d'habitants de chaque commune, compté porte à porte dans tout le pays."
+        corrige:
+          - "a) Données administratives : elles ne contiennent que les sinistres déclarés."
+          - "b) Données de transaction : un client qui passe deux fois compte deux fois."
+          - "c) Enquête par sondage : 3 000 ménages tirés au sort."
+          - "d) Recensement : toutes les unités sont comptées."
+        feedback: "Si tu hésites entre « administratif » et « transaction », demande-toi si une ligne est un dossier géré ou un acte enregistré."
+      - titre: "Exercice 2 · Quel échantillon ?"
+        niveau: fondamental
+        enonce: "Pour chaque cas, dis s'il s'agit d'un échantillon aléatoire simple, de convenance ou de volontaires, et nomme les unités oubliées : a) les 100 premiers clients qui appellent le service client lundi ; b) 100 numéros de contrat tirés au sort dans le fichier complet ; c) les clients qui répondent à un sondage publié sur la page Facebook de l'entreprise."
+        corrige:
+          - "a) Convenance. Oubliés : les clients qui n'appellent pas, ou pas le lundi ; ceux qui appellent ont souvent un problème."
+          - "b) Aléatoire simple : chaque groupe de 100 contrats a la même chance. Personne n'est oublié si le fichier est complet."
+          - "c) Volontaires. Oubliés : les clients qui ne suivent pas la page ou qui n'ont pas envie de répondre."
+        feedback: "Le mot-clé est « au hasard dans la liste complète » : sans lui, ce n'est pas un échantillon aléatoire simple."
+      - titre: "Exercice 3 · Compter les échantillons possibles"
+        niveau: intermediaire
+        enonce: "Combien d'échantillons aléatoires simples différents peut-on tirer : a) 2 clients parmi 6 ; b) 3 agences parmi 5 ; c) 3 unités parmi 10 ? Détaille les factorielles."
+        corrige:
+          - "a) $\\binom{6}{2} = \\frac{6!}{2! \\times 4!} = \\frac{720}{2 \\times 24} = 15$."
+          - "b) $\\binom{5}{3} = \\frac{5!}{3! \\times 2!} = \\frac{120}{6 \\times 2} = 10$."
+          - "c) $\\binom{10}{3} = \\frac{10 \\times 9 \\times 8}{3 \\times 2 \\times 1} = \\frac{720}{6} = 120$ : on simplifie $10!$ par $7!$ avant de calculer."
+        feedback: "Contrôle rapide : $\\binom{N}{n} = \\binom{N}{N-n}$. Choisir les 3 agences retenues revient à choisir les 2 écartées : $\\binom{5}{3} = \\binom{5}{2} = 10$."
+      - titre: "Exercice 4 · Biais d'un sondage par e-mail"
+        niveau: intermediaire
+        enonce: "Quatre agents ont eu 1, 2, 3 et 6 sinistres à traiter en une semaine. On en interroge 2. Méthode A : tirage au sort parmi les 4. Méthode B : on n'interroge que ceux qui répondent aux e-mails, et l'agent à 6 sinistres n'y répond jamais. Calcule le biais de chaque méthode."
+        corrige:
+          - "Vraie moyenne : $(1 + 2 + 3 + 6)/4 = 12/4 = 3$."
+          - "Méthode A, les 6 paires : $1{,}5$ ; $2$ ; $3{,}5$ ; $2{,}5$ ; $4$ ; $4{,}5$. Moyenne : $18/6 = 3$. Biais : 0."
+          - "Méthode B, les 3 paires sans l'agent à 6 : $1{,}5$ ; $2$ ; $2{,}5$. Moyenne : $6/3 = 2$."
+          - "Biais de B : $2 - 3 = -1$ sinistre."
+        feedback: "Une méthode qui ne peut jamais atteindre les valeurs extrêmes d'un côté est presque toujours biaisée de l'autre côté."
+      - titre: "Exercice 5 · Type examen : le formulaire en ligne et sa correction"
+        niveau: avance
+        enonce: "Actu-Basics Assurance, une entreprise fictive, a 2 000 clients, dont 400 mécontents. Elle envoie un formulaire en ligne à tous. La moitié des mécontents répond, mais seulement un client content sur dix. a) Combien de réponses reçoit-elle, et quelle part de mécontents mesure-t-elle ? b) Quel est le biais, en points ? c) Si elle envoyait le même formulaire à 4 000 clients ayant les mêmes proportions, le biais changerait-il ? d) Sachant les taux de réponse, comment retrouver la vraie part ?"
+        corrige:
+          - "Vraie part de mécontents : $400/2\\,000 = 20$ %."
+          - "a) Réponses de mécontents : $400/2 = 200$ ; contents : $1\\,600 \\times 1/10 = 160$ ; total $360$. Part mesurée : $200/360 \\approx 55{,}6$ %."
+          - "b) Biais : $55{,}6 - 20 \\approx 35{,}6$ points."
+          - "c) Non : avec 4 000 clients, on aurait 400 et 320 réponses, et $400/720 \\approx 55{,}6$ % encore. Plus de réponses, même biais."
+          - "d) On donne à chaque réponse un poids égal à l'inverse de son taux de réponse : 2 pour un mécontent, 10 pour un content. Mécontents pondérés : $200 \\times 2 = 400$ ; contents pondérés : $160 \\times 10 = 1\\,600$ ; part $= 400/2\\,000 = 20$ %."
+        feedback: "La pondération par l'inverse du taux de réponse corrige le biais seulement si l'on connaît ces taux. Sans eux, il faut changer de méthode, pas de taille."
+  applications_labs:
+    applications:
+      - titre: "Mesurer le biais d'un sondage téléphonique"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, veut savoir si son sondage par téléphone, qui ne joint jamais le client D, peut servir à estimer le nombre moyen de sinistres de ses 4 clients."
+        objectif: "Lister tous les échantillons de chaque méthode, calculer la moyenne des estimations et le biais, à la main, dans Excel puis en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Sinistres en 3 ans : A 0, B 1, C 2, D 5."
+          - "Taille d'échantillon : 2 clients."
+        hypotheses:
+          - "Chaque paire atteignable a la même chance d'être tirée."
+          - "D ne répond jamais au téléphone."
+        procedure:
+          - "À la main : lister les 6 paires, puis les 3 paires sans D, comme à l'étape « À la main »."
+          - "Dans Excel, écrire les 6 moyennes de paires en B2:B7 et les 3 moyennes sans D en C2:C4, puis =MOYENNE(B2:B7)-2 et =MOYENNE(C2:C4)-2."
+          - |
+            ```python
+            from itertools import combinations
+            sinistres = {"A": 0, "B": 1, "C": 2, "D": 5}
+            vraie = sum(sinistres.values()) / 4
+            hasard = [(sinistres[a] + sinistres[b]) / 2 for a, b in combinations("ABCD", 2)]
+            telephone = [(sinistres[a] + sinistres[b]) / 2 for a, b in combinations("ABC", 2)]
+            print(sum(hasard) / len(hasard) - vraie, sum(telephone) / len(telephone) - vraie)  # 0.0 -1.0
+            ```
+        sorties:
+          - "Biais du tirage au sort : 0 ; biais du téléphone : −1 sinistre."
+        validation:
+          - "Les trois méthodes donnent les mêmes valeurs."
+          - "Le nombre de paires listées vaut $\\binom{4}{2} = 6$ et $\\binom{3}{2} = 3$."
+        limites:
+          - "L'énumération ne marche que pour de petites populations : avec 1 000 clients et 50 interrogés, le nombre de groupes est astronomique ; le Parcours probabilités donnera d'autres outils."
+      - titre: "Rédiger la fiche de provenance d'un chiffre"
+        contexte: "Avant de publier un indicateur, une équipe documente d'où il vient pour éviter les comparaisons trompeuses."
+        objectif: "Produire, pour un chiffre, une fiche qui donne sa source, son unité, sa date, sa base de sondage et les unités qu'il ne voit pas."
+        outils: [sans-code]
+        entrees:
+          - "Le taux de mécontents mesuré par le formulaire en ligne de l'exercice 5."
+        hypotheses:
+          - "Les taux de réponse sont connus."
+        procedure:
+          - "Écrire la source et ce qu'une ligne représente."
+          - "Écrire la population visée et la population réellement atteinte."
+          - "Indiquer le biais attendu et la correction possible."
+        sorties:
+          - "Une fiche de cinq lignes jointe à l'indicateur."
+        validation:
+          - "Un lecteur qui ne connaît pas l'étude comprend pourquoi le chiffre brut de 55,6 % surestime la part réelle de 20 %."
+        limites:
+          - "La fiche signale un biais ; elle ne remplace pas une meilleure méthode de collecte."
+  synthese_references:
+    memo:
+      - "Avant de lire un chiffre : quelle source, quelle unité, quelle date ?"
+      - "Échantillon aléatoire simple : tirage au sort dans la liste complète ; $\\binom{N}{n} = \\frac{N!}{n! \\times (N-n)!}$ groupes possibles."
+      - "Convenance, volontaires, base incomplète : demander qui ne peut pas entrer dans l'échantillon."
+      - "Biais $=$ moyenne des estimations de la méthode $-$ vraie valeur."
+      - "Le hasard disperse, le biais décale : la taille réduit la dispersion, jamais le biais."
+    glossaire:
+      - {terme_fr: "Recensement", terme_en: "Census", definition: "Observation de toutes les unités de la population."}
+      - {terme_fr: "Enquête par sondage", terme_en: "Sample survey", definition: "Observation d'une partie seulement de la population, l'échantillon."}
+      - {terme_fr: "Données administratives", terme_en: "Administrative data", definition: "Données tenues pour gérer un service, limitées à ce qui est déclaré."}
+      - {terme_fr: "Données de transaction", terme_en: "Transaction data", definition: "Données qui enregistrent des actes, pas des personnes."}
+      - {terme_fr: "Base de sondage", terme_en: "Sampling frame", definition: "Liste des unités dans laquelle on tire l'échantillon."}
+      - {terme_fr: "Échantillon aléatoire simple", terme_en: "Simple random sample", definition: "Échantillon où chaque groupe de n unités a la même chance d'être choisi."}
+      - {terme_fr: "Échantillon de convenance", terme_en: "Convenience sample", definition: "Échantillon formé des unités faciles à joindre."}
+      - {terme_fr: "Biais de sélection", terme_en: "Selection bias", definition: "Biais dû à la façon de choisir les unités observées."}
+    maitrise:
+      - "Je sais nommer la source d'un chiffre et dire ce qu'elle ne voit pas."
+      - "Je sais compter les échantillons possibles avec la factorielle et $\\binom{N}{n}$."
+      - "Je sais reconnaître un échantillon de convenance ou de volontaires et les unités qu'il oublie."
+      - "Je sais calculer le biais d'une méthode en listant ses échantillons."
+      - "Je sais expliquer pourquoi un échantillon plus grand ne corrige pas un biais."
+    references:
+      - {titre: "OpenIntro Statistics, chapitre 1 (manuel libre)", detail: "Échantillonnage, échantillons de convenance et biais, avec exercices corrigés.", url: "https://www.openintro.org/book/os/"}
+      - {titre: "S. L. Lohr, Sampling: Design and Analysis, chapitres 1 et 2", detail: "La référence universitaire sur l'échantillon aléatoire simple, la base de sondage et le biais de sélection."}
+      - {titre: "W. G. Cochran, Sampling Techniques, 1977", detail: "Le traité classique des sondages, dont la pondération par l'inverse des probabilités."}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 150 divisé par 300, en pourcentage ?"
+        options: ["5 %", "50 %", "15 %"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Un pourcentage est une fraction de 100 : on divise, puis on multiplie par 100.
+          formule: |-
+            \frac{150}{300} = 0{,}5 = \frac{50}{100}
+          exemple: >-
+            $0{,}5 \times 100 = 50$, donc 50 %.
+          piege: >-
+            5 % vient d'une virgule mal placée : 150 est la moitié de 300, pas un vingtième.
+      - q: "Quelle est la moyenne de 0,5 ; 1 et 1,5 ?"
+        options: ["1", "1,5", "3"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La moyenne est la somme des valeurs divisée par leur nombre.
+          formule: |-
+            \frac{0{,}5 + 1 + 1{,}5}{3} = \frac{3}{3} = 1
+          exemple: >-
+            Il y a 3 valeurs, donc on divise la somme 3 par 3.
+          piege: >-
+            3 est la somme, pas la moyenne : il manque la division.
+      - q: "Avec trois clients A, B et C, combien de paires différentes peut-on former (AB et BA sont la même paire) ?"
+        options: ["3", "6", "9"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Une paire est un groupe de deux clients distincts ; l'ordre ne compte pas.
+          formule: |-
+            \text{AB},\ \text{AC},\ \text{BC}
+          exemple: >-
+            A va avec B ou C, puis il reste B avec C : 3 paires en tout.
+          piege: >-
+            6 compte AB et BA comme deux paires ; 9 compte même AA, BB et CC.
+
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 16
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics : les quatre sources d'un chiffre (recensement, enquête, fichier
+      administratif, transactions), puis l'échantillon aléatoire simple, les échantillons de convenance et de
+      volontaires, et la démonstration qui montre pourquoi la taille ne corrige pas un biais. Regarde-la en entier
+      avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 6
+    blocs:
+      - p: >-
+          <b>Définitions.</b> Un <b>recensement</b> <i>(census)</i> observe toutes les unités de la population. Une
+          <b>enquête par sondage</b> <i>(sample survey)</i> n'en interroge qu'une partie, l'échantillon. Des <b>données
+          administratives</b> <i>(administrative data)</i> sont tenues pour gérer un service (contrats, sinistres déclarés,
+          inscriptions). Des <b>données de transaction</b> <i>(transaction data)</i> enregistrent des actes : paiements,
+          validations, achats. En clair : avant de lire un chiffre, demande d'où il vient.
+      - p: >-
+          Chaque source a son point faible. Le recensement est complet mais vite daté. Le fichier administratif ne
+          contient que ce qui est déclaré. Une transaction compte des <b>actes</b>, pas des personnes : une même
+          personne peut payer dix fois. Avant de comparer deux chiffres, compare leurs sources et leurs définitions.
+      - p: >-
+          Un <b>échantillon aléatoire simple</b> <i>(simple random sample)</i> de $n$ unités se tire au sort dans la liste
+          de toute la population, de sorte que chaque groupe de $n$ unités a la même chance d'être choisi. Un
+          <b>échantillon de convenance</b> <i>(convenience sample)</i> prend les unités faciles à joindre ; un
+          <b>échantillon de volontaires</b> <i>(self-selected sample)</i> laisse les gens se choisir eux-mêmes.
+      - p: >-
+          Le <b>biais</b> <i>(bias)</i> d'une méthode est la moyenne de ses estimations, sur tous les échantillons
+          qu'elle peut donner, moins la vraie valeur. Quand il vient de la façon de choisir l'échantillon, c'est un
+          <b>biais de sélection</b> <i>(selection bias)</i>.
+      - formule: |
+          \text{biais} = \text{moyenne des estimations} - \text{vraie valeur}
+      - note: >-
+          Le hasard disperse, le biais décale. Un échantillon plus grand réduit l'effet du hasard, jamais le biais :
+          on juge d'abord la méthode, ensuite la taille.
+      - sources:
+          - {titre: "Parcours statistique, vidéo 2 et sa fiche-résumé", detail: "Sources des données, échantillon aléatoire simple, biais de sélection"}
+          - {titre: "OpenIntro Statistics, chapitre 1 (manuel libre)", url: "https://www.openintro.org/book/os/", detail: "Échantillonnage, échantillons de convenance et biais"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "Le nombre de paiements par carte reçus par une agence en un mois est une donnée…"
+        options: ["d'enquête par sondage", "administrative", "de transaction"]
+        reponse: 2
+        pourquoi:
+          rappel: >-
+            Les données de transaction enregistrent des actes, ici des paiements.
+          formule: |-
+            \text{1 ligne} = \text{1 paiement}
+          exemple: >-
+            Un client qui paie trois fois compte trois fois : on compte des paiements, pas des clients.
+          piege: >-
+            Ce n'est pas une enquête : personne n'a été interrogé.
+      - q: "Lequel est un échantillon aléatoire simple de 50 clients ?"
+        options: ["Les 50 premiers clients qui entrent dans l'agence lundi", "50 clients tirés au sort dans la liste de tous les clients", "Les 50 clients qui ont rempli le formulaire en ligne"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Un échantillon aléatoire simple se tire au sort dans la liste de toute la population, et chaque groupe de
+            50 clients a la même chance d'être choisi.
+          formule: |-
+            \text{même chance pour chaque groupe de } n
+          exemple: >-
+            Les clients qui ne viennent jamais le lundi ont autant de chances d'être tirés que les autres.
+          piege: >-
+            Les premiers arrivés forment un échantillon de convenance ; le formulaire, un échantillon de volontaires.
+      - q: "Sur 2 000 salariés, 500 prennent le bus (25 %). Un enquêteur interroge 300 salariés à l'arrêt de bus, dont 150 usagers. Quel est le biais de sa méthode ?"
+        options: ["0 point", "25 points", "50 points"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Le biais est l'estimation moyenne de la méthode moins la vraie valeur.
+          formule: |-
+            \frac{150}{300} - 25\,\%
+          exemple: >-
+            $150 / 300 = 50\,\%$ ; $50 - 25 = 25$ points : l'arrêt de bus attire les usagers du bus.
+          piege: >-
+            50 points confond l'estimation (50 %) avec le biais.
+      - q: "Même méthode, mais avec 600 salariés interrogés à l'arrêt, dont 300 usagers. Le biais…"
+        options: ["est divisé par deux", "reste de 25 points", "disparaît"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La taille réduit l'effet du hasard, jamais le biais.
+          formule: |-
+            \frac{300}{600} = \frac{150}{300} = 50\,\%
+          exemple: >-
+            L'estimation vaut encore 50 % et le biais encore $50 - 25 = 25$ points.
+          piege: >-
+            Interroger plus de monde au même endroit ne fait que répéter la même erreur.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, veut connaître le nombre moyen de sinistres en 3 ans de ses
+      4 clients A, B, C et D. Elle n'en interroge que 2. Méthode 1 : tirer 2 clients au sort. Méthode 2 : appeler au
+      téléphone, mais D ne décroche jamais, donc on tire 2 clients parmi A, B et C. Calcule la vraie moyenne, le
+      nombre de paires possibles avec la méthode 1, la moyenne des estimations de chaque méthode et le biais de la méthode 2.
+    donnees:
+      entetes: ['Client', 'A', 'B', 'C', 'D']
+      lignes: [['Sinistres en 3 ans', '0', '1', '2', '5']]
+    champs:
+      - {cle: vraie, libelle: 'Vraie moyenne', valeur: 2.0, tolerance: 0.005}
+      - {cle: paires, libelle: 'Nombre de paires (méthode 1)', valeur: 6.0, tolerance: 0.005}
+      - {cle: moy_hasard, libelle: 'Moyenne des estimations, méthode 1', valeur: 2.0, tolerance: 0.005}
+      - {cle: moy_telephone, libelle: 'Moyenne des estimations, méthode 2', valeur: 1.0, tolerance: 0.005}
+      - {cle: biais, libelle: 'Biais de la méthode 2', valeur: -1.0, tolerance: 0.005}
+    solution: |
+      Vraie moyenne : $(0 + 1 + 2 + 5) / 4 = 8 / 4 = 2$ sinistres.
+      Méthode 1, les 6 paires et leur moyenne : AB $0{,}5$ ; AC $1$ ; AD $2{,}5$ ; BC $1{,}5$ ; BD $3$ ; CD $3{,}5$. Moyenne des estimations : $(0{,}5 + 1 + 2{,}5 + 1{,}5 + 3 + 3{,}5) / 6 = 12 / 6 = 2$ : biais nul.
+      Méthode 2, les 3 paires sans D : AB $0{,}5$ ; AC $1$ ; BC $1{,}5$. Moyenne : $3 / 3 = 1$. Biais : $1 - 2 = -1$ sinistre.
+      La méthode 2 sous-estime toujours, car le client qui a le plus de sinistres n'est jamais interrogé ; aucune taille d'échantillon n'y change rien.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python les biais de l'étape « À la main ». Si tu n'as jamais codé, ouvre d'abord le
+      mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les indices sont là si tu bloques.
+    fichier: exercices/stat_02/s01_echantillons.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, veut le nombre moyen de sinistres de ses 4 clients en
+          n'en interrogeant que 2. Voici leurs sinistres en 3 ans :
+      - donnees:
+          entetes: ['Client', 'A', 'B', 'C', 'D']
+          lignes: [['Sinistres en 3 ans', '0', '1', '2', '5']]
+      - p: >-
+          En Python, ces valeurs s'écrivent en liste : <code>[0, 1, 2, 5]</code>. Pour la méthode au téléphone, qui ne
+          joint jamais D, on retire sa valeur : <code>[0, 1, 2]</code>. La vraie moyenne vaut 2.
+      - p: >-
+          Python sait déjà lister tous les groupes : <code>combinations(values, n)</code> donne, un par un, tous les
+          groupes de <code>n</code> éléments distincts de la liste <code>values</code>, sans répéter AB et BA. La
+          première ligne du fichier, <code>from itertools import combinations</code>, rend cet outil disponible.
+    fonctions:
+      - signature: "proportion(count, n)"
+        role: "Calcule une part : le nombre d'unités qui ont la caractéristique, divisé par la taille de l'échantillon."
+        recoit: "<code>count</code>, le nombre d'unités concernées, et <code>n</code>, le nombre d'unités interrogées."
+        renvoie: "Le nombre <code>count / n</code>, entre 0 et 1."
+        exemple: "<code>proportion(150, 300)</code> renvoie <code>0.5</code> : 150 usagers du bus sur 300 interrogés."
+      - signature: "sample_means(values, n)"
+        role: "Calcule la moyenne de chaque échantillon possible de <code>n</code> unités distinctes."
+        recoit: "<code>values</code>, la liste des valeurs de toutes les unités atteignables, et <code>n</code>, la taille de l'échantillon."
+        renvoie: "La liste des moyennes, une par groupe."
+        exemple: "<code>sample_means([0, 1, 2], 2)</code> renvoie <code>[0.5, 1.0, 1.5]</code> : les paires AB, AC et BC."
+      - signature: "method_bias(estimates, true_value)"
+        role: "Calcule le biais d'une méthode : la moyenne de ses estimations moins la vraie valeur."
+        recoit: "<code>estimates</code>, la liste des estimations possibles, et <code>true_value</code>, la vraie valeur."
+        renvoie: "Un nombre : 0 si la méthode ne se trompe pas en moyenne, négatif si elle sous-estime."
+        exemple: "<code>method_bias([0.5, 1.0, 1.5], 2)</code> renvoie <code>-1.0</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues, pour voir les gestes avant de les faire toi-même : la somme de
+        chaque paire d'une liste, et le plus grand nombre d'une liste.
+      python: |
+        from itertools import combinations
+
+        def pair_totals(values):
+            """Somme de chaque paire de valeurs distinctes."""
+            totals = []                          # liste vide, qu'on va remplir
+            for group in combinations(values, 2):   # group vaut (0, 1), puis (0, 2), puis (1, 2)
+                totals.append(sum(group))        # on ajoute la somme du groupe à la fin de la liste
+            return totals
+
+        def largest(values):
+            """Plus grande valeur de la liste."""
+            best = values[0]                     # on part du premier élément
+            for v in values:
+                if v > best:
+                    best = v
+            return best
+
+        print(pair_totals([0, 1, 2]))   # [1, 2, 3]
+        print(largest([0, 1, 2, 5]))    # 5
+      explication:
+        - "<code>totals = []</code> crée une liste vide ; <code>totals.append(x)</code> ajoute <code>x</code> à la fin de la liste."
+        - "<code>combinations([0, 1, 2], 2)</code> donne les groupes <code>(0, 1)</code>, <code>(0, 2)</code> et <code>(1, 2)</code> : la boucle <code>for</code> les reçoit un par un dans <code>group</code>."
+        - "<code>sum(group)</code> additionne les éléments d'un groupe : $0 + 1 = 1$, $0 + 2 = 2$, $1 + 2 = 3$. La fonction renvoie <code>[1, 2, 3]</code>."
+        - "Dans <code>largest</code>, <code>values[0]</code> est le premier élément de la liste (Python compte à partir de 0). La boucle remplace <code>best</code> chaque fois qu'elle trouve plus grand : 0, puis 1, 2 et enfin 5."
+    depart: |
+      from itertools import combinations
+
+      def proportion(count, n):
+          """Part des n unités interrogées qui ont la caractéristique : count / n."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def sample_means(values, n):
+          """Moyenne de chaque échantillon possible de n unités distinctes."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def method_bias(estimates, true_value):
+          """Biais d'une méthode : moyenne de ses estimations moins la vraie valeur."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: '150 usagers sur 300 interrogés donnent 50 %', expr: "abs(proportion(150, 300) - 0.5) < 1e-12"}
+      - {nom: 'Les 6 paires des clients A, B, C, D ont les bonnes moyennes', expr: "sorted(sample_means([0, 1, 2, 5], 2)) == [0.5, 1.0, 1.5, 2.5, 3.0, 3.5]"}
+      - {nom: 'Le tirage au sort a un biais nul', expr: "abs(method_bias(sample_means([0, 1, 2, 5], 2), 2)) < 1e-12"}
+      - {nom: 'Oublier le client D donne un biais de −1', expr: "abs(method_bias(sample_means([0, 1, 2], 2), 2) + 1) < 1e-12"}
+      - {nom: 'Il y a 120 groupes de 3 parmi 10 unités', expr: "len(sample_means(list(range(10)), 3)) == 120"}
+    indices:
+      - "<code>proportion</code> tient en une ligne : remplace <code>raise NotImplementedError</code> par <code>return count / n</code>. Garde les 4 espaces au début de la ligne."
+      - "<code>sample_means</code> suit le modèle de <code>pair_totals</code>, avec deux changements : <code>combinations(values, n)</code> au lieu de <code>combinations(values, 2)</code>, et la moyenne <code>sum(group) / n</code> au lieu de la somme."
+      - "<code>method_bias</code> : la moyenne des estimations est <code>sum(estimates) / len(estimates)</code> ; il reste à soustraire <code>true_value</code>."
+      - "Si le test des 120 groupes échoue, vérifie que tu utilises bien <code>n</code>, et pas le nombre 2, dans <code>combinations</code>."
+    solution:
+      python: |
+        from itertools import combinations
+
+        def proportion(count, n):
+            """Part des n unités interrogées qui ont la caractéristique : count / n."""
+            return count / n
+
+        def sample_means(values, n):
+            """Moyenne de chaque échantillon possible de n unités distinctes."""
+            means = []
+            for group in combinations(values, n):
+                means.append(sum(group) / n)
+            return means
+
+        def method_bias(estimates, true_value):
+            """Biais d'une méthode : moyenne de ses estimations moins la vraie valeur."""
+            return sum(estimates) / len(estimates) - true_value
+      explication:
+        - "<code>proportion</code> traduit la définition d'une part : $150 / 300 = 0{,}5$."
+        - "<code>sample_means([0, 1, 2, 5], 2)</code> parcourt les $\\binom{4}{2} = 6$ paires et renvoie leurs moyennes $0{,}5$ ; $1$ ; $2{,}5$ ; $1{,}5$ ; $3$ ; $3{,}5$. Avec <code>list(range(10))</code>, les nombres de 0 à 9, et $n = 3$, elle en renvoie $\\binom{10}{3} = 120$."
+        - "<code>method_bias</code> applique biais $=$ moyenne des estimations $-$ vraie valeur : $12/6 - 2 = 0$ pour le tirage au sort, $3/3 - 2 = -1$ pour le téléphone."
+
+  - type: vocabulaire
+    titre: "Vocabulaire anglais"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Recensement", "census", "A census observes every unit, but it is soon out of date."]
+      - ["Enquête par sondage", "sample survey", "We ran a sample survey of 800 residents instead of a census."]
+      - ["Données administratives", "administrative data", "Administrative data only contain the claims that were reported."]
+      - ["Données de transaction", "transaction data", "Transaction data count payments, not people."]
+      - ["Échantillon aléatoire simple", "simple random sample", "We drew a simple random sample of 200 policies from the full list."]
+      - ["Échantillon de convenance", "convenience sample", "Interviewing whoever walks in gives a convenience sample."]
+      - ["Biais de sélection", "selection bias", "A bigger sample won't fix selection bias; a better method will."]

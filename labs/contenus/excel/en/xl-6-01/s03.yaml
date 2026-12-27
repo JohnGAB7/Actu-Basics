@@ -1,0 +1,86 @@
+# English texts for session E6.01.03. Numbers, answers and tests live in contenus/excel/xl-6-01/s03.yaml.
+titre: Unpivot and pivot
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> A table is in <b>long format</b> when each row holds a single observation and each column a single variable. <b>Unpivot</b> <i>(Dépivoter)</i> turns columns into rows: the headers Jan, Feb and Mar become the values of a new column, the month. <b>Pivot</b> <i>(Pivoter)</i> does the reverse: the values of a column become headers, with an aggregation, for example a sum.'
+  - p: 'In plain words: select the fixed columns (here Product), then <b>Unpivot Other Columns</b>. Power Query creates Attribute and Value, which you rename Month and Premium. Watch out: an empty cell produces no row. To summarize the long table afterwards, use <b>Group By</b> <i>(Regrouper par)</i>.'
+  - p: <b>Example.</b> A table of 3 products over 3 months, with 2 empty cells, gives $3 \times 3 - 2 = 7$ rows after unpivoting.
+  - note: 'Common mistake: selecting the month columns and choosing Unpivot Columns. April, added later, would stay a column; Unpivot Other Columns, applied to Product, takes every month, present and future.'
+  - sources:
+    - titre: Excel path, Level 6, lesson 3. Unpivot and pivot
+      detail: Video and summary sheet of Level 6, Power Query
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: To turn the columns Jan, Feb and Mar into a Month column, you select Product then…
+    options:
+    - Unpivot Other Columns
+    - Pivot Column
+    - Transpose
+    pourquoi:
+      rappel: Unpivot turns columns into rows; you keep the Product column fixed.
+      exemple: Power Query creates Attribute (the month) and Value (the premium).
+      piege: Pivot does the reverse; Transpose swaps rows and columns without creating a long format.
+      formule: \text{Jan, Feb, Mar} \to \text{Month}
+  - q: A table of 4 products over 3 months has 1 empty cell. How many rows after unpivoting?
+    options:
+    - '11'
+    - '12'
+    - '7'
+    pourquoi:
+      rappel: 'One row per filled cell: the empty cell produces nothing.'
+      exemple: Each product gives one row per month where it has a premium.
+      piege: 12 counts the empty cell; 7 adds 4 and 3 instead of multiplying them.
+  - q: After unpivoting, you want the total of premiums per month. Which tool?
+    options:
+    - Group By Month, Sum of Premium
+    - Remove Duplicates on Month
+    - Split the Month column
+    pourquoi:
+      rappel: Group By summarizes a long table, like a PivotTable.
+      exemple: 'You get three rows: Jan, Feb and Mar, with their sum.'
+      piege: Remove Duplicates would keep one premium per month and lose the others.
+  - q: You rename Attribute and Value. To what?
+    options:
+    - Month and Premium
+    - Product and Month
+    - Nothing, keep them
+    pourquoi:
+      rappel: Attribute receives the old headers, Value the numbers of the cells.
+      exemple: The Month column then holds Jan, Feb or Mar.
+      piege: Keeping Attribute and Value makes the report unreadable for the reader.
+      formule: \text{Attribute} \to \text{Month}
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, summarized its first-quarter premiums in the wide table below (empty cells: no policy). You select Product, Unpivot Other Columns, then Group By Month. Give: (1) the number of rows after unpivoting; (2) the January total; (3) the February total; (4) the March total; (5) the quarter total.'
+  donnees:
+    entetes:
+    - Product
+    - Jan (€)
+    - Feb (€)
+    - Mar (€)
+    lignes:
+    - - Auto
+      - 1,200
+      - 2,500
+      - 1,300
+    - - Health
+      - 4,000
+      - 2,000
+      - ''
+    - - Home
+      - '800'
+      - ''
+      - 1,600
+  champs:
+  - libelle: (1) Rows
+  - libelle: (2) January
+  - libelle: (3) February
+  - libelle: (4) March
+  - libelle: (5) Quarter
+  solution: |-
+    Nine cells, two of them empty (Health in March, Home in February): $3 \times 3 - 2 = 7$ rows.
+
+    (1) $7$. $\quad$ (2) $1{,}200 + 4{,}000 + 800 = 6{,}000$ €. $\quad$ (3) $2{,}500 + 2{,}000 = 4{,}500$ €. $\quad$ (4) $1{,}300 + 1{,}600 = 2{,}900$ €. $\quad$ (5) $6{,}000 + 4{,}500 + 2{,}900 = 13{,}400$ €.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

@@ -1,0 +1,213 @@
+# English texts for session xl-3-06/s01. Numbers, answers and tests live in contenus/excel/xl-3-06/s01.yaml.
+titre: Cleaning and checking data
+fiche:
+  vue_ensemble:
+    question: How do you clean imported data and prove nothing was lost?
+    pourquoi: In plain words, you wash the vegetables before cooking. Sorting, filtering or charting dirty data gives wrong results. So cleaning comes first, and it is always checked.
+    objectifs:
+    - 'Define: Clean data means one row per sale and one piece of information per column, in the same format.'
+    - Redo example 1 · Removing invisible spaces on your own.
+    - Redo example 2 · Removing a duplicate sale on your own.
+    - 'Avoid the common mistake: The number stored as text.'
+    prerequis:
+    - 'Level 2: the SUM, COUNT and IF functions and absolute references.'
+    - 'Level 3, lesson 5: Choosing the right chart.'
+    carte:
+    - Clean first, then check
+    - TRIM removes leading, trailing and doubled spaces
+    - Remove duplicates, then count the rows again
+    - 'COUNT lower than the number of rows: a number is text'
+  cours_complet:
+    sections:
+    - titre: Definition · Clean data means one row per sale and one piece of information per column, in the same format
+      contenu: 'Clean data has one row per record, a single piece of information per column, and the same format throughout a column. Three tools clean it. The TRIM function removes extra spaces. The Remove Duplicates button, on the Data tab, deletes repeated rows. And a number stored as text must be converted to a number. Finally, we always run a check, by counting and adding up before and after cleaning. On screen: =TRIM(text) removes extra spaces ; Data · Remove Duplicates ; A number stored as text must be converted ; Check: count and add up before and after.'
+    - titre: In plain words · You wash the vegetables before cooking
+      contenu: 'In plain words, you wash the vegetables before cooking. Sorting, filtering or charting dirty data gives wrong results. So cleaning comes first, and it is always checked. On screen: Sorting, filtering and charting dirty data gives wrong results ; Cleaning comes first, and is always checked.'
+    - titre: Common mistake · The number stored as text
+      contenu: 'Now here is the common mistake. Cells (columns A to C), row by row — 1: Advisor · Product · Premiums / 2: Awa · Car · 3600 / 3: Bruno · Home · 2400 / 4: Chloé · Health · 4500 / 5: Daniel · Car · 1800 / 6: Emma · Car · ''2700 / 7: Farid · Health · 3000 / 8: Total · (empty) · 15300. In C8, enter =SUM(C2:C7). 18,000 − 15,300 = 2,700, Emma''s premium. Enter =COUNT(C2:C7). 5 numbers in 6 rows: one number is text. C6 is aligned left, like text. 3,600 + 2,400 + 4,500 + 1,800 + 2,700 + 3,000 = 18,000. Convert to Number. Result: COUNT = 6 rows, the check is good. With the warning button, we choose Convert to Number.'
+    - titre: Key points · Clean first, then check
+      contenu: 'We clean first, then we check. TRIM removes spaces at the start, at the end, and the doubled ones. After removing duplicates, count the rows again and check the total. And if COUNT returns a value lower than the number of rows, a number is stored as text. On screen: TRIM removes leading, trailing and doubled spaces ; Remove duplicates, then count the rows again ; COUNT lower than the number of rows: a number is text.'
+  methodes:
+    methodes:
+    - titre: Method · Cleaning and checking data
+      quand_utiliser: Clean data means one row per sale and one piece of information per column, in the same format.
+      etapes:
+      - =TRIM(text) removes extra spaces
+      - Data · Remove Duplicates
+      - A number stored as text must be converted
+      - 'Check: count and add up before and after'
+      controles:
+      - TRIM removes leading, trailing and doubled spaces
+      - Remove duplicates, then count the rows again
+      - 'COUNT lower than the number of rows: a number is text'
+      erreurs:
+      - 'The number stored as text: Now here is the common mistake.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · Removing invisible spaces
+      enonce: 'Cells (columns A to B), row by row — 1: Typed · Cleaned / 2: ··Awa / 3: Bruno··· / 4: Chloé·Martin···.'
+      raisonnement:
+      - Enter =TRIM(A2).
+      - '"··Awa": 5 characters  →  "Awa": 3.'
+      - The space between two words is kept.
+      resultat: '"Awa" and "··Awa" are two different texts'
+      interpretation: This matters, because for a filter or a sort, Awa with or without spaces are two different texts.
+      controles:
+      - This matters, because for a filter or a sort, Awa with or without spaces are two different texts.
+    - titre: Example 2 · Removing a duplicate sale
+      enonce: 'The sale of Bruno was typed in twice. Cells (columns A to C), row by row — 1: Advisor · Product · Premiums / 2: Awa · Car · €3,600 / 3: Bruno · Home · €2,400 / 4: Bruno · Home · €2,400 / 5: Chloé · Health · €4,500 / 6: Daniel · Car · €1,800 / 7: Emma · Car · €2,700 / 8: Farid · Health · €3,000.'
+      raisonnement:
+      - Row 4 repeats row 3 exactly.
+      - Data · Remove Duplicates · all columns ticked.
+      - 1 duplicate value removed, 6 unique values remain.
+      - 20,400 − 18,000 = 2,400, Bruno's sale counted twice.
+      - 'After: 6 rows, €18,000.'
+      resultat: The total is finally right
+      interpretation: Let's now run the check.
+      controles:
+      - Row 4 repeats row 3 exactly
+      - Data · Remove Duplicates · all columns ticked
+      - 1 duplicate value removed, 6 unique values remain
+      - 'After: 6 rows, €18,000'
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 6 · exam style · Counting before and after cleaning
+      enonce: 'In this file you received, the premium of Hana is stored as text, her name has extra spaces, and row five repeats row two. What do COUNT and SUM return on B2:B6 before cleaning, and then after? Cells (columns A to E), row by row — 1: Advisor · Premiums · Formula · Before · After / 2: Gaël · 3300 · =COUNT(B2:B6) / 3: ·Hana· · ''2100 · =SUM(B2:B6) / 4: Ibrahim · 4200 / 5: Gaël · 3300 / 6: Jade · 3000.'
+      corrige:
+      - 'Before: 3,300 + 4,200 + 3,300 + 3,000 = 13,800.'
+      - TRIM, conversion to a number, then removing the duplicate.
+      - 'After: 3,300 + 2,100 + 4,200 + 3,000 = 12,600.'
+      - 'Result: COUNT = 4 before and after, for two different reasons.'
+      feedback: We then clean, with TRIM, the conversion to a number, and the removal of the duplicate.
+    - titre: Spot the mistake · The number stored as text
+      enonce: 'Cells (columns A to C), row by row — 1: Advisor · Product · Premiums / 2: Awa · Car · 3600 / 3: Bruno · Home · 2400 / 4: Chloé · Health · 4500 / 5: Daniel · Car · 1800 / 6: Emma · Car · ''2700 / 7: Farid · Health · 3000 / 8: Total · (empty) · 15300. What does =SUM(C2:C7) return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In C8, enter =SUM(C2:C7).
+      - 18,000 − 15,300 = 2,700, Emma's premium.
+      - Enter =COUNT(C2:C7).
+      - '5 numbers in 6 rows: one number is text.'
+      - C6 is aligned left, like text.
+      - 3,600 + 2,400 + 4,500 + 1,800 + 2,700 + 3,000 = 18,000.
+      - Convert to Number.
+      - 'Result: COUNT = 6 rows, the check is good.'
+      feedback: With the warning button, we choose Convert to Number.
+  applications_labs:
+    applications:
+    - titre: Level 3 project · From a raw table to a chart
+      contexte: Starting from this raw table, there are four steps. One, turn the range into a table named Sales. Two, sort by premiums, from highest to lowest. Three, colour in green the premiums greater than or equal to three thousand. Four, work out the total of each region, and choose the chart that compares them.
+      objectif: Bring every lesson of Level 3 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to D), row by row — 1: Advisor · Region · Product · Premiums / 2: Gaël · North · Car · €3,300 / 3: Hana · South · Health · €2,100 / 4: Ibrahim · North · Health · €4,200 / 5: Jade · East · Car · €3,000 / 6: Kofi · South · Home · €2,400 / 7: Lou · East · Health · €1,800.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - The East makes four thousand eight hundred, and the South four thousand five hundred.
+      sorties:
+      - The East makes four thousand eight hundred, and the South four thousand five hundred.
+      validation:
+      - 4,200 > 3,300 > 3,000 > 2,400 > 2,100 > 1,800.
+      - Jade is included, because 3,000 ≥ 3,000.
+      - North 3,300 + 4,200 = 7,500 · East 3,000 + 1,800 = 4,800 · South 2,100 + 2,400 = 4,500.
+      limites:
+      - The project assumes the Level 3 lessons were done in order.
+  synthese_references:
+    memo:
+    - We clean first, then we check.
+    - TRIM removes spaces at the start, at the end, and the doubled ones.
+    - After removing duplicates, count the rows again and check the total.
+    - And if COUNT returns a value lower than the number of rows, a number is stored as text.
+    glossaire:
+    - definition: Removes leading, trailing and doubled spaces.
+    - definition: Repeated row, removed with Remove Duplicates.
+    - definition: Count and add up before and after cleaning.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “Cleaning and checking data” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 3 (Data analysis), lesson 6: Cleaning and checking data'
+      detail: Level 3 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> Clean data has one row per record, a single piece of information per column, and the same format throughout a column. Three tools clean it. The TRIM function removes extra spaces. The Remove Duplicates button, on the Data tab, deletes repeated rows. And a number stored as text must be converted to a number. Finally, we always run a check, by counting and adding up before and after cleaning.
+  - p: In plain words, you wash the vegetables before cooking. Sorting, filtering or charting dirty data gives wrong results. So cleaning comes first, and it is always checked.
+  - note: <b>Common mistake · The number stored as text.</b> Now here is the common mistake. To understand why, we check with <code>=COUNT(C2:C7)</code>, which counts the numbers. The premium of Emma is a number stored as text. You can also spot it, because it is aligned to the left. With the warning button, we choose Convert to Number.
+  - sources:
+    - titre: Stand-alone sheet of lesson 6
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: What does <code>=LEN(TRIM(A2))</code> return if A2 holds “··Awa” (two spaces then Awa)?
+    options:
+    - '5'
+    - '3'
+    - '2'
+    pourquoi:
+      rappel: TRIM removes leading, trailing and doubled spaces.
+      formule: \text{LEN}(\text{Awa}) = 3
+      exemple: Before cleaning, LEN(A2) = 5.
+      piege: 5 still counts the two invisible spaces.
+  - q: After “Remove Duplicates”, what do you always do?
+    options:
+    - Nothing
+    - Recount the rows and check the total
+    - Sort the table
+    pourquoi:
+      rappel: Clean first, then check by counting and adding up before and after.
+      formule: \text{before} - \text{after} = \text{duplicates}
+      exemple: '20400 − 17800 = 2600: Bruno''s sale counted twice.'
+  - q: On 6 premium rows, <code>=COUNT(D2:D7)</code> returns 5. What do you suspect?
+    options:
+    - A number stored as text
+    - A hidden row
+    - 'A #REF! error'
+    pourquoi:
+      rappel: COUNT only counts real numbers; a left-aligned number is often text.
+      exemple: 'A premium entered as ''1500 is text: SUM ignores it.'
+  - q: Which order of work is right?
+    options:
+    - Check, then clean
+    - Clean, then check
+    - Clean only
+    pourquoi:
+      rappel: Clean first, then always check.
+      formule: \text{clean} \to \text{check}
+      exemple: Count rows and add up premiums before and after.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, imports six sales rows. Bruno''s row is duplicated, and Daniel''s premium was entered as text (''1500). Give: (1) <code>=SUM(C2:C7)</code> before cleaning; (2) <code>=COUNT(C2:C7)</code> before cleaning; (3) the number of rows after removing the duplicate; (4) the total after removing the duplicate and converting the text into a number.'
+  donnees:
+    entetes:
+    - Adviser (A)
+    - Product (B)
+    - Premiums (C)
+    lignes:
+    - - Awa
+      - Auto
+      - '3200'
+    - - Bruno
+      - Home
+      - '2600'
+    - - Bruno
+      - Home
+      - '2600'
+    - - Chloé
+      - Health
+      - '4100'
+    - - Daniel
+      - Auto
+      - '''1500'
+    - - Emma
+      - Auto
+      - '2900'
+  champs:
+  - libelle: (1) SUM before
+  - libelle: (2) COUNT before
+  - libelle: (3) Rows after
+  - libelle: (4) Total after
+  solution: '(1) SUM ignores the text ''1500: $3200 + 2600 + 2600 + 4100 + 2900 = 15400$. $\quad$ (2) 5 real numbers on 6 rows. $\quad$ (3) $6 - 1 = 5$ rows. $\quad$ (4) $3200 + 2600 + 4100 + 1500 + 2900 = 14300$. Check: $15400 - 2600 + 1500 = 14300$.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

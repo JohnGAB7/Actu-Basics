@@ -10,8 +10,8 @@ Structure de la fiche : voir docs/technique/style-manga.md, section « Fiche man
 from __future__ import annotations
 
 import json
-import re
 import os
+import re
 import shutil
 import subprocess
 import time
@@ -80,7 +80,7 @@ def charger(chemin: Path) -> dict:
         err.append("aucune page")
     elif (brut["pages"][-1] or {}).get("type") != "retenir":
         err.append("la dernière page doit être « retenir » (résumé, question au public, appel à l'action, logo)")
-    err += _glyphes(brut["pages"] or [], langues)
+    err += _glyphes(brut["pages"] or [], langues, brut.get("editions"))
     err += controler_voix(brut, langues)
     # Nombres recalculés par la machine (comme le bloc « verifier » des fiches pédagogiques).
     verifs = brut.get("verifier") or []
@@ -104,7 +104,7 @@ TEXTES_TITRE = ("titre", "onomatopee", "tampon")
 TEXTES_CORPS = ("bulle_cubo", "cartouche", "hypotheses", "lecture", "bulle", "enonce", "phrase", "sous_titre")
 
 
-def _glyphes(pages: list, langues) -> list[str]:
+def _glyphes(pages: list, langues, editions: dict | None = None) -> list[str]:
     """Chaque caractère affiché doit exister dans la police BD, sinon il sort en case vide (ex. « ∩ » :
     écrire la formule dans un champ de formule, rendu en mathtext)."""
     from ..qc import _glyphe_absent
@@ -122,6 +122,13 @@ def _glyphes(pages: list, langues) -> list[str]:
                 if absents:
                     err.append(f"pages[{i}].{nom} ({l}) : caractère(s) absent(s) de la police, affiché(s) en case vide : "
                                + " ".join(f"« {c} » (U+{ord(c):04X})" for c in absents))
+    # Le bandeau de la miniature est écrit en Bangers (encre.bandeau) : même contrôle (ex. « → », « θ »).
+    for l in langues:
+        texte = ((editions or {}).get(l) or {}).get("miniature") or ""
+        absents = sorted({c for c in str(texte) if ord(c) > 127 and _glyphe_absent(polices["titre"], c)})
+        if absents:
+            err.append(f"editions.{l}.miniature : caractère(s) absent(s) de la police, affiché(s) en case vide : "
+                       + " ".join(f"« {c} » (U+{ord(c):04X})" for c in absents))
     return err
 
 
@@ -152,6 +159,39 @@ def decouper_voix(replique: str) -> list[str]:
             sortie[-1] = f"{sortie[-1]} {attente}"
         else:
             sortie.append(attente)
+    return sortie
+
+
+# Signe × entre deux expressions (DEC-120, JG 24/12/2026) : « E[N] × E[X] », jamais « E[N] E[X] ». Repère les
+# produits implicites écrits « \, » devant une lettre, une commande ou une parenthèse (pas un coefficient numérique
+# comme 2x, ni le séparateur de milliers, ni \,\text, ni le dx d'une intégrale) et deux expressions accolées
+# (« ](… », « )E[ »). Avertissement non bloquant : les anciennes fiches ne sont pas refaites.
+_CLES_TEX = {"tex", "formule", "faux", "correction", "explication", "resultat"}
+_PRODUITS_IMPLICITES = (
+    re.compile(r"(?<![0-9,])(?<![0-9]\})\\,(?!\\text|\\mathrm\{d\}|d[a-z]\b|\d|\\ )"
+               r"(?=[A-Za-z(]|\\(?!quad|qquad|,|;|text|ldots|dots|cdots))"),
+    re.compile(r"[\])](?:\\right\))?\s*(?=E\[|\\mathrm\{Var\}|\\left\(|\((?!\s*[-+]?\d))"),
+)
+
+
+def controler_produits(brut: dict) -> list[str]:
+    """Produits implicites entre expressions dans les formules (signe × manquant)."""
+    sortie = []
+
+    def visite(x, chemin, cle=None):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                visite(v, f"{chemin}.{k}", k if k in _CLES_TEX else cle if k in ("fr", "en") else None)
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                visite(v, f"{chemin}[{i}]", cle)
+        elif isinstance(x, str) and cle:
+            for motif in _PRODUITS_IMPLICITES:
+                for t in motif.finditer(x):
+                    sortie.append(f"{chemin} : signe de multiplication manquant (× ou ·) entre deux expressions, « {x[max(0, t.start() - 20):t.end() + 12]} »")
+
+    for i, page in enumerate(brut.get("pages") or []):
+        visite(page, f"pages[{i}]")
     return sortie
 
 
@@ -276,7 +316,12 @@ def produire(chemin: Path, args, config_tts: dict, cache_dir: Path, resume: list
         langues = [l for l in langues if l in brut["langues"]]
     if brut["validation"]["statut"] != "valide":
         (bloquants if args.mode == "final" else avert).append("Fiche en brouillon : non validée par JG")
+    avert += controler_produits(brut)
+    avert += [f"pages[{i}] ({l}) : {a}" for i, page in enumerate(brut["pages"]) for l in langues
+              for a in construire(page, l).alertes]
     if getattr(args, "verifier", False):
+        for a in avert[1:] if avert and avert[0].startswith("Fiche en brouillon") else avert:
+            print(f"⚠️ {a}")
         print("✅ Fiche manga cohérente (pages, répliques FR/EN, calculs)" if not bloquants else "\n".join(bloquants))
         return not bloquants
     racine = Path(args.sortie) / brut["id"]

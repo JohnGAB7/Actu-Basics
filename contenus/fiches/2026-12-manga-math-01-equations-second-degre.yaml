@@ -1,0 +1,824 @@
+# Parcours mathématiques, vidéo 1 (DEC-114) : « Équations, inéquations et second degré ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Construire le Parcours mathématiques »).
+# Plan : docs/parcours/parcours-mathematiques.md (proposé, en attente de la validation de JG ; aucun rendu avant).
+# Prérequis : Outils de calcul 1 (Parcours statistique 4) et Outils de calcul 2 (Parcours statistique 12).
+# DEC-119 : démonstrations à la craie ligne par ligne (page demonstration), corrections au crayon (ecriture: main),
+# graphiques exacts en vectoriel (carre_complete, paraboles_discriminant, parabole_signe, écrits pour cette vidéo).
+# Exemples neufs (DEC-054) : bénéfice d'un produit d'assurance selon la prime, terrain carré agrandi, taux d'un placement.
+# Images : banque existante (décors bureau-assurance, salle-de-classe, marche ; objets contrat, calculatrice, tirelire).
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée comme telle.
+id: 2026-12-manga-math-01-equations-second-degre
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Factoriser et résoudre une équation par produit nul, résoudre une équation du second degré avec le discriminant, résoudre une inéquation du second degré"
+  en: "Factor and solve an equation with the zero-product rule, solve a quadratic equation with the discriminant, solve a quadratic inequality"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Équation du second degré et inéquations : cours et exercices corrigés | Parcours mathématiques 1"
+    miniature: "DELTA, ENFIN CLAIR"
+    description: >-
+      Premier épisode du Parcours mathématiques, les maths de l'actuaire, du niveau bac jusqu'aux examens d'actuariat.
+      Tu apprends à factoriser et à résoudre une équation par produit nul, à résoudre une équation du second degré avec
+      le discriminant, puis à résoudre une inéquation en lisant une parabole. Chaque formule est démontrée au tableau,
+      ligne par ligne, et chaque exercice est corrigé en détail jusqu'au type examen : le taux d'un placement et la prime
+      qui rend un produit rentable. Actu-Basics Assurance est une entreprise fictive.
+    hashtags: ["#maths", "#seconddegré", "#discriminant", "#bac", "#manga"]
+  en:
+    titre: "Quadratic equations and inequalities: lesson and solved exercises | Mathematics path 1"
+    miniature: "QUADRATICS, FINALLY CLEAR"
+    description: >-
+      First episode of the Mathematics path, the actuary's mathematics, from high school to actuarial exams. You learn to
+      factor and solve an equation with the zero-product rule, to solve a quadratic equation with the discriminant, and to
+      solve an inequality by reading a parabola. Every formula is proved on the board, line by line, and every exercise is
+      solved in detail up to exam level: the rate of an investment and the premium that makes a product profitable.
+      Actu-Basics Insurance is a fictional company.
+    hashtags: ["#math", "#quadraticequation", "#discriminant", "#highschool", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.7
+    profondeur: 30
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560, a: [0, 0.1]}, {nom: marvette-reflechie, x: 1560, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Trop bas ou trop haut ?", en: "Too low or too high?"}, x: 700, y: 210, largeur: 420, a: [1, 0.2], queue: [0.1, 1.2]}
+    cartouche: {texte: {fr: "Bénéfice voulu : au moins 60 000 €. Quelles primes conviennent ?", en: "Target profit: at least €60,000. Which premiums work?"}, a: [2, 0.2]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours mathématiques d'Actu-Basics ! John et Marvette travaillent chez Actu-Basics Assurance, une entreprise fictive. Ils doivent fixer le prix d'un nouveau contrat.",
+           "Si la prime est trop basse, elle ne couvre pas les sinistres. Si elle est trop haute, les clients s'en vont.",
+           "Voici la question d'examen que tu sauras résoudre à la fin de cette vidéo. Entre quelles primes le bénéfice atteint-il au moins soixante mille euros ?"]
+      en: ["Hello and welcome to the Actu-Basics mathematics path! John and Marvette work at Actu-Basics Insurance, a fictional company. They must set the price of a new contract.",
+           "If the premium is too low, it does not cover the claims. If it is too high, the customers leave.",
+           "Here is the exam question you will be able to solve by the end of this video. Between which premiums does the profit reach at least sixty thousand euros?"]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : Outils de calcul 1 et 2 !", en: "Prerequisites: Math tools 1 and 2!"}, x: 960, y: 230, largeur: 620, a: [1, 0.2]}]
+    voix:
+      fr: ["Ceci est le premier épisode du parcours mathématiques. On y construit, dans l'ordre, les maths dont un actuaire a besoin, du baccalauréat aux examens professionnels.",
+           "Tu as seulement besoin des deux vidéos Outils de calcul du parcours statistique. Elles couvrent les fractions, les droites, les puissances et les racines carrées."]
+      en: ["This is the first episode of the mathematics path. We build, in order, the mathematics an actuary needs, from high school to professional exams.",
+           "You only need the two Math tools videos of the statistics path. They cover fractions, lines, powers and square roots."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Factoriser et produit nul", en: "Factoring and zero products"}, a: [1, 0.0]}
+      - {texte: {fr: "Second degré et discriminant", en: "Quadratics and the discriminant"}, a: [2, 0.0]}
+      - {texte: {fr: "Signe et inéquations", en: "Signs and inequalities"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, factoriser une expression et résoudre une équation par produit nul.",
+           "Deux, résoudre n'importe quelle équation du second degré avec le discriminant.",
+           "Trois, trouver le signe d'une expression et résoudre une inéquation."]
+      en: ["Here are the three chapters of this episode.",
+           "One, factor an expression and solve an equation with the zero-product rule.",
+           "Two, solve any quadratic equation with the discriminant.",
+           "Three, find the sign of an expression and solve an inequality."]
+
+  # ------------------------------------------------------------------ chapitre 1 · factoriser, produit nul
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "factoriser et produit nul", en: "factoring and zero products"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    persos: [{nom: lina-neutre, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Un produit égal à zéro ?", en: "A product equal to zero?"}, x: 760, y: 370, largeur: 420, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre un. À la fin de ce chapitre, tu sauras transformer une équation en produit, et la résoudre en deux lignes.",
+           "Pourquoi un produit ? Parce qu'un produit égal à zéro donne une information très forte sur chacun de ses facteurs."]
+      en: ["Chapter one. By the end of this chapter, you will know how to turn an equation into a product, and solve it in two lines.",
+           "Why a product? Because a product equal to zero gives very strong information about each of its factors."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "équation et produit nul", en: "equations and zero products"}
+    hypotheses:
+      fr: "Résoudre une équation d'inconnue x, c'est trouver\ntous les nombres x qui rendent l'égalité vraie.\nCes nombres sont les solutions.\nRègle du produit nul, pour deux nombres A et B :"
+      en: "Solving an equation in x means finding\nall the numbers x that make the equality true.\nThese numbers are the solutions.\nZero-product rule, for two numbers A and B:"
+    formule: {fr: 'A\times B=0\ \Leftrightarrow\ A=0\ \text{ou}\ B=0', en: 'A\times B=0\ \Leftrightarrow\ A=0\ \text{or}\ B=0'}
+    lecture: {fr: "Un produit est nul quand un facteur est nul", en: "A product is zero when a factor is zero"}
+    voix:
+      fr: ["Définition. Résoudre une équation, c'est trouver tous les nombres qui rendent l'égalité vraie. Ces nombres s'appellent les solutions. Le mot important est tous, car une équation peut en avoir plusieurs, ou aucune.",
+           "La règle du produit nul dit ceci. Un produit de deux nombres est égal à zéro si, et seulement si, l'un des deux nombres est égal à zéro."]
+      en: ["Definition. Solving an equation means finding all the numbers that make the equality true. These numbers are called the solutions. The important word is all, because an equation can have several, or none.",
+           "The zero-product rule says this. A product of two numbers equals zero if, and only if, one of the two numbers equals zero."]
+
+  - type: demonstration
+    sous_titre: {fr: "la règle du produit nul", en: "the zero-product rule"}
+    enonce: {fr: "Supposons que A fois B égale 0, et que A n'est pas nul.", en: "Suppose that A times B equals 0, and that A is not zero."}
+    lignes:
+      - {tex: 'A\times B=0\qquad A\neq 0'}
+      - {tex: '\dfrac{A\times B}{A}=\dfrac{0}{A}'}
+      - {tex: 'B=0', encadre: true}
+    voix:
+      fr: ["D'où vient cette règle ? Si A est nul, il n'y a rien à montrer. Supposons donc que A n'est pas nul, et cherchons B.",
+           "On part de l'égalité A fois B égale zéro, avec A différent de zéro.",
+           "Comme A n'est pas nul, on a le droit de diviser les deux côtés par A.",
+           "À gauche, A se simplifie, et il reste B. À droite, zéro divisé par A donne zéro. Donc B est nul. L'un des deux facteurs est toujours nul."]
+      en: ["Where does this rule come from? If A is zero, there is nothing to prove. So suppose that A is not zero, and let us look for B.",
+           "We start from the equality A times B equals zero, with A different from zero.",
+           "Since A is not zero, we are allowed to divide both sides by A.",
+           "On the left, A cancels, and B remains. On the right, zero divided by A gives zero. So B is zero. One of the two factors is always zero."]
+
+  - type: demonstration
+    titre: {fr: "LA MÉTHODE", en: "THE METHOD"}
+    sous_titre: {fr: "facteur commun et identités remarquables", en: "common factors and special products"}
+    taille: 80
+    lignes:
+      - {texte: {fr: "1. Tout mettre d'un côté, pour avoir 0 de l'autre", en: "1. Move everything to one side, 0 on the other"}, taille: 48, a: [0, 0.05]}
+      - {texte: {fr: "2. Factoriser : facteur commun, sinon identité", en: "2. Factor: common factor, or special product"}, taille: 48, a: [0, 0.3]}
+      - {texte: {fr: "3. Appliquer la règle du produit nul", en: "3. Apply the zero-product rule"}, taille: 48, a: [0, 0.8]}
+      - {tex: 'a^2+2\times a\times b+b^2=(a+b)^2', couleur: jaune, a: [1, 0.1]}
+      - {tex: 'a^2-2\times a\times b+b^2=(a-b)^2', couleur: jaune, a: [1, 0.35]}
+      - {tex: 'a^2-b^2=(a-b)\times(a+b)', couleur: jaune, a: [1, 0.55]}
+    voix:
+      fr: ["Voici la méthode. D'abord, on met tout d'un côté, pour avoir zéro de l'autre. Ensuite, on factorise, c'est-à-dire qu'on écrit une somme sous la forme d'un produit. On cherche un facteur commun, et sinon une identité remarquable. Enfin, on applique la règle du produit nul.",
+           "Les trois identités à connaître par cœur sont le carré d'une somme, le carré d'une différence, et le produit d'une différence par une somme. Écrites dans ce sens, elles servent à factoriser."]
+      en: ["Here is the method. First, we move everything to one side, to get zero on the other. Then we factor, which means we write a sum as a product. We look for a common factor, or else for a special product. Finally, we apply the zero-product rule.",
+           "The three identities to know by heart are the square of a sum, the square of a difference, and the product of a difference by a sum. Written in this direction, they let us factor."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "le carré d'une somme, par les aires", en: "the square of a sum, with areas"}
+    largeur_croquis: 480
+    taille: 74
+    lignes:
+      - {tex: '(a+b)^2=(a+b)\times(a+b)'}
+      - {tex: '=a\times a+a\times b+b\times a+b\times b'}
+      - {tex: '(a+b)^2=a^2+2\times a\times b+b^2', encadre: true}
+    croquis:
+      - {forme: segment, de: [5, 95], vers: [95, 95], a: [0, 0.35]}
+      - {forme: segment, de: [95, 95], vers: [95, 25], a: [0, 0.45]}
+      - {forme: segment, de: [95, 25], vers: [5, 25], a: [0, 0.55]}
+      - {forme: segment, de: [5, 25], vers: [5, 95], a: [0, 0.65]}
+      - {forme: segment, de: [65, 95], vers: [65, 25], couleur: jaune, a: [0, 0.8]}
+      - {forme: segment, de: [5, 48], vers: [95, 48], couleur: jaune, a: [0, 0.9]}
+      - {forme: formule, tex: 'a^2', position: [35, 72], hauteur: 110, largeur: 150, a: [1, 0.15]}
+      - {forme: formule, tex: 'a\times b', position: [80, 72], hauteur: 85, largeur: 112, couleur: orange, a: [1, 0.4]}
+      - {forme: formule, tex: 'a\times b', position: [35, 36], hauteur: 85, largeur: 150, couleur: orange, a: [1, 0.6]}
+      - {forme: formule, tex: 'b^2', position: [80, 36], hauteur: 110, largeur: 150, a: [1, 0.8]}
+    voix:
+      fr: ["Démontrons la première. Le carré de a plus b, c'est a plus b multiplié par lui-même. À droite, dessinons un carré de côté a plus b, et coupons chaque côté entre a et b.",
+           "On développe, chaque terme fois chaque terme. A fois a, a fois b, b fois a, et b fois b. Ce sont exactement les quatre morceaux du dessin.",
+           "Les deux rectangles ont la même aire, a fois b. On les compte ensemble, et on trouve a au carré, plus deux a b, plus b au carré."]
+      en: ["Let us prove the first one. The square of a plus b is a plus b multiplied by itself. On the right, let us draw a square with side a plus b, and cut each side between a and b.",
+           "We expand, each term times each term. We get a times a, a times b, b times a, and b times b. These are exactly the four pieces of the drawing.",
+           "The two rectangles have the same area, a times b. We count them together, and we find a squared, plus two a b, plus b squared."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "les deux autres identités", en: "the two other identities"}
+    pause_fin: 1.2
+    taille: 60
+    lignes:
+      - {tex: '(a-b)\times(a+b)=a^2+a\times b-b\times a-b^2', a: [0, 0.2]}
+      - {tex: '(a-b)\times(a+b)=a^2-b^2', encadre: true, a: [0, 0.75]}
+      - {tex: '(a-b)\times(a-b)=a^2-a\times b-b\times a+b^2', a: [1, 0.1]}
+      - {tex: '(a-b)^2=a^2-2\times a\times b+b^2', encadre: true, a: [1, 0.6]}
+    voix:
+      fr: ["Les deux autres se démontrent de la même façon. On développe a moins b, fois a plus b. Les termes a fois b et b fois a sont égaux, avec des signes contraires, donc ils s'annulent. Il reste a au carré moins b au carré.",
+           "Pour le carré de a moins b, les deux termes du milieu sont négatifs. Et moins b fois moins b donne plus b au carré."]
+      en: ["The two others are proved in the same way. We expand a minus b, times a plus b. The terms a times b and b times a are equal, with opposite signs, so they cancel. What remains is a squared minus b squared.",
+           "For the square of a minus b, the two middle terms are negative. And minus b times minus b gives plus b squared."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    onomatopee: " "
+    sous_titre: {fr: "un facteur commun", en: "a common factor"}
+    cartouche: {fr: "Résoudre : x² = 6x", en: "Solve: x² = 6x"}
+    lignes:
+      - {largeur: 860, tex: 'x^2-6x=0', a: [0, 0.6]}
+      - {largeur: 860, tex: 'x\times(x-6)=0', a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: 'x=0\quad\text{ou}\quad x-6=0', en: 'x=0\quad\text{or}\quad x-6=0'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'S=\{0\,;\,6\}', en: 'S=\{0,\,6\}'}, a: [3, 0.1]}
+    voix:
+      fr: ["Exemple résolu. On cherche les nombres dont le carré est égal à six fois eux-mêmes. On met tout d'un côté, x au carré moins six x égale zéro.",
+           "X est présent dans les deux termes, c'est un facteur commun. On le met devant la parenthèse, et il reste x moins six.",
+           "On applique la règle du produit nul. Soit x égale zéro, soit x moins six égale zéro, donc x égale six.",
+           "Il y a deux solutions, zéro et six. On vérifie avec six. Six au carré donne trente-six, et six fois six aussi."]
+      en: ["Worked example. We look for the numbers whose square equals six times themselves. We move everything to one side, x squared minus six x equals zero.",
+           "X appears in both terms, so it is a common factor. We put it in front of the bracket, and x minus six remains.",
+           "We apply the zero-product rule. Either x equals zero, or x minus six equals zero, so x equals six.",
+           "There are two solutions, zero and six. Let us check with six. Six squared gives thirty-six, and six times six does too."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    onomatopee: " "
+    sous_titre: {fr: "une différence de deux carrés", en: "a difference of two squares"}
+    cartouche: {fr: "Résoudre : 4x² − 9 = 0", en: "Solve: 4x² − 9 = 0"}
+    lignes:
+      - {largeur: 900, tex: '4x^2-9=(2x)^2-3^2', a: [0, 0.4]}
+      - {largeur: 900, tex: '(2x-3)\times(2x+3)=0', a: [1, 0.2]}
+      - {largeur: 900, tex: {fr: '2x-3=0\quad\text{ou}\quad 2x+3=0', en: '2x-3=0\quad\text{or}\quad 2x+3=0'}, a: [2, 0.1]}
+    resultat: {tex: {fr: 'S=\{-1{,}5\,;\,1{,}5\}', en: 'S=\{-1.5,\,1.5\}'}, a: [3, 0.2]}
+    voix:
+      fr: ["Deuxième exemple, quatre x au carré, moins neuf, égale zéro. Il n'y a pas de facteur commun. Mais quatre x au carré est le carré de deux x, et neuf est le carré de trois.",
+           "C'est une différence de deux carrés. Elle se factorise en deux x moins trois, fois deux x plus trois.",
+           "On applique la règle du produit nul. L'un des deux facteurs est égal à zéro.",
+           "Dans le premier cas, deux x égale trois, donc x égale trois demis, soit un virgule cinq. Dans le second, x égale moins un virgule cinq."]
+      en: ["Second example, four x squared, minus nine, equals zero. There is no common factor. But four x squared is the square of two x, and nine is the square of three.",
+           "This is a difference of two squares. It factors into two x minus three, times two x plus three.",
+           "We apply the zero-product rule. One of the two factors equals zero.",
+           "In the first case, two x equals three, so x equals three halves, which is one point five. In the second, x equals minus one point five."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Je divise par x !", en: "I divide by x!"}
+    faux: {fr: 'x^2=6x\ \Rightarrow\ x=6', en: 'x^2=6x\ \Rightarrow\ x=6'}
+    explication: {fr: '0^2=6\times 0\ :\ 0\ \text{est solution}', en: '0^2=6\times 0\text{: }0\ \text{is a solution}'}
+    cartouche: {fr: "On ne divise jamais par une quantité qui peut être nulle.", en: "Never divide by a quantity that can be zero."}
+    correction: {fr: 'x\times(x-6)=0\ :\ x=0\ \text{ou}\ x=6', en: 'x\times(x-6)=0\text{: }x=0\ \text{or}\ x=6'}
+    voix:
+      fr: ["Erreur fréquente, diviser les deux côtés par x. Lina écrit que x au carré égale six x, donc que x égale six. Elle a perdu une solution.",
+           "Diviser par x suppose que x n'est pas nul. Or zéro est une solution, puisque zéro au carré égale six fois zéro. On ne divise jamais par une quantité qui peut être nulle. On factorise, et on garde les deux solutions."]
+      en: ["A common mistake is dividing both sides by x. Lina writes that x squared equals six x, so x equals six. She has lost a solution.",
+           "Dividing by x assumes that x is not zero. But zero is a solution, since zero squared equals six times zero. Never divide by a quantity that can be zero. We factor, and we keep both solutions."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Résous l'équation en factorisant :"
+      en: "Solve the equation by factoring:"
+    donnees: 'x^2-49=0'
+    lignes:
+      - {largeur: 820, tex: 'x^2-7^2=(x-7)\times(x+7)', a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'x-7=0\quad\text{ou}\quad x+7=0', en: 'x-7=0\quad\text{or}\quad x+7=0'}, a: [2, 0.1]}
+    resultat: {tex: {fr: 'S=\{-7\,;\,7\}', en: 'S=\{-7,\,7\}'}}
+    voix:
+      fr: ["À ton tour de jouer ! Résous l'équation x au carré, moins quarante-neuf, égale zéro, en factorisant. Mets la vidéo sur pause.",
+           "Quarante-neuf est le carré de sept. On reconnaît une différence de deux carrés, x moins sept, fois x plus sept.",
+           "L'un des deux facteurs est nul. Les solutions sont donc moins sept et sept. Beaucoup d'élèves oublient la solution négative."]
+      en: ["Now it is your turn! Solve the equation x squared, minus forty-nine, equals zero, by factoring. Pause the video.",
+           "Forty-nine is the square of seven. We recognize a difference of two squares, x minus seven, times x plus seven.",
+           "One of the two factors is zero. So the solutions are minus seven and seven. Many students forget the negative solution."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · intermédiaire", en: "exercise 1.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Résous sans tout développer :"
+      en: "Solve without expanding everything:"
+    donnees: '(x+2)^2=3\times(x+2)'
+    lignes:
+      - {largeur: 820, tex: '(x+2)^2-3\times(x+2)=0', a: [1, 0.2]}
+      - {largeur: 820, tex: '(x+2)\times[(x+2)-3]=0', a: [2, 0.2]}
+      - {largeur: 820, tex: '(x+2)\times(x-1)=0', a: [3, 0.1]}
+    resultat: {tex: {fr: 'S=\{-2\,;\,1\}', en: 'S=\{-2,\,1\}'}}
+    voix:
+      fr: ["Exercice intermédiaire. Résous x plus deux, le tout au carré, égale trois fois x plus deux. Essaie de ne pas tout développer. Mets la vidéo sur pause.",
+           "On met tout d'un côté. Surtout, on ne divise pas par x plus deux, car il peut être nul.",
+           "Le facteur commun est x plus deux. On le met devant, et il reste x plus deux, moins trois, dans le crochet.",
+           "Le crochet se simplifie en x moins un. On obtient un produit nul, donc x égale moins deux, ou x égale un."]
+      en: ["Intermediate exercise. Solve x plus two, all squared, equals three times x plus two. Try not to expand everything. Pause the video.",
+           "We move everything to one side. Above all, we do not divide by x plus two, because it can be zero.",
+           "The common factor is x plus two. We put it in front, and x plus two, minus three, remains in the bracket.",
+           "The bracket simplifies to x minus one. We get a zero product, so x equals minus two, or x equals one."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 1.3 · type examen", en: "exercise 1.3 · exam style"}
+    pause: 8
+    enonce:
+      fr: "Combien de solutions réelles a l'équation x³ = 25x ?"
+      en: "How many real solutions does the equation x³ = 25x have?"
+    choix:
+      - {fr: "Une seule : 5", en: "Only one: 5"}
+      - {fr: "Deux : −5 et 5", en: "Two: −5 and 5"}
+      - {fr: "Trois : −5, 0 et 5", en: "Three: −5, 0 and 5"}
+    bonne: 2
+    barrer: [{choix: 0, a: [2, 0.2]}, {choix: 1, a: [2, 0.6]}]
+    a_bonne: [1, 0.85]
+    voix:
+      fr: ["Question de type examen. Combien de solutions réelles a l'équation x au cube égale vingt-cinq x ? Une seule, deux, ou trois ? Mets la vidéo sur pause.",
+           "On met tout d'un côté, puis x en facteur. Il reste x au carré moins vingt-cinq, qui vaut x moins cinq, fois x plus cinq. Le produit de trois facteurs est nul, donc il y a trois solutions. C'est la réponse C.",
+           "La réponse A oublie zéro et la solution négative. La réponse B vient encore d'une division par x, qui fait perdre la solution zéro."]
+      en: ["Exam-style question. How many real solutions does the equation x cubed equals twenty-five x have? Only one, two, or three? Pause the video.",
+           "We move everything to one side, then we factor out x. What remains is x squared minus twenty-five, which is x minus five, times x plus five. The product of three factors is zero, so there are three solutions. This is answer C.",
+           "Answer A forgets zero and the negative solution. Answer B comes again from a division by x, which loses the solution zero."]
+
+  # ------------------------------------------------------------------ chapitre 2 · second degré, discriminant
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "second degré et discriminant", en: "quadratics and the discriminant"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Un terrain carré, plus une bande de 6 mètres…", en: "A square plot, plus a 6-metre strip…"}, x: 800, y: 370, largeur: 480, a: [1, 0.2], queue: [0.1, 1.15]}]
+    voix:
+      fr: ["Chapitre deux. À la fin de ce chapitre, tu sauras résoudre toutes les équations du second degré, même quand rien ne se factorise à vue.",
+           "Marvette agrandit un terrain carré près du marché. Elle ajoute une bande large de six mètres, le long d'un côté. Le terrain et la bande font ensemble seize mètres carrés. Quel est le côté du carré ?"]
+      en: ["Chapter two. By the end of this chapter, you will know how to solve every quadratic equation, even when nothing factors at first sight.",
+           "Marvette extends a square plot near the market. She adds a strip six metres wide, along one side. The plot and the strip together cover sixteen square metres. What is the side of the square?"]
+
+  - type: vecto
+    titre: {fr: "COMPLÉTER LE CARRÉ", en: "COMPLETING THE SQUARE"}
+    sous_titre: {fr: "l'idée derrière la formule", en: "the idea behind the formula"}
+    animation: carre_complete
+    pleine: true
+    donnees: {p: 6, k: 16}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Le terrain est un carré de côté x, donc d'aire x au carré. La bande mesure six sur x, son aire est six x. Au total, x au carré plus six x égale seize.",
+           "Voici l'astuce. On coupe la bande en deux rectangles de largeur trois. On colle le premier à droite du carré, et le second en dessous.",
+           "On a presque un grand carré. Il manque juste un coin de trois sur trois, donc neuf. On ajoute neuf des deux côtés de l'égalité.",
+           "À gauche, on a maintenant un vrai carré, de côté x plus trois. Son aire est vingt-cinq. Donc x plus trois vaut cinq ou moins cinq, et x vaut deux ou moins huit. Une longueur est positive, le terrain mesure deux mètres."]
+      en: ["The plot is a square with side x, so its area is x squared. The strip measures six by x, and its area is six x. In total, x squared plus six x equals sixteen.",
+           "Here is the trick. We cut the strip into two rectangles of width three. We put the first one to the right of the square, and the second one below.",
+           "We almost have a big square. Only a corner of three by three is missing, so nine. We add nine to both sides of the equality.",
+           "On the left, we now have a true square, with side x plus three. Its area is twenty-five. So x plus three is five or minus five, and x is two or minus eight. A length is positive, so the plot measures two metres."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "équation du second degré", en: "quadratic equation"}
+    hypotheses:
+      fr: "Équation : a fois x² + b fois x + c = 0, avec a non nul.\nSon discriminant est le nombre delta ci-dessous.\nDelta positif : deux solutions réelles, x1 et x2.\nDelta nul : une seule. Delta négatif : aucune."
+      en: "Equation: a times x² + b times x + c = 0, with a not zero.\nIts discriminant is the number delta below.\nPositive delta: two real solutions, x1 and x2.\nZero delta: only one. Negative delta: none."
+    formule: '\Delta=b^2-4\times a\times c\qquad x_1=\dfrac{-b-\sqrt{\Delta}}{2a}\qquad x_2=\dfrac{-b+\sqrt{\Delta}}{2a}'
+    lecture: {fr: "Le signe de delta donne le nombre de solutions", en: "The sign of delta gives the number of solutions"}
+    voix:
+      fr: ["Définition. Une équation du second degré s'écrit a x au carré, plus b x, plus c, égale zéro, avec a non nul. Son discriminant, noté delta, est b au carré moins quatre a c. S'il est strictement positif, l'équation a deux solutions réelles. S'il est nul, elle en a une seule. S'il est négatif, elle n'en a aucune.",
+           "Quand delta est positif, les solutions sont moins b, plus ou moins la racine de delta, le tout divisé par deux a. Quand delta est nul, il reste moins b, divisé par deux a."]
+      en: ["Definition. A quadratic equation has the form a x squared, plus b x, plus c, equals zero, with a not zero. Its discriminant, called delta, is b squared minus four a c. If it is strictly positive, the equation has two real solutions. If it is zero, it has only one. If it is negative, it has none.",
+           "When delta is positive, the solutions are minus b, plus or minus the square root of delta, all divided by two a. When delta is zero, what remains is minus b, divided by two a."]
+
+  - type: demonstration
+    sous_titre: {fr: "la formule du second degré, 1 sur 2", en: "the quadratic formula, 1 of 2"}
+    taille: 90
+    lignes:
+      - {tex: 'x^2+\dfrac{b}{a}\times x=-\dfrac{c}{a}'}
+      - {tex: 'x^2+\dfrac{b}{a}\times x+\dfrac{b^2}{4a^2}=\dfrac{b^2}{4a^2}-\dfrac{c}{a}'}
+      - {tex: '\left(x+\dfrac{b}{2a}\right)^2=\dfrac{b^2-4\times a\times c}{4a^2}=\dfrac{\Delta}{4a^2}', couleur: jaune}
+    voix:
+      fr: ["Démontrons la formule, avec la même idée que pour le terrain. On passe c à droite, et on divise tout par a, qui n'est pas nul.",
+           "On complète le carré. La bande a pour largeur b sur a, et sa moitié est b sur deux a. Le coin manquant est donc b au carré, sur quatre a au carré. On l'ajoute des deux côtés.",
+           "À gauche, on reconnaît le carré de x plus b sur deux a. À droite, on met tout au même dénominateur. Au numérateur apparaît b au carré moins quatre a c. C'est delta."]
+      en: ["Let us prove the formula, with the same idea as for the plot. We move c to the right, and we divide everything by a, which is not zero.",
+           "We complete the square. The strip has width b over a, and half of it is b over two a. So the missing corner is b squared, over four a squared. We add it to both sides.",
+           "On the left, we recognize the square of x plus b over two a. On the right, we use a common denominator. In the numerator, b squared minus four a c appears. This is delta."]
+
+  - type: demonstration
+    sous_titre: {fr: "la formule du second degré, 2 sur 2", en: "the quadratic formula, 2 of 2"}
+    taille: 90
+    lignes:
+      - {tex: '\left(x+\dfrac{b}{2a}\right)^2=\dfrac{\Delta}{4a^2}', a: [0, 0.0]}
+      - {tex: 'x+\dfrac{b}{2a}=\pm\dfrac{\sqrt{\Delta}}{2a}', a: [0, 0.6]}
+      - {tex: 'x=\dfrac{-b\pm\sqrt{\Delta}}{2a}', encadre: true, a: [1, 0.1]}
+    voix:
+      fr: ["Un carré n'est jamais négatif. Si delta est négatif, il n'y a donc pas de solution réelle. Sinon, on prend la racine carrée, sans oublier les deux signes. La racine de quatre a au carré vaut deux a, ou moins deux a si a est négatif. Le plus ou moins couvre les deux cas.",
+           "Enfin, on passe b sur deux a de l'autre côté. Voilà la formule, valable pour toutes les équations du second degré."]
+      en: ["A square is never negative. So if delta is negative, there is no real solution. Otherwise, we take the square root, without forgetting the two signs. The square root of four a squared is two a, or minus two a if a is negative. The plus or minus sign covers both cases.",
+           "Finally, we move b over two a to the other side. Here is the formula, valid for every quadratic equation."]
+
+  - type: vecto
+    titre: {fr: "VOIR LE DISCRIMINANT", en: "SEEING THE DISCRIMINANT"}
+    sous_titre: {fr: "deux, une ou zéro solution", en: "two, one or no solution"}
+    animation: paraboles_discriminant
+    pleine: true
+    donnees:
+      a: 1
+      b: -4
+      c: [3, 4, 5]
+      x: {min: -1, max: 5, pas: 1}
+      y: {min: -2, max: 6, pas: 2}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0]]
+    voix:
+      fr: ["Que voit-on sur un graphique ? La courbe de x au carré, moins quatre x, plus trois, est une parabole. Résoudre l'équation, c'est chercher où elle coupe l'axe horizontal. Delta vaut quatre, et elle le coupe deux fois, en un et en trois.",
+           "Remplaçons trois par quatre. La courbe monte d'une unité, et touche l'axe en un seul point. Delta vaut zéro, et la seule solution est deux.",
+           "Remplaçons quatre par cinq. La courbe passe entièrement au-dessus de l'axe. Delta vaut moins quatre, il est négatif, et l'équation n'a aucune solution réelle."]
+      en: ["What do we see on a graph? The curve of x squared, minus four x, plus three, is a parabola. Solving the equation means finding where it crosses the horizontal axis. Delta is four, and it crosses twice, at one and at three.",
+           "Let us replace three with four. The curve moves up by one unit, and touches the axis at a single point. Delta is zero, and the only solution is two.",
+           "Let us replace four with five. The curve lies entirely above the axis. Delta is minus four, it is negative, and the equation has no real solution."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    onomatopee: " "
+    sous_titre: {fr: "appliquer la formule", en: "using the formula"}
+    cartouche: {fr: "Résoudre : 2x² − 5x − 3 = 0", en: "Solve: 2x² − 5x − 3 = 0"}
+    lignes:
+      - {largeur: 1000, tex: 'a=2\qquad b=-5\qquad c=-3', a: [0, 0.5]}
+      - {largeur: 1000, tex: '\Delta=(-5)^2-4\times 2\times(-3)=25+24=49', a: [1, 0.1]}
+      - {largeur: 880, tex: 'x_1=\dfrac{5-7}{4}=-\dfrac{1}{2}\qquad x_2=\dfrac{5+7}{4}=3', a: [2, 0.4]}
+    resultat: {tex: {fr: 'S=\left\{-\dfrac{1}{2}\,;\,3\right\}', en: 'S=\left\{-\dfrac{1}{2},\,3\right\}'}, a: [3, 0.1], x: 1215, y: 855}
+    voix:
+      fr: ["Exemple résolu. On commence toujours par lire les trois coefficients, avec leur signe. Ici, a vaut deux, b vaut moins cinq, et c vaut moins trois.",
+           "On calcule delta. Moins cinq au carré donne vingt-cinq. Quatre fois deux fois moins trois donne moins vingt-quatre, et moins moins vingt-quatre, c'est plus vingt-quatre. Delta vaut quarante-neuf.",
+           "Il est positif, et sa racine carrée vaut sept. Moins b vaut cinq, et deux a vaut quatre. La première solution est cinq moins sept, sur quatre, soit moins un demi. La seconde est cinq plus sept, sur quatre, soit trois.",
+           "On vérifie avec trois. Deux fois neuf donne dix-huit, moins quinze, moins trois, égale zéro. C'est bien une solution."]
+      en: ["Worked example. We always start by reading the three coefficients, with their signs. Here, a is two, b is minus five, and c is minus three.",
+           "We compute delta. Minus five squared gives twenty-five. Four times two times minus three gives minus twenty-four, and minus minus twenty-four is plus twenty-four. Delta is forty-nine.",
+           "It is positive, and its square root is seven. Minus b is five, and two a is four. The first solution is five minus seven, over four, which is minus one half. The second is five plus seven, over four, which is three.",
+           "Let us check with three. Two times nine gives eighteen, minus fifteen, minus three, equals zero. It is indeed a solution."]
+
+  - type: demonstration
+    titre: {fr: "VÉRIFIER VITE", en: "A QUICK CHECK"}
+    sous_titre: {fr: "somme et produit des solutions", en: "sum and product of the solutions"}
+    taille: 72
+    lignes:
+      - {tex: 'x_1+x_2=\dfrac{-b-\sqrt{\Delta}-b+\sqrt{\Delta}}{2a}=\dfrac{-2b}{2a}=-\dfrac{b}{a}'}
+      - {tex: 'x_1\times x_2=\dfrac{(-b)^2-(\sqrt{\Delta})^2}{4a^2}=\dfrac{b^2-(b^2-4\times a\times c)}{4a^2}'}
+      - {tex: 'x_1+x_2=-\dfrac{b}{a}\qquad x_1\times x_2=\dfrac{c}{a}', encadre: true}
+      - {tex: {fr: '-\dfrac{1}{2}+3=\dfrac{5}{2}\qquad -\dfrac{1}{2}\times 3=-\dfrac{3}{2}', en: '-\dfrac{1}{2}+3=\dfrac{5}{2}\qquad -\dfrac{1}{2}\times 3=-\dfrac{3}{2}'}}
+    voix:
+      fr: ["Il existe une vérification plus rapide. Additionnons les deux solutions. Les racines de delta s'annulent, et il reste moins deux b sur deux a, donc moins b sur a.",
+           "Multiplions-les maintenant. C'est une somme fois une différence, donc une différence de deux carrés. On obtient b au carré, moins delta, sur quatre a au carré.",
+           "Au numérateur, les b au carré s'annulent, et il reste quatre a c. On simplifie par quatre a. Le produit vaut c sur a.",
+           "Sur notre exemple, la somme doit valoir cinq demis, et le produit moins trois demis. C'est bien ce qu'on trouve. Fais ce contrôle en examen, il prend dix secondes."]
+      en: ["There is a faster check. Let us add the two solutions. The square roots of delta cancel, and minus two b over two a remains, so minus b over a.",
+           "Now let us multiply them. It is a sum times a difference, so a difference of two squares. We get b squared, minus delta, over four a squared.",
+           "In the numerator, the b squared terms cancel, and four a c remains. We simplify by four a. The product is c over a.",
+           "In our example, the sum must be five halves, and the product minus three halves. This is exactly what we find. Do this check in an exam, it takes ten seconds."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Aucune solution !", en: "No solution!"}
+    faux: '\Delta=-5^2+24=-1'
+    explication: {fr: '(-5)^2=(-5)\times(-5)=+25', en: '(-5)^2=(-5)\times(-5)=+25'}
+    cartouche: {fr: "On élève au carré b entier, avec son signe : parenthèses !", en: "Square the whole of b, sign included: use brackets!"}
+    correction: '\Delta=(-5)^2+24=49'
+    voix:
+      fr: ["Erreur fréquente, oublier les parenthèses autour d'un nombre négatif. Lina écrit moins vingt-cinq, plus vingt-quatre. Elle trouve moins un, et conclut qu'il n'y a pas de solution.",
+           "Mais on élève au carré le nombre b tout entier, avec son signe. Moins cinq fois moins cinq donne plus vingt-cinq. Retiens que b au carré n'est jamais négatif."]
+      en: ["A common mistake is forgetting the brackets around a negative number. Lina writes minus twenty-five, plus twenty-four. She finds minus one, and concludes that there is no solution.",
+           "But we square the whole number b, with its sign. Minus five times minus five gives plus twenty-five. Remember that b squared is never negative."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Résous avec le discriminant :"
+      en: "Solve with the discriminant:"
+    donnees: 'x^2+x-12=0'
+    lignes:
+      - {largeur: 820, tex: '\Delta=1^2-4\times 1\times(-12)=1+48=49', a: [1, 0.2]}
+      - {largeur: 820, tex: 'x_1=\dfrac{-1-7}{2}=-4\qquad x_2=\dfrac{-1+7}{2}=3', a: [2, 0.1]}
+    resultat: {tex: {fr: 'S=\{-4\,;\,3\}', en: 'S=\{-4,\,3\}'}}
+    voix:
+      fr: ["À ton tour de jouer ! Résous x au carré, plus x, moins douze, égale zéro. Mets la vidéo sur pause.",
+           "Ici, a vaut un, b vaut un, et c vaut moins douze. Delta vaut un, plus quarante-huit, soit quarante-neuf.",
+           "Sa racine est sept. Les solutions sont moins un moins sept, sur deux, donc moins quatre, et moins un plus sept, sur deux, donc trois. Leur somme est moins un, et leur produit moins douze. Tout est cohérent."]
+      en: ["Now it is your turn! Solve x squared, plus x, minus twelve, equals zero. Pause the video.",
+           "Here, a is one, b is one, and c is minus twelve. Delta is one, plus forty-eight, which is forty-nine.",
+           "Its square root is seven. The solutions are minus one minus seven, over two, so minus four, and minus one plus seven, over two, so three. Their sum is minus one, and their product is minus twelve. Everything fits."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.2 · intermédiaire", en: "exercise 2.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Quelles valeurs de m donnent une seule solution ?"
+      en: "Which values of m give exactly one solution?"
+    donnees: 'x^2-m\times x+9=0'
+    lignes:
+      - {largeur: 820, tex: '\Delta=(-m)^2-4\times 1\times 9=m^2-36', a: [1, 0.2]}
+      - {largeur: 820, tex: 'm^2-36=0\ \Leftrightarrow\ (m-6)\times(m+6)=0', a: [2, 0.2]}
+    resultat: {tex: 'm=\pm 6'}
+    voix:
+      fr: ["Exercice intermédiaire. L'équation est x au carré, moins m x, plus neuf, égale zéro. Pour quelles valeurs de m a-t-elle une seule solution ? Mets la vidéo sur pause.",
+           "Une seule solution veut dire que delta est nul. Ici, b vaut moins m, donc delta vaut m au carré, moins trente-six.",
+           "On résout delta égale zéro avec la méthode du chapitre un. C'est une différence de deux carrés. Donc m vaut moins six ou six."]
+      en: ["Intermediate exercise. The equation is x squared, minus m x, plus nine, equals zero. For which values of m does it have exactly one solution? Pause the video.",
+           "Exactly one solution means that delta is zero. Here, b is minus m, so delta is m squared, minus thirty-six.",
+           "We solve delta equals zero with the method of chapter one. It is a difference of two squares. So m is minus six or six."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.3 · type examen", en: "exercise 2.3 · exam style"}
+    pause: 10
+    enonce:
+      fr: "On place 100 € aujourd'hui et 100 € dans un an.\nDans deux ans, on a 231 €. Quel est le taux annuel i ?"
+      en: "You invest €100 today and €100 in one year.\nIn two years, you have €231. What is the annual rate i?"
+    lignes:
+      - {largeur: 860, tex: 'u=1+i\qquad 100u^2+100u-231=0', a: [1, 0.3]}
+      - {largeur: 860, tex: {fr: '\Delta=100^2+4\times 100\times 231=102\,400', en: '\Delta=100^2+4\times 100\times 231=102{,}400'}, a: [2, 0.2]}
+      - {largeur: 860, tex: {fr: 'u=\dfrac{-100+320}{200}=1{,}1', en: 'u=\dfrac{-100+320}{200}=1.1'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'i=10\ \%', en: 'i=10\%'}}
+    voix:
+      fr: ["Exercice de type examen. On place cent euros aujourd'hui, et cent euros dans un an, au même taux annuel. Dans deux ans, on possède deux cent trente et un euros. Quel est ce taux ? Mets la vidéo sur pause.",
+           "On pose u égale un plus i, le facteur d'une année. Le premier versement travaille deux ans, il devient cent u au carré. Le second travaille un an, il devient cent u. On obtient une équation du second degré.",
+           "Delta vaut cent au carré, plus quatre fois cent fois deux cent trente et un. On trouve cent deux mille quatre cents, dont la racine est trois cent vingt.",
+           "Un facteur de croissance est positif, donc on rejette la solution négative. Il reste moins cent plus trois cent vingt, sur deux cents, soit un virgule un. Le taux est de dix pour cent par an."]
+      en: ["Exam-style exercise. You invest one hundred euros today, and one hundred euros in one year, at the same annual rate. In two years, you have two hundred and thirty-one euros. What is this rate? Pause the video.",
+           "Let u equal one plus i, the growth factor of one year. The first payment works for two years, and becomes one hundred u squared. The second works for one year, and becomes one hundred u. We get a quadratic equation.",
+           "Delta is one hundred squared, plus four times one hundred times two hundred and thirty-one. We find one hundred and two thousand four hundred, whose square root is three hundred and twenty.",
+           "A growth factor is positive, so we reject the negative solution. What remains is minus one hundred plus three hundred and twenty, over two hundred, which is one point one. The rate is ten percent per year."]
+
+  # ------------------------------------------------------------------ chapitre 3 · signe et inéquations
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "signe et inéquations", en: "signs and inequalities"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: contrat, x: 1380, y: 620, hauteur: 320, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Au moins 60 000 €, pas exactement !", en: "At least €60,000, not exactly!"}, x: 780, y: 370, largeur: 440, a: [1, 0.2], queue: [0.12, 1.15]}]
+    voix:
+      fr: ["Chapitre trois. À la fin de ce chapitre, tu sauras résoudre une inéquation du second degré, et lire ses solutions sur une parabole.",
+           "John ne veut pas un bénéfice exactement égal à soixante mille euros. Il veut au moins cette somme. Au moins, au plus, plus grand que, ce sont des inéquations."]
+      en: ["Chapter three. By the end of this chapter, you will know how to solve a quadratic inequality, and read its solutions on a parabola.",
+           "John does not want a profit exactly equal to sixty thousand euros. He wants at least that amount. At least, at most, greater than, these are inequalities."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "RÈGLES", en: "RULES"}
+    sous_titre: {fr: "calculer avec une inégalité", en: "working with inequalities"}
+    hypotheses:
+      fr: "On peut ajouter un même nombre des deux côtés.\nOn peut multiplier ou diviser par un nombre positif.\nPar un nombre négatif, le sens de l'inégalité change :"
+      en: "We may add the same number to both sides.\nWe may multiply or divide by a positive number.\nWith a negative number, the inequality is reversed:"
+    formule: {fr: '2<5\quad\text{mais}\quad -2>-5', en: '2<5\quad\text{but}\quad -2>-5'}
+    lecture: {fr: "Multiplier par moins un retourne la droite des nombres", en: "Multiplying by minus one flips the number line"}
+    voix:
+      fr: ["Une inéquation se résout presque comme une équation. On peut ajouter le même nombre des deux côtés. On peut aussi multiplier ou diviser par un nombre strictement positif. Mais avec un nombre négatif, le sens de l'inégalité change.",
+           "Pourquoi change-t-il de sens ? Deux est plus petit que cinq. Mais moins deux est plus grand que moins cinq. Multiplier par moins un retourne la droite des nombres, comme un miroir placé en zéro."]
+      en: ["An inequality is solved almost like an equation. We may add the same number to both sides. We may also multiply or divide by a strictly positive number. But with a negative number, the inequality is reversed.",
+           "Why is it reversed? Two is smaller than five. But minus two is greater than minus five. Multiplying by minus one flips the number line, like a mirror placed at zero."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "factoriser le trinôme", en: "factoring the quadratic"}
+    pause_fin: 1.2
+    taille: 66
+    lignes:
+      - {tex: 'a\times(x-x_1)\times(x-x_2)', a: [0, 0.4]}
+      - {tex: '=a\times\left[x^2-(x_1+x_2)\times x+x_1\times x_2\right]', a: [1, 0.05]}
+      - {tex: '=a\times\left[x^2+\dfrac{b}{a}\times x+\dfrac{c}{a}\right]', a: [2, 0.2]}
+      - {tex: '=a\times x^2+b\times x+c', encadre: true, a: [2, 0.7]}
+    voix:
+      fr: ["Pour étudier un signe, il nous faut un produit. Montrons que le trinôme est égal à a, fois x moins x un, fois x moins x deux, quand delta est positif.",
+           "On développe les deux parenthèses. On obtient x au carré, moins la somme des solutions fois x, plus leur produit.",
+           "Au chapitre deux, on a démontré que la somme vaut moins b sur a, et le produit c sur a. On remplace, puis on multiplie par a. On retrouve bien le trinôme."]
+      en: ["To study a sign, we need a product. Let us show that the quadratic equals a, times x minus x one, times x minus x two, when delta is positive.",
+           "We expand the two brackets. We get x squared, minus the sum of the solutions times x, plus their product.",
+           "In chapter two, we proved that the sum is minus b over a, and the product c over a. We substitute, then we multiply by a. We do get the quadratic back."]
+
+  - type: demonstration
+    titre: {fr: "SIGNE DU TRINÔME", en: "SIGN OF A QUADRATIC"}
+    sous_titre: {fr: "quand delta est positif", en: "when delta is positive"}
+    taille: 68
+    largeur_croquis: 440
+    lignes:
+      - {tex: 'a\times(x-x_1)\times(x-x_2)'}
+      - {tex: {fr: 'x<x_1\ :\ (-)\times(-)=(+)', en: 'x<x_1\text{: }(-)\times(-)=(+)'}}
+      - {tex: {fr: 'x_1<x<x_2\ :\ (+)\times(-)=(-)', en: 'x_1<x<x_2\text{: }(+)\times(-)=(-)'}}
+      - {tex: {fr: 'x>x_2\ :\ (+)\times(+)=(+)', en: 'x>x_2\text{: }(+)\times(+)=(+)'}}
+      - {texte: {fr: "Signe de a, sauf entre les solutions", en: "Sign of a, except between the solutions"}, couleur: jaune, encadre: true}
+    croquis:
+      - {forme: fleche, de: [0, 45], vers: [100, 45], a: [0, 0.4]}
+      - {forme: courbe, points: [[8, 92], [18, 66], [28, 45], [40, 28], [50, 23], [60, 28], [72, 45], [82, 66], [92, 92]], couleur: jaune, a: [0, 0.6]}
+      - {forme: formule, tex: 'x_1', position: [21, 36], hauteur: 80, largeur: 110, a: [0, 0.85]}
+      - {forme: formule, tex: 'x_2', position: [81, 36], hauteur: 80, largeur: 110, a: [0, 0.9]}
+      - {forme: formule, tex: '+', position: [8, 58], hauteur: 70, largeur: 90, couleur: bleu, a: [1, 0.7]}
+      - {forme: formule, tex: '-', position: [50, 36], hauteur: 70, largeur: 90, couleur: orange, a: [2, 0.7]}
+      - {forme: formule, tex: '+', position: [94, 58], hauteur: 70, largeur: 90, couleur: bleu, a: [3, 0.7]}
+    voix:
+      fr: ["Partons de cette forme factorisée. Prenons x un plus petit que x deux, et étudions le signe des deux parenthèses.",
+           "À gauche de x un, les deux parenthèses sont négatives. Moins par moins donne plus.",
+           "Entre les deux solutions, la première est positive, et la seconde négative. Leur produit est négatif.",
+           "À droite de x deux, les deux sont positives, et leur produit aussi.",
+           "On multiplie enfin par a. Le trinôme a donc le signe de a, sauf entre les solutions, où il a le signe contraire. Et si delta est négatif, il garde partout le signe de a."]
+      en: ["Let us start from this factored form. Let x one be smaller than x two, and let us study the sign of the two brackets.",
+           "To the left of x one, both brackets are negative. Minus times minus gives plus.",
+           "Between the two solutions, the first is positive, and the second negative. Their product is negative.",
+           "To the right of x two, both are positive, and so is their product.",
+           "Finally, we multiply by a. So the quadratic has the sign of a, except between the solutions, where it has the opposite sign. And if delta is negative, it has the sign of a everywhere."]
+
+  - type: demonstration
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "le signe quand delta est négatif", en: "the sign when delta is negative"}
+    pause_fin: 1.2
+    taille: 90
+    lignes:
+      - {tex: 'a\times x^2+b\times x+c=a\times\left[\left(x+\dfrac{b}{2a}\right)^2-\dfrac{\Delta}{4a^2}\right]', a: [0, 0.25]}
+      - {tex: '\Delta<0\ \Rightarrow\ -\dfrac{\Delta}{4a^2}>0', a: [1, 0.05]}
+      - {texte: {fr: "Le crochet est positif : partout le signe de a", en: "The bracket is positive: the sign of a everywhere"}, couleur: jaune, encadre: true, a: [1, 0.6]}
+    voix:
+      fr: ["Pourquoi garde-t-il le signe de a quand delta est négatif ? Reprenons le carré complété du chapitre deux. Le trinôme est égal à a, fois un crochet.",
+           "Dans ce crochet, le carré est positif ou nul. Si delta est négatif, moins delta sur quatre a au carré est strictement positif. Le crochet est donc toujours positif, et seul a donne le signe."]
+      en: ["Why does it keep the sign of a when delta is negative? Let us go back to the completed square of chapter two. The quadratic equals a, times a bracket.",
+           "In this bracket, the square is positive or zero. If delta is negative, minus delta over four a squared is strictly positive. So the bracket is always positive, and only a gives the sign."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "lire une inéquation sur la parabole", en: "reading an inequality on the parabola"}
+    animation: parabole_signe
+    pleine: true
+    donnees:
+      a: 1
+      b: -3
+      c: -10
+      sens: "<="
+      x: {min: -4, max: 7, pas: 1}
+      y: {min: -15, max: 15, pas: 5}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Exemple résolu. On veut x au carré, moins trois x, moins dix, inférieur ou égal à zéro. Le nombre a vaut un, il est positif, donc la parabole est tournée vers le haut.",
+           "D'abord, on cherche les points sur l'axe. Delta vaut neuf plus quarante, soit quarante-neuf. Les solutions de l'équation sont trois moins sept, sur deux, donc moins deux, et trois plus sept, sur deux, donc cinq.",
+           "Ensuite, on lit le signe. Inférieur ou égal à zéro veut dire sous l'axe, ou sur l'axe. C'est la partie de la courbe entre moins deux et cinq.",
+           "L'ensemble des solutions est l'intervalle de moins deux à cinq, bornes comprises, car l'inégalité est large."]
+      en: ["Worked example. We want x squared, minus three x, minus ten, to be less than or equal to zero. The number a is one, it is positive, so the parabola opens upwards.",
+           "First, we find the points on the axis. Delta is nine plus forty, which is forty-nine. The solutions of the equation are three minus seven, over two, so minus two, and three plus seven, over two, so five.",
+           "Then we read the sign. Less than or equal to zero means below the axis, or on the axis. This is the part of the curve between minus two and five.",
+           "The solution set is the interval from minus two to five, endpoints included, because the inequality is not strict."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Je prends la racine !", en: "I take the root!"}
+    faux: 'x^2\geq 9\ \Rightarrow\ x\geq 3'
+    explication: {fr: '(-5)^2=25\geq 9\ :\ -5\ \text{convient}', en: '(-5)^2=25\geq 9\text{: }-5\ \text{works}'}
+    cartouche: {fr: "On passe tout d'un côté, puis on étudie le signe.", en: "Move everything to one side, then study the sign."}
+    correction: {fr: 'x\leq -3\quad\text{ou}\quad x\geq 3', en: 'x\leq -3\quad\text{or}\quad x\geq 3'}
+    voix:
+      fr: ["Erreur fréquente, prendre la racine carrée dans une inéquation. Lina écrit que x au carré est supérieur ou égal à neuf, donc que x est supérieur ou égal à trois.",
+           "Elle oublie tous les nombres négatifs, comme moins cinq, dont le carré est vingt-cinq. La bonne méthode étudie le signe de x au carré moins neuf. Il est positif à l'extérieur de moins trois et trois."]
+      en: ["A common mistake is taking the square root in an inequality. Lina writes that x squared is greater than or equal to nine, so x is greater than or equal to three.",
+           "She forgets all the negative numbers, like minus five, whose square is twenty-five. The right method studies the sign of x squared minus nine. It is positive outside minus three and three."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · application", en: "exercise 3.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Résous l'inéquation :"
+      en: "Solve the inequality:"
+    donnees: '-3x+5\leq 11'
+    lignes:
+      - {largeur: 820, tex: '-3x\leq 11-5', a: [1, 0.2]}
+      - {largeur: 820, tex: '-3x\leq 6', a: [1, 0.7]}
+      - {largeur: 820, tex: 'x\geq 6\div(-3)', a: [2, 0.2]}
+    resultat: {tex: 'x\geq -2'}
+    voix:
+      fr: ["À ton tour de jouer ! Résous moins trois x, plus cinq, inférieur ou égal à onze. Mets la vidéo sur pause.",
+           "On retire cinq des deux côtés. Le sens ne change pas, et on obtient moins trois x inférieur ou égal à six.",
+           "On divise par moins trois, un nombre négatif. Le sens de l'inégalité change. Donc x est supérieur ou égal à moins deux. On teste avec zéro, qui convient. Cinq est bien inférieur à onze."]
+      en: ["Now it is your turn! Solve minus three x, plus five, less than or equal to eleven. Pause the video.",
+           "We subtract five from both sides. The direction does not change, and we get minus three x less than or equal to six.",
+           "We divide by minus three, a negative number. The inequality is reversed. So x is greater than or equal to minus two. Let us test with zero, which works. Five is indeed less than eleven."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 3.2 · intermédiaire", en: "exercise 3.2 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Quel est l'ensemble des solutions de x² − x − 6 > 0 ?"
+      en: "What is the solution set of x² − x − 6 > 0?"
+    choix:
+      - {fr: "x compris entre −2 et 3", en: "x between −2 and 3"}
+      - {fr: "x plus grand que 3 seulement", en: "x greater than 3 only"}
+      - {fr: "x plus petit que −2 ou plus grand que 3", en: "x less than −2 or greater than 3"}
+    bonne: 2
+    barrer: [{choix: 0, a: [2, 0.45]}, {choix: 1, a: [2, 0.85]}]
+    a_bonne: [2, 0.15]
+    voix:
+      fr: ["Exercice intermédiaire. Quel est l'ensemble des solutions de x au carré, moins x, moins six, strictement supérieur à zéro ? Mets la vidéo sur pause.",
+           "Delta vaut un plus vingt-quatre, soit vingt-cinq, et sa racine est cinq. Les solutions de l'équation sont un moins cinq, sur deux, donc moins deux, et un plus cinq, sur deux, donc trois.",
+           "Le nombre a est positif. Le trinôme est donc positif à l'extérieur des solutions. C'est la réponse C. La réponse A donne la zone où il est négatif, et la réponse B oublie la partie gauche."]
+      en: ["Intermediate exercise. What is the solution set of x squared, minus x, minus six, strictly greater than zero? Pause the video.",
+           "Delta is one plus twenty-four, which is twenty-five, and its square root is five. The solutions of the equation are one minus five, over two, so minus two, and one plus five, over two, so three.",
+           "The number a is positive. So the quadratic is positive outside the solutions. This is answer C. Answer A gives the region where it is negative, and answer B forgets the left part."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 12
+    enonce:
+      fr: "Prime x : 1 000 − 2x contrats, 100 € de sinistres chacun.\nPour quelles primes gagne-t-on au moins 60 000 € ?"
+      en: "Premium x: 1,000 − 2x contracts, €100 of claims each.\nFor which premiums is the profit at least €60,000?"
+    lignes:
+      - {largeur: 820, tex: {fr: '(x-100)\times(1\,000-2x)\geq 60\,000', en: '(x-100)\times(1{,}000-2x)\geq 60{,}000'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '-2x^2+1\,200x-160\,000\geq 0', en: '-2x^2+1{,}200x-160{,}000\geq 0'}, a: [2, 0.4]}
+      - {largeur: 820, tex: {fr: 'x^2-600x+80\,000\leq 0', en: 'x^2-600x+80{,}000\leq 0'}, a: [2, 0.8]}
+      - {largeur: 820, tex: {fr: '\Delta=600^2-4\times 80\,000=40\,000', en: '\Delta=600^2-4\times 80{,}000=40{,}000'}, a: [3, 0.1]}
+    resultat: {tex: '200\leq x\leq 400', a: [4, 0.5]}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. L'entreprise fictive Actu-Basics Assurance vend un contrat à la prime x, en euros. Le nombre de contrats vendus est mille moins deux x. Chaque contrat coûte en moyenne cent euros de sinistres. Pour quelles primes le bénéfice atteint-il au moins soixante mille euros ? Mets la vidéo sur pause.",
+           "Un contrat rapporte x moins cent euros. On multiplie par le nombre de contrats, mille moins deux x. Ce produit doit être supérieur ou égal à soixante mille.",
+           "On développe. Mille x plus deux cents x donne mille deux cents x. On obtient moins deux x au carré, plus mille deux cents x, moins cent mille. On retire soixante mille, puis on divise par moins deux. Le sens de l'inégalité change.",
+           "Delta vaut trois cent soixante mille, moins trois cent vingt mille, soit quarante mille. Sa racine est deux cents.",
+           "Les solutions de l'équation sont six cents moins deux cents, sur deux, donc deux cents, et six cents plus deux cents, sur deux, donc quatre cents. Le trinôme est négatif entre les deux. La prime doit être comprise entre deux cents et quatre cents euros."]
+      en: ["Here is the exam question announced at the start. The fictional company Actu-Basics Insurance sells a contract at premium x, in euros. The number of contracts sold is one thousand minus two x. Each contract costs one hundred euros in claims on average. For which premiums is the profit at least sixty thousand euros? Pause the video.",
+           "One contract earns x minus one hundred euros. We multiply by the number of contracts, one thousand minus two x. This product must be greater than or equal to sixty thousand.",
+           "We expand. One thousand x plus two hundred x gives twelve hundred x. We get minus two x squared, plus twelve hundred x, minus one hundred thousand. We subtract sixty thousand, then we divide by minus two. The inequality is reversed.",
+           "Delta is three hundred and sixty thousand, minus three hundred and twenty thousand, which is forty thousand. Its square root is two hundred.",
+           "The solutions of the equation are six hundred minus two hundred, over two, so two hundred, and six hundred plus two hundred, over two, so four hundred. The quadratic is negative between the two. The premium must be between two hundred and four hundred euros."]
+
+  - type: vecto
+    titre: {fr: "CORRECTION", en: "SOLUTION"}
+    sous_titre: {fr: "la bonne zone de prix", en: "the right price range"}
+    animation: parabole_signe
+    pleine: true
+    donnees:
+      a: -2
+      b: 1200
+      c: -100000
+      seuil: 60000
+      sens: ">="
+      x: {min: 0, max: 700, pas: 100}
+      y: {min: -20000, max: 100000, pas: 20000}
+      nom_x: {fr: "prime (€)", en: "premium (€)"}
+      nom_y: {fr: "bénéfice (€)", en: "profit (€)"}
+    etapes: [[0, 0.0], [1, 0.0], [2, 0.0], [3, 0.0]]
+    voix:
+      fr: ["Vérifions sur le graphique. Le bénéfice est une parabole tournée vers le bas. Il est négatif sous cent euros, car la prime ne couvre pas les sinistres. Il redevient négatif au-dessus de cinq cents euros.",
+           "Traçons la droite des soixante mille euros. La courbe la coupe pour une prime de deux cents euros, et pour une prime de quatre cents euros.",
+           "Entre les deux, la courbe passe au-dessus de la droite. C'est la zone que cherchent John et Marvette.",
+           "Au milieu, à trois cents euros, on vend quatre cents contrats, et chacun rapporte deux cents euros. Le bénéfice est de quatre-vingt mille euros, le plus grand possible."]
+      en: ["Let us check on the graph. The profit is a parabola that opens downwards. It is negative below one hundred euros, because the premium does not cover the claims. It becomes negative again above five hundred euros.",
+           "Let us draw the line at sixty thousand euros. The curve crosses it at a premium of two hundred euros, and at a premium of four hundred euros.",
+           "Between the two, the curve is above the line. This is the range John and Marvette are looking for.",
+           "In the middle, at three hundred euros, four hundred contracts are sold, and each one earns two hundred euros. The profit is eighty thousand euros, the largest possible."]
+
+  # ------------------------------------------------------------------ clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Factoriser, puis produit nul", en: "Factor, then zero product"}, a: [0, 0.2]}
+      - {texte: {fr: "Ne jamais diviser par x", en: "Never divide by x"}, a: [0, 0.7]}
+      - {texte: {fr: "Discriminant : deux, une ou zéro solution", en: "Discriminant: two, one or no solution"}, a: [1, 0.1]}
+      - {texte: {fr: "Signe de a, sauf entre les solutions", en: "Sign of a, except between solutions"}, a: [2, 0.1]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons cet épisode ensemble. Pour résoudre une équation, on met tout d'un côté, on factorise, et on applique la règle du produit nul. On ne divise jamais par une quantité qui peut être nulle.",
+           "Pour une équation du second degré, on calcule delta, b au carré moins quatre a c. Son signe donne le nombre de solutions, et la formule donne leur valeur.",
+           "Pour une inéquation, on cherche d'abord les solutions de l'équation. Le trinôme a le signe de a, sauf entre ses solutions."]
+      en: ["Let us sum up this episode. To solve an equation, we move everything to one side, we factor, and we apply the zero-product rule. We never divide by a quantity that can be zero.",
+           "For a quadratic equation, we compute delta, b squared minus four a c. Its sign gives the number of solutions, and the formula gives their value.",
+           "For an inequality, we first find the solutions of the equation. The quadratic has the sign of a, except between its solutions."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\Delta=b^2-4\times a\times c\qquad\qquad x=\dfrac{-b\pm\sqrt{\Delta}}{2a}'
+    phrase:
+      fr: "Compléter le carré : toute la formule vient de là."
+      en: "Completing the square: the whole formula comes from there."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 2 : Fonctions, domaine, composée et fonction réciproque", en: "Video 2: Functions, domain, composition and inverse functions"}
+    voix:
+      fr: ["À retenir, la formule du second degré n'a rien de magique. Elle vient d'un carré auquel il manque un coin.",
+           "Et toi, voici ta question. Quelle prime donne exactement un bénéfice nul, et pourquoi y en a-t-il deux ? Écris ton calcul en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours mathématiques.",
+           "Merci d'avoir suivi cet épisode, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, on étudiera les fonctions, leur domaine, leur composée et leur réciproque. À très bientôt pour la suite !"]
+      en: ["Key takeaway, there is nothing magic about the quadratic formula. It comes from a square with a missing corner.",
+           "Now here is your question. Which premium gives a profit of exactly zero, and why are there two of them? Write your computation in the comments! If this episode helped you, like the video, share it and subscribe to follow the mathematics path.",
+           "Thanks for watching this episode, and well done for making it to the end! In the next video, we will study functions, their domain, composition and inverse. See you very soon for the next one!"]
+
+verifier:
+  - {expression: "6 ** 2 - 6 * 6", attendu: 0, libelle: "Ex. 1.1 : 6 est solution"}
+  - {expression: "4 * (3 / 2) ** 2 - 9", attendu: 0, tolerance: 0.000001, libelle: "Ex. 1.2 : 3/2 est solution"}
+  - {expression: "(-7) ** 2 - 49", attendu: 0, libelle: "Exercice 1.1 : -7 est solution"}
+  - {expression: "(-2 + 2) ** 2 - 3 * (-2 + 2)", attendu: 0, libelle: "Exercice 1.2 : -2 est solution"}
+  - {expression: "(1 + 2) ** 2 - 3 * (1 + 2)", attendu: 0, libelle: "Exercice 1.2 : 1 est solution"}
+  - {expression: "(-5) ** 3 - 25 * (-5)", attendu: 0, libelle: "Exercice 1.3 : -5 est solution"}
+  - {expression: "2 ** 2 + 6 * 2", attendu: 16, libelle: "Compléter le carré : x = 2"}
+  - {expression: "(-8) ** 2 + 6 * (-8)", attendu: 16, libelle: "Compléter le carré : x = -8"}
+  - {expression: "(-4) ** 2 - 4 * 1 * 3", attendu: 4, libelle: "Paraboles : delta pour c = 3"}
+  - {expression: "(-4) ** 2 - 4 * 1 * 4", attendu: 0, libelle: "Paraboles : delta pour c = 4"}
+  - {expression: "(-4) ** 2 - 4 * 1 * 5", attendu: -4, libelle: "Paraboles : delta pour c = 5"}
+  - {expression: "(-5) ** 2 - 4 * 2 * (-3)", attendu: 49, libelle: "Ex. 2.1 : delta"}
+  - {expression: "2 * (-0.5) ** 2 - 5 * (-0.5) - 3", attendu: 0, tolerance: 0.000001, libelle: "Ex. 2.1 : -1/2 est solution"}
+  - {expression: "2 * 3 ** 2 - 5 * 3 - 3", attendu: 0, libelle: "Ex. 2.1 : 3 est solution"}
+  - {expression: "-0.5 + 3", attendu: 2.5, tolerance: 0.000001, libelle: "Somme des solutions : 5/2"}
+  - {expression: "-0.5 * 3", attendu: -1.5, tolerance: 0.000001, libelle: "Produit des solutions : -3/2"}
+  - {expression: "(-4) ** 2 + (-4) - 12", attendu: 0, libelle: "Exercice 2.1 : -4 est solution"}
+  - {expression: "3 ** 2 + 3 - 12", attendu: 0, libelle: "Exercice 2.1 : 3 est solution"}
+  - {expression: "6 ** 2 - 4 * 9", attendu: 0, libelle: "Exercice 2.2 : delta nul pour m = 6"}
+  - {expression: "100 ** 2 + 4 * 100 * 231", attendu: 102400, libelle: "Exercice 2.3 : delta"}
+  - {expression: "320 ** 2", attendu: 102400, libelle: "Exercice 2.3 : racine de delta"}
+  - {expression: "100 * 1.1 ** 2 + 100 * 1.1", attendu: 231, tolerance: 0.000001, libelle: "Exercice 2.3 : vérification du taux de 10 %"}
+  - {expression: "(-2) ** 2 - 3 * (-2) - 10", attendu: 0, libelle: "Ex. 3.1 : -2 est solution de l'équation"}
+  - {expression: "5 ** 2 - 3 * 5 - 10", attendu: 0, libelle: "Ex. 3.1 : 5 est solution de l'équation"}
+  - {expression: "-3 * (-2) + 5", attendu: 11, libelle: "Exercice 3.1 : borne"}
+  - {expression: "(-2) ** 2 - (-2) - 6", attendu: 0, libelle: "Exercice 3.2 : -2 est solution de l'équation"}
+  - {expression: "3 ** 2 - 3 - 6", attendu: 0, libelle: "Exercice 3.2 : 3 est solution de l'équation"}
+  - {expression: "(200 - 100) * (1000 - 2 * 200)", attendu: 60000, libelle: "Synthèse : prime de 200 €"}
+  - {expression: "(400 - 100) * (1000 - 2 * 400)", attendu: 60000, libelle: "Synthèse : prime de 400 €"}
+  - {expression: "(300 - 100) * (1000 - 2 * 300)", attendu: 80000, libelle: "Synthèse : bénéfice maximal à 300 €"}
+  - {expression: "(500 - 100) * (1000 - 2 * 500)", attendu: 0, libelle: "Synthèse : bénéfice nul à 500 €"}
+  - {expression: "600 ** 2 - 4 * 80000", attendu: 40000, libelle: "Synthèse : delta"}

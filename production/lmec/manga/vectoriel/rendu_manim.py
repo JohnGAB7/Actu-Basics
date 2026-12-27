@@ -69,8 +69,9 @@ def main(chemin_demande: str, dossier: str) -> None:
         raise SystemExit("Manim n'a produit aucune vidéo")
     sortie.mkdir(parents=True, exist_ok=True)
     import subprocess
-    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(films[0]), "-pix_fmt", "rgba", "-start_number", "0",
-                    str(sortie / "f%05d.png")], check=True)
+    # Manim livre des couleurs prémultipliées par l'opacité : sans la correction, tout fondu passait par du gris.
+    subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(films[0]), "-vf", "format=gbrap,unpremultiply=inplace=1",
+                    "-pix_fmt", "rgba", "-start_number", "0", str(sortie / "f%05d.png")], check=True)
     shutil.rmtree(travail, ignore_errors=True)
 
 
@@ -140,7 +141,13 @@ class Outils:
             fig.text(0, 0, f"${tex}$", fontsize=48, color=couleur)
             fig.savefig(nom, transparent=True, bbox_inches="tight", pad_inches=0.02)
             nettoyer_svg(nom)
-        return self.mn.SVGMobject(str(nom), stroke_width=0, height=None)
+        m = self.mn.SVGMobject(str(nom), stroke_width=0, height=None)
+        # Le premier tracé est le cadre invisible de matplotlib : Write et Transform le faisaient apparaître en gris.
+        # Il est réduit à deux coins sans surface : la formule garde exactement ses dimensions, rien ne se dessine.
+        cadre = m.submobjects[0]
+        coins = [cadre.get_corner(self.mn.UL), cadre.get_corner(self.mn.DR)]
+        cadre.set_points([c for c in coins for _ in range(4)])
+        return m
 
     def carte(self, mob, fond: str = BLANC, marge: float = 26, bord: float = 6):
         r = self.mn.RoundedRectangle(corner_radius=self.lg_px(16), width=mob.width + self.lg_px(2 * marge),

@@ -1,0 +1,441 @@
+# English texts for session V11.01. Numbers, answers and tests live in contenus/mathematiques/math-05/s01.yaml.
+titre: "Matrices: product, determinant, inverse and 2 × 2 systems"
+
+fiche:
+  vue_ensemble:
+    question: "How do you write and solve several linear equations at once, and how do you move a portfolio spread across several classes forward in time?"
+    pourquoi: "A matrix arranges numbers in rows and columns, and its product chains linear calculations: prices of several products, moves from one risk class to another (bonus-malus), linear regression, covariance matrices. The determinant tells whether a system has a unique solution, the inverse gives it. These tools are the basis of regression (SOA exams SRM and PA, CAS MAS-I) and of Markov chains."
+    objectifs:
+      - "Read the size and the entries of a matrix, add matrices and multiply by a number."
+      - "Compute a matrix product and know when it exists."
+      - "Compute a 2 × 2 determinant and interpret it."
+      - "Compute the inverse of a 2 × 2 matrix and prove the formula."
+      - "Solve a 2 × 2 system with the inverse or with Cramer's rule."
+    prerequis:
+      - "Σ notation (module S04)."
+      - "Solving a first-degree equation, such as $3 \\times x + 2 = 11$."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "An $n \\times m$ matrix: $n$ rows, $m$ columns."
+      - "Product: row of $A$ × column of $B$, then sum."
+      - "$\\det = a \\times d - b \\times c$; zero: no inverse."
+      - "Inverse: swap $a$ and $d$, change the sign of $b$ and $c$, divide by $\\det$."
+      - "System: $A \\times v = b$, so $v = A^{-1} \\times b$."
+  cours_complet:
+    sections:
+      - titre: "1. Matrices and vectors"
+        contenu: "Definitions. An $n \\times m$ matrix is a table of numbers with $n$ rows and $m$ columns; $a_{ij}$ is the entry in row $i$ and column $j$. A matrix with a single column is a column vector, with a single row a row vector. A square matrix has as many rows as columns; the identity matrix $I$ has 1s on the diagonal and 0s elsewhere. Entry-by-entry operations: the sum $A + B$ of two matrices of the same size adds the entries in the same place, and $k \\times A$ multiplies each entry by the number $k$. Example: for $A = \\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}$, $a_{21} = 2$ and $2 \\times A = \\begin{pmatrix} 6 & 2 \\\\ 4 & 8 \\end{pmatrix}$. In plain words: a matrix is an Excel table, and its simple operations are done cell by cell."
+        formules:
+          - explication: "The first index gives the row, the second the column."
+      - titre: "2. The matrix product"
+        contenu: "Definition. If $A$ is $n \\times m$ and $B$ is $m \\times p$, the product $A \\times B$ is the $n \\times p$ matrix with entries $(A \\times B)_{ij} = \\sum_{k=1}^{m} a_{ik} \\times b_{kj}$: row $i$ of $A$ and column $j$ of $B$ are multiplied term by term, then added. It only exists if the number of columns of $A$ equals the number of rows of $B$. Why this definition? Because it writes a linear system: $\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix} \\times \\begin{pmatrix} x \\\\ y \\end{pmatrix} = \\begin{pmatrix} 3 \\times x + 1 \\times y \\\\ 2 \\times x + 4 \\times y \\end{pmatrix}$, and chaining two linear transformations amounts to multiplying their matrices. Properties: $A \\times I = I \\times A = A$; in general $A \\times B \\neq B \\times A$ (order matters). Example: $A \\times A = \\begin{pmatrix} 3 \\times 3 + 1 \\times 2 & 3 \\times 1 + 1 \\times 4 \\\\ 2 \\times 3 + 4 \\times 2 & 2 \\times 1 + 4 \\times 4 \\end{pmatrix} = \\begin{pmatrix} 11 & 7 \\\\ 14 & 18 \\end{pmatrix}$."
+        formules:
+          - explication: "Size: $(n \\times m)$ times $(m \\times p)$ gives $n \\times p$; the two $m$ in the middle must be equal."
+      - titre: "3. The 2 × 2 determinant"
+        contenu: "Definition. For $A = \\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix}$, $\\det A = a \\times d - b \\times c$. Interpretation: $|\\det A|$ is the area of the parallelogram formed by the two columns of $A$, that is, the factor by which $A$ multiplies areas. Property: $\\det A = 0$ exactly when the two rows (or the two columns) are proportional; the parallelogram is then flat, and $A$ squashes the plane onto a line. Examples: $\\det \\begin{pmatrix} 2 & 5 \\\\ 1 & 3 \\end{pmatrix} = 6 - 5 = 1$; $\\det \\begin{pmatrix} 2 & 4 \\\\ 1 & 2 \\end{pmatrix} = 4 - 4 = 0$, and indeed the first row is twice the second. In plain words: the determinant tells whether the matrix keeps some “room” or squashes everything."
+        formules:
+          - explication: "Main diagonal minus the other diagonal, in that order."
+      - titre: "4. The inverse of a 2 × 2 matrix"
+        contenu: "Definition. The inverse of $A$, if it exists, is the matrix $A^{-1}$ such that $A \\times A^{-1} = A^{-1} \\times A = I$. Property: if $\\det A \\neq 0$, $A^{-1} = \\frac{1}{a \\times d - b \\times c} \\times \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$. Proof by the product: $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\times \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix} = \\begin{pmatrix} a \\times d - b \\times c & -a \\times b + b \\times a \\\\ c \\times d - d \\times c & -c \\times b + d \\times a \\end{pmatrix} = (a \\times d - b \\times c) \\times I$; dividing by $\\det A$ gives $I$. If $\\det A = 0$, no inverse exists: the product above is the zero matrix, and you cannot divide. Example: $\\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}^{-1} = \\frac{1}{10} \\times \\begin{pmatrix} 4 & -1 \\\\ -2 & 3 \\end{pmatrix}$. In plain words: swap the two diagonal entries, change the sign of the other two, and divide by the determinant."
+        formules:
+          - explication: "Mandatory check: $A \\times A^{-1}$ must give $I$ back."
+      - titre: "5. 2 × 2 systems and Cramer's rule"
+        contenu: "The system $a \\times x + b \\times y = e$, $c \\times x + d \\times y = f$ is written $A \\times v = w$ with $v = \\begin{pmatrix} x \\\\ y \\end{pmatrix}$ and $w = \\begin{pmatrix} e \\\\ f \\end{pmatrix}$ (section 2). If $\\det A \\neq 0$, multiply on the left by $A^{-1}$: $A^{-1} \\times A \\times v = I \\times v = v$, so the unique solution is $v = A^{-1} \\times w$. Carrying out this product with the formula of section 4: $x = \\frac{d \\times e - b \\times f}{a \\times d - b \\times c}$ and $y = \\frac{a \\times f - c \\times e}{a \\times d - b \\times c}$; this is Cramer's rule. If $\\det A = 0$, the two equations have proportional left-hand sides: either they contradict each other (no solution), or they say the same thing (infinitely many). Example: $3 \\times x + y = 7$ and $2 \\times x + 4 \\times y = 18$ give $x = \\frac{28 - 18}{10} = 1$ and $y = \\frac{54 - 14}{10} = 4$."
+        formules:
+          - explication: "Replace the column of the unknown with the right-hand side, and divide by $\\det A$."
+  methodes:
+    methodes:
+      - titre: "Multiply two matrices"
+        quand_utiliser: "Chaining two transformations, writing a system, projecting a portfolio."
+        etapes:
+          - "Check the sizes: columns of $A$ = rows of $B$; the result has the rows of $A$ and the columns of $B$."
+          - "For each cell $(i, j)$: row $i$ of $A$ times column $j$ of $B$, term by term, then sum."
+          - "Check one cell at random a second time."
+        controles:
+          - "Multiplying by $I$ changes nothing."
+        erreurs:
+          - "Multiplying cell by cell instead of row by column; assuming $A \\times B = B \\times A$."
+      - titre: "Invert a 2 × 2 matrix"
+        quand_utiliser: "Solving several systems with the same matrix, undoing a transformation."
+        etapes:
+          - "Compute $\\det A = a \\times d - b \\times c$; if it is zero, stop."
+          - "Swap $a$ and $d$, change the sign of $b$ and $c$."
+          - "Divide each entry by $\\det A$, then check $A \\times A^{-1} = I$."
+        controles:
+          - "The product with $A$ gives the identity back."
+        erreurs:
+          - "Forgetting a sign change or the division by the determinant."
+      - titre: "Solve a 2 × 2 system"
+        quand_utiliser: "Two unknowns linked by two linear equations."
+        etapes:
+          - "Write $A$ and the right-hand side $w$, with the unknowns in the same order."
+          - "Compute $\\det A$, then $x$ and $y$ with Cramer's rule."
+          - "Put $x$ and $y$ back into both equations."
+        controles:
+          - "Both equations hold."
+        erreurs:
+          - "Mixing up the order of the unknowns between the two rows."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · Order matters"
+        enonce: "For $A = \\begin{pmatrix} 1 & 2 \\\\ 0 & 1 \\end{pmatrix}$ and $B = \\begin{pmatrix} 2 & 0 \\\\ 1 & 3 \\end{pmatrix}$, compute $A \\times B$ and $B \\times A$."
+        raisonnement:
+          - "$A \\times B = \\begin{pmatrix} 1 \\times 2 + 2 \\times 1 & 1 \\times 0 + 2 \\times 3 \\\\ 0 \\times 2 + 1 \\times 1 & 0 \\times 0 + 1 \\times 3 \\end{pmatrix} = \\begin{pmatrix} 4 & 6 \\\\ 1 & 3 \\end{pmatrix}$."
+          - "$B \\times A = \\begin{pmatrix} 2 \\times 1 + 0 \\times 0 & 2 \\times 2 + 0 \\times 1 \\\\ 1 \\times 1 + 3 \\times 0 & 1 \\times 2 + 3 \\times 1 \\end{pmatrix} = \\begin{pmatrix} 2 & 4 \\\\ 1 & 5 \\end{pmatrix}$."
+          - "The two products are different."
+        resultat: "$A \\times B \\neq B \\times A$."
+        interpretation: "Doing $B$ then $A$ is not doing $A$ then $B$, as with two successive discounts of different kinds."
+        controles:
+          - "$\\det(A \\times B) = 12 - 6 = 6 = \\det A \\times \\det B = 1 \\times 6$."
+      - titre: "Example 2 · An inverse"
+        enonce: "Compute the inverse of $A = \\begin{pmatrix} 2 & 1 \\\\ 5 & 3 \\end{pmatrix}$."
+        raisonnement:
+          - "$\\det A = 2 \\times 3 - 1 \\times 5 = 1$."
+          - "$A^{-1} = \\frac{1}{1} \\times \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$."
+          - "Check: $A \\times A^{-1} = \\begin{pmatrix} 6 - 5 & -2 + 2 \\\\ 15 - 15 & -5 + 6 \\end{pmatrix} = I$."
+        resultat: "$A^{-1} = \\begin{pmatrix} 3 & -1 \\\\ -5 & 2 \\end{pmatrix}$."
+        interpretation: "With a determinant equal to 1, the inverse only has whole numbers."
+        controles:
+          - "The product does give the identity."
+      - titre: "Example 3 · Recover two prices"
+        enonce: "At Actu-Basics Insurance, a fictitious company, 2 car policies and 1 home policy cost €900; 1 car policy and 3 home policies cost €950. Find the price $x$ of a car policy and $y$ of a home policy."
+        raisonnement:
+          - "$A = \\begin{pmatrix} 2 & 1 \\\\ 1 & 3 \\end{pmatrix}$, $\\det A = 6 - 1 = 5$."
+          - "$x = \\frac{3 \\times 900 - 1 \\times 950}{5} = \\frac{2{,}700 - 950}{5} = 350$."
+          - "$y = \\frac{2 \\times 950 - 1 \\times 900}{5} = \\frac{1{,}900 - 900}{5} = 200$."
+        resultat: "€350 for car, €200 for home."
+        interpretation: "Two baskets of policies are enough to recover the two prices, because they are not proportional ($\\det \\neq 0$)."
+        controles:
+          - "$700 + 200 = 900$ and $350 + 600 = 950$."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Sizes and product"
+        enonce: "Compute $\\begin{pmatrix} 1 & 2 & 3 \\\\ 4 & 5 & 6 \\end{pmatrix} \\times \\begin{pmatrix} 1 \\\\ 0 \\\\ 2 \\end{pmatrix}$. Can the product be done in the other order?"
+        corrige:
+          - "Sizes: $(2 \\times 3)$ times $(3 \\times 1)$ gives $2 \\times 1$."
+          - "$\\begin{pmatrix} 1 + 0 + 6 \\\\ 4 + 0 + 12 \\end{pmatrix} = \\begin{pmatrix} 7 \\\\ 16 \\end{pmatrix}$."
+          - "In the other order, $(3 \\times 1)$ times $(2 \\times 3)$: 1 column against 2 rows, the product does not exist."
+        feedback: "Always check the sizes before computing."
+      - titre: "Exercise 2 · Determinants"
+        enonce: "Compute the determinants of $\\begin{pmatrix} 4 & 2 \\\\ 6 & 3 \\end{pmatrix}$, $\\begin{pmatrix} 5 & -2 \\\\ 3 & 1 \\end{pmatrix}$ and $\\begin{pmatrix} 0.5 & 0 \\\\ 0 & 4 \\end{pmatrix}$."
+        corrige:
+          - "$4 \\times 3 - 2 \\times 6 = 12 - 12 = 0$: the second row is 1.5 times the first."
+          - "$5 \\times 1 - (-2) \\times 3 = 5 + 6 = 11$."
+          - "$0.5 \\times 4 - 0 \\times 0 = 2$."
+        feedback: "Watch the sign: minus a negative number gives an addition."
+      - titre: "Exercise 3 · A decimal inverse"
+        enonce: "Compute the inverse of $\\begin{pmatrix} 4 & 7 \\\\ 2 & 6 \\end{pmatrix}$ and check the first cell of the product."
+        corrige:
+          - "$\\det = 24 - 14 = 10$."
+          - "$A^{-1} = \\frac{1}{10} \\times \\begin{pmatrix} 6 & -7 \\\\ -2 & 4 \\end{pmatrix} = \\begin{pmatrix} 0.6 & -0.7 \\\\ -0.2 & 0.4 \\end{pmatrix}$."
+          - "First cell of $A \\times A^{-1}$: $4 \\times 0.6 + 7 \\times (-0.2) = 2.4 - 1.4 = 1$."
+        feedback: "The other cells give 0, 0 and 1 in the same way."
+      - titre: "Exercise 4 · A system with a negative determinant"
+        enonce: "Solve $x + 2 \\times y = 8$ and $3 \\times x - y = 3$."
+        corrige:
+          - "$A = \\begin{pmatrix} 1 & 2 \\\\ 3 & -1 \\end{pmatrix}$, $\\det A = -1 - 6 = -7$."
+          - "$x = \\frac{(-1) \\times 8 - 2 \\times 3}{-7} = \\frac{-14}{-7} = 2$; $y = \\frac{1 \\times 3 - 3 \\times 8}{-7} = \\frac{-21}{-7} = 3$."
+          - "Check: $2 + 6 = 8$ and $6 - 3 = 3$."
+        feedback: "A negative determinant is no problem: only a zero determinant prevents a conclusion."
+      - titre: "Exercise 5 · Exam style: two risk classes"
+        enonce: "At Actu-Basics Insurance, a fictitious company, each year a policyholder in the “bonus” class stays there with proportion 0.9 and moves to “malus” with 0.1; a “malus” policyholder moves to “bonus” with 0.3 and stays “malus” with 0.7. Matrix $P = \\begin{pmatrix} 0.9 & 0.1 \\\\ 0.3 & 0.7 \\end{pmatrix}$ (row: starting class). The portfolio has 800 “bonus” and 200 “malus”. a) Split after 1 year. b) After 2 years, using $P \\times P$. c) Stable split $(u, v)$ with $u + v = 1{,}000$."
+        corrige:
+          - "a) $(800, 200) \\times P = (800 \\times 0.9 + 200 \\times 0.3, \\; 800 \\times 0.1 + 200 \\times 0.7) = (780, 220)$."
+          - "b) $P \\times P = \\begin{pmatrix} 0.84 & 0.16 \\\\ 0.48 & 0.52 \\end{pmatrix}$, and $(800, 200) \\times P \\times P = (672 + 96, \\; 128 + 104) = (768, 232)$."
+          - "c) Stable: $0.1 \\times u = 0.3 \\times v$ (as many leaving “bonus” as entering it) and $u + v = 1{,}000$. System: $-0.1 \\times u + 0.3 \\times v = 0$, $u + v = 1{,}000$; $\\det = -0.1 - 0.3 = -0.4$; $u = \\frac{0 - 0.3 \\times 1{,}000}{-0.4} = 750$ and $v = \\frac{-0.1 \\times 1{,}000 - 0}{-0.4} = 250$."
+        feedback: "A row vector (1 × 2) times a 2 × 2 matrix gives a row vector: the size rule holds. This is the calculation of a Markov chain, on the syllabus of actuarial exams."
+  applications_labs:
+    applications:
+      - titre: "Matrices in Excel"
+        contexte: "Actu-Basics Insurance, a fictitious company, checks its pricing calculations in Excel."
+        objectif: "Compute a product, a determinant, an inverse and the solution of a system with Excel's matrix functions and in Python."
+        entrees:
+          - "$A = \\begin{pmatrix} 3 & 1 \\\\ 2 & 4 \\end{pmatrix}$ in A1:B2, right-hand side 7 and 18 in D1:D2."
+        hypotheses:
+          - "Recent Excel: results spill over several cells on their own."
+        procedure:
+          - "=MMULT(A1:B2, A1:B2) for $A \\times A$; =MDETERM(A1:B2) for the determinant; =MINVERSE(A1:B2) for the inverse."
+          - "=MMULT(MINVERSE(A1:B2), D1:D2) for the solution of the system."
+          - |
+            ```python
+            import numpy as np
+            A = np.array([[3, 1], [2, 4]])
+            print(A @ A, np.linalg.det(A), np.linalg.solve(A, [7, 18]))
+            ```
+        sorties:
+          - "$A \\times A$ has rows (11, 7) and (14, 18); $\\det A = 10$; solution $x = 1$, $y = 4$."
+        validation:
+          - "Same results as by hand (“By hand” step)."
+        limites:
+          - "A determinant very close to 0 makes the solution unstable: small data errors change the result a lot."
+      - titre: "Project a bonus-malus portfolio"
+        contexte: "The portfolio of exercise 5 evolves each year according to the matrix $P$."
+        objectif: "Project the split over several years and see that it gets closer to the stable split."
+        entrees:
+          - "$P = \\begin{pmatrix} 0.9 & 0.1 \\\\ 0.3 & 0.7 \\end{pmatrix}$, start (800, 200)."
+        hypotheses:
+          - "The moving proportions stay the same each year."
+        procedure:
+          - "Year 1: (780, 220); year 2: (768, 232), as in exercise 5."
+          - "In Excel: the vector in A1:B1, $P$ in D1:E2, then =MMULT(A1:B1, D1:E2) in A2, locking D1:E2 with the F4 key, and copy down."
+        sorties:
+          - "The “bonus” share goes down towards 750 and the “malus” share goes up towards 250."
+        validation:
+          - "$(750, 250) \\times P = (675 + 75, \\; 75 + 175) = (750, 250)$: the stable split no longer moves."
+        limites:
+          - "A real bonus-malus system has more than two classes; the matrices are then bigger, but the calculation is the same."
+  synthese_references:
+    memo:
+      - "$n \\times m$ matrix: $n$ rows, $m$ columns; $a_{ij}$ row $i$, column $j$."
+      - "$(A \\times B)_{ij} = \\sum_k a_{ik} \\times b_{kj}$; $(n \\times m)$ times $(m \\times p)$ gives $n \\times p$; $A \\times B \\neq B \\times A$."
+      - "$\\det = a \\times d - b \\times c$; zero if the rows are proportional."
+      - "$A^{-1} = \\frac{1}{\\det A} \\times \\begin{pmatrix} d & -b \\\\ -c & a \\end{pmatrix}$, if $\\det A \\neq 0$."
+      - "Cramer: $x = \\frac{d \\times e - b \\times f}{\\det A}$, $y = \\frac{a \\times f - c \\times e}{\\det A}$."
+    glossaire:
+      - {definition: "Table of numbers with n rows and m columns."}
+      - {definition: "Matrix with a single column."}
+      - {definition: "Row of A times column of B, term by term, then sum."}
+      - {definition: "Square matrix with 1s on the diagonal and 0s elsewhere."}
+      - {definition: "ad − bc for a 2 × 2 matrix; zero if there is no inverse."}
+      - {definition: "Matrix which, multiplied by A, gives the identity."}
+      - {definition: "Solution of a system by quotients of determinants."}
+    maitrise:
+      - "I can read the size and the entries of a matrix."
+      - "I can compute a matrix product and check that it exists."
+      - "I can compute and interpret a 2 × 2 determinant."
+      - "I can compute and check the inverse of a 2 × 2 matrix."
+      - "I can solve a 2 × 2 system."
+    references:
+      - {titre: "Strang, Introduction to Linear Algebra, MIT course 18.06 (free)", detail: "Matrix product, inverse, linear systems."}
+      - {titre: "OpenStax, College Algebra 2e, chapter 7 (free textbook)", detail: "Systems, matrices, Cramer's rule."}
+      - {titre: "SOA, Exam SRM (Statistics for Risk Modeling)", detail: "Linear regression is written with matrices."}
+
+etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "Solve 3x + 2 = 11."
+        options: ["x = 3", "x = 13/3", "x = 9"]
+        pourquoi:
+          rappel: >-
+            Take 2 away from both sides, then divide both sides by 3.
+          exemple: >-
+            Check: $3 \times 3 + 2 = 11$.
+          piege: >-
+            13/3 adds 2 instead of taking it away; 9 forgets to divide by 3.
+      - q: "What is 1 × 4 + 2 × 5 + 3 × 6?"
+        options: ["32", "21", "120"]
+        pourquoi:
+          rappel: >-
+            Do each multiplication, then add: it is a sum $\sum$ of products (module S04).
+          exemple: >-
+            This is exactly the calculation of one cell of a matrix product.
+          piege: >-
+            21 adds the six numbers; 120 is $4 \times 5 \times 6$, products without the additions.
+      - q: "If x + y = 5 and x − y = 1, what are x and y?"
+        options: ["x = 3 and y = 2", "x = 2 and y = 3", "x = 5 and y = 1"]
+        pourquoi:
+          rappel: >-
+            Adding the two equations makes $y$ disappear.
+          exemple: >-
+            Check: $3 + 2 = 5$ and $3 - 2 = 1$.
+          piege: >-
+            x = 2 and y = 3 gives $x - y = -1$, not 1.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Matrix.</b> An $n \times m$ <b>matrix</b> <i>(matrice)</i> is an array of numbers with $n$ rows and $m$ columns;
+          $a_{ij}$ is the entry in row $i$ and column $j$. The <b>product</b> $AB$ of an $n \times m$ matrix and an
+          $m \times p$ matrix is the $n \times p$ matrix with entries:
+      - formule: |
+          (AB)_{ij} = \sum_{k=1}^{m} a_{ik}\,b_{kj}
+      - p: >-
+          In plain words: entry $(i, j)$ is row $i$ of $A$ "multiplied" by column $j$ of $B$, term by term, then added up. The
+          number of columns of $A$ must equal the number of rows of $B$. In general, $AB \neq BA$: order matters.
+      - p: >-
+          <b>Determinant and inverse, 2 × 2.</b> For $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$, the
+          <b>determinant</b> <i>(déterminant)</i> is $\det A = ad - bc$. If $\det A \neq 0$, $A$ has an <b>inverse</b>
+          <i>(inverse)</i> $A^{-1}$, such that $A A^{-1} = A^{-1} A = I$:
+      - formule: |
+          A^{-1} = \frac{1}{ad - bc} \begin{pmatrix} d & -b \\ -c & a \end{pmatrix}
+      - p: >-
+          <b>Linear system.</b> The system $ax + by = e$, $cx + dy = f$ is written $A \begin{pmatrix} x \\ y \end{pmatrix}
+          = \begin{pmatrix} e \\ f \end{pmatrix}$. If $\det A \neq 0$, its unique solution is
+          $\begin{pmatrix} x \\ y \end{pmatrix} = A^{-1} \begin{pmatrix} e \\ f \end{pmatrix}$, that is
+          $x = \frac{de - bf}{ad - bc}$ and $y = \frac{af - ce}{ad - bc}$ (Cramer's rule).
+      - note: >-
+          Common mistakes: multiplying entry by entry instead of row by column; thinking that $AB = BA$; forgetting the minus
+          sign in $ad - bc$. If $\det A = 0$, the system has either no solution or infinitely many.
+      - sources:
+          - {titre: "Mathematics path, plan of module V11", detail: "Matrices, systems, projections and SVD"}
+          - {titre: "Strang, Introduction to Linear Algebra, MIT course 18.06 (free)", detail: "Matrix product, inverse, linear systems"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "What is the determinant of the matrix with rows (2, 5) and (1, 3)?"
+        pourquoi:
+          rappel: >-
+            For a 2 × 2 matrix, $\det = ad - bc$.
+          exemple: >-
+            $6 - 5 = 1$.
+          piege: >-
+            11 adds instead of subtracting; −1 computes $bc - ad$.
+      - q: "A is 2 × 3 and B is 3 × 4. What is the size of AB?"
+        pourquoi:
+          rappel: >-
+            $(n \times m)(m \times p)$ gives $n \times p$: keep the rows of $A$ and the columns of $B$.
+          exemple: >-
+            The two 3s "in the middle" must be equal, then they drop out.
+          piege: >-
+            4 × 2 swaps the two sizes: the rows come from $A$, the columns from $B$.
+      - q: "For two square matrices A and B of the same size, is AB = BA?"
+        options: ["Always", "Not in general", "Never"]
+        pourquoi:
+          rappel: >-
+            The matrix product is not commutative.
+          formule: |-
+            AB \neq BA \;\text{in general}
+          exemple: >-
+            With $A$ with rows (1, 1) and (0, 1), and $B$ with rows (1, 0) and (1, 1): $AB$ has rows (2, 1) and (1, 1), but $BA$ has rows (1, 1) and (1, 2).
+          piege: >-
+            "Never" is wrong too: for example, $A I = I A$.
+      - q: "A diagonal matrix has entries 2 and 4 on its diagonal. What is its inverse?"
+        options: ["the diagonal matrix with entries 1/2 and 1/4", "the diagonal matrix with entries −2 and −4", "the diagonal matrix with entries 4 and 2"]
+        pourquoi:
+          rappel: >-
+            Invert each diagonal entry: the product must give the identity.
+          exemple: >-
+            With the formula: $\det = 8$, and $\frac{1}{8}$ times the matrix with diagonal 4 and 2 gives the diagonal $\frac{1}{2}$ and $\frac{1}{4}$.
+          piege: >-
+            −2 and −4 mixes up inverse and opposite.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, looks for two premiums $x$ and $y$ (in hundreds) such that $3x + y = 7$
+      and $2x + 4y = 18$. With $A = \begin{pmatrix} 3 & 1 \\ 2 & 4 \end{pmatrix}$, compute $\det A$, the solution $x$ and $y$,
+      and the entry in row 2, column 1 of $A^2 = A \times A$.
+    donnees:
+      entetes: ['Equation', '$x$', '$y$', 'Right-hand side']
+      lignes: [['1', '3', '1', '7'], ['2', '2', '4', '18']]
+    solution: |
+      $\det A = 3 \times 4 - 1 \times 2 = 12 - 2 = 10$.
+      $x = \frac{4 \times 7 - 1 \times 18}{10} = \frac{28 - 18}{10} = 1$; $y = \frac{3 \times 18 - 2 \times 7}{10} = \frac{54 - 14}{10} = 4$. Check: $3 + 4 = 7$ and $2 + 16 = 18$.
+      $(A^2)_{21}$: row 2 of $A$ times column 1 of $A$, $2 \times 3 + 4 \times 2 = 6 + 8 = 14$.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python compute a matrix product, a 2 × 2 determinant and the solution of a 2 × 2 system, without any
+      library. If you have never coded, read the user guide below first: everything you need is there. Write without AI;
+      the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, is looking for two premiums $x$ and $y$ (in hundreds of euros) such
+          that $3 \times x + y = 7$ and $2 \times x + 4 \times y = 18$ (“By hand” step):
+      - donnees:
+          entetes: ['Equation', '$x$', '$y$', 'Right-hand side']
+          lignes: [['1', '3', '1', '7'], ['2', '2', '4', '18']]
+      - p: >-
+          In Python, a matrix is written as a list of rows: <code>A = [[3, 1], [2, 4]]</code>. The entry in row $i$ and
+          column $j$ is <code>A[i - 1][j - 1]</code>, because Python counts from 0: <code>A[1][0]</code> is 2, that is
+          $a_{21}$. <code>len(A)</code> gives the number of rows and <code>len(A[0])</code> the number of columns.
+    fonctions:
+      - role: "Computes the product $A \\times B$."
+        recoit: "A matrix <code>A</code> of size $n \\times m$ and a matrix <code>B</code> of size $m \\times p$, as lists of rows."
+        renvoie: "The $n \\times p$ matrix with entries $\\sum_k a_{ik} \\times b_{kj}$, as a list of rows."
+        exemple: "<code>mat_mult([[3, 1], [2, 4]], [[3, 1], [2, 4]])</code> returns <code>[[11, 7], [14, 18]]</code>."
+      - role: "Computes the determinant of a 2 × 2 matrix."
+        recoit: "<code>A = [[a, b], [c, d]]</code>."
+        renvoie: "The number $a \\times d - b \\times c$."
+        exemple: "<code>det2([[3, 1], [2, 4]])</code> returns <code>10</code>."
+      - role: "Solves the system $A \\times v = b$ with Cramer's rule."
+        recoit: "A 2 × 2 matrix <code>A</code> with non-zero determinant and the right-hand side <code>b = [e, f]</code>."
+        renvoie: "The list <code>[x, y]</code>."
+        exemple: "<code>solve2([[3, 1], [2, 4]], [7, 18])</code> returns <code>[1.0, 4.0]</code>."
+    exemple:
+      texte: >-
+        Two close functions, fully solved: the sum of two matrices, cell by cell, and the product of a matrix by a
+        vector, row by row, which writes the left-hand side of a system.
+      python: |
+        def mat_add(A, B):
+            """Sum of two matrices of the same size, cell by cell."""
+            result = []
+            for i in range(len(A)):              # each row
+                row = []
+                for j in range(len(A[0])):       # each column
+                    row.append(A[i][j] + B[i][j])
+                result.append(row)
+            return result
+
+        def mat_vec(A, v):
+            """Product of an n x m matrix by a vector of length m."""
+            result = []
+            for i in range(len(A)):
+                total = 0
+                for k in range(len(v)):          # row i of A, term by term with v
+                    total = total + A[i][k] * v[k]
+                result.append(total)
+            return result
+
+        print(mat_add([[3, 1], [2, 4]], [[1, 0], [0, 1]]))  # [[4, 1], [2, 5]]
+        print(mat_vec([[3, 1], [2, 4]], [1, 4]))            # [7, 18]: x = 1, y = 4 satisfy the system
+      explication:
+        - "Two nested loops go through every cell: <code>i</code> for the row, <code>j</code> for the column."
+        - "<code>row.append(...)</code> adds a number to the current row; <code>result.append(row)</code> adds the finished row to the matrix."
+        - "<code>mat_vec</code> computes $\\sum_k a_{ik} \\times v_k$ for each row: $3 \\times 1 + 1 \\times 4 = 7$ and $2 \\times 1 + 4 \\times 4 = 18$, the right-hand side of the system."
+        - "A matrix product is <code>mat_vec</code> applied to each column of <code>B</code>: so it needs three loops, over $i$, over $j$ and over $k$."
+    depart: |
+      def mat_mult(A, B):
+          """Product AB of an n x m matrix and an m x p matrix, as a list of rows."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def det2(A):
+          """Determinant ad - bc of the 2 x 2 matrix [[a, b], [c, d]]."""
+          raise NotImplementedError   # delete this line and write your calculation
+
+      def solve2(A, b):
+          """Solution [x, y] of A [x, y] = b for a 2 x 2 matrix with non-zero determinant (Cramer's rule)."""
+          raise NotImplementedError   # delete this line and write your calculation
+    tests:
+      - {nom: 'A × A for A = [[3, 1], [2, 4]]'}
+      - {nom: 'A 2 × 3 matrix times a 3 × 1 one gives a 2 × 1'}
+      - {nom: 'The determinant of [[3, 1], [2, 4]] is 10'}
+      - {nom: 'The premiums of the system are 1 and 4'}
+    indices:
+      - "<code>mat_mult</code>: reuse <code>mat_add</code> for the loops over <code>i</code> and <code>j</code> (with <code>len(B[0])</code> columns), and put inside the sum of <code>mat_vec</code>: <code>total = total + A[i][k] * B[k][j]</code> for <code>k</code> in <code>range(len(B))</code>."
+      - "<code>det2</code>: name the entries with <code>(a, b), (c, d) = A</code>, then return <code>a * d - b * c</code>."
+      - "<code>solve2</code>: call <code>det2(A)</code>, then apply the two Cramer formulas with <code>e, f = b</code>."
+    solution:
+      python: |
+        def mat_mult(A, B):
+            """Product AB of an n x m matrix and an m x p matrix, as a list of rows."""
+            result = []
+            for i in range(len(A)):
+                row = []
+                for j in range(len(B[0])):
+                    total = 0
+                    for k in range(len(B)):
+                        total = total + A[i][k] * B[k][j]
+                    row.append(total)
+                result.append(row)
+            return result
+
+        def det2(A):
+            """Determinant ad - bc of the 2 x 2 matrix [[a, b], [c, d]]."""
+            (a, b), (c, d) = A
+            return a * d - b * c
+
+        def solve2(A, b):
+            """Solution [x, y] of A [x, y] = b for a 2 x 2 matrix with non-zero determinant (Cramer's rule)."""
+            (a, bb), (c, d) = A
+            e, f = b
+            det = det2(A)
+            return [(d * e - bb * f) / det, (a * f - c * e) / det]
+      explication:
+        - "<code>mat_mult</code>: cell $(2, 1)$ of $A \\times A$ is $2 \\times 3 + 4 \\times 2 = 14$, as by hand."
+        - "<code>det2([[3, 1], [2, 4]])</code>: $3 \\times 4 - 1 \\times 2 = 10$."
+        - "In <code>solve2</code>, the entry $b$ of the matrix is called <code>bb</code> so as not to overwrite the right-hand side <code>b</code>. $x = \\frac{4 \\times 7 - 1 \\times 18}{10} = 1$ and $y = \\frac{3 \\times 18 - 2 \\times 7}{10} = 4$."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

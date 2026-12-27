@@ -1,0 +1,288 @@
+# Séance 1 du module E2.06 (Les erreurs courantes), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon 6 du Niveau 2 du dépôt Actu-Basics-Excel (level-2/N2-formules-essentielles) : rappel et fiche autonome tirés de la leçon vidéo.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-2-06/s01
+module: xl-2-06
+titre: Les erreurs courantes
+en: Common errors
+duree: 15
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: 'Que veulent dire #DIV/0!, #NOM?, #VALEUR! et #REF!, et comment les éviter ?'
+    pourquoi: En clair, une valeur d'erreur est un indice. Le code te dit où chercher la cause. On corrige donc la cause, et non le symptôme. Et attention, une cellule remplie de dièses n'est pas une erreur. La colonne est simplement trop étroite pour afficher le nombre.
+    objectifs:
+    - 'Définir : Une valeur d''erreur signale un calcul impossible.'
+    - Refaire seul l'exemple 1 · Une division par zéro.
+    - Refaire seul l'exemple 2 · Du texte dans un calcul.
+    - Refaire seul l'exemple 3 · Un nom mal écrit.
+    - 'Éviter l''erreur fréquente : SIERREUR qui cache tout.'
+    prerequis:
+    - 'Niveau 1 : saisir des nombres, écrire une formule qui commence par = et la recopier.'
+    - 'Leçon 5 du Niveau 2 : Références absolues et recopie.'
+    carte:
+    - Chaque code d'erreur indique sa cause
+    - '#DIV/0! zéro · #NOM? nom · #VALEUR! texte · #REF! référence'
+    - Teste le dénominateur avec SI
+    - SIERREUR seulement pour une erreur prévue
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · Une valeur d'erreur signale un calcul impossible
+      contenu: 'Une valeur d''erreur est le message qu''Excel affiche dans une cellule quand sa formule ne peut pas être calculée. Il en existe quatre très courantes. La première est l''erreur #DIV/0! Elle signale une division par zéro, ou par une cellule vide. La deuxième est l''erreur #NOM? Elle signale un nom de fonction mal écrit, ou un texte sans guillemets. La troisième est l''erreur #VALEUR! Elle signale un texte utilisé dans un calcul. La quatrième est l''erreur #REF! Elle signale une référence vers une cellule supprimée. À l''écran : #DIV/0! · division par zéro ou par une case vide ; #NOM? · nom inconnu ou texte sans guillemets ; #VALEUR! · texte utilisé dans un calcul ; #REF! · cellule citée supprimée.'
+    - titre: En clair · L'erreur est un indice, pas une catastrophe
+      contenu: 'En clair, une valeur d''erreur est un indice. Le code te dit où chercher la cause. On corrige donc la cause, et non le symptôme. Et attention, une cellule remplie de dièses n''est pas une erreur. La colonne est simplement trop étroite pour afficher le nombre. À l''écran : Lis le code, il indique la cause ; Corrige la cause, pas le symptôme ; ##### n''est pas une erreur, la colonne est trop étroite.'
+    - titre: Erreur fréquente · SIERREUR qui cache tout
+      contenu: 'Cellules (colonnes A à B), ligne par ligne — 1 : Conseiller · Contrats / 2 : Awa · 12 / 3 : Bruno · 8 / 4 : Chloé · 15 / 5 : Daniel · 6 / 6 : Emma · 9 / 7 : Total. En B7, on écrit =SIERREUR(SOMM(B2:B6);0). L''erreur de nom est cachée, le total affiche 0. On écrit =SOMME(B2:B6). SIERREUR seulement pour une erreur prévue. Résultat : Corrige d''abord la formule. On réserve donc SIERREUR aux erreurs prévues, comme un rendez-vous manquant, et on corrige toujours d''abord la formule.'
+    - titre: À retenir · Chaque code d'erreur indique sa cause
+      contenu: 'Les quatre codes d''erreur indiquent leur cause, une division par zéro, un nom inconnu, un texte dans un calcul ou une référence supprimée. Pour éviter une division par zéro, teste d''abord le dénominateur avec la fonction SI. Et n''utilise SIERREUR que pour une erreur prévue. À l''écran : #DIV/0! zéro · #NOM? nom · #VALEUR! texte · #REF! référence ; Teste le dénominateur avec SI ; SIERREUR seulement pour une erreur prévue.'
+  methodes:
+    methodes:
+    - titre: Méthode · Les erreurs courantes
+      quand_utiliser: Une valeur d'erreur signale un calcul impossible.
+      etapes:
+      - '#DIV/0! · division par zéro ou par une case vide'
+      - '#NOM? · nom inconnu ou texte sans guillemets'
+      - '#VALEUR! · texte utilisé dans un calcul'
+      - '#REF! · cellule citée supprimée'
+      controles:
+      - '#DIV/0! zéro · #NOM? nom · #VALEUR! texte · #REF! référence'
+      - Teste le dénominateur avec SI
+      - SIERREUR seulement pour une erreur prévue
+      erreurs:
+      - 'SIERREUR qui cache tout : '
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Une division par zéro
+      enonce: 'Le taux de transformation fictif est le nombre de contrats divisé par le nombre de rendez-vous. En D2, on écrit =B2/C2. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Contrats · Rendez-vous · Transformation / 2 : Awa · 12 · 30 / 3 : Bruno · 8 · 20 / 4 : Chloé · 15 · 25 / 5 : Daniel · 0 · 0.'
+      raisonnement:
+      - On écrit =B2/C2.
+      - 'Awa : 12 ÷ 30 = 0,4 = 40 %.'
+      - En D5, on écrit =B5/C5.
+      - 'Daniel : 0 ÷ 0 est impossible.'
+      - On écrit =SI(C5=0;"";B5/C5).
+      resultat: Si C5 = 0, la cellule reste vide
+      interpretation: Avec =SI(C5=0;"";B5/C5), la cellule reste vide quand il n'y a aucun rendez-vous.
+      controles:
+      - Avec =SI(C5=0;"";B5/C5), la cellule reste vide quand il n'y a aucun rendez-vous.
+    - titre: Exemple 2 · Du texte dans un calcul
+      enonce: 'En B2, quelqu''un a tapé 3600 euros, en toutes lettres après le nombre. Pour Excel, ce n''est pas un nombre, c''est un texte. La formule =B2*5% renvoie donc #VALEUR! Cellules (colonnes A à C), ligne par ligne — 1 : Conseiller · Primes · Bonus 5 % / 2 : Awa · 3600 euros / 3 : Bruno · 2 400 €.'
+      raisonnement:
+      - En C2, on écrit =B2*5%.
+      - 'Bruno : 2 400 × 5 % = 120 €.'
+      - Du texte ne se multiplie pas.
+      - 'Awa : 3 600 × 5 % = 180 €.'
+      - Le nombre seul, puis le format monétaire.
+      resultat: C2 = 180 €
+      interpretation: On retape la prime d'Awa comme un nombre seul, puis on applique le format monétaire.
+      controles:
+      - Du texte ne se multiplie pas
+      - Le nombre seul, puis le format monétaire
+    - titre: Exemple 3 · Un nom mal écrit
+      enonce: 'On a tapé =SOMM(B2:B6), sans le dernier E. Cellules (colonnes A à B), ligne par ligne — 1 : Conseiller · Contrats / 2 : Awa · 12 / 3 : Bruno · 8 / 4 : Chloé · 15 / 5 : Daniel · 6 / 6 : Emma · 9 / 7 : Total.'
+      raisonnement:
+      - En B7, on écrit =SOMM(B2:B6).
+      - On écrit =SOMME(B2:B6).
+      - '#REF! · cellule citée supprimée, refaire la référence.'
+      resultat: Nom corrigé, total = 50
+      interpretation: Il faut alors refaire la référence.
+      controles:
+      - '#REF! · cellule citée supprimée, refaire la référence'
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 6 · type examen · les erreurs
+      niveau: avance
+      enonce: Sixième et dernier exercice, de type examen. Pour chacune des quatre situations à l'écran, quelle valeur d'erreur affiche Excel, et pourquoi ? 1.  =B2/C2, avec C2 vide ; 2.  =MOYENE(B2:B6) ; 3.  =B2+C2, avec C2 qui contient n.c. ; 4.  1 234 567 dans une colonne très étroite.
+      corrige:
+      - '1.  #DIV/0!  · division par une cellule vide'
+      - '2.  #NOM?  · fonction inconnue, il manque un N'
+      - '3.  #VALEUR!  · du texte dans une addition'
+      - '4.  #####  · pas une erreur, élargis la colonne'
+      - La colonne est trop étroite, et il suffit de l'élargir.
+      feedback: La colonne est trop étroite, et il suffit de l'élargir.
+    - titre: Trouve l'erreur · SIERREUR qui cache tout
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à B), ligne par ligne — 1 : Conseiller · Contrats / 2 : Awa · 12 / 3 : Bruno · 8 / 4 : Chloé · 15 / 5 : Daniel · 6 / 6 : Emma · 9 / 7 : Total. Que renvoie =SIERREUR(SOMM(B2:B6);0), et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - En B7, on écrit =SIERREUR(SOMM(B2:B6);0).
+      - L'erreur de nom est cachée, le total affiche 0.
+      - On écrit =SOMME(B2:B6).
+      - SIERREUR seulement pour une erreur prévue.
+      - 'Résultat : Corrige d''abord la formule.'
+      feedback: On réserve donc SIERREUR aux erreurs prévues, comme un rendez-vous manquant, et on corrige toujours d'abord la formule.
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 2 · Le tableau de suivi de l'équipe Sud
+      contexte: Place au projet du Niveau 2, un tableau de suivi fictif pour l'équipe Sud d'Actu-Basics Assurance. L'objectif, dix contrats, est en B8. Calcule d'abord les totaux de la ligne 7. Puis, en colonne D, affiche 1 si l'objectif est atteint, et 0 sinon. En colonne E, calcule la part de chaque conseiller dans le total des primes. Enfin, combien de conseillers atteignent l'objectif ? Écris des formules que l'on peut recopier.
+      objectif: Réunir toutes les leçons du Niveau 2 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à E), ligne par ligne — 1 : Conseiller · Contrats · Primes · Atteint · Part / 2 : Gaël · 11 · 3 300 € / 3 : Hana · 7 · 2 100 € / 4 : Ilan · 14 · 4 200 € / 5 : Jade · 10 · 3 000 € / 6 : Kofi · 8 · 2 400 € / 7 : Total / 8 : Objectif · 10.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - On écrit =SOMME(B2:B6).
+      - En D2, on écrit =SI(B2>=$B$8;1;0), recopiée sur D2:D6.
+      - En D5, on écrit =SI(B5>=$B$8;1;0).
+      - En E2, on écrit =C2/$C$7, recopiée sur E2:E6.
+      - En D7, on écrit =SOMME(D2:D6).
+      sorties:
+      - 50 contrats · 15 000 € · 3 objectifs atteints
+      validation:
+      - 'Contrats : 11 + 7 + 14 + 10 + 8 = 50  ·  primes : 15 000 €.'
+      - 'Jade : 10 ≥ 10, donc 1 (frontière incluse).'
+      - 'Gaël : 3 300 ÷ 15 000 = 22 %.'
+      limites:
+      - Le projet suppose les leçons du Niveau 2 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - Les quatre codes d'erreur indiquent leur cause, une division par zéro, un nom inconnu, un texte dans un calcul ou une référence supprimée.
+    - Pour éviter une division par zéro, teste d'abord le dénominateur avec la fonction SI.
+    - Et n'utilise SIERREUR que pour une erreur prévue.
+    glossaire:
+    - terme_fr: Valeur d'erreur
+      terme_en: Error value
+      definition: Message affiché quand la formule ne peut pas être calculée.
+    - terme_fr: '#DIV/0!'
+      terme_en: '#DIV/0!'
+      definition: Division par zéro ou par une cellule vide.
+    - terme_fr: SIERREUR
+      terme_en: IFERROR
+      definition: Remplace une erreur prévue par une autre valeur.
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « Les erreurs courantes », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 2 (Formules essentielles), leçon 6 : Les erreurs courantes'
+      detail: Vidéo du cours complet du Niveau 2, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> Une valeur d''erreur est le message qu''Excel affiche dans une cellule quand sa formule ne peut pas être calculée. Il en existe quatre très courantes. La première est l''erreur #DIV/0! Elle signale une division par zéro, ou par une cellule vide. La deuxième est l''erreur #NOM? Elle signale un nom de fonction mal écrit, ou un texte sans guillemets. La troisième est l''erreur #VALEUR! Elle signale un texte utilisé dans un calcul. La quatrième est l''erreur #REF! Elle signale une référence vers une cellule supprimée.'
+  - p: En clair, une valeur d'erreur est un indice. Le code te dit où chercher la cause. On corrige donc la cause, et non le symptôme. Et attention, une cellule remplie de dièses n'est pas une erreur. La colonne est simplement trop étroite pour afficher le nombre.
+  - note: <b>Erreur fréquente · SIERREUR qui cache tout.</b> Elle est pratique, mais elle cache tout. Ici, <code>=SIERREUR(SOMM(B2:B6);0)</code> masque le nom mal écrit, et le total affiche zéro sans alerte. Personne ne voit le problème. On réserve donc SIERREUR aux erreurs prévues, comme un rendez-vous manquant, et on corrige toujours d'abord la formule.
+  - sources:
+    - titre: Fiche autonome de la leçon 6
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle des fonctions et des commandes
+      url: https://support.microsoft.com/excel
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Réponds sans relire le rappel. Chaque réponse est expliquée.
+  questions:
+  - q: B2 contient 600 et C2 est vide. Qu'affiche <code>=B2/C2</code> ?
+    options:
+    - '0'
+    - '#DIV/0!'
+    - '600'
+    reponse: 1
+    pourquoi:
+      rappel: Une cellule vide compte comme zéro dans un calcul ; diviser par zéro est impossible.
+      formule: \frac{600}{0} \ \text{impossible}
+      exemple: 'Excel affiche #DIV/0! dans la cellule.'
+      piege: '0 ou 600 supposent qu''Excel ignore la case vide : il ne le fait pas dans une division.'
+  - q: Qu'affiche <code>=MOYENE(B2:B6)</code> ?
+    options:
+    - '#VALEUR!'
+    - '#REF!'
+    - '#NOM?'
+    reponse: 2
+    pourquoi:
+      rappel: '#NOM? signale un nom de fonction mal écrit, ou un texte sans guillemets.'
+      formule: \text{nom inconnu} \to \text{\#NOM?}
+      exemple: 'Il manque un M : la fonction s''écrit MOYENNE.'
+      piege: '#VALEUR! vient d''un texte dans un calcul, #REF! d''une cellule supprimée.'
+  - q: C2 contient le texte « n.c. ». Qu'affiche <code>=B2+C2</code> ?
+    options:
+    - '#VALEUR!'
+    - '#DIV/0!'
+    - La valeur de B2
+    reponse: 0
+    pourquoi:
+      rappel: '#VALEUR! signale un texte utilisé dans un calcul.'
+      formule: \text{nombre} + \text{texte} \to \text{\#VALEUR!}
+      exemple: Le + ne sait pas additionner un texte.
+      piege: SOMME(B2:C2) ignorerait le texte ; le signe + ne l'ignore pas.
+  - q: 'Une formule <code>=B2*C2</code> affiche #REF! après une manipulation. Que s''est-il passé ?'
+    options:
+    - Une cellule visée a été supprimée
+    - La colonne est trop étroite
+    - C2 contient zéro
+    reponse: 0
+    pourquoi:
+      rappel: '#REF! signale une référence vers une cellule qui n''existe plus.'
+      formule: \text{référence supprimée} \to \text{\#REF!}
+      exemple: Supprimer la colonne C transforme la formule en =B2*#REF!.
+      piege: 'Une colonne trop étroite affiche ### : ce n''est pas une erreur de calcul.'
+  - q: 'Pour éviter #DIV/0! quand C2 peut être vide, quelle formule est la plus juste ?'
+    options:
+    - <code>=SIERREUR(B2/C2;0)</code>
+    - <code>=SI(C2=0;"";B2/C2)</code>
+    - <code>=B2/(C2+1)</code>
+    reponse: 1
+    pourquoi:
+      rappel: On teste d'abord le dénominateur avec SI ; SIERREUR cacherait aussi les autres erreurs.
+      formule: \text{SI}(C2 = 0;\ \text{vide};\ B2 / C2)
+      exemple: 'C2 vide : la cellule reste vide ; C2 = 4 et B2 = 600 : 600 / 4 = 150.'
+      piege: '=B2/(C2+1) change le résultat : 600 / 5 = 120 au lieu de 150.'
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Actu-Basics Assurance, une entreprise fictive, calcule une prime moyenne par contrat : primes en B, nombre de contrats en C. Donne le résultat de <code>=SI(C2=0;0;B2/C2)</code> sur chaque ligne (écris 0 quand la formule renvoie 0), puis la valeur que <code>=B2/(C2+1)</code> donnerait à tort sur la ligne 2.'
+  donnees:
+    entetes:
+    - Ligne
+    - Primes (B)
+    - Contrats (C)
+    lignes:
+    - - '2'
+      - '600'
+      - '4'
+    - - '3'
+      - '900'
+      - '0'
+    - - '4'
+      - '1250'
+      - '5'
+  champs:
+  - cle: l2
+    libelle: Ligne 2
+    valeur: 150.0
+    tolerance: 0.005
+  - cle: l3
+    libelle: Ligne 3
+    valeur: 0.0
+    tolerance: 0.005
+  - cle: l4
+    libelle: Ligne 4
+    valeur: 250.0
+    tolerance: 0.005
+  - cle: faux
+    libelle: <code>=B2/(C2+1)</code>
+    valeur: 120.0
+    tolerance: 0.005
+  solution: 'Ligne 2 : $C2 = 4 \neq 0$, donc $600 / 4 = 150$. $\quad$ Ligne 3 : $C3 = 0$, le test est vrai, la formule renvoie 0 au lieu de #DIV/0!. $\quad$ Ligne 4 : $1250 / 5 = 250$. $\quad$ La formule fausse : $600 / (4 + 1) = 600 / 5 = 120$, un résultat faux sans message d''erreur.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Valeur d'erreur
+    - error value
+    - An error value tells you why the formula cannot be calculated.
+  - - Division par zéro
+    - division by zero
+    - '#DIV/0! means a division by zero or by an empty cell.'
+  - - Nom inconnu
+    - unknown name
+    - '#NAME? usually means a misspelled function.'
+  - - Référence invalide
+    - invalid reference
+    - '#REF! appears when a referenced cell has been deleted.'

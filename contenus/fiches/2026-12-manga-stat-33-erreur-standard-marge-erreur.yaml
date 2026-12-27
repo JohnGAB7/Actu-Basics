@@ -1,0 +1,843 @@
+# Parcours statistique, vidéo 33 (DEC-053, DEC-054) : « Erreur standard et marge d'erreur d'un sondage ».
+# Réservée sur l'issue #88 le 24/12/2026 (fil « Marge d'erreur d'un sondage »).
+# Compétences : S6.03 (erreur standard et racine de n) et S6.05 (marge d'erreur d'un sondage).
+# Prérequis : vidéos 9 (écart-type) et 32 (distribution d'échantillonnage). Les règles de la variance et la courbe normale
+# (Parcours probabilités) sont rappelées ici en une page.
+# Notations communes avec la vidéo 32 : paramètres μ, σ, p ; statistiques X̄ (x̄ une fois observée), s, p̂ ; taille n.
+# Conventions : niveau 95 %, coefficient 1,96 ; marge = 1,96 × erreur standard, avec p̂ à la place de p ; n arrondi au-dessus.
+# Démonstrations écrites au tableau, calculs écrits à la main (DEC-119) ; phénomènes et graphiques chiffrés en vectoriel.
+# Fil rouge neuf : une ville imaginaire demande à ses habitants s'ils veulent un marché couvert. Données inventées, annoncées comme telles.
+# Les vingt sondages de l'exemple 2.1 viennent d'un tirage simulé (Python, random.Random(36), p = 0,5, n = 400).
+id: 2026-12-manga-stat-33-erreur-standard-marge-erreur
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer l'erreur standard d'une moyenne et d'une proportion, en déduire la marge d'erreur d'un sondage à 95 %, l'interpréter correctement, choisir la taille d'un échantillon et décider si une avance est réelle"
+  en: "Compute the standard error of a mean and of a proportion, deduce the 95% margin of error of a poll, interpret it correctly, choose a sample size and decide whether a lead is real"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Marge d'erreur d'un sondage et erreur standard : cours et exercices corrigés | Parcours statistique 33"
+    miniature: "± 3 POINTS"
+    description: >-
+      Trente-troisième épisode du Parcours statistique, du niveau bac jusqu'aux examens d'actuariat. Un sondage annonce
+      54 % de oui : la majorité est-elle sûre ? Tu apprends à calculer l'erreur standard d'une moyenne et d'une proportion,
+      à démontrer la formule avec racine de n, puis à construire la marge d'erreur à 95 % et à l'interpréter sans contresens.
+      Tu sais ensuite choisir la taille d'un échantillon, comparer deux candidats dans un même sondage, et reconnaître les
+      erreurs que la marge ne mesure pas. Définitions, démonstrations au tableau, animations, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen. Les données sont inventées pour le cours.
+    hashtags: ["#statistiques", "#sondage", "#margederreur", "#exercicecorrige", "#manga"]
+  en:
+    titre: "Margin of error of a poll and standard error: lesson and solved exercises | Statistics path 33"
+    miniature: "± 3 POINTS"
+    description: >-
+      Thirty-third episode of the Statistics path, from high school to actuarial exams. A poll reports 54% of yes: is the
+      majority certain? You learn to compute the standard error of a mean and of a proportion, to prove the formula with the
+      square root of n, then to build the 95% margin of error and to interpret it correctly. You then know how to choose a
+      sample size, compare two candidates in the same poll, and recognize the errors that the margin does not measure.
+      Definitions, proofs on the board, animations, common mistakes and solved exercises up to exam level. The data are made
+      up for the lesson.
+    hashtags: ["#statistics", "#marginoferror", "#standarderror", "#polls", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: kiosque-journaux
+    decor_video: kiosque-matin
+    ambiance: rue-matin
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.95
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 560}]
+    bulles:
+      - {texte: {fr: "54 % de oui… c'est gagné ?", en: "54% yes… so it is won?"}, x: 760, y: 260, largeur: 420, a: [0, 0.5], queue: [0.05, 1.2]}
+    cartouche: {texte: {fr: "400 personnes interrogées. Et les autres ?", en: "400 people were asked. What about the others?"}, a: [1, 0.3]}
+    voix:
+      fr: ["Bonjour et bienvenue sur Actu-Basics ! Ce matin, Lina lit le journal de sa ville. Cinquante-quatre pour cent des habitants voudraient un marché couvert. La majorité semble acquise.",
+           "Mais on a interrogé seulement quatre cents personnes. Avec quatre cents autres habitants, le résultat aurait été un peu différent. Différent de combien ?",
+           "À la fin de cette vidéo, tu sauras résoudre cette question d'examen. Mille personnes sont interrogées, six cent quarante disent oui. Le projet a besoin de plus de soixante pour cent. Peut-on conclure, et combien de personnes faut-il pour une marge de deux points ?"]
+      en: ["Hello and welcome to Actu-Basics! This morning, Lina is reading her city's newspaper. Fifty-four percent of the residents would like a covered market. The majority seems certain.",
+           "But only four hundred people were asked. With four hundred other residents, the result would have been slightly different. Different by how much?",
+           "By the end of this video, you will be able to solve this exam question. One thousand people are asked, and six hundred and forty say yes. The project needs more than sixty percent. Can we conclude, and how many people are needed for a margin of two points?"]
+
+  - type: scene
+    decor: salle-de-classe
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520, parle: true}]
+    bulles: [{texte: {fr: "Prérequis : les vidéos 9 et 32 !", en: "Prerequisites: videos 9 and 32!"}, x: 960, y: 230, largeur: 680, a: [0, 0.3]}]
+    voix:
+      fr: ["Ceci est le trente-troisième épisode du parcours statistique. Il utilise l'écart-type, vu dans la vidéo neuf, et la distribution d'échantillonnage, vue dans la vidéo trente-deux. Une statistique change d'un échantillon à l'autre. Aujourd'hui, on mesure de combien."]
+      en: ["This is the thirty-third episode of the statistics path. It uses the standard deviation, seen in video nine, and the sampling distribution, seen in video thirty-two. A statistic changes from one sample to the next. Today, we measure by how much."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 760
+    liste:
+      - {texte: {fr: "L'erreur standard et la racine de n", en: "The standard error and the root of n"}, a: [1, 0.0]}
+      - {texte: {fr: "La marge d'erreur d'un sondage", en: "The margin of error of a poll"}, a: [2, 0.0]}
+      - {texte: {fr: "Bien l'utiliser, et connaître ses limites", en: "Using it well, and knowing its limits"}, a: [3, 0.0]}
+    persos: [{nom: cubo-tableau, x: 370, hauteur: 340}]
+    voix:
+      fr: ["Voici les trois chapitres de cet épisode.",
+           "Un, calculer l'erreur standard d'une moyenne, puis d'une proportion.",
+           "Deux, construire la marge d'erreur d'un sondage, et bien l'interpréter.",
+           "Trois, choisir la taille d'un échantillon, comparer deux candidats, et connaître les limites de la marge."]
+      en: ["Here are the three chapters of this episode.",
+           "One, compute the standard error of a mean, then of a proportion.",
+           "Two, build the margin of error of a poll, and interpret it correctly.",
+           "Three, choose a sample size, compare two candidates, and know the limits of the margin."]
+
+  # ------------------------------------------------------------------ chapitre 1 · erreur standard
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "l'erreur standard", en: "the standard error"}
+    decor: arret-bus
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1400, y: 800, hauteur: 290, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Moyenne : 20 minutes. Oui, mais à combien près ?", en: "Mean: 20 minutes. Yes, but give or take what?"}, x: 800, y: 345, largeur: 480, a: [1, 0.3], queue: [0.04, 1.2]}]
+    voix:
+      fr: ["Chapitre un. Marvette mesure le temps d'attente du bus. Elle chronomètre trente-six passagers, tirés au hasard, et elle calcule la moyenne.",
+           "Demain, avec trente-six autres passagers, elle trouvera une autre moyenne. Elle veut savoir de combien cette moyenne bouge, en général, autour de la vraie valeur."]
+      en: ["Chapter one. Marvette is measuring the waiting time for the bus. She times thirty-six passengers, chosen at random, and she computes the mean.",
+           "Tomorrow, with thirty-six other passengers, she will find another mean. She wants to know how much this mean usually moves around the true value."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'erreur standard", en: "the standard error"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Erreur standard d'une statistique : l'écart-type de sa distribution d'échantillonnage.\nPour la moyenne de n observations indépendantes, de même loi, d'écart-type sigma :"
+      en: "Standard error of a statistic: the standard deviation of its sampling distribution.\nFor the mean of n independent observations, with the same distribution and standard deviation sigma:"
+    formule: {fr: '\mathrm{ES}(\bar{X})=\dfrac{\sigma}{\sqrt{n}}', en: '\mathrm{SE}(\bar{X})=\dfrac{\sigma}{\sqrt{n}}'}
+    lecture: {fr: "En anglais : standard error (SE)", en: "Often written SE"}
+    voix:
+      fr: ["Définition. L'erreur standard d'une statistique est l'écart-type de sa distribution d'échantillonnage. Prenons la moyenne de n observations indépendantes, qui ont toutes la même loi, avec un écart-type sigma.",
+           "Son erreur standard est sigma divisé par la racine de n. Avec des mots simples, c'est la distance typique entre la moyenne d'un échantillon et la vraie moyenne de la population."]
+      en: ["Definition. The standard error of a statistic is the standard deviation of its sampling distribution. Take the mean of n independent observations, which all have the same distribution, with standard deviation sigma.",
+           "Its standard error is sigma divided by the square root of n. In simple words, it is the typical distance between the mean of a sample and the true mean of the population."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi racine de n ?", en: "why the square root of n?"}
+    enonce: {fr: "n observations indépendantes, chacune de variance sigma au carré.", en: "n independent observations, each with variance sigma squared."}
+    lignes:
+      - {tex: '\mathrm{Var}(X+Y)=\mathrm{Var}(X)+\mathrm{Var}(Y)+2\times\mathrm{Cov}(X,Y)'}
+      - {tex: '\mathrm{Var}(X_1+\cdots+X_n)=\sigma^2+\cdots+\sigma^2=n\times\sigma^2'}
+      - {tex: '\mathrm{Var}(\bar{X})=\mathrm{Var}\left(\dfrac{X_1+\cdots+X_n}{n}\right)=\dfrac{1}{n^2}\times n\times\sigma^2'}
+      - {tex: '\mathrm{Var}(\bar{X})=\dfrac{n\times\sigma^2}{n^2}=\dfrac{\sigma^2}{n}'}
+    largeur_croquis: 540
+    croquis:
+      - {forme: segment, de: [0, 60], vers: [100, 60], a: [0, 0.3]}
+      - {forme: courbe, points: [[2, 61], [14, 64], [26, 70], [38, 77], [50, 80], [62, 77], [74, 70], [86, 64], [98, 61]], a: [0, 0.5]}
+      - {forme: courbe, points: [[34, 61], [40, 66], [45, 84], [50, 99], [55, 84], [60, 66], [66, 61]], couleur: bleu, a: [4, 0.4]}
+      - {forme: formule, tex: {fr: '\mathrm{ES}(\bar{X})=\sqrt{\dfrac{\sigma^2}{n}}=\dfrac{\sigma}{\sqrt{n}}', en: '\mathrm{SE}(\bar{X})=\sqrt{\dfrac{\sigma^2}{n}}=\dfrac{\sigma}{\sqrt{n}}'}, position: [50, 25], largeur: 340, hauteur: 200, couleur: jaune, a: [5, 0.05]}
+      - {forme: segment, de: [3, 4], vers: [97, 4], couleur: jaune, a: [5, 0.60]}
+      - {forme: segment, de: [97, 4], vers: [97, 46], couleur: jaune, a: [5, 0.66]}
+      - {forme: segment, de: [97, 46], vers: [3, 46], couleur: jaune, a: [5, 0.72]}
+      - {forme: segment, de: [3, 46], vers: [3, 4], couleur: jaune, a: [5, 0.78]}
+    voix:
+      fr: ["Démontrons cette formule, au tableau. On a n observations indépendantes. Chacune a pour variance sigma au carré.",
+           "Commençons par deux variables. La variance est la moyenne des écarts au carré. Le carré d'une somme donne les deux carrés, plus deux fois le produit. On obtient donc les deux variances, plus deux fois la covariance, vue dans la vidéo treize.",
+           "Quand les variables sont indépendantes, la covariance est nulle, car les écarts de l'une ne disent rien sur les écarts de l'autre. Les variances s'ajoutent donc, et la somme a pour variance n fois sigma au carré.",
+           "La moyenne est la somme divisée par n. Chaque écart est alors divisé par n, et chaque écart au carré, par n au carré. La variance de la somme est donc multipliée par un sur n au carré.",
+           "On simplifie par n. La variance de la moyenne est sigma au carré, divisé par n.",
+           "L'écart-type est la racine de la variance. On obtient sigma sur racine de n, et la formule est démontrée."]
+      en: ["Let us prove this formula on the board. We have n independent observations. Each one has variance sigma squared.",
+           "Let us start with two variables. The variance is the mean of the squared deviations. The square of a sum gives the two squares, plus twice the product. So we get the two variances, plus twice the covariance, seen in video thirteen.",
+           "When the variables are independent, the covariance is zero, because the deviations of one say nothing about the deviations of the other. So the variances add up, and the sum has variance n times sigma squared.",
+           "The mean is the sum divided by n. Each deviation is then divided by n, and each squared deviation, by n squared. So the variance of the sum is multiplied by one over n squared.",
+           "We cancel one n. The variance of the mean is sigma squared, divided by n.",
+           "The standard deviation is the square root of the variance. We get sigma over the square root of n, and the formula is proven."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "quadrupler n, diviser l'erreur par deux", en: "four times n, half the error"}
+    animation: erreur_standard_n
+    pleine: true
+    donnees:
+      mu: 20
+      sigma: 12
+      tailles: [36, 144, 576]
+      axe_x: {min: 12, max: 28, pas: 2}
+      axe_n: {min: 0, max: 600, pas: 100}
+      axe_es: {min: 0, max: 3, pas: 0.5}
+      nom_x: {fr: "moyenne de l'échantillon (minutes)", en: "sample mean (minutes)"}
+    voix:
+      fr: ["Regarde ce que fait la racine de n. Dans cet exemple inventé, l'attente moyenne est vingt minutes, avec un écart-type de douze minutes. À gauche, la courbe des moyennes possibles. Pour trente-six passagers, l'erreur standard est douze divisé par six, soit deux minutes. À droite, le point orange montre cette erreur selon la taille de l'échantillon.",
+           "Interrogeons quatre fois plus de passagers, cent quarante-quatre. La courbe se resserre. L'erreur standard est douze divisé par douze, soit une minute.",
+           "Encore quatre fois plus, cinq cent soixante-seize passagers. L'erreur tombe à une demi-minute. Chaque fois qu'on multiplie n par quatre, on divise l'erreur par deux. Et la courbe de droite s'aplatit. Les gains coûtent de plus en plus cher."]
+      en: ["Watch what the square root of n does. In this made-up example, the mean wait is twenty minutes, with a standard deviation of twelve minutes. On the left, the curve of the possible means. For thirty-six passengers, the standard error is twelve divided by six, which is two minutes. On the right, the orange dot shows this error for each sample size.",
+           "Let us ask four times as many passengers, one hundred and forty-four. The curve gets narrower. The standard error is twelve divided by twelve, which is one minute.",
+           "Four times as many again, five hundred and seventy-six passengers. The error drops to half a minute. Each time we multiply n by four, we divide the error by two. And the curve on the right flattens out. The gains cost more and more."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "quand sigma est inconnu", en: "when sigma is unknown"}
+    cartouche: {fr: "25 clients : moyenne 18 min, écart-type s = 10 min.", en: "25 customers: mean 18 min, standard deviation s = 10 min."}
+    lignes:
+      - {largeur: 900, tex: {fr: '\widehat{\mathrm{ES}}(\bar{x})=\dfrac{s}{\sqrt{n}}', en: '\widehat{\mathrm{SE}}(\bar{x})=\dfrac{s}{\sqrt{n}}'}, a: [1, 0.3]}
+      - {largeur: 900, tex: '=\dfrac{10}{\sqrt{25}}=\dfrac{10}{5}', a: [2, 0.1]}
+    resultat: {tex: '=2\ \text{min}', a: [2, 0.7]}
+    voix:
+      fr: ["En pratique, on ne connaît presque jamais sigma, l'écart-type de toute la population. Voici vingt-cinq clients à un guichet. Leur attente moyenne est de dix-huit minutes, avec un écart-type s de dix minutes.",
+           "On remplace alors sigma par s, l'écart-type de l'échantillon, calculé avec n moins un. On obtient une erreur standard estimée. Le petit chapeau veut dire estimé.",
+           "Dix divisé par la racine de vingt-cinq, c'est dix divisé par cinq. L'erreur standard estimée vaut deux minutes. La moyenne de dix-huit minutes est donc connue à deux minutes près, environ."]
+      en: ["In practice, we almost never know sigma, the standard deviation of the whole population. Here are twenty-five customers at a counter. Their mean wait is eighteen minutes, with a standard deviation s of ten minutes.",
+           "So we replace sigma with s, the standard deviation of the sample, computed with n minus one. We get an estimated standard error. The little hat means estimated.",
+           "Ten divided by the square root of twenty-five is ten divided by five. The estimated standard error is two minutes. So the mean of eighteen minutes is known to within about two minutes."]
+
+  - type: demonstration
+    sous_titre: {fr: "une proportion est une moyenne", en: "a proportion is a mean"}
+    enonce: {fr: "On code chaque réponse : oui = 1, non = 0. La probabilité du oui est p.", en: "Code each answer: yes = 1, no = 0. The probability of a yes is p."}
+    lignes:
+      - {largeur: 1000, tex: {fr: '\hat{p}=\dfrac{\text{nombre de oui}}{n}=\dfrac{X_1+\cdots+X_n}{n}=\bar{X}', en: '\hat{p}=\dfrac{\text{number of yes}}{n}=\dfrac{X_1+\cdots+X_n}{n}=\bar{X}'}}
+      - {largeur: 1290, tex: 'E(X)=1\times p+0\times(1-p)=p\qquad E(X^2)=1^2\times p+0^2\times(1-p)=p'}
+      - {largeur: 1290, tex: '\sigma^2=E\left((X-p)^2\right)=E(X^2)-2\times p\times E(X)+p^2=E(X^2)-p^2'}
+      - {largeur: 600, tex: '\sigma^2=p-p^2=p\times(1-p)'}
+    largeur_croquis: 620
+    croquis:
+      - {forme: formule, tex: {fr: '\mathrm{ES}(\hat{p})=\sqrt{\dfrac{p\times(1-p)}{n}}', en: '\mathrm{SE}(\hat{p})=\sqrt{\dfrac{p\times(1-p)}{n}}'}, position: [50, 14], largeur: 440, hauteur: 200, couleur: jaune, a: [5, 0.05]}
+      - {forme: segment, de: [3, 1], vers: [97, 1], couleur: jaune, a: [5, 0.60]}
+      - {forme: segment, de: [97, 1], vers: [97, 27], couleur: jaune, a: [5, 0.66]}
+      - {forme: segment, de: [97, 27], vers: [3, 27], couleur: jaune, a: [5, 0.72]}
+      - {forme: segment, de: [3, 27], vers: [3, 1], couleur: jaune, a: [5, 0.78]}
+    voix:
+      fr: ["Passons aux sondages. Dans un sondage, on ne mesure pas des minutes, on compte des oui. Codons chaque réponse par un nombre, un pour oui, zéro pour non. La probabilité d'un oui est p.",
+           "La proportion observée, notée p chapeau, est le nombre de oui divisé par n. C'est exactement la moyenne des uns et des zéros !",
+           "L'espérance est la moyenne des valeurs, chacune multipliée par sa probabilité, comme dans la vidéo trente-deux. Pour X, un fois p, plus zéro fois un moins p, donc p. Et comme un au carré égale un, l'espérance de X au carré vaut p aussi.",
+           "La variance est la moyenne des écarts au carré, et ici la moyenne est p. On développe le carré, puis on prend l'espérance de chaque terme. Comme l'espérance de X est p, le terme du milieu vaut moins deux p au carré. Il reste l'espérance du carré, moins p au carré.",
+           "On remplace l'espérance du carré par p. Cela fait p moins p au carré. On met p en facteur, et on trouve p fois un moins p.",
+           "On met cet écart-type dans la formule du début. L'erreur standard d'une proportion est la racine de p fois un moins p, divisé par n."]
+      en: ["Now for polls. In a poll, we do not measure minutes, we count yes answers. Let us code each answer with a number, one for yes, zero for no. The probability of a yes is p.",
+           "The observed proportion, written p hat, is the number of yes answers divided by n. It is exactly the mean of the ones and the zeros!",
+           "The expected value is the mean of the values, each multiplied by its probability, as in video thirty-two. For X, one times p, plus zero times one minus p, so p. And since one squared equals one, the expected value of X squared is p too.",
+           "The variance is the mean of the squared deviations, and here the mean is p. We expand the square, then we take the expected value of each term. Since the expected value of X is p, the middle term is minus two p squared. What remains is the expected value of the square, minus p squared.",
+           "We replace the expected value of the square with p. That gives p minus p squared. We factor out p, and we find p times one minus p.",
+           "We put this standard deviation into the first formula. The standard error of a proportion is the square root of p times one minus p, divided by n."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Deux fois plus précis !", en: "Twice as precise!"}
+    faux: {fr: '2n\ \Rightarrow\ \dfrac{\mathrm{ES}}{2}', en: '2n\ \Rightarrow\ \dfrac{\mathrm{SE}}{2}'}
+    explication: {fr: '\dfrac{\sigma}{\sqrt{2n}}\approx 0{,}71\times\dfrac{\sigma}{\sqrt{n}}', en: '\dfrac{\sigma}{\sqrt{2n}}\approx 0.71\times\dfrac{\sigma}{\sqrt{n}}'}
+    cartouche: {fr: "Doubler n ne retire que 29 % de l'erreur.", en: "Doubling n only removes 29% of the error."}
+    correction: {fr: '4n\ \Rightarrow\ \dfrac{\mathrm{ES}}{2}', en: '4n\ \Rightarrow\ \dfrac{\mathrm{SE}}{2}'}
+    voix:
+      fr: ["Erreur fréquente, croire que la précision est proportionnelle à n. Lina interroge deux fois plus de monde, et elle pense diviser l'erreur par deux.",
+           "Mais on divise par la racine de deux, environ un virgule quarante et un. Il reste soixante et onze pour cent de l'erreur. Pour la diviser par deux, il faut quatre fois plus de personnes. Pour la diviser par dix, il en faut cent fois plus."]
+      en: ["A common mistake is to think that precision is proportional to n. Lina asks twice as many people, and she thinks the error is divided by two.",
+           "But we divide by the square root of two, about one point four one. Seventy-one percent of the error remains. To divide it by two, we need four times as many people. To divide it by ten, we need one hundred times as many."]
+
+  - type: tri
+    titre: {fr: "NE PAS CONFONDRE", en: "DO NOT MIX THEM UP"}
+    sous_titre: {fr: "écart-type ou erreur standard ?", en: "standard deviation or standard error?"}
+    cases: [{fr: "ÉCART-TYPE", en: "STANDARD DEVIATION"}, {fr: "ERREUR STANDARD", en: "STANDARD ERROR"}]
+    cartes:
+      - {texte: {fr: "Dispersion des individus", en: "Spread of individuals"}, case: 0, a: [0, 0.35]}
+      - {texte: {fr: "Ne tend pas vers 0", en: "Does not go to 0"}, case: 0, a: [0, 0.75]}
+      - {texte: {fr: "Dispersion des moyennes", en: "Spread of the means"}, case: 1, a: [1, 0.05]}
+      - {texte: {fr: "Tend vers 0 quand n grandit", en: "Goes to 0 as n grows"}, case: 1, a: [1, 0.55]}
+    perso: cubo-montre
+    voix:
+      fr: ["Ne confonds pas deux nombres. L'écart-type décrit les individus. Certains passagers attendent deux minutes, d'autres quarante. Interroger plus de monde ne change pas cette réalité.",
+           "L'erreur standard décrit la moyenne, d'un échantillon à l'autre. Elle diminue quand n grandit, et elle s'approche de zéro."]
+      en: ["Do not mix up two numbers. The standard deviation describes individuals. Some passengers wait two minutes, others forty. Asking more people does not change this reality.",
+           "The standard error describes the mean, from one sample to another. It decreases when n grows, and it gets closer and closer to zero."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 8
+    enonce:
+      fr: "Écart-type 15, échantillon de 25 observations.\nErreur standard de la moyenne ? Et pour 100 ?"
+      en: "Standard deviation 15, sample of 25 observations.\nStandard error of the mean? And for 100?"
+    lignes:
+      - {largeur: 860, tex: {fr: '\dfrac{15}{\sqrt{25}}=\dfrac{15}{5}=3', en: '\dfrac{15}{\sqrt{25}}=\dfrac{15}{5}=3'}, a: [1, 0.15]}
+      - {largeur: 860, tex: {fr: '\dfrac{15}{\sqrt{100}}=\dfrac{15}{10}', en: '\dfrac{15}{\sqrt{100}}=\dfrac{15}{10}'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '=1{,}5', en: '=1.5'}, a: [2, 0.5]}
+    voix:
+      fr: ["À toi ! L'écart-type d'une population vaut quinze. On tire un échantillon de vingt-cinq observations. Quelle est l'erreur standard de la moyenne ? Et avec cent observations ? Mets la vidéo sur pause.",
+           "La racine de vingt-cinq est cinq. Quinze divisé par cinq égale trois.",
+           "La racine de cent est dix. Quinze divisé par dix égale un virgule cinq. L'échantillon est quatre fois plus grand, et l'erreur est bien deux fois plus petite."]
+      en: ["Your turn! The standard deviation of a population is fifteen. We draw a sample of twenty-five observations. What is the standard error of the mean? And with one hundred observations? Pause the video.",
+           "The square root of twenty-five is five. Fifteen divided by five equals three.",
+           "The square root of one hundred is ten. Fifteen divided by ten equals one point five. The sample is four times larger, and the error is indeed half as large."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.2 · type examen", en: "exercise 1.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Sinistres : écart-type 3 000 euros. Combien de dossiers\npour une erreur standard d'au plus 100 euros ?"
+      en: "Claims: standard deviation 3,000 euros. How many files\nfor a standard error of at most 100 euros?"
+    lignes:
+      - {largeur: 860, tex: {fr: '\dfrac{3\,000}{\sqrt{n}}\leq 100', en: '\dfrac{3{,}000}{\sqrt{n}}\leq 100'}, a: [1, 0.3]}
+      - {largeur: 860, tex: {fr: '\sqrt{n}\geq\dfrac{3\,000}{100}=30', en: '\sqrt{n}\geq\dfrac{3{,}000}{100}=30'}, a: [2, 0.1]}
+    resultat: {tex: 'n\geq 30^2=900', a: [3, 0.2], largeur: 460}
+    voix:
+      fr: ["Exercice de type examen. Actu-Basics Assurance, une entreprise fictive, veut estimer le coût moyen de ses sinistres. L'écart-type est de trois mille euros. Combien de dossiers faut-il tirer au hasard, pour que l'erreur standard ne dépasse pas cent euros ? Mets la vidéo sur pause.",
+           "On écrit la condition. Trois mille divisé par racine de n doit être inférieur ou égal à cent.",
+           "On isole la racine de n. Elle doit valoir au moins trois mille divisé par cent, soit trente.",
+           "On élève au carré. Il faut au moins neuf cents dossiers. L'erreur classique est de répondre trente, en oubliant le carré."]
+      en: ["Exam-style exercise. Actu-Basics Insurance, a fictional company, wants to estimate the mean cost of its claims. The standard deviation is three thousand euros. How many files must be drawn at random, so that the standard error is at most one hundred euros? Pause the video.",
+           "We write the condition. Three thousand divided by the square root of n must be at most one hundred.",
+           "We isolate the square root of n. It must be at least three thousand divided by one hundred, which is thirty.",
+           "We square both sides. We need at least nine hundred files. The classic mistake is to answer thirty, and to forget the square."]
+
+  # ------------------------------------------------------------------ chapitre 2 · marge d'erreur
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la marge d'erreur d'un sondage", en: "the margin of error of a poll"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: questionnaires, x: 1330, y: 790, hauteur: 290, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-tablette, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "216 oui sur 400… plus ou moins combien ?", en: "216 yes out of 400… plus or minus what?"}, x: 800, y: 345, largeur: 480, a: [0, 0.5], queue: [0.04, 1.2]}]
+    voix:
+      fr: ["Chapitre deux. Andrea a réalisé le sondage du journal. Elle a tiré quatre cents habitants au hasard, et deux cent seize veulent un marché couvert. Cela fait cinquante-quatre pour cent.",
+           "Publier ce nombre tout seul serait trompeur. Il faut l'accompagner d'une marge, qui dit jusqu'où le hasard du tirage a pu l'éloigner de la vraie valeur."]
+      en: ["Chapter two. Andrea carried out the newspaper's poll. She drew four hundred residents at random, and two hundred and sixteen want a covered market. That is fifty-four percent.",
+           "Publishing this number alone would be misleading. It needs a margin, which tells how far the luck of the draw may have moved it from the true value."]
+
+  - type: demonstration
+    sous_titre: {fr: "d'où vient le nombre 1,96 ?", en: "where does 1.96 come from?"}
+    enonce: {fr: "Grand échantillon : p chapeau suit à peu près une courbe normale, centrée sur p.", en: "Large sample: p hat roughly follows a normal curve, centred on p."}
+    largeur_croquis: 620
+    lignes:
+      - {tex: {fr: 'Z=\dfrac{\hat{p}-p}{\mathrm{ES}}', en: 'Z=\dfrac{\hat{p}-p}{\mathrm{SE}}'}}
+      - {tex: {fr: 'P(-1{,}96\leq Z\leq 1{,}96)\approx 0{,}95', en: 'P(-1.96\leq Z\leq 1.96)\approx 0.95'}, a: [2, 0.35]}
+      - {tex: {fr: '|\hat{p}-p|\leq 1{,}96\times\mathrm{ES}', en: '|\hat{p}-p|\leq 1.96\times\mathrm{SE}'}}
+      - {tex: {fr: '\hat{p}-1{,}96\times\mathrm{ES}\leq p\leq\hat{p}+1{,}96\times\mathrm{ES}', en: '\hat{p}-1.96\times\mathrm{SE}\leq p\leq\hat{p}+1.96\times\mathrm{SE}'}, encadre: true}
+    croquis:
+      - {forme: segment, de: [2, 20], vers: [98, 20], a: [0, 0.4]}
+      - {forme: courbe, points: [[4, 21], [14, 24], [24, 33], [34, 54], [42, 78], [50, 88], [58, 78], [66, 54], [76, 33], [86, 24], [96, 21]], couleur: jaune, a: [0, 0.6]}
+      - {forme: segment, de: [50, 20], vers: [50, 88], pointille: true, a: [0, 0.8]}
+      - {forme: formule, tex: 'p', position: [50, 9], a: [0, 0.85]}
+      - {forme: segment, de: [20, 20], vers: [20, 46], couleur: orange, a: [2, 0.5]}
+      - {forme: segment, de: [80, 20], vers: [80, 46], couleur: orange, a: [2, 0.55]}
+      - {forme: formule, tex: '95\%', position: [65, 34], couleur: orange, a: [2, 0.7]}
+      - {forme: fleche, de: [50, 58], vers: [80, 58], couleur: bleu, a: [3, 0.3]}
+      - {forme: fleche, de: [50, 58], vers: [20, 58], couleur: bleu, a: [3, 0.35]}
+    voix:
+      fr: ["D'où vient la marge ? Quand l'échantillon est grand, la courbe des valeurs possibles de p chapeau est à peu près normale. On admet ici ce résultat, le théorème central limite. L'idée est simple. Quand on additionne beaucoup de petits hasards indépendants, les hauts et les bas se compensent, et presque tout se regroupe au centre. Ce centre est la vraie valeur, p.",
+           "Mesurons la distance entre p chapeau et p, en nombre d'erreurs standard. On divise donc l'écart par l'erreur standard, et on note le résultat grand Z. Sa courbe est la loi normale de moyenne zéro et d'écart-type un.",
+           "Pour cette loi, quatre-vingt-quinze pour cent des valeurs sont entre moins un virgule quatre-vingt-seize et un virgule quatre-vingt-seize. On admet ce nombre. Il vient d'un calcul d'aire sous la courbe, et on le lit dans la table de la loi normale.",
+           "On multiplie par l'erreur standard. Donc, dans quatre-vingt-quinze pour cent des échantillons, la distance entre p chapeau et p est au plus un virgule quatre-vingt-seize fois l'erreur standard.",
+           "Une distance se lit dans les deux sens. Si p chapeau est près de p, alors p est près de p chapeau. On obtient un intervalle autour du résultat du sondage."]
+      en: ["Where does the margin come from? When the sample is large, the curve of the possible values of p hat is roughly normal. We accept this result here, the central limit theorem. The idea is simple. When we add up many small independent random effects, the highs and the lows cancel out, and almost everything gathers at the centre. This centre is the true value, p.",
+           "Let us measure the distance between p hat and p, as a number of standard errors. So we divide the gap by the standard error, and we call the result Z. Its curve is the normal distribution with mean zero and standard deviation one.",
+           "For this distribution, ninety-five percent of the values lie between minus one point nine six and one point nine six. We accept this number. It comes from an area under the curve, and we read it in the table of the normal distribution.",
+           "We multiply by the standard error. So, in ninety-five percent of the samples, the distance between p hat and p is at most one point nine six times the standard error.",
+           "A distance can be read both ways. If p hat is close to p, then p is close to p hat. We get an interval around the result of the poll."]
+
+  - type: definition
+    style: tableau
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "la marge d'erreur à 95 %", en: "the 95% margin of error"}
+    taille_texte: 44
+    hypotheses:
+      fr: "Sondage aléatoire simple de n personnes, proportion observée p chapeau, au moins 10 oui et 10 non.\nMarge d'erreur à 95 % : 1,96 fois l'erreur standard estimée."
+      en: "Simple random poll of n people, observed proportion p hat, at least 10 yes and 10 no.\n95% margin of error: 1.96 times the estimated standard error."
+    formule: {fr: 'E=1{,}96\times\sqrt{\dfrac{\hat{p}\times(1-\hat{p})}{n}}', en: 'E=1.96\times\sqrt{\dfrac{\hat{p}\times(1-\hat{p})}{n}}'}
+    lecture: {fr: "En anglais : margin of error", en: "Interval: p hat minus E to p hat plus E"}
+    voix:
+      fr: ["Définition. On tire n personnes au hasard, et on observe une proportion p chapeau. Il faut un échantillon assez grand, au moins dix oui et dix non. La marge d'erreur, au niveau de quatre-vingt-quinze pour cent, vaut un virgule quatre-vingt-seize fois l'erreur standard estimée.",
+           "On écrit E égale un virgule quatre-vingt-seize, fois la racine de p chapeau, fois un moins p chapeau, divisé par n. Comme la vraie valeur p est inconnue, on utilise p chapeau à sa place. L'intervalle va de p chapeau moins E, à p chapeau plus E."]
+      en: ["Definition. We draw n people at random, and we observe a proportion p hat. The sample must be large enough, with at least ten yes and ten no. The margin of error, at the ninety-five percent level, is one point nine six times the estimated standard error.",
+           "We write E equals one point nine six, times the square root of p hat, times one minus p hat, divided by n. Since the true value p is unknown, we use p hat in its place. The interval goes from p hat minus E, to p hat plus E."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "vingt fois le même sondage", en: "the same poll, twenty times"}
+    animation: sondages_repetes
+    pleine: true
+    donnees:
+      p: 0.5
+      n: 400
+      oui: [194, 188, 194, 205, 201, 181, 192, 209, 193, 188, 201, 217, 224, 209, 209, 216, 194, 202, 193, 199]
+      axe: {min: 38, max: 62, pas: 4}
+    voix:
+      fr: ["Que veut dire quatre-vingt-quinze pour cent ? Faisons une expérience sur ordinateur. On choisit nous-mêmes la vraie valeur, cinquante pour cent. L'ordinateur interroge ensuite quatre cents personnes au hasard.",
+           "Premier sondage. Il trouve quarante-huit virgule cinq pour cent, avec une marge de quatre virgule neuf points. Le segment bleu montre l'intervalle. Il touche bien la vraie valeur.",
+           "Recommençons dix-neuf fois. À chaque sondage, un nouveau résultat, et un nouvel intervalle. Le point jaune se déplace, mais la vraie valeur, elle, ne bouge pas.",
+           "Dans cette série, dix-neuf intervalles sur vingt touchent la vraie valeur. Un seul la rate, en orange. Une autre série pourrait donner dix-huit, ou vingt. À la longue, la méthode réussit dans environ quatre-vingt-quinze pour cent des sondages."]
+      en: ["What does ninety-five percent mean? Let us run an experiment on a computer. We choose the true value ourselves, fifty percent. The computer then asks four hundred people at random.",
+           "First poll. It finds forty-eight point five percent, with a margin of four point nine points. The blue segment shows the interval. It does hit the true value.",
+           "Let us do it again nineteen times. With each poll, we get a new result, and a new interval. The yellow dot moves, but the true value stays where it is.",
+           "In this series, nineteen intervals out of twenty hit the true value. Only one misses it, in orange. Another series could give eighteen, or twenty. In the long run, the method works in about ninety-five percent of the polls."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "la marge du sondage de Lina", en: "the margin of Lina's poll"}
+    cartouche: {fr: "216 oui sur 400 personnes.", en: "216 yes out of 400 people."}
+    lignes:
+      - {largeur: 1000, tex: {fr: '\hat{p}=\dfrac{216}{400}=0{,}54\qquad 1-\hat{p}=0{,}46', en: '\hat{p}=\dfrac{216}{400}=0.54\qquad 1-\hat{p}=0.46'}, a: [0, 0.4]}
+      - {largeur: 1000, tex: {fr: '\widehat{\mathrm{ES}}=\sqrt{\dfrac{0{,}54\times 0{,}46}{400}}=\sqrt{\dfrac{0{,}2484}{400}}\approx 0{,}0249', en: '\widehat{\mathrm{SE}}=\sqrt{\dfrac{0.54\times 0.46}{400}}=\sqrt{\dfrac{0.2484}{400}}\approx 0.0249'}, a: [1, 0.1]}
+      - {largeur: 800, tex: {fr: 'E=1{,}96\times 0{,}0249\approx 0{,}049', en: 'E=1.96\times 0.0249\approx 0.049'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '54\,\%\pm 4{,}9', en: '54\%\pm 4.9'}, a: [2, 0.6], largeur: 420}
+    voix:
+      fr: ["Calculons la marge du sondage de Lina. Deux cent seize divisé par quatre cents égale zéro virgule cinquante-quatre. La proportion de non est zéro virgule quarante-six.",
+           "Le produit fait zéro virgule deux mille quatre cent quatre-vingt-quatre. On divise par quatre cents, puis on prend la racine. L'erreur standard estimée est environ zéro virgule zéro deux quatre neuf.",
+           "On multiplie par un virgule quatre-vingt-seize. La marge est environ zéro virgule zéro quarante-neuf, soit quatre virgule neuf points. Le journal aurait dû écrire, cinquante-quatre pour cent, plus ou moins quatre virgule neuf points."]
+      en: ["Let us compute the margin of Lina's poll. Two hundred and sixteen divided by four hundred equals zero point five four. The proportion of no is zero point four six.",
+           "The product is zero point two four eight four. We divide by four hundred, then we take the square root. The estimated standard error is about zero point zero two four nine.",
+           "We multiply by one point nine six. The margin is about zero point zero four nine, which is four point nine points. The newspaper should have written, fifty-four percent, plus or minus four point nine points."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.3", en: "EXAMPLE 2.3"}
+    sous_titre: {fr: "la majorité est-elle sûre ?", en: "is the majority certain?"}
+    animation: marge_sondage
+    pleine: true
+    donnees:
+      p: 0.54
+      tailles: [400, 1600]
+      seuil: 50
+      axe: {min: 46, max: 62, pas: 2}
+      nom: {fr: "pourcentage de oui", en: "percentage of yes"}
+    voix:
+      fr: ["Alors, la majorité est-elle sûre ? Plaçons le résultat, cinquante-quatre pour cent, et la ligne de la majorité, cinquante pour cent.",
+           "Avec quatre cents personnes, l'intervalle va de quarante-neuf virgule un à cinquante-huit virgule neuf. Il contient cinquante. La vraie proportion peut donc être sous la majorité. On ne peut pas trancher.",
+           "Imaginons le même résultat avec mille six cents personnes. Quatre fois plus de monde, donc une marge deux fois plus petite, deux virgule quatre points. L'intervalle commence à cinquante et un virgule six. Cette fois, tout l'intervalle est au-dessus de cinquante. Le même pourcentage ne dit pas la même chose selon la taille du sondage."]
+      en: ["So, is the majority certain? Let us place the result, fifty-four percent, and the majority line, fifty percent.",
+           "With four hundred people, the interval goes from forty-nine point one to fifty-eight point nine. It contains fifty. So the true proportion may be below the majority. We cannot conclude.",
+           "Now imagine the same result with one thousand six hundred people. Four times as many people, so a margin half as large, two point four points. The interval starts at fifty-one point six. This time, the whole interval is above fifty. The same percentage does not say the same thing for different poll sizes."]
+
+  - type: vecto
+    titre: {fr: "LE PIRE CAS", en: "THE WORST CASE"}
+    sous_titre: {fr: "le produit ne dépasse jamais un quart", en: "the product is never above one quarter"}
+    animation: variance_proportion
+    pleine: true
+    donnees:
+      lectures: [0.1, 0.3]
+    voix:
+      fr: ["Dans la marge, une seule quantité dépend du résultat, le produit p fois un moins p. Traçons-le pour toutes les valeurs de p, entre zéro et un. On obtient une parabole.",
+           "Pour p égale zéro virgule un, le produit vaut zéro virgule zéro neuf. Pour zéro virgule trois, il vaut zéro virgule vingt et un.",
+           "Le sommet est atteint au milieu, quand la population est coupée en deux. Le produit vaut alors un quart, et jamais plus. C'est le cas le plus difficile pour un sondeur."]
+      en: ["In the margin, only one quantity depends on the result, the product p times one minus p. Let us plot it for all values of p, between zero and one. We get a parabola.",
+           "For p equal to zero point one, the product is zero point zero nine. For zero point three, it is zero point two one.",
+           "The top is reached in the middle, when the population is split in two halves. The product is then one quarter, and never more. This is the hardest case for a pollster."]
+
+  - type: demonstration
+    sous_titre: {fr: "la règle rapide, un sur racine de n", en: "the quick rule, one over root n"}
+    enonce: {fr: "On cherche une marge valable pour toutes les valeurs de p.", en: "We look for a margin that works for every value of p."}
+    lignes:
+      - {tex: '\dfrac{1}{4}-\left(p-\dfrac{1}{2}\right)^2=\dfrac{1}{4}-p^2+p-\dfrac{1}{4}=p-p^2=p\times(1-p)'}
+      - {tex: '\left(p-\dfrac{1}{2}\right)^2\geq 0\quad\Rightarrow\quad p\times(1-p)\leq\dfrac{1}{4}'}
+      - {tex: {fr: 'E\leq 1{,}96\times\sqrt{\dfrac{1}{4\times n}}=\dfrac{1{,}96}{2\sqrt{n}}=\dfrac{0{,}98}{\sqrt{n}}', en: 'E\leq 1.96\times\sqrt{\dfrac{1}{4\times n}}=\dfrac{1.96}{2\sqrt{n}}=\dfrac{0.98}{\sqrt{n}}'}}
+    largeur_croquis: 430
+    croquis:
+      - {forme: formule, tex: 'E\leq\dfrac{1}{\sqrt{n}}', position: [50, 51], largeur: 310, hauteur: 200, couleur: jaune, a: [4, 0.05]}
+      - {forme: segment, de: [3, 28], vers: [97, 28], couleur: jaune, a: [4, 0.60]}
+      - {forme: segment, de: [97, 28], vers: [97, 74], couleur: jaune, a: [4, 0.66]}
+      - {forme: segment, de: [97, 74], vers: [3, 74], couleur: jaune, a: [4, 0.72]}
+      - {forme: segment, de: [3, 74], vers: [3, 28], couleur: jaune, a: [4, 0.78]}
+    voix:
+      fr: ["On peut en tirer une règle très rapide. Cherchons une marge valable pour toutes les valeurs de p.",
+           "Partons de cette expression, un quart, moins le carré de p moins un demi. On développe le carré, et on obtient un quart, moins p au carré, plus p, moins un quart. Les deux quarts s'annulent. Il reste p moins p au carré, c'est-à-dire p fois un moins p.",
+           "Un carré n'est jamais négatif. On enlève donc toujours quelque chose à un quart, et le produit reste inférieur ou égal à un quart.",
+           "Dans la marge, on remplace p fois un moins p par sa plus grande valeur, un quart. La racine de un sur quatre n est un sur deux racine de n. Et un virgule quatre-vingt-seize divisé par deux égale zéro virgule quatre-vingt-dix-huit.",
+           "Zéro virgule quatre-vingt-dix-huit, c'est presque un. La marge d'erreur ne dépasse jamais un sur racine de n. Tu peux la calculer de tête."]
+      en: ["This gives us a very quick rule. Let us look for a margin that works for every value of p.",
+           "Let us start from this expression, one quarter, minus the square of p minus one half. We expand the square, and we get one quarter, minus p squared, plus p, minus one quarter. The two quarters cancel out. What remains is p minus p squared, which is p times one minus p.",
+           "A square is never negative. So we always take something away from one quarter, and the product stays at most one quarter.",
+           "In the margin, we replace p times one minus p with its largest value, one quarter. The square root of one over four n is one over two root n. And one point nine six divided by two equals zero point nine eight.",
+           "Zero point nine eight is almost one. The margin of error is never more than one over the square root of n. You can compute it in your head."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 2.4", en: "EXAMPLE 2.4"}
+    sous_titre: {fr: "la règle rapide à l'épreuve", en: "testing the quick rule"}
+    colonnes: [{fr: "Taille n", en: "Size n"}, {fr: "Racine de n", en: "Root of n"}, {fr: "Règle rapide", en: "Quick rule"}, {fr: "Marge si p = 50 %", en: "Margin if p = 50%"}]
+    lignes:
+      - ["100", "10", {fr: "10 points", en: "10 points"}, {fr: "9,8 points", en: "9.8 points"}]
+      - ["400", "20", {fr: "5 points", en: "5 points"}, {fr: "4,9 points", en: "4.9 points"}]
+      - [{fr: "2 500", en: "2,500"}, "50", {fr: "2 points", en: "2 points"}, {fr: "1,96 point", en: "1.96 points"}]
+      - [{fr: "10 000", en: "10,000"}, "100", {fr: "1 point", en: "1 point"}, {fr: "0,98 point", en: "0.98 points"}]
+    a_lignes: {0: [0, 0.4], 1: [1, 0.0], 2: [1, 0.35], 3: [1, 0.65]}
+    cartouche: {fr: "Un sondage de 1 000 personnes : environ 3 points de marge.", en: "A poll of 1,000 people: a margin of about 3 points."}
+    a_cartouche: [2, 0.1]
+    perso: cubo-montre
+    voix:
+      fr: ["Testons la règle rapide. Pour cent personnes, la racine est dix. Un divisé par dix, cela fait dix points. Le calcul complet, dans le pire cas, donne neuf virgule huit.",
+           "Pour quatre cents personnes, cinq points, contre quatre virgule neuf. Pour deux mille cinq cents personnes, deux points. Pour dix mille personnes, un point.",
+           "Et pour mille personnes, la taille habituelle des sondages, la marge est d'environ trois points. Voilà pourquoi tu lis si souvent, plus ou moins trois points."]
+      en: ["Let us test the quick rule. For one hundred people, the square root is ten. One divided by ten is ten points. The full computation, in the worst case, gives nine point eight.",
+           "For four hundred people, five points, against four point nine. For two thousand five hundred people, two points. For ten thousand people, one point.",
+           "And for one thousand people, the usual size of a poll, the margin is about three points. That is why you so often read, plus or minus three points."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · application", en: "exercise 2.1 · direct application"}
+    pause: 10
+    enonce:
+      fr: "80 clients sur 400 veulent payer par téléphone.\nMarge d'erreur à 95 % ? Intervalle ?"
+      en: "80 customers out of 400 want to pay by phone.\n95% margin of error? Interval?"
+    lignes:
+      - {largeur: 900, tex: {fr: '\hat{p}=\dfrac{80}{400}=0{,}2', en: '\hat{p}=\dfrac{80}{400}=0.2'}, a: [1, 0.1]}
+      - {largeur: 900, tex: {fr: '\widehat{\mathrm{ES}}=\sqrt{\dfrac{0{,}2\times 0{,}8}{400}}=\dfrac{0{,}4}{20}=0{,}02', en: '\widehat{\mathrm{SE}}=\sqrt{\dfrac{0.2\times 0.8}{400}}=\dfrac{0.4}{20}=0.02'}, a: [2, 0.1]}
+      - {largeur: 900, tex: {fr: 'E=1{,}96\times 0{,}02=0{,}0392', en: 'E=1.96\times 0.02=0.0392'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '16{,}1\,\%\ \text{à}\ 23{,}9\,\%', en: '16.1\%\ \text{to}\ 23.9\%'}, a: [3, 0.7], largeur: 430}
+    voix:
+      fr: ["À toi ! Une boutique interroge quatre cents clients tirés au hasard. Quatre-vingts veulent payer par téléphone. Calcule la marge d'erreur à quatre-vingt-quinze pour cent, puis l'intervalle. Mets la vidéo sur pause.",
+           "Quatre-vingts divisé par quatre cents égale zéro virgule deux, soit vingt pour cent.",
+           "Zéro virgule deux fois zéro virgule huit égale zéro virgule seize, et sa racine est zéro virgule quatre. On divise par la racine de quatre cents, vingt. L'erreur standard estimée vaut zéro virgule zéro deux.",
+           "On multiplie par un virgule quatre-vingt-seize. La marge est de trois virgule neuf points. L'intervalle va de seize virgule un à vingt-trois virgule neuf pour cent. La règle rapide donnait cinq points. Elle est prudente quand p est loin de cinquante pour cent."]
+      en: ["Your turn! A shop asks four hundred customers chosen at random. Eighty want to pay by phone. Compute the ninety-five percent margin of error, then the interval. Pause the video.",
+           "Eighty divided by four hundred equals zero point two, which is twenty percent.",
+           "Zero point two times zero point eight equals zero point one six, and its square root is zero point four. We divide by the square root of four hundred, twenty. The estimated standard error is zero point zero two.",
+           "We multiply by one point nine six. The margin is three point nine points. The interval goes from sixteen point one to twenty-three point nine percent. The quick rule gave five points. It is cautious when p is far from fifty percent."]
+
+  - type: qcm
+    sous_titre: {fr: "exercice 2.2 · type examen", en: "exercise 2.2 · exam style"}
+    pause: 10
+    enonce:
+      fr: "« 54 %, marge de 3 points au niveau de 95 % ». Quelle lecture est correcte ?"
+      en: "“54%, margin of 3 points at the 95% level”. Which reading is correct?"
+    choix:
+      - {fr: "95 % des habitants ont répondu entre 51 et 57.", en: "95% of the residents answered between 51 and 57."}
+      - {fr: "p est entre 51 % et 57 %, c'est certain.", en: "p is between 51% and 57%, this is certain."}
+      - {fr: "La méthode donne un intervalle contenant p dans 95 % des sondages.", en: "The method gives an interval containing p in 95% of polls."}
+      - {fr: "Le sondage est faux dans 3 % des cas.", en: "The poll is wrong in 3% of the cases."}
+    bonne: 2
+    barrer: [{choix: 0, a: [1, 0.05]}, {choix: 1, a: [1, 0.4]}, {choix: 3, a: [1, 0.72]}]
+    a_bonne: [2, 0.1]
+    voix:
+      fr: ["Exercice de type examen. Un journal écrit, cinquante-quatre pour cent, avec une marge de trois points au niveau de quatre-vingt-quinze pour cent. Quelle lecture est correcte ? Mets la vidéo sur pause.",
+           "La phrase A parle des habitants, alors que la marge parle de la proportion. La phrase B promet une certitude, mais un sondage sur vingt, environ, rate la vraie valeur. La phrase D confond la marge et le risque.",
+           "La bonne réponse est C. Le niveau de quatre-vingt-quinze pour cent décrit la méthode, répétée sur beaucoup de sondages. Souviens-toi des vingt segments. La vraie valeur ne bouge pas, ce sont les intervalles qui bougent."]
+      en: ["Exam-style exercise. A newspaper writes, fifty-four percent, with a margin of three points at the ninety-five percent level. Which reading is correct? Pause the video.",
+           "Sentence A talks about residents, while the margin talks about the proportion. Sentence B promises certainty, but about one poll in twenty misses the true value. Sentence D mixes up the margin and the risk.",
+           "The right answer is C. The ninety-five percent level describes the method, repeated over many polls. Remember the twenty segments. The true value does not move, the intervals do."]
+
+  # ------------------------------------------------------------------ chapitre 3 · utiliser la marge
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "bien utiliser la marge", en: "using the margin well"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tirelire, x: 1420, y: 640, hauteur: 260, anim: trace, a: [0, 0.4]}]
+    persos: [{nom: john-reflechi, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Combien de clients faut-il interroger ?", en: "How many customers should we ask?"}, x: 800, y: 345, largeur: 480, a: [0, 0.5], queue: [0.04, 1.2]}]
+    voix:
+      fr: ["Chapitre trois. John travaille chez Actu-Basics Assurance, notre entreprise fictive. Il prépare un sondage auprès des clients, et chaque personne interrogée coûte de l'argent.",
+           "Il veut une marge de trois points, sans payer pour rien. Le problème est donc posé à l'envers. On connaît la marge, et on cherche n."]
+      en: ["Chapter three. John works at Actu-Basics Insurance, our fictional company. He is preparing a survey of the customers, and every person asked costs money.",
+           "He wants a margin of three points, without paying for nothing. So the problem is turned around. We know the margin, and we look for n."]
+
+  - type: demonstration
+    sous_titre: {fr: "la taille de l'échantillon", en: "the sample size"}
+    enonce: {fr: "On fixe la marge maximale E, et on cherche n.", en: "We set the maximum margin E, and we look for n."}
+    lignes:
+      - {tex: {fr: '1{,}96\times\sqrt{\dfrac{p\times(1-p)}{n}}\leq E', en: '1.96\times\sqrt{\dfrac{p\times(1-p)}{n}}\leq E'}}
+      - {tex: {fr: '1{,}96^2\times\dfrac{p\times(1-p)}{n}\leq E^2', en: '1.96^2\times\dfrac{p\times(1-p)}{n}\leq E^2'}}
+      - {tex: {fr: '1{,}96^2\times p\times(1-p)\leq n\times E^2', en: '1.96^2\times p\times(1-p)\leq n\times E^2'}}
+    largeur_croquis: 600
+    croquis:
+      - {forme: formule, tex: {fr: 'n\geq\left(\dfrac{1{,}96}{E}\right)^2\times p\times(1-p)', en: 'n\geq\left(\dfrac{1.96}{E}\right)^2\times p\times(1-p)'}, position: [50, 51], largeur: 480, hauteur: 200, couleur: jaune, a: [4, 0.05]}
+      - {forme: segment, de: [3, 28], vers: [97, 28], couleur: jaune, a: [4, 0.60]}
+      - {forme: segment, de: [97, 28], vers: [97, 74], couleur: jaune, a: [4, 0.66]}
+      - {forme: segment, de: [97, 74], vers: [3, 74], couleur: jaune, a: [4, 0.72]}
+      - {forme: segment, de: [3, 74], vers: [3, 28], couleur: jaune, a: [4, 0.78]}
+    voix:
+      fr: ["Retournons la formule, au tableau. On fixe la marge maximale, E, et on cherche la taille n.",
+           "On veut que un virgule quatre-vingt-seize, fois l'erreur standard, soit inférieur ou égal à E.",
+           "Les deux côtés sont positifs, on peut donc les élever au carré. La racine disparaît.",
+           "On multiplie les deux côtés par n. Comme n est positif, le sens de l'inégalité ne change pas.",
+           "Enfin, on divise par E au carré, positif lui aussi. La taille doit être au moins un virgule quatre-vingt-seize sur E, le tout au carré, fois p, fois un moins p. Si on ne sait rien sur p, on prend le pire cas, un quart."]
+      en: ["Let us turn the formula around, on the board. We set the maximum margin, E, and we look for the size n.",
+           "We want one point nine six, times the standard error, to be at most E.",
+           "Both sides are positive, so we can square them. The square root disappears.",
+           "We multiply both sides by n. Since n is positive, the direction of the inequality does not change.",
+           "Finally, we divide by E squared, which is positive too. The size must be at least one point nine six over E, all squared, times p, times one minus p. If we know nothing about p, we take the worst case, one quarter."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "une marge de 3 points", en: "a margin of 3 points"}
+    cartouche: {fr: "Marge voulue : 3 points, soit E = 0,03.", en: "Wanted margin: 3 points, so E = 0.03."}
+    lignes:
+      - {largeur: 1080, tex: {fr: 'n\geq\left(\dfrac{1{,}96}{0{,}03}\right)^2\times\dfrac{1}{4}\approx 4\,268{,}4\times 0{,}25\approx 1\,067{,}1', en: 'n\geq\left(\dfrac{1.96}{0.03}\right)^2\times\dfrac{1}{4}\approx 4{,}268.4\times 0.25\approx 1{,}067.1'}, a: [0, 0.4]}
+      - {largeur: 330, tex: {fr: 'n=1\,068', en: 'n=1{,}068'}, a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: 'n\geq 4\,268{,}4\times 0{,}2\times 0{,}8\approx 682{,}95', en: 'n\geq 4{,}268.4\times 0.2\times 0.8\approx 682.95'}, a: [2, 0.3]}
+    resultat: {tex: 'n=683', a: [2, 0.8]}
+    voix:
+      fr: ["John veut une marge de trois points, zéro virgule zéro trois. Il ne sait rien sur p. On divise un virgule quatre-vingt-seize par zéro virgule zéro trois, et on élève au carré. Cela donne environ quatre mille deux cent soixante-huit virgule quatre. On multiplie par un quart, et on trouve environ mille soixante-sept virgule un.",
+           "On arrondit toujours au-dessus, car mille soixante-sept personnes donneraient une marge un tout petit peu trop grande. Il faut donc mille soixante-huit clients.",
+           "Si une étude ancienne indique que p est proche de vingt pour cent, on fait une économie. On multiplie par zéro virgule deux, puis par zéro virgule huit. Il suffit de six cent quatre-vingt-trois clients."]
+      en: ["John wants a margin of three points, zero point zero three. He knows nothing about p. We divide one point nine six by zero point zero three, and we square the result. That gives about four thousand two hundred and sixty-eight point four. We multiply by one quarter, and we find about one thousand and sixty-seven point one.",
+           "We always round up, because one thousand and sixty-seven people would give a margin just a little too large. So we need one thousand and sixty-eight customers.",
+           "If an earlier study shows that p is close to twenty percent, we save money. We multiply by zero point two, then by zero point eight. Six hundred and eighty-three customers are enough."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "et la taille de la population ?", en: "what about the population size?"}
+    colonnes: [{fr: "Population N", en: "Population N"}, {fr: "Facteur de correction", en: "Correction factor"}, {fr: "Marge pour n = 1 000", en: "Margin for n = 1,000"}]
+    lignes:
+      - [{fr: "5 000", en: "5,000"}, {fr: "0,894", en: "0.894"}, {fr: "2,77 points", en: "2.77 points"}]
+      - [{fr: "50 000", en: "50,000"}, {fr: "0,990", en: "0.990"}, {fr: "3,07 points", en: "3.07 points"}]
+      - [{fr: "5 000 000", en: "5,000,000"}, {fr: "0,9999", en: "0.9999"}, {fr: "3,10 points", en: "3.10 points"}]
+    a_lignes: {0: [1, 0.55], 1: [2, 0.0], 2: [2, 0.3]}
+    taille: 42
+    cartouche: {fr: "Facteur : racine de (N − n) / (N − 1).", en: "Factor: root of (N − n) / (N − 1)."}
+    a_cartouche: [1, 0.05]
+    perso: lina-surprise
+    voix:
+      fr: ["Lina est surprise. La formule ne contient pas la taille de la population. Mille personnes suffiraient pour une ville comme pour un pays entier ? Presque, oui.",
+           "Quand on tire sans remise, l'erreur standard est multipliée par un facteur de correction, admis ici, la racine de N moins n, sur N moins un. Pour une petite ville de cinq mille habitants, il vaut environ zéro virgule quatre-vingt-neuf, et la marge baisse un peu.",
+           "Pour cinquante mille habitants, il est déjà presque égal à un. Pour cinq millions, il ne change plus rien. C'est comme goûter la soupe. Une cuillère suffit, pour une petite casserole ou pour une grande marmite, si la soupe est bien mélangée."]
+      en: ["Lina is surprised. The formula does not contain the size of the population. Would one thousand people be enough for a city and for a whole country? Almost, yes.",
+           "When we draw without replacement, the standard error is multiplied by a correction factor, which we accept here without proof, the square root of N minus n, over N minus one. For a small town of five thousand residents, it is about zero point eight nine, and the margin drops a little.",
+           "For fifty thousand residents, it is already almost equal to one. For five million, it no longer changes anything. It is like tasting soup. One spoonful is enough, for a small pan or for a big pot, as long as the soup is well stirred."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "46 contre 42 : A gagne !", en: "46 to 42: A wins!"}
+    faux: {fr: '46-42=4>3{,}1', en: '46-42=4>3.1'}
+    explication: {fr: '\text{marge de l''écart : }5{,}8\ \text{points}', en: '\text{margin of the gap: }5.8\ \text{points}'}
+    cartouche: {fr: "La marge d'un écart est presque le double de la marge d'un seul candidat.", en: "The margin of a gap is almost double the margin of a single candidate."}
+    correction: {fr: '4<5{,}8\ \text{: avance non prouvée}', en: '4<5.8\text{: lead not proven}'}
+    voix:
+      fr: ["Erreur fréquente, comparer deux candidats avec la marge d'un seul. Sur mille personnes, le candidat A obtient quarante-six pour cent, et le candidat B quarante-deux. L'avance est de quatre points. La marge du candidat A est de trois virgule un points. Lina conclut que A gagne.",
+           "C'est faux. L'avance a sa propre marge, presque deux fois plus grande, cinq virgule huit points. Quatre est plus petit que cinq virgule huit. L'avance n'est pas prouvée. Voyons d'où vient ce nombre."]
+      en: ["A common mistake is comparing two candidates with the margin of only one. Out of one thousand people, candidate A gets forty-six percent, and candidate B forty-two. The lead is four points. The margin of candidate A is three point one points. Lina concludes that A wins.",
+           "This is wrong. The lead has its own margin, almost twice as large, five point eight points. Four is smaller than five point eight. The lead is not proven. Let us see where this number comes from."]
+
+  - type: demonstration
+    sous_titre: {fr: "la marge d'une avance", en: "the margin of a lead"}
+    enonce: {fr: "Chaque personne : D = 1 (vote A), D = −1 (vote B) ou D = 0 (autre).", en: "Each person: D = 1 (votes A), D = −1 (votes B) or D = 0 (other)."}
+    lignes:
+      - {largeur: 900, tex: 'E(D)=1\times p_A+(-1)\times p_B=p_A-p_B'}
+      - {largeur: 900, tex: 'E(D^2)=1\times p_A+1\times p_B=p_A+p_B'}
+      - {largeur: 620, tex: '\mathrm{Var}(D)=p_A+p_B-(p_A-p_B)^2'}
+    largeur_croquis: 625
+    croquis:
+      - {forme: formule, tex: {fr: '\mathrm{ES}=\sqrt{\dfrac{p_A+p_B-(p_A-p_B)^2}{n}}', en: '\mathrm{SE}=\sqrt{\dfrac{p_A+p_B-(p_A-p_B)^2}{n}}'}, position: [50, 19], largeur: 520, hauteur: 200, couleur: jaune, a: [4, 0.05]}
+      - {forme: segment, de: [3, 2], vers: [97, 2], couleur: jaune, a: [4, 0.60]}
+      - {forme: segment, de: [97, 2], vers: [97, 36], couleur: jaune, a: [4, 0.66]}
+      - {forme: segment, de: [97, 36], vers: [3, 36], couleur: jaune, a: [4, 0.72]}
+      - {forme: segment, de: [3, 36], vers: [3, 2], couleur: jaune, a: [4, 0.78]}
+    voix:
+      fr: ["On utilise la même astuce que pour les oui et les non. Chaque personne reçoit un nombre D. Un si elle choisit A, moins un si elle choisit B, zéro sinon. L'avance de A est la moyenne de ces nombres.",
+           "Multiplions chaque valeur par sa probabilité. Le zéro n'ajoute rien. L'espérance de D est p A moins p B. C'est bien l'avance que l'on cherche.",
+           "Au carré, un et moins un donnent tous les deux un. L'espérance de D au carré est donc p A plus p B.",
+           "La variance est l'espérance du carré, moins le carré de l'espérance, comme au chapitre un. Cela fait p A plus p B, moins le carré de l'avance.",
+           "L'avance est la moyenne de n valeurs de D. Sa variance est donc divisée par n, comme au chapitre un, et on prend la racine. Voilà l'erreur standard d'une avance."]
+      en: ["We use the same trick as for the yes and no answers. Each person gets a number D. One if they choose A, minus one if they choose B, zero otherwise. The lead of A is the mean of these numbers.",
+           "Let us multiply each value by its probability. The zero adds nothing. The expected value of D is p A minus p B. This is indeed the lead we are looking for.",
+           "Once squared, one and minus one both give one. So the expected value of D squared is p A plus p B.",
+           "The variance is the expected value of the square, minus the square of the expected value, as in chapter one. That gives p A plus p B, minus the square of the lead.",
+           "The lead is the mean of n values of D. So its variance is divided by n, as in chapter one, and we take the square root. Here is the standard error of a lead."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.3", en: "EXAMPLE 3.3"}
+    sous_titre: {fr: "A mène-t-il vraiment ?", en: "is A really ahead?"}
+    cartouche: {fr: "1 000 personnes : A 46 %, B 42 %, autres 12 %.", en: "1,000 people: A 46%, B 42%, others 12%."}
+    lignes:
+      - {largeur: 1200, tex: {fr: '0{,}46+0{,}42-(0{,}46-0{,}42)^2=0{,}88-0{,}0016=0{,}8784', en: '0.46+0.42-(0.46-0.42)^2=0.88-0.0016=0.8784'}, a: [0, 0.5]}
+      - {largeur: 1000, tex: {fr: '\widehat{\mathrm{ES}}=\sqrt{\dfrac{0{,}8784}{1\,000}}\approx 0{,}0296', en: '\widehat{\mathrm{SE}}=\sqrt{\dfrac{0.8784}{1{,}000}}\approx 0.0296'}, a: [1, 0.1]}
+      - {largeur: 760, tex: {fr: '1{,}96\times 0{,}0296\approx 0{,}058', en: '1.96\times 0.0296\approx 0.058'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '4\pm 5{,}8', en: '4\pm 5.8'}, a: [2, 0.6]}
+    voix:
+      fr: ["Appliquons la formule. La somme des deux proportions est zéro virgule quatre-vingt-huit. Le carré de l'avance, zéro virgule zéro quatre au carré, est zéro virgule zéro zéro seize. On soustrait, et on trouve zéro virgule huit mille sept cent quatre-vingt-quatre.",
+           "On divise par mille, et on prend la racine. L'erreur standard est environ zéro virgule zéro deux neuf six.",
+           "On multiplie par un virgule quatre-vingt-seize. La marge de l'avance est cinq virgule huit points. L'intervalle va de moins un virgule huit à neuf virgule huit. Il contient zéro, donc B pourrait très bien être devant."]
+      en: ["Let us apply the formula. The sum of the two proportions is zero point eight eight. The square of the lead, zero point zero four squared, is zero point zero zero one six. We subtract, and we find zero point eight seven eight four.",
+           "We divide by one thousand, and we take the square root. The standard error is about zero point zero two nine six.",
+           "We multiply by one point nine six. The margin of the lead is five point eight points. The interval goes from minus one point eight to nine point eight. It contains zero, so B may well be ahead."]
+
+  - type: tri
+    titre: {fr: "LES LIMITES", en: "THE LIMITS"}
+    sous_titre: {fr: "ce que la marge ne mesure pas", en: "what the margin does not measure"}
+    cases: [{fr: "DANS LA MARGE", en: "INSIDE THE MARGIN"}, {fr: "HORS DE LA MARGE", en: "OUTSIDE THE MARGIN"}]
+    cartes:
+      - {texte: {fr: "Le hasard du tirage", en: "The luck of the draw"}, case: 0, a: [0, 0.6]}
+      - {texte: {fr: "Seulement des clients du marché", en: "Only market customers"}, case: 1, a: [1, 0.2]}
+      - {texte: {fr: "Question orientée", en: "Leading question"}, case: 1, a: [1, 0.55]}
+      - {texte: {fr: "Refus de répondre", en: "Refusal to answer"}, case: 1, a: [1, 0.75]}
+    perso: cubo-montre
+    voix:
+      fr: ["Attention, la marge d'erreur a une limite très importante. Elle mesure une seule chose, le hasard du tirage, dans un échantillon vraiment aléatoire.",
+           "Si on interroge seulement les clients du marché, le résultat est biaisé, et aucune marge ne le dit. Même problème avec une question orientée, ou quand beaucoup de gens refusent de répondre.",
+           "Avec un million de réponses mal choisies, la marge calculée serait minuscule, et le résultat resterait faux. Une grande taille réduit le hasard, jamais le biais."]
+      en: ["Be careful, the margin of error has a very important limit. It measures only one thing, the luck of the draw, in a truly random sample.",
+           "If we only ask the customers of the market, the result is biased, and no margin tells you so. The same problem comes with a leading question, or when many people refuse to answer.",
+           "With one million badly chosen answers, the computed margin would be tiny, and the result would still be wrong. A large size reduces chance, never bias."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 10
+    enonce:
+      fr: "Marge voulue : 4 points au niveau de 95 %.\nRien n'est connu sur p. Quelle taille n ?"
+      en: "Wanted margin: 4 points at the 95% level.\nNothing is known about p. What size n?"
+    lignes:
+      - {largeur: 860, tex: {fr: '\dfrac{1{,}96}{0{,}04}=49', en: '\dfrac{1.96}{0.04}=49'}, a: [1, 0.2]}
+      - {largeur: 860, tex: {fr: 'n\geq 49^2\times\dfrac{1}{4}=\dfrac{2\,401}{4}=600{,}25', en: 'n\geq 49^2\times\dfrac{1}{4}=\dfrac{2{,}401}{4}=600.25'}, a: [2, 0.1]}
+    resultat: {tex: 'n=601', a: [2, 0.8]}
+    voix:
+      fr: ["Exercice intermédiaire. Tu veux une marge de quatre points, au niveau de quatre-vingt-quinze pour cent. Tu ne sais rien sur p. Combien de personnes faut-il interroger ? Mets la vidéo sur pause.",
+           "On divise un virgule quatre-vingt-seize par zéro virgule zéro quatre. Cela tombe juste, quarante-neuf.",
+           "Quarante-neuf au carré égale deux mille quatre cent un. On prend le pire cas, donc on divise par quatre, et on obtient six cents virgule vingt-cinq. On arrondit au-dessus, six cent une personnes."]
+      en: ["Intermediate exercise. You want a margin of four points, at the ninety-five percent level. You know nothing about p. How many people must be asked? Pause the video.",
+           "We divide one point nine six by zero point zero four. The result is exactly forty-nine.",
+           "Forty-nine squared equals two thousand four hundred and one. We take the worst case, so we divide by four, and we get six hundred point two five. We round up, six hundred and one people."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.2 · type examen", en: "exercise 3.2 · exam style"}
+    pause: 12
+    enonce:
+      fr: "2 500 personnes : A 48 %, B 44 %.\nL'avance de A est-elle prouvée à 95 % ?"
+      en: "2,500 people: A 48%, B 44%.\nIs A's lead proven at the 95% level?"
+    lignes:
+      - {largeur: 1000, tex: {fr: '0{,}48+0{,}44-0{,}04^2=0{,}92-0{,}0016=0{,}9184', en: '0.48+0.44-0.04^2=0.92-0.0016=0.9184'}, a: [1, 0.2]}
+      - {largeur: 1000, tex: {fr: '\widehat{\mathrm{ES}}=\sqrt{\dfrac{0{,}9184}{2\,500}}\approx 0{,}0192', en: '\widehat{\mathrm{SE}}=\sqrt{\dfrac{0.9184}{2{,}500}}\approx 0.0192'}, a: [2, 0.1]}
+      - {largeur: 860, tex: {fr: '1{,}96\times 0{,}0192\approx 0{,}038<0{,}04', en: '1.96\times 0.0192\approx 0.038<0.04'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '\text{oui, de peu}', en: '\text{yes, just}'}, a: [3, 0.6]}
+    voix:
+      fr: ["Exercice de type examen. Sur deux mille cinq cents personnes, A obtient quarante-huit pour cent, et B quarante-quatre. L'avance est encore de quatre points. Est-elle prouvée, au niveau de quatre-vingt-quinze pour cent ? Mets la vidéo sur pause.",
+           "La somme des proportions est zéro virgule quatre-vingt-douze. On retire le carré de l'avance, zéro virgule zéro zéro seize. Il reste zéro virgule neuf mille cent quatre-vingt-quatre.",
+           "On divise par deux mille cinq cents, et on prend la racine. L'erreur standard est environ zéro virgule zéro un neuf deux.",
+           "La marge de l'avance est trois virgule huit points, un peu moins que quatre. L'intervalle, de zéro virgule deux à sept virgule huit, ne contient pas zéro. L'avance est prouvée, de peu. La même avance ne l'était pas avec mille personnes."]
+      en: ["Exam-style exercise. Out of two thousand five hundred people, A gets forty-eight percent, and B forty-four. The lead is again four points. Is it proven, at the ninety-five percent level? Pause the video.",
+           "The sum of the proportions is zero point nine two. We take away the square of the lead, zero point zero zero one six. Zero point nine one eight four remains.",
+           "We divide by two thousand five hundred, and we take the square root. The standard error is about zero point zero one nine two.",
+           "The margin of the lead is three point eight points, a little less than four. The interval, from zero point two to seven point eight, does not contain zero. The lead is proven, but only just. The same lead was not proven with one thousand people."]
+
+  # ------------------------------------------------------------------ exercice de synthèse
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice de synthèse · type examen", en: "final exercise · exam style"}
+    pause: 14
+    enonce:
+      fr: "640 oui sur 1 000 ; il faut plus de 60 %.\nMarge ? Conclusion ? Taille n pour 2 points ?"
+      en: "640 yes out of 1,000; more than 60% needed.\nMargin? Conclusion? Size n for 2 points?"
+    lignes:
+      - {largeur: 1000, tex: {fr: '\hat{p}=\dfrac{640}{1\,000}=0{,}64\qquad 1-\hat{p}=0{,}36', en: '\hat{p}=\dfrac{640}{1{,}000}=0.64\qquad 1-\hat{p}=0.36'}, a: [1, 0.2]}
+      - {largeur: 1000, tex: {fr: '\widehat{\mathrm{ES}}=\sqrt{\dfrac{0{,}64\times 0{,}36}{1\,000}}=\sqrt{\dfrac{0{,}2304}{1\,000}}\approx 0{,}0152', en: '\widehat{\mathrm{SE}}=\sqrt{\dfrac{0.64\times 0.36}{1{,}000}}=\sqrt{\dfrac{0.2304}{1{,}000}}\approx 0.0152'}, a: [2, 0.1]}
+      - {largeur: 760, tex: {fr: 'E=1{,}96\times 0{,}0152\approx 0{,}030', en: 'E=1.96\times 0.0152\approx 0.030'}, a: [3, 0.1]}
+    resultat: {tex: {fr: '64\,\%\pm 3', en: '64\%\pm 3'}, a: [3, 0.6]}
+    voix:
+      fr: ["Voici la question d'examen annoncée au début. On interroge mille personnes tirées au hasard, et six cent quarante disent oui. Le projet a besoin de plus de soixante pour cent. Un, calcule la marge d'erreur à quatre-vingt-quinze pour cent. Deux, peut-on conclure ? Trois, quelle taille faut-il pour une marge de deux points, si p reste proche de ce résultat ? Mets la vidéo sur pause.",
+           "Première question. Six cent quarante divisé par mille égale zéro virgule soixante-quatre. La proportion de non est zéro virgule trente-six.",
+           "Le produit fait zéro virgule deux mille trois cent quatre. On divise par mille, et on prend la racine. L'erreur standard est environ zéro virgule zéro cent cinquante-deux.",
+           "On multiplie par un virgule quatre-vingt-seize. La marge est de trois points. La règle rapide annonçait trois virgule deux, c'est cohérent."]
+      en: ["Here is the exam question announced at the start. One thousand people are asked at random, and six hundred and forty say yes. The project needs more than sixty percent. One, compute the ninety-five percent margin of error. Two, can we conclude? Three, what size is needed for a margin of two points, if p stays close to this result? Pause the video.",
+           "First question. Six hundred and forty divided by one thousand equals zero point six four. The proportion of no is zero point three six.",
+           "The product is zero point two three zero four. We divide by one thousand, and we take the square root. The standard error is about zero point zero one five two.",
+           "We multiply by one point nine six. The margin is three points. The quick rule gave three point two, which is consistent."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "CORRECTION, SUITE", en: "SOLUTION, CONTINUED"}
+    sous_titre: {fr: "conclure, puis choisir n", en: "concluding, then choosing n"}
+    lignes:
+      - {largeur: 1000, tex: {fr: '64-3=61\,\%>60\,\%', en: '64-3=61\%>60\%'}, a: [0, 0.2]}
+      - {largeur: 1000, tex: {fr: 'n\geq\left(\dfrac{1{,}96}{0{,}02}\right)^2\times 0{,}2304', en: 'n\geq\left(\dfrac{1.96}{0.02}\right)^2\times 0.2304'}, a: [1, 0.1]}
+      - {largeur: 900, tex: {fr: '98^2\times 0{,}2304=9\,604\times 0{,}2304\approx 2\,212{,}8', en: '98^2\times 0.2304=9{,}604\times 0.2304\approx 2{,}212.8'}, a: [2, 0.1]}
+    resultat: {tex: {fr: 'n=2\,213', en: 'n=2{,}213'}, a: [2, 0.8]}
+    voix:
+      fr: ["Deuxième question. L'intervalle va de soixante et un à soixante-sept pour cent. Même le bas de l'intervalle dépasse soixante. On peut conclure que le projet a assez de soutien, au niveau de quatre-vingt-quinze pour cent, si le tirage est vraiment aléatoire.",
+           "Troisième question. On divise un virgule quatre-vingt-seize par zéro virgule zéro deux, on élève au carré, et on multiplie par p fois un moins p, zéro virgule deux mille trois cent quatre.",
+           "Quatre-vingt-dix-huit au carré égale neuf mille six cent quatre. Le produit est environ deux mille deux cent douze virgule huit. On arrondit au-dessus, deux mille deux cent treize personnes. Tu sais maintenant répondre à la question du début."]
+      en: ["Second question. The interval goes from sixty-one to sixty-seven percent. Even the bottom of the interval is above sixty. We can conclude that the project has enough support, at the ninety-five percent level, if the draw is truly random.",
+           "Third question. We divide one point nine six by zero point zero two, we square, and we multiply by p times one minus p, zero point two three zero four.",
+           "Ninety-eight squared equals nine thousand six hundred and four. The product is about two thousand two hundred and twelve point eight. We round up, two thousand two hundred and thirteen people. You can now answer the question from the start."]
+
+  # ------------------------------------------------------------------ résumé et clôture
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Erreur standard : sigma sur racine de n", en: "Standard error: sigma over root n"}, a: [0, 0.1]}
+      - {texte: {fr: "Quatre fois plus de monde, moitié d'erreur", en: "Four times the people, half the error"}, a: [0, 0.6]}
+      - {texte: {fr: "Marge à 95 % : 1,96 fois l'erreur standard", en: "95% margin: 1.96 times the standard error"}, a: [1, 0.05]}
+      - {texte: {fr: "Règle rapide : un sur racine de n", en: "Quick rule: one over root n"}, a: [1, 0.55]}
+      - {texte: {fr: "La marge ne corrige aucun biais", en: "The margin fixes no bias"}, a: [2, 0.5]}
+    persos: [{nom: lina-joie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. L'erreur standard est l'écart-type d'une statistique, d'un échantillon à l'autre. Pour une moyenne, c'est sigma sur racine de n. Il faut quatre fois plus de personnes pour diviser l'erreur par deux.",
+           "La marge d'erreur à quatre-vingt-quinze pour cent vaut un virgule quatre-vingt-seize fois l'erreur standard. De tête, elle ne dépasse pas un sur racine de n.",
+           "L'avance entre deux candidats a sa propre marge, plus grande. Et la marge mesure le hasard du tirage, jamais les biais."]
+      en: ["Let us sum up. The standard error is the standard deviation of a statistic, from one sample to another. For a mean, it is sigma over the square root of n. We need four times as many people to divide the error by two.",
+           "The ninety-five percent margin of error is one point nine six times the standard error. In your head, it is never more than one over the square root of n.",
+           "The lead between two candidates has its own margin, which is larger. And the margin measures the luck of the draw, never the biases."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: {fr: 'E=1{,}96\times\sqrt{\dfrac{\hat{p}\times(1-\hat{p})}{n}}\ \leq\ \dfrac{1}{\sqrt{n}}', en: 'E=1.96\times\sqrt{\dfrac{\hat{p}\times(1-\hat{p})}{n}}\ \leq\ \dfrac{1}{\sqrt{n}}'}
+    phrase:
+      fr: "Un pourcentage de sondage se lit toujours avec sa marge."
+      en: "Always read a poll percentage together with its margin."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 34 : Lois du khi-deux, de Student et de Fisher", en: "Video 34: Chi-square, Student and Fisher distributions"}
+    voix:
+      fr: ["À retenir, un pourcentage de sondage se lit toujours avec sa marge, et cette marge ne dépasse pas un sur racine de n.",
+           "Et toi, voici ta question. Un sondage de neuf cents personnes est publié ce matin. Quelle est sa marge maximale, calculée de tête ? Donne ta réponse en commentaire ! Si cet épisode t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours statistique.",
+           "Dans la prochaine vidéo, on découvre les lois du khi-deux, de Student et de Fisher. Elles servent quand l'échantillon est petit, et que sigma est inconnu. Merci de m'avoir suivi, et à très bientôt !"]
+      en: ["Key takeaway, always read a poll percentage together with its margin, and this margin is never more than one over the square root of n.",
+           "Now here is your question. A poll of nine hundred people is published this morning. What is its maximum margin, computed in your head? Give your answer in the comments! If this episode helped you, like the video, share it and subscribe to follow the statistics path.",
+           "In the next video, we discover the chi-square, Student and Fisher distributions. They are useful when the sample is small, and sigma is unknown. Thank you for watching, and see you very soon!"]
+
+verifier:
+  - {expression: "12 / 36 ** 0.5", attendu: 2, tolerance: 0.000001, libelle: "Ex. 1.1 : n = 36"}
+  - {expression: "12 / 144 ** 0.5", attendu: 1, tolerance: 0.000001, libelle: "Ex. 1.1 : n = 144"}
+  - {expression: "12 / 576 ** 0.5", attendu: 0.5, tolerance: 0.000001, libelle: "Ex. 1.1 : n = 576"}
+  - {expression: "10 / 25 ** 0.5", attendu: 2, tolerance: 0.000001, libelle: "Ex. 1.2"}
+  - {expression: "1 / 2 ** 0.5", attendu: 0.71, tolerance: 0.005, libelle: "Erreur : doubler n"}
+  - {expression: "15 / 25 ** 0.5", attendu: 3, tolerance: 0.000001, libelle: "Exercice 1.1, n = 25"}
+  - {expression: "15 / 100 ** 0.5", attendu: 1.5, tolerance: 0.000001, libelle: "Exercice 1.1, n = 100"}
+  - {expression: "(3000 / 100) ** 2", attendu: 900, tolerance: 0.000001, libelle: "Exercice 1.2"}
+  - {expression: "194 / 400", attendu: 0.485, tolerance: 0.000001, libelle: "Ex. 2.1 : premier sondage"}
+  - {expression: "196 * (0.485 * 0.515 / 400) ** 0.5", attendu: 4.9, tolerance: 0.05, libelle: "Ex. 2.1 : marge du premier sondage"}
+  - {expression: "100 * 224 / 400 - 196 * (0.56 * 0.44 / 400) ** 0.5", attendu: 51.1, tolerance: 0.05, libelle: "Ex. 2.1 : l'intervalle qui rate 50"}
+  - {expression: "100 * 181 / 400 + 196 * (0.4525 * 0.5475 / 400) ** 0.5", attendu: 50.1, tolerance: 0.05, libelle: "Ex. 2.1 : le plus bas touche encore 50"}
+  - {expression: "216 / 400", attendu: 0.54, tolerance: 0.000001, libelle: "Ex. 2.2 : proportion"}
+  - {expression: "0.54 * 0.46", attendu: 0.2484, tolerance: 0.000001, libelle: "Ex. 2.2 : produit"}
+  - {expression: "(0.2484 / 400) ** 0.5", attendu: 0.0249, tolerance: 0.00005, libelle: "Ex. 2.2 : erreur standard"}
+  - {expression: "1.96 * (0.2484 / 400) ** 0.5", attendu: 0.049, tolerance: 0.0005, libelle: "Ex. 2.2 : marge"}
+  - {expression: "54 - 196 * (0.2484 / 400) ** 0.5", attendu: 49.1, tolerance: 0.05, libelle: "Ex. 2.3 : bas, n = 400"}
+  - {expression: "54 + 196 * (0.2484 / 400) ** 0.5", attendu: 58.9, tolerance: 0.05, libelle: "Ex. 2.3 : haut, n = 400"}
+  - {expression: "196 * (0.2484 / 1600) ** 0.5", attendu: 2.4, tolerance: 0.05, libelle: "Ex. 2.3 : marge, n = 1 600"}
+  - {expression: "54 - 196 * (0.2484 / 1600) ** 0.5", attendu: 51.6, tolerance: 0.05, libelle: "Ex. 2.3 : bas, n = 1 600"}
+  - {expression: "98 / 100 ** 0.5", attendu: 9.8, tolerance: 0.000001, libelle: "Ex. 2.4 : n = 100"}
+  - {expression: "98 / 400 ** 0.5", attendu: 4.9, tolerance: 0.000001, libelle: "Ex. 2.4 : n = 400"}
+  - {expression: "98 / 2500 ** 0.5", attendu: 1.96, tolerance: 0.000001, libelle: "Ex. 2.4 : n = 2 500"}
+  - {expression: "98 / 10000 ** 0.5", attendu: 0.98, tolerance: 0.000001, libelle: "Ex. 2.4 : n = 10 000"}
+  - {expression: "(0.2 * 0.8 / 400) ** 0.5", attendu: 0.02, tolerance: 0.000001, libelle: "Exercice 2.1 : erreur standard"}
+  - {expression: "20 - 196 * 0.02", attendu: 16.1, tolerance: 0.05, libelle: "Exercice 2.1 : bas"}
+  - {expression: "20 + 196 * 0.02", attendu: 23.9, tolerance: 0.05, libelle: "Exercice 2.1 : haut"}
+  - {expression: "(1.96 / 0.03) ** 2", attendu: 4268.4, tolerance: 0.05, libelle: "Ex. 3.1 : carré"}
+  - {expression: "(1.96 / 0.03) ** 2 / 4", attendu: 1067.1, tolerance: 0.05, libelle: "Ex. 3.1 : pire cas"}
+  - {expression: "(1.96 / 0.03) ** 2 * 0.2 * 0.8", attendu: 682.95, tolerance: 0.005, libelle: "Ex. 3.1 : p proche de 20 %"}
+  - {expression: "(4000 / 4999) ** 0.5", attendu: 0.894, tolerance: 0.0006, libelle: "Ex. 3.2 : facteur, N = 5 000"}
+  - {expression: "(49000 / 49999) ** 0.5", attendu: 0.990, tolerance: 0.0005, libelle: "Ex. 3.2 : facteur, N = 50 000"}
+  - {expression: "(4999000 / 4999999) ** 0.5", attendu: 0.9999, tolerance: 0.00005, libelle: "Ex. 3.2 : facteur, N = 5 000 000"}
+  - {expression: "98 / 1000 ** 0.5 * (4000 / 4999) ** 0.5", attendu: 2.77, tolerance: 0.005, libelle: "Ex. 3.2 : marge, N = 5 000"}
+  - {expression: "98 / 1000 ** 0.5 * (49000 / 49999) ** 0.5", attendu: 3.07, tolerance: 0.005, libelle: "Ex. 3.2 : marge, N = 50 000"}
+  - {expression: "98 / 1000 ** 0.5 * (4999000 / 4999999) ** 0.5", attendu: 3.10, tolerance: 0.005, libelle: "Ex. 3.2 : marge, N = 5 000 000"}
+  - {expression: "196 * (0.46 * 0.54 / 1000) ** 0.5", attendu: 3.1, tolerance: 0.05, libelle: "Erreur : marge du candidat A"}
+  - {expression: "0.46 + 0.42 - (0.46 - 0.42) ** 2", attendu: 0.8784, tolerance: 0.000001, libelle: "Ex. 3.3 : variance"}
+  - {expression: "(0.8784 / 1000) ** 0.5", attendu: 0.0296, tolerance: 0.00005, libelle: "Ex. 3.3 : erreur standard"}
+  - {expression: "196 * (0.8784 / 1000) ** 0.5", attendu: 5.8, tolerance: 0.05, libelle: "Ex. 3.3 : marge de l'avance"}
+  - {expression: "1.96 / 0.04", attendu: 49, tolerance: 0.000001, libelle: "Exercice 3.1 : rapport"}
+  - {expression: "49 ** 2 / 4", attendu: 600.25, tolerance: 0.000001, libelle: "Exercice 3.1 : taille"}
+  - {expression: "0.48 + 0.44 - 0.04 ** 2", attendu: 0.9184, tolerance: 0.000001, libelle: "Exercice 3.2 : variance"}
+  - {expression: "(0.9184 / 2500) ** 0.5", attendu: 0.0192, tolerance: 0.00005, libelle: "Exercice 3.2 : erreur standard"}
+  - {expression: "196 * (0.9184 / 2500) ** 0.5", attendu: 3.8, tolerance: 0.05, libelle: "Exercice 3.2 : marge"}
+  - {expression: "0.64 * 0.36", attendu: 0.2304, tolerance: 0.000001, libelle: "Synthèse : produit"}
+  - {expression: "(0.2304 / 1000) ** 0.5", attendu: 0.0152, tolerance: 0.00005, libelle: "Synthèse : erreur standard"}
+  - {expression: "196 * (0.2304 / 1000) ** 0.5", attendu: 3.0, tolerance: 0.05, libelle: "Synthèse : marge"}
+  - {expression: "(1.96 / 0.02) ** 2 * 0.2304", attendu: 2212.8, tolerance: 0.05, libelle: "Synthèse : taille"}

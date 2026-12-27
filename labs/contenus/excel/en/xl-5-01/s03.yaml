@@ -1,0 +1,124 @@
+# English texts for session E5.01.03. Numbers, answers and tests live in contenus/excel/xl-5-01/s03.yaml.
+titre: Calculated fields
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> A <b>calculated field</b> <i>(champ calculé)</i> is a new field of the PivotTable, defined by a formula. You create it in the PivotTable Analyze tab, Fields, Items, &amp; Sets button, then Calculated Field. The formula uses the names of the fields, for example <code>= Claims / Premium</code>, not cells.
+  - p: 'In plain words: Excel first adds up each group, then applies the formula to the sums. A claims-to-premium ratio is therefore computed on the sums of the group, never as the average of the ratios of each row.'
+  - p: '<b>Example.</b> Product in rows and the calculated field Ratio: Auto $1{,}400 / 5{,}000 = 28.0\,\%$, Home $200 / 1{,}500 \approx 13.3\,\%$, Health $1{,}900 / 4{,}400 \approx 43.2\,\%$, total $3{,}500 / 10{,}900 \approx 32.1\,\%$.'
+  - note: 'Common mistake: averaging the ratios of the rows. A small policy with heavy claims then weighs as much as a large policy, and the group ratio is wrong.'
+  - sources:
+    - titre: Excel path, Level 5, lesson 3. Calculated fields
+      detail: Video and summary sheet of Level 5, PivotTables
+    - titre: Microsoft, create a PivotTable to analyze worksheet data
+      detail: Areas, calculations, refresh
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: Where do you create a calculated field?
+    options:
+    - PivotTable Analyze, Fields, Items, & Sets, Calculated Field
+    - Insert, Function
+    - Home, AutoSum
+    pourquoi:
+      rappel: 'The calculated field belongs to the PivotTable: it is created in its Analyze tab.'
+      exemple: You name the field Ratio, write the formula with the field names, then show it as a percentage.
+      piege: A formula written next to the table does not follow the groups when the table changes.
+      formule: \text{Ratio} = \frac{\text{Claims}}{\text{Premium}}
+  - q: 'Region in rows and the calculated field Ratio: what is the North ratio?'
+    options:
+    - 32.1%
+    - 27.1%
+    - 47.1%
+    pourquoi:
+      rappel: Excel first adds up the claims and the premiums of the North, then divides.
+      exemple: $1{,}700 / 5{,}300 \approx 0.321$, that is 32.1%.
+      piege: 27.1% is the average of the four row ratios of the North, which gives each policy the same weight; 47.1% is the East ratio.
+  - q: In a calculated field formula, you write…
+    options:
+    - the field names, like Claims and Premium
+    - cells, like F2 and E2
+    - the column numbers
+    pourquoi:
+      rappel: 'The formula applies to each group: it points to fields, not to specific cells.'
+      exemple: The same formula gives the ratio of each region, each month and the total.
+      piege: A cell reference would point to a single row of the table.
+      formule: \text{= Claims / Premium}
+  - q: What is the ratio on the Grand Total row?
+    options:
+    - 32.1%
+    - 34.9%
+    - 100%
+    pourquoi:
+      rappel: 'On the total too, Excel applies the formula to the sums: total claims over total premiums.'
+      exemple: $3{,}500 / 10{,}900 \approx 0.321$, that is 32.1%.
+      piege: 34.9% is the average of the three region ratios; 100% would be a % of total display.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, has the table of 8 policies below. Date in rows, grouped by month, and the calculated field <code>Ratio = Claims / Premium</code>, shown as a percentage. Give, as a percentage to one decimal place (for example 12.5): (1) January; (2) February; (3) March; (4) the grand total.'
+  donnees:
+    entetes:
+    - Policy
+    - Date
+    - Region
+    - Product
+    - Premium (€)
+    - Claims (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - North
+      - Auto
+      - 1,200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - South
+      - Health
+      - 2,400
+      - 1,000
+    - - P-203
+      - '2026-01-28'
+      - North
+      - Home
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - East
+      - Auto
+      - 1,000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - South
+      - Auto
+      - 1,500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - North
+      - Health
+      - 2,000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - East
+      - Home
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - North
+      - Auto
+      - 1,300
+      - '500'
+  champs:
+  - libelle: (1) January
+  - libelle: (2) February
+  - libelle: (3) March
+  - libelle: (4) Grand total
+  solution: '(1) January: $1{,}300 / 4{,}400 \approx 29.5\,\%$. $\quad$ (2) February: $1{,}500 / 4{,}500 \approx 33.3\,\%$. $\quad$ (3) March: $700 / 2{,}000 = 35.0\,\%$.
+
+    (4) Total: $3{,}500 / 10{,}900 \approx 32.1\,\%$, not the average of the three months, $(29.5 + 33.3 + 35.0) / 3 \approx 32.6\,\%$.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

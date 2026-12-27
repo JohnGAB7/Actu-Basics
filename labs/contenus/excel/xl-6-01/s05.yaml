@@ -1,0 +1,170 @@
+# Séance 05 du module E6.01 (Power Query), Parcours Excel (25/12/2026).
+# Suit la leçon 5 du Niveau 6 du dépôt Actu-Basics-Excel (video-production/level-6/N6-power-query/), avec des questions neuves sur les fichiers d'exercice du Niveau 6.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-6-01/s05
+module: xl-6-01
+titre: Ajouter et combiner un dossier
+en: Append and combine a folder
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> <b>Ajouter des requêtes</b> <i>(Append Queries)</i> empile des tables qui ont les mêmes colonnes : les lignes de la deuxième viennent sous celles de la première. Power Query associe les colonnes par leur <b>nom</b>, pas par leur position. Pour empiler tous les fichiers d''un dossier : Obtenir des données, <b>À partir d''un dossier</b> <i>(From Folder)</i>, puis <b>Combiner et transformer</b>.'
+  - p: 'En clair : chaque mois, tu déposes le nouveau fichier dans le dossier et tu cliques sur <b>Actualiser tout</b> <i>(Refresh All)</i>. Le nouveau fichier entre tout seul, avec toutes les étapes de nettoyage et de fusion.'
+  - p: '<b>Exemple.</b> Le dossier contient 2026-01.csv (4 contrats), 2026-02.csv (3) et 2026-03.csv (3) : la requête combinée a $4 + 3 + 3 = 10$ lignes. Tu y déposes 2026-04.csv (2 contrats), Actualiser tout : 12 lignes.'
+  - note: 'Erreur fréquente : un fichier dont une colonne change de nom. Si avril appelle Montant la colonne Prime, ses primes arrivent dans une nouvelle colonne Montant, et Prime vaut null pour ses lignes : le total ne bouge pas. Tous les fichiers doivent garder les mêmes noms de colonnes.'
+  - sources:
+    - titre: Parcours Excel, Niveau 6, leçon 5. Ajouter et combiner un dossier
+      detail: Vidéo et fiche-résumé du Niveau 6, Power Query
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Tu as deux requêtes, Janvier et Février, avec les mêmes colonnes. Pour les empiler, tu utilises…
+    options:
+    - Ajouter des requêtes
+    - Fusionner des requêtes
+    - Pivoter la colonne
+    reponse: 0
+    pourquoi:
+      rappel: Ajouter empile des lignes ; Fusionner ajoute des colonnes.
+      formule: 4 + 3 = 7
+      exemple: 'La table empilée a 7 contrats : 4 de janvier, 3 de février.'
+      piege: Fusionner chercherait une clé commune et ajouterait des colonnes à côté.
+  - q: 'Dans le fichier de février, les colonnes sont dans un autre ordre : Prime avant Produit. Que fait Ajouter des requêtes ?'
+    options:
+    - Il associe les colonnes par leur nom, le résultat est juste
+    - Il met les primes dans la colonne Produit
+    - Il refuse d'empiler
+    reponse: 0
+    pourquoi:
+      rappel: Power Query associe les colonnes par leur nom, pas par leur position.
+      formule: \text{Prime} \to \text{Prime}
+      exemple: Les primes de février arrivent bien dans la colonne Prime.
+      piege: C'est un copier-coller à la main qui mélangerait les colonnes.
+  - q: Le dossier a déjà 10 contrats. Tu y déposes 2026-04.csv (P-311 1 100 €, P-312 1 900 €) et tu cliques sur Actualiser tout. Nouveau total ?
+    options:
+    - 16 400 €
+    - 13 400 €
+    - 3 000 €
+    reponse: 0
+    pourquoi:
+      rappel: Le nouveau fichier entre à l'actualisation.
+      formule: 13\,400 + 1\,100 + 1\,900 = 16\,400
+      exemple: La requête passe de 10 à 12 lignes.
+      piege: 13 400 € oublie d'actualiser ; 3 000 € n'est que le mois d'avril.
+  - q: Dans 2026-04.csv, la colonne s'appelle Montant au lieu de Prime. Après Actualiser tout, le total de la colonne Prime vaut…
+    options:
+    - 13 400 €
+    - 16 400 €
+    - Error
+    reponse: 0
+    pourquoi:
+      rappel: Une colonne au nom différent arrive à part ; Prime vaut null pour les lignes d'avril.
+      formule: 13\,400 + 0 = 13\,400
+      exemple: Une nouvelle colonne Montant apparaît, avec 1 100 et 1 900.
+      piege: 16 400 € suppose que Power Query devine le lien entre Montant et Prime.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, range un fichier par mois dans le dossier « Contrats 2026 ». Ci-dessous, les douze contrats avec leur fichier ; 2026-04.csv n''est déposé qu''à la fin. Requête À partir d''un dossier, Combiner et transformer. Donne : (1) le nombre de lignes avant avril ; (2) le total des primes avant avril ; (3) le nombre de lignes après avoir déposé avril et cliqué sur Actualiser tout ; (4) le total après avril ; (5) le total des primes Auto après avril.'
+  donnees:
+    entetes:
+    - Fichier
+    - Contrat
+    - Produit
+    - Prime (€)
+    lignes:
+    - - 2026-01.csv
+      - P-301
+      - Auto
+      - 1 200
+    - - 2026-01.csv
+      - P-302
+      - Santé
+      - 2 400
+    - - 2026-01.csv
+      - P-303
+      - Habitation
+      - '800'
+    - - 2026-01.csv
+      - P-304
+      - Santé
+      - 1 600
+    - - 2026-02.csv
+      - P-305
+      - Auto
+      - 1 000
+    - - 2026-02.csv
+      - P-306
+      - Auto
+      - 1 500
+    - - 2026-02.csv
+      - P-307
+      - Santé
+      - 2 000
+    - - 2026-03.csv
+      - P-308
+      - Habitation
+      - '700'
+    - - 2026-03.csv
+      - P-309
+      - Auto
+      - 1 300
+    - - 2026-03.csv
+      - P-310
+      - Habitation
+      - '900'
+    - - 2026-04.csv
+      - P-311
+      - Auto
+      - 1 100
+    - - 2026-04.csv
+      - P-312
+      - Santé
+      - 1 900
+  champs:
+  - cle: lignes_t1
+    libelle: (1) Lignes avant avril
+    valeur: 10
+    tolerance: 0.5
+  - cle: total_t1
+    libelle: (2) Total avant avril
+    valeur: 13400
+    tolerance: 0.5
+  - cle: lignes
+    libelle: (3) Lignes après avril
+    valeur: 12
+    tolerance: 0.5
+  - cle: total
+    libelle: (4) Total après avril
+    valeur: 16400
+    tolerance: 0.5
+  - cle: auto
+    libelle: (5) Primes Auto
+    valeur: 6100
+    tolerance: 0.5
+  solution: |-
+    Avant avril : $4 + 3 + 3 = 10$ lignes ; $6\,000 + 4\,500 + 2\,900 = 13\,400$ €.
+
+    (1) $10$. $\quad$ (2) $13\,400$ €. $\quad$ (3) $10 + 2 = 12$. $\quad$ (4) $13\,400 + 1\,100 + 1\,900 = 16\,400$ €. $\quad$ (5) Auto : $1\,200 + 1\,000 + 1\,500 + 1\,300 + 1\,100 = 6\,100$ €.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Ajouter des requêtes
+    - Append Queries
+    - I append the January and February queries into one table.
+  - - À partir d'un dossier
+    - From Folder
+    - The From Folder query picks up every monthly file.
+  - - Combiner et transformer
+    - Combine & Transform
+    - Combine & Transform applies the same steps to each file.
+  - - Actualiser tout
+    - Refresh All
+    - Each month I drop the file and click Refresh All.

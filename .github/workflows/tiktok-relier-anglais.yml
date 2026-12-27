@@ -1,0 +1,37 @@
+name: "TikTok : relier le compte jgslearningenglish"
+
+# Un flux par compte (demande de JG, 19/12/2026) : impossible de se tromper de compte du robot.
+# Étape 1 : lancer avec Code vide → le résumé donne le lien d'autorisation (connecté à jgslearningenglish sur tiktok.com).
+# Étape 2 : relancer avec le code affiché par la page de retour (il expire en quelques minutes).
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Code affiché par la page de retour (laisser vide à l'étape 1)"
+        required: false
+
+permissions:
+  contents: write  # ranger le jeton chiffré dans la version brouillon « robot-tiktok »
+
+jobs:
+  relier:
+    runs-on: ubuntu-latest
+    environment: publication
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml requests cryptography
+      - name: Relier tiktok_anglais (jgslearningenglish)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TIKTOK_CLIENT_KEY: ${{ vars.TIKTOK_CLIENT_KEY || secrets.TIKTOK_CLIENT_KEY }}
+          TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+          CODE: ${{ inputs.code }}
+        run: |
+          if [ -z "$CODE" ]; then
+            python -m outils.publication.tiktok_autoriser lien tiktok_anglais
+          else
+            python -m outils.publication.tiktok_autoriser echanger tiktok_anglais "$CODE"
+          fi

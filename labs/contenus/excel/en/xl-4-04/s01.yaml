@@ -1,0 +1,203 @@
+# English texts for session xl-4-04/s01. Numbers, answers and tests live in contenus/excel/xl-4-04/s01.yaml.
+titre: Text functions
+fiche:
+  vue_ensemble:
+    question: How do you split a code or join texts with formulas?
+    pourquoi: In plain words, these are scissors and glue. Each character sits in a numbered box, from left to right. You say where to cut, and Excel cuts for you.
+    objectifs:
+    - 'Define: Extract part of a text, measure its length, join texts.'
+    - Redo example 1 · The start, the end and the length on your own.
+    - Redo example 2 · Extract the middle with MID on your own.
+    - Redo example 3 · Join with the ampersand on your own.
+    - 'Avoid the common mistake: Digits that are text.'
+    prerequis:
+    - 'Level 3: structured tables and clean data.'
+    - 'Level 4, lesson 3: SUMIFS and COUNTIFS.'
+    carte:
+    - LEFT, RIGHT and MID cut, LEN measures, the ampersand joins
+    - Count positions character by character, hyphens included
+    - The result is always text
+    - VALUE turns it into a number
+  cours_complet:
+    sections:
+    - titre: Definition · Extract part of a text, measure its length, join texts
+      contenu: 'LEFT returns the first characters of a text, and RIGHT the last ones. MID extracts characters from the middle, starting at a given position. LEN gives the length of a text, counting every character, spaces and hyphens included. Finally, the ampersand symbol joins texts end to end. On screen: =LEFT(text, n) and =RIGHT(text, n): the first or last n characters ; =MID(text, start, n): n characters from position start ; =LEN(text): the number of characters, spaces and hyphens included ; The & operator: joins texts end to end.'
+    - titre: In plain words · Scissors to cut, glue to join
+      contenu: 'In plain words, these are scissors and glue. Each character sits in a numbered box, from left to right. You say where to cut, and Excel cuts for you. On screen: Each character has a position, like a numbered box ; You say where to cut, Excel cuts.'
+    - titre: Common mistake · Digits that are text
+      contenu: 'We add up the extracted numbers, and the sum is zero. The reason is that LEFT, RIGHT and MID always return text, even when you see digits. And the SUM function ignores text. Cells (columns A to C), row by row — 1: Reference · Number · Number (value) / 2: AUT-2026-0142 · 0142 / 3: HLT-2025-0087 · 0087 / 4: HOM-2026-0019 · 0019 / 5: Total · 0. In B5, enter =SUM(B2:B4). RIGHT returns text, aligned left, which SUM ignores. In C2, enter =VALUE(RIGHT(A2,4)). In C5, enter =SUM(C2:C4). 142 + 87 + 19 = 248. Result: Numbers, which SUM adds up. So we type =VALUE(RIGHT(A2,4)).'
+    - titre: Key points · LEFT, RIGHT and MID cut, LEN measures, the ampersand joins
+      contenu: 'LEFT, RIGHT and MID cut, LEN measures, and the ampersand joins. Count positions character by character, hyphens included. The result of a cut is always text. To turn it into a number, use VALUE. On screen: Count positions character by character, hyphens included ; The result is always text ; VALUE turns it into a number.'
+  methodes:
+    methodes:
+    - titre: Method · Text functions
+      quand_utiliser: Extract part of a text, measure its length, join texts.
+      etapes:
+      - '=LEFT(text, n) and =RIGHT(text, n): the first or last n characters'
+      - '=MID(text, start, n): n characters from position start'
+      - '=LEN(text): the number of characters, spaces and hyphens included'
+      - 'The & operator: joins texts end to end'
+      controles:
+      - Count positions character by character, hyphens included
+      - The result is always text
+      - VALUE turns it into a number
+      erreurs:
+      - 'Digits that are text: We add up the extracted numbers, and the sum is zero. The reason is that LEFT, RIGHT and MID always return text, even when you see digits. And the SUM function ignores text.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · The start, the end and the length
+      enonce: 'In B2, we type =LEFT(A2,3). Cells (columns A to D), row by row — 1: Reference · Product · Number · Length / 2: AUT-2026-0142 / 3: HLT-2025-0087 / 4: HOM-2026-0019.'
+      raisonnement:
+      - Enter =LEFT(A2,3).
+      - A U T, the first 3 characters.
+      - In C2, enter =RIGHT(A2,4).
+      - 0 1 4 2, the last 4 characters.
+      - In D2, enter =LEN(A2).
+      - 3 + 1 + 4 + 1 + 4 = 13 characters.
+      resultat: Product code, number and length
+      interpretation: That makes thirteen characters.
+      controles:
+      - That makes thirteen characters.
+    - titre: Example 2 · Extract the middle with MID
+      enonce: 'We number the characters. Cells (columns A to B), row by row — 1: Reference · Year / 2: AUT-2026-0142 / 3: HLT-2025-0087 / 4: HOM-2026-0019.'
+      raisonnement:
+      - A=1  U=2  T=3  -=4  2=5  0=6  2=7  6=8.
+      - Enter =MID(A2,5,4).
+      - 'Positions 5, 6, 7 and 8: 2 0 2 6.'
+      resultat: The year of each policy
+      interpretation: We copy it down, and each policy gets its year.
+      controles:
+      - A=1  U=2  T=3  -=4  2=5  0=6  2=7  6=8
+    - titre: Example 3 · Join with the ampersand
+      enonce: 'Cells (columns A to C), row by row — 1: First name · Code · Label / 2: Awa · C01 / 3: Bruno · C02.'
+      raisonnement:
+      - Enter =A2&"-"&B2.
+      - Awa + "-" + C01.
+      resultat: Labels built automatically
+      interpretation: We get Awa-C01, and by copying down, Bruno-C02.
+      controles:
+      - We get Awa-C01, and by copying down, Bruno-C02.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 4 · Cut a reference apart
+      enonce: 'The reference is HOM-2027-0058. In B2, extract the product code. In C2, extract the year. In D2, extract the number, as a real number. Cells (columns A to D), row by row — 1: Reference · Product · Year · Number / 2: HOM-2027-0058.'
+      corrige:
+      - Enter =LEFT(A2,3).
+      - In C2, enter =MID(A2,5,4).
+      - 'Positions 5 to 8: 2 0 2 7.'
+      - In D2, enter =VALUE(RIGHT(A2,4)).
+      - RIGHT gives the text 0058 · VALUE gives the number 58.
+      - 'Result: HOM · 2027 · 58.'
+      feedback: In B2, =LEFT(A2,3) gives HOM.
+    - titre: Spot the mistake · Digits that are text
+      enonce: 'Cells (columns A to C), row by row — 1: Reference · Number · Number (value) / 2: AUT-2026-0142 · 0142 / 3: HLT-2025-0087 · 0087 / 4: HOM-2026-0019 · 0019 / 5: Total · 0. What does =SUM(B2:B4) return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In B5, enter =SUM(B2:B4).
+      - RIGHT returns text, aligned left, which SUM ignores.
+      - In C2, enter =VALUE(RIGHT(A2,4)).
+      - In C5, enter =SUM(C2:C4).
+      - 142 + 87 + 19 = 248.
+      - 'Result: Numbers, which SUM adds up.'
+      feedback: So we type =VALUE(RIGHT(A2,4)).
+  applications_labs:
+    applications:
+    - titre: Level 4 project · Two tables, one checked summary
+      contexte: There are four steps. One, fill the Region column of the Policies table, with a single XLOOKUP formula. Two, compute the total premium of the North, the South and the East with SUMIFS. Three, check that the sum of the regions equals the total premium. Four, choose the chart that compares the regions.
+      objectif: Bring every lesson of Level 4 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to F), row by row — 1: Policy · Code · Premium · Region · Code · Region / 2: P-101 · C02 · €1,200 · (empty) · C01 · North / 3: P-102 · C01 · €2,500 · (empty) · C02 · South / 4: P-103 · C04 · €900 · (empty) · C03 · North / 5: P-104 · C03 · €1,600 · (empty) · C04 · East / 6: P-105 · C01 · €1,500 / 7: P-106 · C02 · €2,000.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =XLOOKUP([@Code],Advisors[Code],Advisors[Region]).
+      - In C9, enter =SUMIFS(Policies[Premium],Policies[Region],"North").
+      sorties:
+      - 'North: €5,600 · check correct'
+      validation:
+      - 2,500 + 1,600 + 1,500 = €5,600.
+      - 'South: 1,200 + 2,000 = €3,200 · East: €900.'
+      - 5,600 + 3,200 + 900 = €9,700 = total premium.
+      limites:
+      - The project assumes the Level 4 lessons were done in order.
+  synthese_references:
+    memo:
+    - LEFT, RIGHT and MID cut, LEN measures, and the ampersand joins.
+    - Count positions character by character, hyphens included.
+    - The result of a cut is always text.
+    - To turn it into a number, use VALUE.
+    glossaire:
+    - definition: Extract the first, last or middle characters of a text.
+    - definition: Gives the length of a text, spaces and hyphens included.
+    - definition: Joins texts end to end.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “Text functions” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 4 (Advanced functions), lesson 4: Text functions'
+      detail: Level 4 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> LEFT returns the first characters of a text, and RIGHT the last ones. MID extracts characters from the middle, starting at a given position. LEN gives the length of a text, counting every character, spaces and hyphens included. Finally, the ampersand symbol joins texts end to end.
+  - p: In plain words, these are scissors and glue. Each character sits in a numbered box, from left to right. You say where to cut, and Excel cuts for you.
+  - note: <b>Common mistake · Digits that are text.</b> We add up the extracted numbers, and the sum is zero. The reason is that LEFT, RIGHT and MID always return text, even when you see digits. And the SUM function ignores text. The fix is the VALUE function, which converts a text into a number. So we type <code>=VALUE(RIGHT(A2,4))</code>.
+  - sources:
+    - titre: Stand-alone sheet of lesson 4
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: What does <code>=LEFT("AUT-2026-0315",3)</code> return?
+    options:
+    - AUT
+    - '315'
+    - AUT-
+    pourquoi:
+      rappel: LEFT returns the first characters of a text.
+      formule: \text{LEFT(text, 3)}
+      exemple: 'A, U, T: the first 3 characters.'
+  - q: What does <code>=LEN("AUT-2026-0315")</code> return?
+    options:
+    - '11'
+    - '13'
+    - '12'
+    pourquoi:
+      rappel: LEN counts every character, hyphens included.
+      exemple: Three letters, a hyphen, four digits, a hyphen, four digits.
+      piege: 11 forgets the two hyphens.
+  - q: Which formula extracts the year 2026 from “AUT-2026-0315” in A2?
+    options:
+    - <code>=MID(A2,5,4)</code>
+    - <code>=MID(A2,4,4)</code>
+    - <code>=RIGHT(A2,4)</code>
+    pourquoi:
+      rappel: 'MID starts from a position: A=1, U=2, T=3, hyphen=4, then 2 at position 5.'
+      formule: \text{MID(text, 5, 4)}
+      exemple: 'Positions 5, 6, 7 and 8: 2, 0, 2, 6.'
+      piege: 'Starting at 4: the text begins with the hyphen.'
+  - q: <code>=SUM(B2:B4)</code> returns 0 on numbers extracted with RIGHT. Why?
+    options:
+    - RIGHT returns text; you need VALUE
+    - The cells are hidden
+    - Some $ signs are missing
+    pourquoi:
+      rappel: The result of a split is always text; VALUE turns it into a number.
+      formule: \text{VALUE(RIGHT(A2, 4))}
+      exemple: VALUE("0315") = 315.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, numbers its policies “product-year-number”. Give: (1) <code>=LEN(A2)</code>; (2) <code>=VALUE(MID(A3,5,4))</code>; (3) <code>=VALUE(RIGHT(A2,4))</code>; (4) the sum of the three numbers extracted by <code>=VALUE(RIGHT(A2,4))</code> copied down.'
+  donnees:
+    entetes:
+    - Cell
+    - Reference
+  champs:
+  - libelle: (1) LEN
+  - libelle: (2) Year of A3
+  - libelle: (3) Number of A2
+  - libelle: (4) Sum of the numbers
+  solution: '(1) $3 + 1 + 4 + 1 + 4 = 13$. $\quad$ (2) Positions 5 to 8 of A3: “2025”, which VALUE turns into 2025. $\quad$ (3) The last 4 characters “0315” give 315. $\quad$ (4) $315 + 48 + 102 = 465$; without VALUE, SUM would return 0.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

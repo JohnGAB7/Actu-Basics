@@ -1,0 +1,331 @@
+# Séance 1 du module E1.03 (Saisir et modifier des données), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon F01-03 du dépôt Actu-Basics-Excel (courses/01-foundations), sa fiche mémo, son atelier et son quiz (data/assessments.json).
+# Fiche autonome au modèle du parcours actuariat. Exemple fictif ; les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-1-03/s01
+module: xl-1-03
+titre: Saisir et modifier des données
+en: Enter and edit data
+duree: 17
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment saisir, corriger et organiser des données pour qu'Excel puisse ensuite les trier, les filtrer et les calculer ?
+    pourquoi: 'Une donnée mal saisie fausse tout ce qui suit : un prix tapé « 4,90 € » en texte ne s''additionne pas, une ligne vide coupe un tableau en deux. Une structure propre dès la saisie évite des heures de nettoyage.'
+    objectifs:
+    - 'Organiser une liste : une caractéristique par colonne, une observation par ligne.'
+    - Saisir, valider (Entrée, Tab) et modifier une valeur (F2, barre de formule).
+    - Annuler une erreur avec Ctrl + Z et garder un seul type de donnée par colonne.
+    prerequis:
+    - 'Leçons 1 et 2 : la cellule active, la barre de formule, les adresses.'
+    carte:
+    - En-têtes uniques sur la première ligne.
+    - Une ligne = une observation ; une colonne = une caractéristique.
+    - Entrée valide vers le bas, Tab vers la droite, Ctrl + Z annule.
+    - L'unité dans l'en-tête, jamais dans les cellules.
+    duree_minutes: 20
+  cours_complet:
+    sections:
+    - titre: '1. Une structure claire : définitions'
+      contenu: 'Une observation (ou enregistrement) est une ligne : une vente, un contrat, un client. Une caractéristique (ou champ) est une colonne : Date, Agence, Produit, Quantité, Prix unitaire. La première ligne porte des en-têtes descriptifs et uniques. On évite les colonnes sans nom, les lignes vides au milieu du tableau et les cellules fusionnées dans la zone de données.'
+    - titre: 2. Saisir une valeur
+      contenu: Sélectionne une cellule, saisis le texte, le nombre ou la date, puis appuie sur Entrée pour valider et descendre, ou sur Tab pour valider et aller à droite. Pour modifier, sélectionne la cellule et saisis la nouvelle valeur, ou corrige dans la barre de formule ; F2 édite directement la cellule sous Windows (le raccourci varie sur Mac et sur le Web).
+    - titre: 3. Corriger sans abîmer les données
+      contenu: 'Annuler (Ctrl + Z sous Windows) défait la dernière action. Une date reconnue par Excel est une valeur de date, pas un texte qui lui ressemble : elle s''aligne à droite par défaut. Garde un seul type de donnée par colonne. N''écris pas l''unité dans chaque cellule numérique : mets-la dans l''en-tête, par exemple Prix (€).'
+    - titre: 4. Démonstration
+      contenu: 'Dans la feuille Ventes, repère la ligne Liège, Stylo : la quantité est 45. Remplace-la par 46 et appuie sur Entrée. Appuie sur Ctrl + Z : la quantité revient à 45. Rien n''a changé dans le reste du tableau.'
+    - titre: 5. Erreurs fréquentes
+      contenu: 'Taper « 4,90 € » ou « 12 pièces » : la cellule devient du texte et ne se calcule plus. Laisser une ligne vide pour aérer : Excel croit que le tableau s''arrête là. Fusionner des cellules dans les données : le tri et le filtre ne fonctionnent plus correctement.'
+    - titre: 6. Contrôle qualité et en bref
+      contenu: Avant d'utiliser un tableau, vérifie que chaque colonne a un en-tête unique, que chaque ligne est une observation et que les valeurs ont le type attendu. Une caractéristique par colonne, une observation par ligne, l'unité dans l'en-tête, aucune ligne vide au milieu.
+  methodes:
+    methodes:
+    - titre: Saisir proprement une liste
+      quand_utiliser: Chaque fois que tu crées ou complètes un tableau de données.
+      etapes:
+      - Écrire des en-têtes uniques sur la première ligne, avec l'unité entre parenthèses.
+      - Saisir une observation par ligne, en validant avec Tab puis Entrée.
+      - Corriger avec F2 ou la barre de formule ; annuler avec Ctrl + Z.
+      controles:
+      - 'Les nombres et les dates s''alignent à droite : sinon, ce sont des textes.'
+      erreurs:
+      - Une ligne vide au milieu coupe le tableau en deux pour Excel.
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Corriger puis annuler
+      enonce: La quantité de Liège, Stylo vaut 45. Tu la passes à 46, puis tu fais Ctrl + Z. Que vaut-elle ?
+      raisonnement:
+      - 'Saisir 46 puis Entrée : la cellule vaut 46.'
+      - Ctrl + Z défait la dernière action, cette saisie.
+      resultat: La quantité revient à 45.
+      interpretation: Annuler est sans risque tant que tu n'as pas fermé le classeur.
+      controles:
+      - Relire la cellule dans la barre de formule.
+    - titre: Exemple 2 · L'unité au bon endroit
+      enonce: Une colonne contient « 4,90 € », « 1,20 € », « 2,75 € » tapés à la main. Pourquoi la somme ne marche-t-elle pas, et comment corriger ?
+      raisonnement:
+      - Le symbole tapé fait de chaque cellule un texte.
+      - Saisir 4,90, 1,20 et 2,75 seuls, et écrire l'en-tête Prix unitaire (€).
+      resultat: 'Les prix sont des nombres : 4,90 + 1,20 + 2,75 = 8,85.'
+      interpretation: Le symbole € s'affichera plus tard grâce au format monétaire (leçon 4).
+      controles:
+      - Les nombres s'alignent à droite.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 1 · La ligne Liège, Stylo
+      niveau: fondamental
+      enonce: Dans la feuille Ventes, passe la quantité de Liège, Stylo de 45 à 46, puis annule. Que dois-tu lire ?
+      corrige:
+      - 'Après la saisie : 46.'
+      - 'Après Ctrl + Z : 45.'
+      feedback: 'Si la valeur reste 46, tu as peut-être cliqué ailleurs entre-temps : refais Ctrl + Z.'
+    - titre: Exercice 2 · Trouver les défauts
+      niveau: intermediaire
+      enonce: Un tableau a une colonne sans en-tête, une ligne vide en ligne 5 et des quantités écrites « 12 pièces ». Cite les trois corrections.
+      corrige:
+      - Donner un en-tête unique à la colonne.
+      - Supprimer la ligne vide.
+      - 'Saisir 12 seul et écrire l''unité dans l''en-tête : Quantité (pièces).'
+      feedback: Chaque défaut empêche le tri, le filtre ou le calcul.
+  applications_labs:
+    applications:
+    - titre: Contrôler la feuille Ventes
+      contexte: La feuille Ventes du classeur du Niveau 1 contient 9 ventes fictives et 7 colonnes.
+      objectif: Vérifier que la liste est prête pour le tri et le calcul.
+      entrees:
+      - 'La feuille Ventes : Date, Agence, Produit, Quantité, Prix unitaire, Remise, Commercial.'
+      hypotheses:
+      - Une ligne par vente, en-têtes sur la ligne 1.
+      procedure:
+      - 'Lire chaque en-tête : unique et descriptif ?'
+      - Chercher une ligne vide ou une cellule fusionnée dans les données.
+      - Vérifier que quantités et prix s'alignent à droite.
+      sorties:
+      - Une liste des défauts trouvés, ou « aucun ».
+      validation:
+      - 9 lignes de données et 7 colonnes, sans trou.
+      limites:
+      - Le contrôle visuel ne remplace pas les outils de nettoyage du Niveau 3.
+      outils:
+      - excel
+  synthese_references:
+    memo:
+    - Une colonne = une caractéristique ; une ligne = une observation.
+    - Entrée valide vers le bas, Tab vers la droite, F2 édite, Ctrl + Z annule.
+    - L'unité dans l'en-tête ; aucune ligne vide ni cellule fusionnée dans les données.
+    glossaire:
+    - terme_fr: Observation
+      terme_en: Record
+      definition: Une ligne du tableau.
+    - terme_fr: Caractéristique
+      terme_en: Field
+      definition: Une colonne du tableau.
+    - terme_fr: En-tête
+      terme_en: Header
+      definition: Nom d'une colonne, sur la première ligne.
+    - terme_fr: Annuler
+      terme_en: Undo
+      definition: Défait la dernière action (Ctrl + Z).
+    maitrise:
+    - Je saisis une liste propre et je corrige une erreur sans abîmer les données.
+    references:
+    - titre: 'Parcours Excel, Niveau 1, leçon 3 : Saisir et modifier des données'
+      detail: Vidéo du cours complet du Niveau 1 et classeur d'exercices
+    - titre: 'Microsoft, aide d''Excel : prise en main'
+      detail: Documentation officielle de Microsoft sur l'interface, la saisie et les formules
+      url: https://support.microsoft.com/excel
+etapes:
+- type: quiz
+  titre: Test de positionnement
+  minutes: 2
+  intro: 'Trois questions sur la leçon précédente. Une erreur ? Lis l''explication : elle suffit pour continuer.'
+  questions:
+  - q: Dans l’adresse C4, que représente le chiffre 4 ?
+    options:
+    - La ligne
+    - La colonne
+    - La feuille
+    reponse: 0
+    pourquoi:
+      rappel: Une adresse de cellule combine la lettre de colonne et le numéro de ligne.
+      formule: \text{C4} \to 4 = \text{ligne}
+      exemple: Dans G10, 10 est la ligne et G la colonne.
+  - q: Un même classeur peut-il contenir plusieurs feuilles ?
+    options:
+    - Oui
+    - Non
+    - Uniquement si le classeur est au format .xlsm
+    reponse: 0
+    pourquoi:
+      rappel: Un classeur peut regrouper plusieurs feuilles de calcul dans un même fichier.
+      formule: \text{Ventes} \cdot \text{Calculs} \cdot \text{Synthèse}
+      exemple: 'Le classeur du Niveau 1 a plusieurs feuilles : Lisez-moi, Ventes, Calculs…'
+      piege: .xlsm sert aux macros ; il n'a rien à voir avec le nombre de feuilles.
+  - q: Que représente la plage A1:C1 ?
+    options:
+    - Trois cellules sur une même ligne
+    - Trois lignes dans une seule colonne
+    - Une seule cellule
+    reponse: 0
+    pourquoi:
+      rappel: 'La plage s’étend de A1 à C1 : elle contient A1, B1 et C1.'
+      formule: 1 \times 3 = 3
+      exemple: A1:C1 contient A1, B1 et C1, sur la ligne 1.
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définitions.</b> Dans un tableau de données, chaque <b>ligne</b> est une <b>observation</b> <i>(record)</i> et chaque <b>colonne</b> une <b>caractéristique</b> <i>(field)</i>, nommée par un <b>en-tête</b> <i>(header)</i> unique sur la première ligne. Entrée valide et descend, Tab valide et va à droite, F2 édite la cellule (Windows), Ctrl + Z annule la dernière action.
+  - p: 'En clair : un seul type de donnée par colonne, l''unité dans l''en-tête, pas de ligne vide ni de cellule fusionnée au milieu des données.'
+  - p: '<b>Exemple.</b> La quantité de Liège, Stylo vaut 45. Tu tapes 46 puis Entrée : elle vaut 46. Ctrl + Z : elle revient à 45.'
+  - note: 'Erreur fréquente : taper « 4,90 € » à la main. La cellule devient du texte et ne s''additionne plus ; saisis 4,90 et mets « (€) » dans l''en-tête.'
+  - sources:
+    - titre: Fiche autonome de la leçon 3
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, les méthodes, les exemples et les exercices corrigés'
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Sept questions, issues du quiz de la leçon. Réponds sans relire le rappel.
+  questions:
+  - q: Dans un tableau bien structuré, chaque ligne représente généralement…
+    options:
+    - Une observation
+    - Une caractéristique
+    - Un format
+    reponse: 0
+    pourquoi:
+      rappel: Chaque ligne représente une observation ; chaque colonne une caractéristique.
+      formule: \text{ligne} = \text{observation}
+      exemple: Dans la feuille Ventes, la ligne 3 est la vente de Liège, Stylo.
+      piege: La caractéristique est une colonne, comme Produit.
+  - q: Quelle touche valide une saisie et passe généralement à la cellule suivante vers le bas ?
+    options:
+    - Échap
+    - Entrée
+    - Maj
+    reponse: 1
+    pourquoi:
+      rappel: Entrée valide la saisie et déplace généralement la sélection vers le bas.
+      formule: \text{Entrée} \downarrow \qquad \text{Tab} \rightarrow
+      exemple: 'Tu saisis 12 en D2 puis Entrée : la sélection passe en D3.'
+  - q: Quelle action permet d’annuler une modification récente sous Windows ?
+    options:
+    - Ctrl + Z
+    - Ctrl + P
+    - Ctrl + S
+    reponse: 0
+    pourquoi:
+      rappel: Ctrl + Z annule la dernière action.
+      formule: \text{Ctrl} + \text{Z}
+      exemple: 'Tu passes 45 à 46 par erreur : Ctrl + Z rend 45.'
+      piege: Ctrl + S enregistre ; Ctrl + P imprime.
+  - q: Pourquoi éviter les lignes vides au milieu d’une base ?
+    options:
+    - Elles compliquent le tri et l’analyse
+    - Elles augmentent la précision
+    - Elles convertissent les nombres
+    reponse: 0
+    pourquoi:
+      rappel: Les lignes vides peuvent interrompre la détection et le traitement d’une plage de données.
+      formule: \text{ligne vide} \to \text{deux tableaux}
+      exemple: 'Une ligne vide en ligne 5 : un tri ne prendrait que les lignes 1 à 4.'
+  - q: Où vaut-il mieux indiquer l’unité d’une colonne de prix ?
+    options:
+    - Dans chaque cellule
+    - Dans l’en-tête, par exemple Prix (€)
+    - Dans une ligne vide
+    reponse: 1
+    pourquoi:
+      rappel: L’unité dans l’en-tête évite de mélanger texte et valeurs numériques.
+      formule: \text{Prix (€)} \to 4{,}90
+      exemple: 'En-tête Prix (€), cellules 4,90, 1,20, 2,75 : tout reste numérique.'
+      piege: « 4,90 € » tapé dans la cellule devient du texte.
+  - q: Quelle touche valide une saisie et avance généralement vers la droite ?
+    options:
+    - Tab
+    - Échap
+    - F1
+    reponse: 0
+    pourquoi:
+      rappel: Tab valide la valeur et sélectionne généralement la cellule suivante vers la droite.
+      formule: \text{Tab} \rightarrow
+      exemple: 'Tu saisis une vente : Date, Tab, Agence, Tab, Produit… puis Entrée.'
+  - q: Sous Windows, quelle touche permet souvent de modifier directement la cellule active ?
+    options:
+    - F2
+    - F5
+    - F12
+    reponse: 0
+    pourquoi:
+      rappel: F2 permet d’entrer en mode édition dans de nombreuses versions Windows.
+      formule: \text{F2} \to \text{édition}
+      exemple: F2 sur D3 place le curseur dans la cellule pour corriger un chiffre.
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Voici le début de la feuille Ventes du classeur du Niveau 1 (données fictives). Donne : (1) la quantité de Liège, Stylo après avoir saisi 46 ; (2) sa quantité après Ctrl + Z ; (3) le nombre de colonnes de la feuille Ventes ; (4) le nombre total de lignes de la feuille, en-têtes compris, sachant qu''elle contient 9 ventes.'
+  donnees:
+    entetes:
+    - Date
+    - Agence
+    - Produit
+    - Quantité
+    - Prix unitaire (€)
+    - Remise (%)
+    - Commercial
+    lignes:
+    - - 05/01/2026
+      - Bruxelles
+      - Classeur
+      - '12'
+      - 4,90
+      - 5 %
+      - Nora
+    - - 07/01/2026
+      - Liège
+      - Stylo
+      - '45'
+      - 1,20
+      - 0 %
+      - Amine
+    - - 08/01/2026
+      - Namur
+      - Cahier
+      - '28'
+      - 2,75
+      - 10 %
+      - Sarah
+  champs:
+  - cle: apres
+    libelle: (1) Après la saisie
+    valeur: 46
+    tolerance: 0.1
+  - cle: annule
+    libelle: (2) Après Ctrl + Z
+    valeur: 45
+    tolerance: 0.1
+  - cle: colonnes
+    libelle: (3) Colonnes
+    valeur: 7
+    tolerance: 0.1
+  - cle: lignes
+    libelle: (4) Lignes, en-têtes compris
+    valeur: 10
+    tolerance: 0.1
+  solution: '(1) La saisie remplace 45 par 46. $\quad$ (2) Ctrl + Z défait cette saisie : 45. $\quad$ (3) Date, Agence, Produit, Quantité, Prix unitaire, Remise, Commercial : 7 colonnes. $\quad$ (4) $1 + 9 = 10$ lignes : la plage de données est A1:G10.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Observation
+    - record
+    - Each row of the sales table is one record.
+  - - Caractéristique
+    - field
+    - Each column is a field, such as Product or Quantity.
+  - - En-tête
+    - header
+    - 'I put the unit in the header: Price (€).'
+  - - Annuler
+    - undo
+    - I pressed Ctrl + Z to undo the change.

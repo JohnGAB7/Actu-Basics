@@ -1,0 +1,522 @@
+# Séance 1 du module P01 (Expérience aléatoire, univers, événements, probabilité), porte d'entrée du Parcours probabilités (JG, 23/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: proba-01/s01
+module: proba-01
+titre: "Univers, événements et définition d'une probabilité"
+en: "Sample spaces, events and the definition of probability"
+duree: 50
+
+actu_basics:
+  # Vidéo manga 1 du Parcours probabilités (DEC-086 : une vidéo par séance).
+  episode: "P01 · Sample spaces, events and probability"
+  statut: "vidéo manga publiée sur YouTube le 21/12/2026"
+  accroche_fr: "Avant de calculer une probabilité, sais-tu écrire exactement ce qui peut arriver ?"
+  accroche_en: "Before computing a probability, can you write down exactly what can happen?"
+  videos:
+    - {id: "K2RCvPfSWAs", langue: fr, titre: "Probabilités : univers, événements et définition, cours et exercices"}
+    - {id: "m77ZTqzVH6k", langue: en, titre: "Probability basics: sample space, events and definition"}
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Avant de calculer une probabilité, comment écrire exactement ce qui peut arriver, et quelles règles un nombre doit-il respecter pour être une probabilité ?"
+    pourquoi: "Toute l'assurance repose sur des événements incertains : un sinistre dans l'année, un décès avant 65 ans, un montant au-delà d'un seuil. Avant de les chiffrer, l'actuaire écrit l'univers et les événements sans ambiguïté ; une erreur à cette étape (issues oubliées, issues comptées deux fois, cas non équiprobables) fausse tous les calculs qui suivent. L'examen P de la SOA commence par ces bases : univers, événements, règle du contraire et équiprobabilité."
+    objectifs:
+      - "Écrire l'univers $\\Omega$ d'une expérience aléatoire et y repérer les issues."
+      - "Traduire une phrase en événement, et former le contraire, l'intersection et la réunion d'événements."
+      - "Vérifier qu'une loi de probabilité sur un univers fini est valide, et retrouver une probabilité manquante."
+      - "Utiliser la règle du contraire, en particulier pour « au moins un »."
+      - "Calculer une probabilité avec des issues équiprobables, après avoir vérifié qu'elles le sont."
+    prerequis:
+      - "Fractions et nombres décimaux : additionner, soustraire, simplifier."
+      - "Notion d'ensemble et de liste d'éléments entre accolades."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Qu'est-ce qui peut arriver ? L'univers et ses issues."
+      - "Qu'est-ce qu'on surveille ? Un événement, partie de l'univers."
+      - "Comment combiner ? Contraire, « et », « ou »."
+      - "Quels nombres ? Une loi de probabilité : positifs, de somme 1."
+      - "Comment calculer vite ? Le contraire, et le comptage quand les issues se valent."
+    duree_minutes: 50
+  cours_complet:
+    sections:
+      - titre: "1. Expérience aléatoire, issues et univers"
+        contenu: "Définitions. Une expérience aléatoire est une expérience dont on connaît tous les résultats possibles sans savoir lequel sortira. Chaque résultat possible est une issue, notée $\\omega$. L'univers $\\Omega$ est l'ensemble de toutes les issues. Une issue doit décrire complètement le résultat : avec deux pièces distinctes, « pile sur la première, face sur la seconde » ($PF$) et « face puis pile » ($FP$) sont deux issues différentes. En clair : l'univers est la liste complète de ce qui peut arriver, chaque cas une seule fois."
+        formules:
+          - formule: "\\Omega = \\{\\text{PP}, \\text{PF}, \\text{FP}, \\text{FF}\\}, \\qquad \\operatorname{card}(\\Omega) = 2 \\times 2 = 4"
+            explication: "Deux pièces : 2 résultats pour la première, et pour chacun d'eux 2 pour la seconde, soit 4 issues. $\\operatorname{card}$ désigne le nombre d'éléments d'un ensemble."
+      - titre: "2. Événements et opérations"
+        contenu: "Définitions. Un événement est une partie de $\\Omega$ ; il est réalisé si l'issue obtenue lui appartient. $\\Omega$ est l'événement certain, $\\varnothing$ l'événement impossible. Le contraire $\\bar{A}$ contient les issues de $\\Omega$ qui ne sont pas dans $A$. L'intersection $A \\cap B$ (« $A$ et $B$ ») contient les issues communes. La réunion $A \\cup B$ (« $A$ ou $B$ ») contient les issues de l'un, de l'autre ou des deux. $A$ et $B$ sont incompatibles si $A \\cap B = \\varnothing$ : ils ne peuvent pas se produire ensemble. En clair : « et » garde ce qui est commun, « ou » rassemble tout, « non » prend le reste."
+        formules:
+          - formule: "\\bar{A} = \\Omega \\setminus A, \\qquad A \\cap \\bar{A} = \\varnothing, \\qquad A \\cup \\bar{A} = \\Omega"
+            explication: "Dé : $A$ = « au moins 4 » $= \\{4, 5, 6\\}$, donc $\\bar{A} = \\{1, 2, 3\\}$. $A$ et $\\bar{A}$ ne se recouvrent pas et, ensemble, couvrent tout le dé."
+      - titre: "3. Loi de probabilité sur un univers fini"
+        contenu: "Définition. Sur un univers fini $\\Omega = \\{\\omega_1, \\dots, \\omega_n\\}$, une loi de probabilité donne à chaque issue $\\omega_i$ un nombre $p_i$ avec deux conditions : $p_i \\geq 0$ et $p_1 + \\dots + p_n = 1$. La probabilité d'un événement $A$ est la somme des $p_i$ des issues de $A$. Conséquences : $P(\\Omega) = 1$, $P(\\varnothing) = 0$, $0 \\le P(A) \\le 1$, et si $A$ et $B$ sont incompatibles, $P(A \\cup B) = P(A) + P(B)$, car chaque issue de la réunion est comptée une seule fois. En clair : on répartit un total de 1 entre les issues, et un événement reçoit la part de ses issues."
+        formules:
+          - formule: "p_i \\geq 0, \\qquad \\sum_{i=1}^{n} p_i = 1, \\qquad P(A) = \\sum_{\\omega_i \\in A} p_i"
+            explication: "Étape « À la main » : $0{,}55 + 0{,}30 + c + 0{,}04 = 1$ donne $c = 0{,}11$. $P(\\text{1 ou 2 sinistres}) = 0{,}30 + 0{,}11 = 0{,}41$."
+      - titre: "4. La règle du contraire"
+        contenu: "Propriété. Pour tout événement $A$, $P(\\bar{A}) = 1 - P(A)$. Démonstration : $A$ et $\\bar{A}$ sont incompatibles (section 2), donc, d'après la section 3, $P(A \\cup \\bar{A}) = P(A) + P(\\bar{A})$ ; or $A \\cup \\bar{A} = \\Omega$ et $P(\\Omega) = 1$. Usage : dès qu'un énoncé dit « au moins un », le contraire est « aucun », souvent bien plus simple à calculer. En clair : ce qui n'arrive pas, c'est tout le reste."
+        formules:
+          - formule: "P(\\bar{A}) = 1 - P(A)"
+            explication: "Au moins un sinistre : contraire de « aucun sinistre », donc $1 - 0{,}55 = 0{,}45$, sans additionner $0{,}30 + 0{,}11 + 0{,}04$."
+      - titre: "5. Issues équiprobables"
+        contenu: "Définition. Les $n$ issues de $\\Omega$ sont équiprobables si elles ont toutes la même probabilité, qui vaut alors $1/n$ (somme égale à 1). Dans ce cas seulement, $P(A) = \\frac{\\operatorname{card}(A)}{\\operatorname{card}(\\Omega)}$ : « cas favorables sur cas possibles ». Démonstration : $P(A)$ est la somme de $\\operatorname{card}(A)$ termes égaux à $1/n$. Piège : il faut choisir un univers dont les issues se valent. Avec deux dés, les 36 couples $(i, j)$ sont équiprobables, mais pas les 11 sommes de 2 à 12. En clair : on ne compte que des cas qui ont la même chance."
+        formules:
+          - formule: "P(A) = \\frac{\\operatorname{card}(A)}{\\operatorname{card}(\\Omega)} \\quad \\text{(issues équiprobables)}"
+            explication: "Deux dés, somme 7 : couples $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$, soit $6/36 = 1/6$. Somme 12 : seul $(6, 6)$, soit $1/36$, et non $1/11$."
+  methodes:
+    methodes:
+      - titre: "Écrire l'univers d'une expérience"
+        quand_utiliser: "Au début de tout exercice de probabilité."
+        etapes:
+          - "Décrire ce qu'est une issue : quels éléments, dans quel ordre."
+          - "Lister les issues, ou les compter par un produit quand l'expérience a plusieurs étapes."
+          - "Vérifier qu'aucune issue n'est oubliée ni comptée deux fois."
+        controles:
+          - "Deux pièces : 4 issues ; un dé : 6 ; deux dés : 36."
+        erreurs:
+          - "Confondre $PF$ et $FP$ en une seule issue."
+      - titre: "Vérifier ou compléter une loi de probabilité"
+        quand_utiliser: "Quand un tableau donne des probabilités, dont une manque ou paraît douteuse."
+        etapes:
+          - "Vérifier que chaque probabilité est entre 0 et 1."
+          - "Additionner : la somme doit valoir 1."
+          - "S'il manque une valeur, la prendre égale à 1 moins la somme des autres."
+        controles:
+          - "La valeur trouvée est positive."
+        erreurs:
+          - "Diviser le reste entre toutes les issues au lieu de celles qui restent."
+      - titre: "Calculer « au moins un » par le contraire"
+        quand_utiliser: "Quand l'énoncé dit « au moins un », « au moins une fois »."
+        etapes:
+          - "Écrire le contraire : « aucun »."
+          - "Calculer $P(\\text{aucun})$."
+          - "Conclure : $P(\\text{au moins un}) = 1 - P(\\text{aucun})$."
+        controles:
+          - "Le résultat est entre 0 et 1."
+        erreurs:
+          - "Prendre « exactement un » pour contraire de « aucun »."
+      - titre: "Compter des cas équiprobables"
+        quand_utiliser: "Quand l'expérience est symétrique : dé, pièce, tirage au hasard."
+        etapes:
+          - "Choisir un univers d'issues équiprobables (les couples pour deux dés)."
+          - "Compter les issues de l'événement."
+          - "Diviser par le nombre total d'issues."
+        controles:
+          - "La somme des probabilités de toutes les issues vaut 1."
+        erreurs:
+          - "Compter les sommes de deux dés comme équiprobables."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · Écrire l'univers de deux pièces"
+        enonce: "On lance deux pièces distinctes. Écris l'univers, puis les événements $A$ = « au moins un pile » et $B$ = « les deux pièces identiques », leur contraire et leur intersection."
+        raisonnement:
+          - "$\\Omega = \\{PP, PF, FP, FF\\}$, 4 issues."
+          - "$A = \\{PP, PF, FP\\}$ ; son contraire est $\\bar{A} = \\{FF\\}$ (« aucun pile »)."
+          - "$B = \\{PP, FF\\}$ ; $\\bar{B} = \\{PF, FP\\}$."
+          - "$A \\cap B = \\{PP\\}$."
+        resultat: "$\\Omega$ a 4 issues ; $A \\cap B = \\{PP\\}$."
+        interpretation: "Écrire les issues une à une évite de confondre $PF$ et $FP$."
+        controles:
+          - "$A$ et $\\bar{A}$ ensemble donnent bien les 4 issues."
+      - titre: "Exemple 2 · Un dé truqué"
+        enonce: "Un dé est truqué : $P(6) = 0{,}4$ et les cinq autres faces ont la même probabilité $p$. Calcule $p$, puis la probabilité d'obtenir un nombre pair."
+        raisonnement:
+          - "Somme égale à 1 : $5p + 0{,}4 = 1$, donc $5p = 0{,}6$ et $p = 0{,}12$."
+          - "Pair $= \\{2, 4, 6\\}$ : $P = 0{,}12 + 0{,}12 + 0{,}4 = 0{,}64$."
+        resultat: "$p = 0{,}12$ ; $P(\\text{pair}) = 0{,}64$."
+        interpretation: "Le dé truqué n'est pas équiprobable : on additionne les probabilités des issues au lieu de compter."
+        controles:
+          - "$5 \\times 0{,}12 + 0{,}4 = 1$."
+      - titre: "Exemple 3 · La somme de deux dés"
+        enonce: "On lance deux dés équilibrés. Calcule la probabilité que la somme vaille 7, puis celle qu'elle vaille au moins 3."
+        raisonnement:
+          - "Univers équiprobable : les 36 couples $(i, j)$, $i$ et $j$ de 1 à 6."
+          - "Somme 7 : $(1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1)$, soit 6 couples : $6/36 = 1/6$."
+          - "Au moins 3 : le contraire est « somme égale à 2 », seul $(1, 1)$ : $1/36$."
+          - "Donc $P(\\text{somme} \\geq 3) = 1 - 1/36 = 35/36$."
+        resultat: "$P(\\text{somme} = 7) = 1/6$ ; $P(\\text{somme} \\geq 3) = 35/36$."
+        interpretation: "Le contraire évite de compter 35 couples un par un."
+        controles:
+          - "$35/36 \\approx 0{,}972$ est bien entre 0 et 1."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Univers et contraire"
+        niveau: fondamental
+        enonce: "On lance un dé équilibré. On note $A$ = « nombre pair » et $B$ = « au moins 5 ». Écris $A$, $B$, $\\bar{B}$, $A \\cap B$ et $A \\cup B$."
+        corrige:
+          - "$A = \\{2, 4, 6\\}$ ; $B = \\{5, 6\\}$ ; $\\bar{B} = \\{1, 2, 3, 4\\}$."
+          - "$A \\cap B = \\{6\\}$ ; $A \\cup B = \\{2, 4, 5, 6\\}$."
+        feedback: "Dans la réunion, 6 n'apparaît qu'une fois même s'il est dans $A$ et dans $B$."
+      - titre: "Exercice 2 · Compléter une loi"
+        niveau: fondamental
+        enonce: "Le nombre de sinistres d'un contrat vaut 0, 1, 2 ou 3 avec les probabilités $0{,}7$ ; $0{,}2$ ; $q$ ; $0{,}02$. Calcule $q$, puis la probabilité d'au moins un sinistre."
+        corrige:
+          - "$q = 1 - 0{,}7 - 0{,}2 - 0{,}02 = 0{,}08$."
+          - "Au moins un : $1 - 0{,}7 = 0{,}3$."
+        feedback: "Contrôle : $0{,}2 + 0{,}08 + 0{,}02 = 0{,}3$, même résultat par la somme directe."
+      - titre: "Exercice 3 · Équiprobable ou non ?"
+        niveau: intermediaire
+        enonce: "On lance deux pièces. Un élève dit : « il y a trois cas, deux piles, deux faces ou un de chaque, donc $P(\\text{un de chaque}) = 1/3$ ». Corrige-le."
+        corrige:
+          - "Les trois cas ne sont pas équiprobables. L'univers équiprobable est $\\{PP, PF, FP, FF\\}$."
+          - "« Un de chaque » $= \\{PF, FP\\}$ : $P = 2/4 = 1/2$."
+        feedback: "Avant « favorables sur possibles », vérifie que les cas se valent."
+      - titre: "Exercice 4 · Somme de deux dés"
+        niveau: intermediaire
+        enonce: "On lance deux dés équilibrés. Calcule $P(\\text{somme} = 8)$ et $P(\\text{somme} \\le 10)$."
+        corrige:
+          - "Somme 8 : $(2, 6), (3, 5), (4, 4), (5, 3), (6, 2)$, soit $5/36$."
+          - "Contraire de « au plus 10 » : somme 11 ou 12, soit $(5, 6), (6, 5), (6, 6)$, 3 couples."
+          - "$P(\\text{somme} \\le 10) = 1 - 3/36 = 33/36 = 11/12$."
+        feedback: "3 couples à compter au lieu de 33 : le contraire fait gagner du temps."
+      - titre: "Exercice 5 · Type examen : une loi de sinistres"
+        niveau: avance
+        enonce: "Pour un contrat d'Actu-Basics Assurance, une entreprise fictive, le nombre annuel de sinistres $N$ vérifie $P(N = k) = c \\times (0{,}5)^k$ pour $k = 0, 1, 2, 3$, et $P(N = k) = 0$ au-delà. a) Calcule $c$. b) Calcule $P(N \\geq 1)$. c) Calcule $P(N = 1 \\text{ ou } N = 2)$."
+        corrige:
+          - "a) Somme égale à 1 : $c \\times (1 + 0{,}5 + 0{,}25 + 0{,}125) = c \\times 1{,}875 = 1$, donc $c = 1/1{,}875 = 8/15 \\approx 0{,}5333$."
+          - "b) $P(N \\geq 1) = 1 - P(N = 0) = 1 - 8/15 = 7/15 \\approx 0{,}4667$."
+          - "c) Issues incompatibles : $P = \\frac{8}{15} \\times 0{,}5 + \\frac{8}{15} \\times 0{,}25 = \\frac{4}{15} + \\frac{2}{15} = \\frac{6}{15} = 0{,}4$."
+        feedback: "La condition « somme égale à 1 » fixe la constante : c'est un réflexe constant à l'examen P."
+  applications_labs:
+    applications:
+      - titre: "Contrôler une loi de sinistres fournie par un collègue"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, reçoit un tableau du nombre de sinistres par contrat avec une probabilité manquante."
+        objectif: "Compléter la loi, vérifier sa validité et calculer « au moins un » et « au plus un », à la main, dans Excel puis en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Probabilités de 0, 1, 2, 3 sinistres : $0{,}55$ ; $0{,}30$ ; $c$ ; $0{,}04$."
+        hypotheses:
+          - "Un contrat a au plus 3 sinistres dans l'année."
+        procedure:
+          - "À la main : refaire l'étape « À la main »."
+          - "Dans Excel, probabilités en B2:B5 avec la cellule manquante =1-SOMME(B2;B3;B5) ; au moins un =1-B2."
+          - |
+            ```python
+            loi = [0.55, 0.30, None, 0.04]
+            c = 1 - sum(p for p in loi if p is not None)
+            loi[2] = c
+            print(round(c, 2), round(1 - loi[0], 2), round(loi[0] + loi[1], 2))
+            ```
+        sorties:
+          - "$c = 0{,}11$ ; au moins un : $0{,}45$ ; au plus un : $0{,}85$."
+        validation:
+          - "Toutes les probabilités sont positives et leur somme vaut 1."
+        limites:
+          - "La loi est donnée ; l'estimer à partir de données est l'objet du Parcours statistique."
+      - titre: "Simuler 1 000 lancers pour voir la définition à l'œuvre"
+        contexte: "La vidéo simule 1 000 lancers de dé ; on refait l'expérience pour voir les fréquences s'approcher de $1/6$."
+        objectif: "Comparer la fréquence observée de chaque face à sa probabilité."
+        outils: [excel, python]
+        entrees:
+          - "Un dé équilibré, 1 000 lancers."
+        hypotheses:
+          - "Les lancers sont faits au hasard, sans lien entre eux."
+        procedure:
+          - "Dans Excel : =ALEA.ENTRE.BORNES(1;6) sur 1 000 lignes, puis =NB.SI(A:A;1)/1000 pour chaque face."
+          - "En Python : <code>import random</code>, puis <code>[random.randint(1, 6) for _ in range(1000)]</code> et compter chaque face."
+        sorties:
+          - "Six fréquences proches de $0{,}167$, sans être exactement égales."
+        validation:
+          - "La somme des six fréquences vaut 1."
+        limites:
+          - "Une fréquence observée n'est pas une probabilité : elle varie d'une simulation à l'autre."
+  synthese_references:
+    memo:
+      - "Univers $\\Omega$ : toutes les issues, chacune une fois ; un événement est une partie de $\\Omega$."
+      - "Contraire, intersection (« et »), réunion (« ou ») ; incompatibles si $A \\cap B = \\varnothing$."
+      - "Loi finie : $p_i \\geq 0$, somme 1 ; $P(A)$ = somme des $p_i$ de $A$."
+      - "$P(\\bar{A}) = 1 - P(A)$ : réflexe pour « au moins un »."
+      - "Issues équiprobables seulement : $P(A) = \\operatorname{card}(A)/\\operatorname{card}(\\Omega)$."
+    glossaire:
+      - {terme_fr: "Expérience aléatoire", terme_en: "Random experiment", definition: "Expérience dont on connaît les résultats possibles sans savoir lequel sortira."}
+      - {terme_fr: "Issue", terme_en: "Outcome", definition: "Un résultat possible de l'expérience."}
+      - {terme_fr: "Univers", terme_en: "Sample space", definition: "Ensemble de toutes les issues."}
+      - {terme_fr: "Événement", terme_en: "Event", definition: "Partie de l'univers."}
+      - {terme_fr: "Contraire", terme_en: "Complement", definition: "Issues de l'univers qui ne sont pas dans l'événement."}
+      - {terme_fr: "Incompatibles", terme_en: "Mutually exclusive", definition: "Événements sans issue commune."}
+      - {terme_fr: "Loi de probabilité", terme_en: "Probability distribution", definition: "Nombres positifs de somme 1 attribués aux issues."}
+      - {terme_fr: "Équiprobable", terme_en: "Equally likely", definition: "Se dit d'issues qui ont toutes la même probabilité."}
+    maitrise:
+      - "Je sais écrire l'univers d'une expérience sans oubli ni doublon."
+      - "Je sais former le contraire, l'intersection et la réunion d'événements."
+      - "Je sais vérifier et compléter une loi de probabilité finie."
+      - "Je sais calculer « au moins un » par le contraire."
+      - "Je sais quand « favorables sur possibles » s'applique, et quand il ne s'applique pas."
+    references:
+      - {titre: "OpenIntro Statistics, chapitre 3 (manuel libre)", detail: "Probabilité, événements, règle du complément.", url: "https://www.openintro.org/book/os/"}
+      - {titre: "SOA, examen P (Probability)", detail: "Programme officiel : probabilité générale.", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/"}
+      - {titre: "Grinstead et Snell, Introduction to Probability, chapitre 1 (manuel libre)", detail: "Lois discrètes sur un univers fini, simulations."}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut 1 − 0,55 − 0,30 − 0,04 ?"
+        options: ["0,11", "0,21", "0,01"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Soustraire plusieurs nombres revient à soustraire leur somme.
+          formule: |-
+            1 - (0{,}55 + 0{,}30 + 0{,}04) = 1 - 0{,}89 = 0{,}11
+          exemple: >-
+            $0{,}55 + 0{,}30 = 0{,}85$, puis $0{,}85 + 0{,}04 = 0{,}89$, et $1 - 0{,}89 = 0{,}11$.
+          piege: >-
+            0,21 et 0,01 viennent d'une erreur de calcul ; vérifie toujours en ajoutant : $0{,}89 + 0{,}11 = 1$.
+      - q: "Que vaut la fraction 6/36, simplifiée ?"
+        options: ["1/6", "1/3", "6/30"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On simplifie en divisant le numérateur et le dénominateur par le même nombre.
+          formule: |-
+            \frac{6}{36} = \frac{6 \div 6}{36 \div 6} = \frac{1}{6}
+          exemple: >-
+            $36 = 6 \times 6$, donc $6/36$ est un sixième.
+          piege: >-
+            6/30 retranche au lieu de diviser : on ne peut pas enlever 6 en bas seulement.
+      - q: "Combien d'éléments compte l'ensemble {2, 4, 6} ∪ {5, 6} (tout ce qui est dans l'un ou dans l'autre) ?"
+        options: ["4", "5", "1"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            La réunion rassemble les éléments des deux ensembles, chacun écrit une seule fois.
+          formule: |-
+            \{2, 4, 6\} \cup \{5, 6\} = \{2, 4, 5, 6\}
+          exemple: >-
+            6 est dans les deux ensembles, mais on ne l'écrit qu'une fois.
+          piege: >-
+            5 compte 6 deux fois ; 1 est le nombre d'éléments communs (l'intersection).
+
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 18
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics : l'univers et les événements (contraire, intersection, union), la
+      définition d'une probabilité avec 1 000 lancers simulés, puis les issues équiprobables et les 36 issues de deux
+      dés, jusqu'à un exercice de type examen. Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 7
+    blocs:
+      - p: >-
+          <b>Définition.</b> Une <b>expérience aléatoire</b> <i>(random experiment)</i> est une expérience dont on connaît
+          tous les résultats possibles, sans savoir lequel sortira. Chaque résultat possible est une <b>issue</b>
+          <i>(outcome)</i>. L'<b>univers</b> $\Omega$ <i>(sample space)</i> est l'ensemble de toutes les issues.
+          Un <b>événement</b> <i>(event)</i> est une partie de $\Omega$ ; il est réalisé si l'issue obtenue lui appartient.
+          En clair : l'univers est la liste complète, l'événement est ce qu'on surveille dans cette liste.
+      - p: >-
+          Le <b>contraire</b> $\bar{A}$ contient les issues qui ne sont pas dans $A$. $A \cap B$ : $A$ et $B$ à la fois.
+          $A \cup B$ : $A$ ou $B$, l'un, l'autre ou les deux. $A$ et $B$ sont <b>incompatibles</b> si $A \cap B = \varnothing$.
+          Avec deux pièces, $\Omega = \{PP, PF, FP, FF\}$ : $PF$ et $FP$ sont deux issues différentes.
+      - p: >-
+          <b>Définition.</b> Sur un univers fini de $n$ issues, une <b>loi de probabilité</b> donne à chaque issue
+          $\omega_i$ un nombre $p_i \geq 0$, avec $p_1 + \dots + p_n = 1$. La probabilité d'un événement est la somme
+          des $p_i$ de ses issues. Si les $n$ issues sont <b>équiprobables</b>, chacune vaut $1/n$ et :
+      - formule: |
+          \begin{gathered}
+          P(\bar{A}) = 1 - P(A) \\[6pt]
+          P(A) = \frac{\operatorname{card}(A)}{\operatorname{card}(\Omega)} \quad \text{(issues équiprobables)}
+          \end{gathered}
+      - p: >-
+          <b>Démonstration du contraire.</b> $A$ et $\bar{A}$ sont incompatibles et leur réunion est $\Omega$, donc
+          $P(A) + P(\bar{A}) = P(\Omega) = 1$. On l'utilise dès qu'on lit « au moins un » : il est souvent plus simple
+          de calculer « aucun » puis de retrancher de 1.
+      - note: >-
+          Avant d'écrire « cas favorables sur cas possibles », vérifie que les cas sont équiprobables. Les 11 sommes
+          de deux dés ne se valent pas : $P(\text{somme} = 12) = 1/36$, pas $1/11$.
+      - sources:
+          - {titre: "Parcours probabilités, vidéo 1 et sa fiche-résumé", detail: "Univers, événements, loi de probabilité, équiprobabilité"}
+          - {titre: "SOA, examen P (Probability)", url: "https://www.soa.org/education/exam-req/edu-exam-p-detail/", detail: "Probabilité générale : univers, événements, règle du contraire"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "On lance deux pièces distinctes. Combien d'issues compte l'univers ?"
+        options: ["3", "4", "2"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Une issue décrit le résultat de chaque pièce ; pile puis face et face puis pile sont deux issues différentes.
+          formule: |-
+            \Omega = \{PP, PF, FP, FF\}
+          exemple: >-
+            $2 \times 2 = 4$ issues.
+          piege: >-
+            3 compte « deux piles, deux faces, une de chaque » : ces trois cas ne sont pas équiprobables.
+      - q: "Pour un dé, quel est le contraire de « au moins 4 » ?"
+        options: ["{1, 2, 3}", "{1, 2, 3, 4}", "{5, 6}"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Le contraire contient exactement les issues de l'univers qui ne sont pas dans l'événement.
+          formule: |-
+            \bar{A} = \Omega \setminus A
+          exemple: >-
+            « Au moins 4 » $= \{4, 5, 6\}$, donc son contraire est $\{1, 2, 3\}$.
+          piege: >-
+            $\{1, 2, 3, 4\}$ contient 4, qui est déjà dans l'événement.
+      - q: "Un dé truqué : P(6) = 0,4 et les cinq autres faces ont la même probabilité p. Que vaut p ?"
+        options: ["0,1", "0,12", "0,2"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La somme des probabilités de toutes les issues vaut 1.
+          formule: |-
+            5p + 0{,}4 = 1
+          exemple: >-
+            $p = 0{,}6 / 5 = 0{,}12$ ; contrôle : $5 \times 0{,}12 + 0{,}4 = 1$.
+          piege: >-
+            0,1 répartit 0,6 sur 6 faces au lieu de 5.
+      - q: "On lance deux dés équilibrés. Quelle est la probabilité que la somme vaille 12 ?"
+        options: ["1/11", "1/36", "1/12"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Les 36 couples $(i, j)$ sont équiprobables ; les 11 sommes possibles ne le sont pas.
+          formule: |-
+            P = \frac{\operatorname{card}(A)}{36}
+          exemple: >-
+            Seul le couple $(6, 6)$ donne 12 : $1/36$.
+          piege: >-
+            1/11 applique « favorables sur possibles » à des sommes qui n'ont pas la même probabilité.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 4
+    intro: >-
+      Chez Actu-Basics Assurance, une entreprise fictive, le nombre de sinistres d'un contrat dans l'année suit la loi ci-dessous.
+      Calcule la probabilité manquante $c$, puis $P(\text{au moins un sinistre})$, $P(\text{au plus un sinistre})$ et $P(\text{1 ou 2 sinistres})$.
+    donnees:
+      entetes: ['Sinistres', '0', '1', '2', '3']
+      lignes: [['Probabilité', '0,55', '0,30', '$c$', '0,04']]
+    champs:
+      - {cle: c, libelle: '$c$', valeur: 0.11, tolerance: 0.0005}
+      - {cle: au_moins_1, libelle: 'au moins 1', valeur: 0.45, tolerance: 0.0005}
+      - {cle: au_plus_1, libelle: 'au plus 1', valeur: 0.85, tolerance: 0.0005}
+      - {cle: un_ou_deux, libelle: '1 ou 2', valeur: 0.41, tolerance: 0.0005}
+    solution: |
+      Somme égale à 1 : $c = 1 - 0{,}55 - 0{,}30 - 0{,}04 = 0{,}11$.
+      Au moins un sinistre, par le contraire : $1 - 0{,}55 = 0{,}45$. $\quad$ Au plus un : $0{,}55 + 0{,}30 = 0{,}85$.
+      Un ou deux, issues incompatibles : $0{,}30 + 0{,}11 = 0{,}41$.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python une probabilité manquante, un contraire et une probabilité par comptage. Si tu
+      n'as jamais codé, lis d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les
+      indices sont là si tu bloques.
+    fichier: exercices/proba_01/s01_probabilite.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, connaît la loi du nombre de sinistres d'un contrat (étape « À la main ») :
+      - donnees:
+          entetes: ['Sinistres', '0', '1', '2', '3']
+          lignes: [['Probabilité', '0,55', '0,30', '?', '0,04']]
+      - p: >-
+          En Python, une liste de probabilités s'écrit <code>[0.55, 0.30, 0.04]</code> (point décimal). Un événement ou un
+          univers peut s'écrire comme un ensemble <code>{2, 4, 6}</code> ou comme une liste ; <code>len(...)</code> donne
+          son nombre d'éléments, c'est-à-dire son cardinal.
+    fonctions:
+      - signature: "missing_probability(known)"
+        role: "Trouve la probabilité qui manque pour que la somme fasse 1."
+        recoit: "<code>known</code>, la liste des probabilités connues."
+        renvoie: "Le nombre $1 - $ (somme des probabilités connues)."
+        exemple: "<code>missing_probability([0.55, 0.30, 0.04])</code> renvoie <code>0.11</code> (à l'arrondi près)."
+      - signature: "complement(p)"
+        role: "Calcule la probabilité du contraire d'un événement."
+        recoit: "<code>p</code>, la probabilité de l'événement."
+        renvoie: "Le nombre $1 - p$."
+        exemple: "<code>complement(0.55)</code> renvoie <code>0.45</code> : au moins un sinistre."
+      - signature: "equally_likely(event, omega)"
+        role: "Calcule une probabilité quand toutes les issues sont équiprobables."
+        recoit: "<code>event</code>, les issues de l'événement, et <code>omega</code>, toutes les issues de l'univers."
+        renvoie: "Le cardinal de l'événement divisé par le cardinal de l'univers."
+        exemple: "<code>equally_likely({2, 4, 6}, {1, 2, 3, 4, 5, 6})</code> renvoie <code>0.5</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : additionner une liste de probabilités, et calculer la probabilité
+        d'un événement pour une loi donnée sous forme de dictionnaire.
+      python: |
+        def total(probs):
+            """Somme des probabilités de la liste."""
+            s = 0
+            for p in probs:          # p prend tour à tour chaque valeur de la liste
+                s = s + p
+            return s
+
+        def prob_of(law, event):
+            """P(event) quand law associe à chaque issue sa probabilité."""
+            s = 0
+            for outcome in event:
+                s = s + law[outcome]  # law[outcome] lit la probabilité de cette issue
+            return s
+
+        law = {0: 0.55, 1: 0.30, 2: 0.11, 3: 0.04}
+        print(total([0.55, 0.30, 0.11, 0.04]))   # 1.0 (une loi valide)
+        print(prob_of(law, [1, 2]))              # 0.41 : un ou deux sinistres
+      explication:
+        - "<code>for p in probs</code> répète le bloc en retrait une fois par élément : <code>s</code> vaut 0, puis 0,55, puis 0,85, puis 0,96, puis 1."
+        - "<code>law</code> est un dictionnaire : à chaque issue (0, 1, 2, 3) il associe une probabilité. <code>law[2]</code> vaut 0,11."
+        - "<code>prob_of(law, [1, 2])</code> additionne <code>law[1]</code> et <code>law[2]</code> : $0{,}30 + 0{,}11 = 0{,}41$, comme dans la fiche (issues incompatibles)."
+        - "Python offre aussi <code>sum(probs)</code>, qui fait la même somme en un mot, et <code>len(omega)</code>, qui compte les éléments."
+    depart: |
+      def missing_probability(known):
+          """Probabilité qui complète une loi finie : 1 moins la somme des probabilités connues."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def complement(p):
+          """Probabilité du contraire d'un événement de probabilité p."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def equally_likely(event, omega):
+          """P(event) quand les issues de omega sont équiprobables : card(event) / card(omega)."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: 'La probabilité manquante de la loi des sinistres vaut 0,11', expr: "abs(missing_probability([0.55, 0.30, 0.04]) - 0.11) < 1e-12"}
+      - {nom: 'Au moins un sinistre : 1 - 0,55 = 0,45', expr: "abs(complement(0.55) - 0.45) < 1e-12"}
+      - {nom: 'Un dé : P(pair) = 1/2', expr: "abs(equally_likely({2, 4, 6}, {1, 2, 3, 4, 5, 6}) - 0.5) < 1e-12"}
+      - {nom: 'Deux dés : P(double) = 1/6', expr: "abs(equally_likely([(i, i) for i in range(1, 7)], [(i, j) for i in range(1, 7) for j in range(1, 7)]) - 1 / 6) < 1e-12"}
+    indices:
+      - "<code>missing_probability</code> : calcule la somme comme dans <code>total</code> (ou avec <code>sum(known)</code>), puis renvoie 1 moins cette somme."
+      - "<code>complement</code> tient en une ligne : <code>return 1 - p</code>."
+      - "<code>equally_likely</code> : <code>len(event)</code> compte les issues favorables, <code>len(omega)</code> toutes les issues ; divise l'un par l'autre."
+      - "Dans le dernier test, <code>[(i, j) for i in range(1, 7) for j in range(1, 7)]</code> fabrique les 36 couples de deux dés, et <code>[(i, i) ...]</code> les 6 doubles."
+    solution:
+      python: |
+        def missing_probability(known):
+            """Probabilité qui complète une loi finie : 1 moins la somme des probabilités connues."""
+            return 1 - sum(known)
+
+        def complement(p):
+            """Probabilité du contraire d'un événement de probabilité p."""
+            return 1 - p
+
+        def equally_likely(event, omega):
+            """P(event) quand les issues de omega sont équiprobables : card(event) / card(omega)."""
+            return len(event) / len(omega)
+      explication:
+        - "<code>missing_probability</code> : $0{,}55 + 0{,}30 + 0{,}04 = 0{,}89$, et $1 - 0{,}89 = 0{,}11$. L'ordinateur peut afficher 0.10999999999999999 : les tests tolèrent cet arrondi."
+        - "<code>complement</code> applique la règle du contraire, démontrée dans la fiche : $P(\\bar{A}) = 1 - P(A)$."
+        - "<code>equally_likely</code> : pour les doubles, <code>len</code> donne 6 et 36, d'où $6/36 = 1/6$. Elle n'est juste que si les issues de <code>omega</code> sont équiprobables."
+
+  - type: vocabulaire
+    titre: "Vocabulaire anglais"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Expérience aléatoire", "random experiment", "Each policy year is a random experiment for the insurer."]
+      - ["Issue", "outcome", "With two dice there are 36 equally likely outcomes."]
+      - ["Univers", "sample space", "I always write down the sample space before computing anything."]
+      - ["Événement", "event", "The event of interest is at least one claim in the year."]
+      - ["Contraire", "complement", "For at least one claim, I compute the complement: no claim at all."]
+      - ["Incompatibles", "mutually exclusive", "One claim and two claims are mutually exclusive events."]
+      - ["Équiprobable", "equally likely", "Counting only works when the outcomes are equally likely."]

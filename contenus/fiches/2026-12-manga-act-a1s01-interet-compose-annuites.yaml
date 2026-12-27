@@ -1,0 +1,623 @@
+# Parcours actuariel (DEC-086), vidéo de la séance A1 s01 d'Actuarial Lab : « Intérêt composé et annuités certaines ».
+# BROUILLON, non validé par JG. Écrite le 16/12/2026 par le fil « Refaire le Parcours Actuariat en manga ».
+# Refonte manga, complète, de la vidéo en ligne « Intérêt simple, intérêt composé et annuités : la valeur du temps »
+# (fiche 2026-11-act-a1-s01, YouTube FR lv52SDEKx00, EN l6Y2dwFY34w, intégrée à la séance du site), selon DEC-086 et la
+# précision de JG du 16/12 (« refais uniquement les vidéos déjà faites… en manga, complètes et bien structurées »).
+# Source de la matière : JohnGAB7/AB-Actuarial-Lab, contenus/a1/s01.yaml (cours, méthodes, exemples guidés, exercices
+# corrigés, mémo) ; ses chiffres (taux de 2,5 %, 1 000 à t = 5 et 500 à t = 10, annuités de 3 paiements, exercices à 4 %,
+# 3 % et 5 %) sont repris tels quels, en euros. L'intérêt simple est traité dans la vidéo « Intérêt simple et intérêt
+# composé » (prérequis) ; l'actualisation reprend la fiche non rendue « Actualisation, facteur v et taux d'escompte ».
+# Compétences : capitaliser et actualiser (v) ; valeur actuelle d'une suite de flux ; taux d'escompte d et force
+# d'intérêt δ ; annuités certaines immédiate et due (démonstration de la formule fermée, cas i = 0) ; valeur acquise s.
+# Fil rouge : l'épargne-retraite de Marvette (1 200 € par an, 35 ans, 3 %) : la question ouverte de la vidéo 1 est résolue.
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée. Images : objets déjà dans assets/.
+id: 2026-12-manga-act-a1s01-interet-compose-annuites
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Capitaliser et actualiser, convertir i en v, d et delta, et évaluer une annuité certaine immédiate ou due et sa valeur acquise"
+  en: "Accumulate and discount, convert i into v, d and delta, and value an annuity-immediate or annuity-due and its accumulated value"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Intérêt composé et annuités certaines : actualiser, taux d'escompte, annuités | Parcours actuariel 3"
+    miniature: "42 000 € VERSÉS, 72 554 € À 65 ANS"
+    description: >-
+      Séance A1 s01 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat. Comment comparer
+      des sommes disponibles à des dates différentes ? Tu apprends à capitaliser et à actualiser avec le facteur v, à
+      évaluer une suite de paiements datés, à convertir un taux d'intérêt en taux d'escompte et en force d'intérêt, puis
+      à évaluer les annuités certaines, immédiates et dues, avec la démonstration de leur formule et leur valeur acquise.
+      Fil rouge : l'épargne-retraite de Marvette chez Actu-Basics Assurance, une entreprise fictive. Définitions
+      formelles, animations de la frise des paiements, exemples résolus pas à pas, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#annuites", "#mathsfinancieres", "#examenFM", "#manga"]
+  en:
+    titre: "Compound interest and annuities certain: discounting, discount rate, annuities | Actuarial path 3"
+    miniature: "€42,000 PAID IN, €72,554 AT 65"
+    description: >-
+      Session A1 s01 of the Actuarial path, from high school to professional actuarial exams. How do you compare sums
+      available at different dates? You learn to accumulate and discount with the factor v, to value a series of dated
+      payments, to convert an interest rate into a discount rate and a force of interest, then to value annuities
+      certain, immediate and due, with the proof of their formula and their accumulated value. Common thread:
+      Marvette's retirement savings at Actu-Basics Insurance, a fictional company. Formal definitions, animated payment
+      timelines, worked examples step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#annuities", "#financialmath", "#examFM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: sablier, x: 1000, y: 580, hauteur: 300, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "1 200 € par an pendant 35 ans… et à 65 ans, j'aurai combien ?", en: "€1,200 a year for 35 years… and at 65, how much will I have?"}, x: 1000, y: 210, largeur: 580, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Un euro de demain ne vaut pas un euro d'aujourd'hui", en: "A euro tomorrow is not worth a euro today"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, voici la première séance des mathématiques financières.",
+           "Marvette verse mille deux cents euros par an sur son épargne-retraite chez Actu-Basics Assurance, une entreprise fictive, pendant trente-cinq ans.",
+           "Elle aura versé quarante-deux mille euros. Mais combien aura-t-elle vraiment à soixante-cinq ans ? Et combien vaut aujourd'hui une promesse de paiement future ?",
+           "Pour répondre, il faut savoir comparer des sommes disponibles à des dates différentes. C'est la base de tout le métier d'actuaire, et c'est le sujet de cette séance."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, here is the first session of financial mathematics.",
+           "Marvette pays one thousand two hundred euros a year into her retirement savings at Actu-Basics Insurance, a fictional company, for thirty-five years.",
+           "She will have paid in forty-two thousand euros. But how much will she really have at sixty-five? And what is a promise of a future payment worth today?",
+           "To answer, we must know how to compare sums available at different dates. It is the foundation of the whole actuarial profession, and it is the topic of this session."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 620
+    liste:
+      - {texte: {fr: "Versés : 2 000 € (t = 1), 1 500 € (t = 4)", en: "Paid: €2,000 (t = 1), €1,500 (t = 4)"}, a: [0, 0.4]}
+      - {texte: {fr: "Reçus : 300 € (t = 2) · taux de 5 %", en: "Received: €300 (t = 2) · 5% rate"}, a: [0, 0.8]}
+      - {texte: {fr: "Valeur actuelle nette ? Et à taux nul ?", en: "Net present value? And at a zero rate?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un régime de retraite fictif verse deux mille euros dans un an et mille cinq cents euros dans quatre ans. Il reçoit trois cents euros dans deux ans. Le taux est de cinq pour cent.",
+           "Quelle est la valeur actuelle nette de ces flux ? Et que devient-elle à taux nul ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A fictional pension plan pays two thousand euros in one year and one thousand five hundred euros in four years. It receives three hundred euros in two years. The rate is five percent.",
+           "What is the net present value of these cash flows? And what does it become at a zero rate? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : l'intérêt composé !", en: "Prerequisite: compound interest!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut les puissances, les fractions et l'intérêt composé. Si besoin, revois d'abord la vidéo intérêt simple et intérêt composé du parcours."]
+      en: ["For this session, you need powers, fractions and compound interest. If needed, first review the video on simple and compound interest in this path."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Capitaliser et actualiser", en: "Accumulating and discounting"}, a: [1, 0.0]}
+      - {texte: {fr: "Taux d'escompte et force d'intérêt", en: "Discount rate and force of interest"}, a: [2, 0.0]}
+      - {texte: {fr: "Annuités immédiate et due", en: "Annuity-immediate and annuity-due"}, a: [3, 0.0]}
+      - {texte: {fr: "Valeur acquise d'une annuité", en: "Accumulated value of an annuity"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, capitaliser et actualiser, avec le facteur v et la valeur actuelle d'une suite de paiements.",
+           "Deux, les autres façons d'exprimer le même taux, le taux d'escompte et la force d'intérêt.",
+           "Trois, les annuités certaines, quand les paiements tombent en fin ou en début de période.",
+           "Quatre, la valeur acquise d'une annuité, qui répond enfin à la question de Marvette."]
+      en: ["Here are the four chapters of this session.",
+           "One, accumulating and discounting, with the factor v and the present value of a series of payments.",
+           "Two, other ways of expressing the same rate, the discount rate and the force of interest.",
+           "Three, annuities certain, when payments fall at the end or at the start of each period.",
+           "Four, the accumulated value of an annuity, which finally answers Marvette's question."]
+
+  # ------------------------------------------------------------------ chapitre 1 · capitaliser et actualiser
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "capitaliser et actualiser", en: "accumulating and discounting"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tirelire, x: 1000, y: 580, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Un euro de demain vaut moins qu'un euro d'aujourd'hui ?", en: "Is a euro tomorrow worth less than a euro today?"}, x: 1320, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre un, capitaliser et actualiser. Lina se demande pourquoi un euro promis pour demain vaudrait moins qu'un euro d'aujourd'hui.",
+           "L'euro d'aujourd'hui peut être placé, et il rapportera des intérêts. L'euro de demain, lui, ne peut pas être utilisé entre-temps. Pour comparer les deux, il faut les ramener à la même date."]
+      en: ["Let us move on to chapter one, accumulating and discounting. Lina wonders why a euro promised for tomorrow would be worth less than a euro today.",
+           "Today's euro can be invested, and it will earn interest. Tomorrow's euro cannot be used in the meantime. To compare the two, we must bring them to the same date."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "capitalisation, actualisation, facteur v", en: "accumulation, discounting, the factor v"}
+    hypotheses:
+      fr: "Au taux annuel effectif i, un capital C vaut C (1 + i) puissance t à la date t : c'est la capitalisation.\nL'actualisation est l'opération inverse, avec le facteur d'actualisation v = 1 / (1 + i) :"
+      en: "At the annual effective rate i, a capital C is worth C (1 + i) to the power t at time t: this is accumulation.\nDiscounting is the inverse operation, with the discount factor v = 1 / (1 + i):"
+    formule: 'A_{t}=C\,(1+i)^{t}\qquad VA=F\,v^{t}=\dfrac{F}{(1+i)^{t}}'
+    lecture: {fr: "Capitaliser : multiplier par (1 + i) · actualiser : multiplier par v", en: "Accumulate: multiply by (1 + i) · discount: multiply by v"}
+    voix:
+      fr: ["Définition. Au taux annuel effectif i, un capital C placé t années vaut C fois un plus i, puissance t. C'est la capitalisation. L'actualisation est l'opération inverse. On définit le facteur d'actualisation v, égal à un divisé par un plus i. Un montant F payable à la date t vaut aujourd'hui F fois v puissance t.",
+           "Dit simplement, capitaliser, c'est avancer dans le temps en multipliant par un plus i chaque année. Actualiser, c'est reculer dans le temps en multipliant par v chaque année. Comme v est plus petit que un, un paiement lointain vaut moins aujourd'hui."]
+      en: ["Definition. At the annual effective rate i, a capital C invested for t years is worth C times one plus i, to the power t. This is accumulation. Discounting is the inverse operation. We define the discount factor v, equal to one divided by one plus i. An amount F payable at time t is worth F times v to the power t today.",
+           "Put simply, accumulating means moving forward in time by multiplying by one plus i each year. Discounting means moving back in time by multiplying by v each year. Since v is less than one, a distant payment is worth less today."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "les études de Lina", en: "Lina's studies"}
+    cartouche: {fr: "10 000 € dans 5 ans · taux de 4 % par an · combien placer aujourd'hui ?", en: "€10,000 in 5 years · 4% a year · how much to invest today?"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'v=\dfrac{1}{1{,}04}=0{,}961538', en: 'v=\dfrac{1}{1.04}=0.961538'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 'v^{5}=0{,}821927', en: 'v^{5}=0.821927'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: 'VA=10\,000\times 0{,}821927', en: 'PV=10{,}000\times 0.821927'}, a: [1, 0.6]}
+    resultat: {tex: {fr: 'VA=8\,219{,}27\ \text{€}', en: 'PV=\text{€}8{,}219.27'}, a: [1, 0.9]}
+    verification:
+      a: [2, 0.3]
+      bulle: {fr: "8 219,27 × 1,04 puissance 5 = 10 000 €", en: "8,219.27 × 1.04 to the power 5 = €10,000"}
+    voix:
+      fr: ["Exemple résolu. Lina voudra dix mille euros dans cinq ans, et son placement rapporte quatre pour cent par an. Le facteur v vaut un divisé par un virgule zéro quatre, soit zéro virgule neuf six un cinq trois huit.",
+           "V puissance cinq vaut zéro virgule huit deux un neuf deux sept. La valeur actuelle vaut dix mille fois ce nombre, soit huit mille deux cent dix-neuf euros vingt-sept.",
+           "Contrôle dans l'autre sens. Huit mille deux cent dix-neuf euros vingt-sept, capitalisés cinq ans à quatre pour cent, redonnent bien dix mille euros."]
+      en: ["Worked example. Lina will want ten thousand euros in five years, and her investment earns four percent a year. The factor v is one divided by one point zero four, which is zero point nine six one five three eight.",
+           "V to the power five is zero point eight two one nine two seven. The present value is ten thousand times this number, which is eight thousand two hundred and nineteen euros twenty-seven.",
+           "Check the other way round. Eight thousand two hundred and nineteen euros twenty-seven, accumulated for five years at four percent, does give back ten thousand euros."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "MÉTHODE", en: "METHOD"}
+    sous_titre: {fr: "actualiser une suite de flux", en: "discounting a series of cash flows"}
+    hypotheses:
+      fr: "Des sommes versées à des dates différentes ne s'additionnent qu'à une même date.\nOn trace la frise, on actualise chaque flux avec son propre exposant, puis on additionne :"
+      en: "Sums paid at different dates can only be added at the same date.\nDraw the timeline, discount each flow with its own exponent, then add:"
+    formule: 'VA_{0}=C_{t_1}\,v^{t_1}+C_{t_2}\,v^{t_2}+\ldots+C_{t_m}\,v^{t_m}'
+    lecture: {fr: "Contrôle : à taux nul, on retrouve la somme des flux", en: "Check: at a zero rate, you get the sum of the flows"}
+    voix:
+      fr: ["Méthode. Pour évaluer aujourd'hui plusieurs paiements futurs, on fixe la date d'évaluation et on trace la frise des flux. On actualise chaque flux avec son propre exposant, sa propre date, puis on additionne les valeurs actuelles.",
+           "Deux contrôles simples. Un flux futur positif vaut toujours moins que son montant nominal quand le taux est positif. Et à taux nul, la valeur actuelle est simplement la somme des flux."]
+      en: ["Method. To value several future payments today, we fix the valuation date and draw the timeline of cash flows. We discount each flow with its own exponent, its own date, then add the present values.",
+           "Two simple checks. A positive future flow is always worth less than its nominal amount when the rate is positive. And at a zero rate, the present value is simply the sum of the flows."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "deux prestations d'une caisse de retraite", en: "two benefits of a pension fund"}
+    animation: actualisation
+    donnees: {taux: 2.5, flux: [[5, 1000], [10, 500]]}
+    perso: cubo-montre
+    bulle: {fr: "1 274,45 €, et non 1 500 € !", en: "€1,274.45, not €1,500!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Une caisse de retraite fictive doit payer mille euros dans cinq ans et cinq cents euros dans dix ans. Le taux est de deux virgule cinq pour cent. On place les deux paiements sur la frise.",
+           "Le facteur v vaut un divisé par un virgule zéro deux cinq, soit zéro virgule neuf sept cinq six un.",
+           "Mille fois v puissance cinq donne huit cent quatre-vingt-trois euros quatre-vingt-cinq. Cinq cents fois v puissance dix donne trois cent quatre-vingt-dix euros soixante.",
+           "La valeur actuelle vaut la somme, mille deux cent soixante-quatorze euros quarante-cinq. Le paiement de l'année dix pèse moins, car il est actualisé plus longtemps."]
+      en: ["Worked example, taken from the site's session. A fictional pension fund must pay one thousand euros in five years and five hundred euros in ten years. The rate is two point five percent. We place the two payments on the timeline.",
+           "The factor v is one divided by one point zero two five, which is zero point nine seven five six one.",
+           "One thousand times v to the power five gives eight hundred and eighty-three euros eighty-five. Five hundred times v to the power ten gives three hundred and ninety euros sixty.",
+           "The present value is the sum, one thousand two hundred and seventy-four euros forty-five. The year ten payment weighs less, because it is discounted for longer."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "1 000 + 500 = 1 500 € ?", en: "1,000 + 500 = €1,500?"}
+    faux: {fr: '1\,000+500=1\,500\ \text{€ aujourd’hui}', en: '1{,}000+500=\text{€}1{,}500\ \text{today}'}
+    explication: {fr: '\text{chaque flux a sa date : }v^{5}\text{ pour l’un, }v^{10}\text{ pour l’autre}', en: '\text{each flow has its date: }v^{5}\text{ for one, }v^{10}\text{ for the other}'}
+    cartouche: {fr: "On n'additionne jamais des euros de dates différentes, et chaque flux garde son propre exposant.", en: "Never add euros from different dates, and each flow keeps its own exponent."}
+    correction: {fr: '1\,000\,v^{5}+500\,v^{10}=1\,274{,}45\ \text{€}', en: '1{,}000\,v^{5}+500\,v^{10}=\text{€}1{,}274.45'}
+    voix:
+      fr: ["Erreur fréquente, additionner directement des sommes de dates différentes, ou les actualiser toutes avec le même exposant. Mille plus cinq cents donne mille cinq cents euros, mais ce n'est la valeur des engagements à aucune date.",
+           "Chaque flux doit être actualisé avec sa propre date, v puissance cinq pour l'un et v puissance dix pour l'autre. Aujourd'hui, ces engagements valent mille deux cent soixante-quatorze euros quarante-cinq."]
+      en: ["A common mistake is adding sums from different dates directly, or discounting them all with the same exponent. One thousand plus five hundred gives one thousand five hundred euros, but that is the value of the commitments at no date at all.",
+           "Each flow must be discounted with its own date, v to the power five for one and v to the power ten for the other. Today, these commitments are worth one thousand two hundred and seventy-four euros forty-five."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "Valeur actuelle de 500 € payables dans 2 ans,\nau taux annuel effectif de 4 % ?"
+      en: "Present value of €500 payable in 2 years,\nat an annual effective rate of 4%?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'v^{2}=\dfrac{1}{1{,}04^{2}}=\dfrac{1}{1{,}0816}', en: 'v^{2}=\dfrac{1}{1.04^{2}}=\dfrac{1}{1.0816}'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'VA=\dfrac{500}{1{,}0816}', en: 'PV=\dfrac{500}{1.0816}'}, a: [2, 0.2]}
+    resultat: {tex: {fr: 'VA=462{,}28\ \text{€}', en: 'PV=\text{€}462.28'}}
+    voix:
+      fr: ["À toi de jouer maintenant ! Quelle est la valeur actuelle de cinq cents euros payables dans deux ans, au taux annuel effectif de quatre pour cent ? Mets la vidéo sur pause.",
+           "Un virgule zéro quatre au carré vaut un virgule zéro huit un six, donc v au carré vaut un divisé par un virgule zéro huit un six.",
+           "La valeur actuelle vaut cinq cents divisé par un virgule zéro huit un six.",
+           "Cela donne quatre cent soixante-deux euros vingt-huit. Si tu trouves plus de cinq cents euros, tu as capitalisé au lieu d'actualiser."]
+      en: ["Your turn now! What is the present value of five hundred euros payable in two years, at an annual effective rate of four percent? Pause the video.",
+           "One point zero four squared is one point zero eight one six, so v squared is one divided by one point zero eight one six.",
+           "The present value is five hundred divided by one point zero eight one six.",
+           "That gives four hundred and sixty-two euros twenty-eight. If you get more than five hundred euros, you accumulated instead of discounting."]
+
+  # ------------------------------------------------------------------ chapitre 2 · taux d'escompte et force d'intérêt
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "taux d'escompte et force d'intérêt", en: "discount rate and force of interest"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: banque, x: 1000, y: 560, hauteur: 300, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Un même taux, trois façons de l'écrire !", en: "One rate, three ways to write it!"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre deux, le taux d'escompte et la force d'intérêt. Le taux i n'est pas la seule façon de décrire la croissance d'un capital.",
+           "Certains prêts retirent l'intérêt dès le départ, et certains modèles font croître l'argent en continu. Il faut savoir passer d'une écriture à l'autre, sans les confondre."]
+      en: ["Let us move on to chapter two, the discount rate and the force of interest. The rate i is not the only way to describe how a capital grows.",
+           "Some loans take the interest off at the start, and some models make money grow continuously. You must know how to switch from one form to the other, without mixing them up."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "taux d'escompte et force d'intérêt", en: "discount rate and force of interest"}
+    hypotheses:
+      fr: "Le taux d'escompte d est l'intérêt d'une année rapporté à la valeur de fin d'année (intérêt payé d'avance).\nLa force d'intérêt delta est le taux instantané constant qui donne la même croissance sur une année :"
+      en: "The discount rate d is one year's interest divided by the end-of-year value (interest paid in advance).\nThe force of interest delta is the constant instantaneous rate giving the same growth over one year:"
+    formule: 'd=\dfrac{i}{1+i}=i\,v=1-v\qquad \delta=\ln(1+i),\quad (1+i)^{t}=e^{\delta t}'
+    lecture: {fr: "Pour i > 0 : d < delta < i", en: "For i > 0: d < delta < i"}
+    voix:
+      fr: ["Définition. Le taux d'escompte, noté d, est l'intérêt d'une année payé au début de l'année, rapporté à la valeur de fin d'année. Il vaut i divisé par un plus i, soit i fois v, ou encore un moins v. La force d'intérêt, notée delta, est le taux instantané constant qui produit la même croissance. Elle vaut le logarithme népérien de un plus i, et un plus i puissance t égale exponentielle de delta t.",
+           "Dit simplement, ce sont trois écritures d'un même placement. Le taux i compare l'intérêt au capital du début, d le compare au capital de la fin, et delta décrit une croissance continue. Pour un taux positif, d est le plus petit, puis delta, puis i."]
+      en: ["Definition. The discount rate, written d, is one year's interest paid at the start of the year, compared with the end-of-year value. It equals i divided by one plus i, which is i times v, or one minus v. The force of interest, written delta, is the constant instantaneous rate that produces the same growth. It equals the natural logarithm of one plus i, and one plus i to the power t equals the exponential of delta t.",
+           "Put simply, these are three ways of writing the same investment. The rate i compares the interest to the starting capital, d compares it to the final capital, and delta describes continuous growth. For a positive rate, d is the smallest, then delta, then i."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "les taux de la séance : i = 2,5 %", en: "the session's rates: i = 2.5%"}
+    cartouche: {fr: "Taux annuel effectif de 2,5 % · facteur v, taux d'escompte, force d'intérêt", en: "Annual effective rate of 2.5% · factor v, discount rate, force of interest"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'v=\dfrac{1}{1{,}025}=0{,}975610', en: 'v=\dfrac{1}{1.025}=0.975610'}, a: [0, 0.5]}
+      - {largeur: 820, tex: {fr: 'd=1-v=0{,}024390', en: 'd=1-v=0.024390'}, a: [1, 0.2]}
+      - {largeur: 820, tex: {fr: '\delta=\ln 1{,}025=0{,}024693', en: '\delta=\ln 1.025=0.024693'}, a: [1, 0.6]}
+    resultat: {tex: {fr: 'd<\delta<i', en: 'd<\delta<i'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.6]
+      bulle: {fr: "2,439 % < 2,469 % < 2,5 %", en: "2.439% < 2.469% < 2.5%"}
+    voix:
+      fr: ["Exemple résolu, avec le taux de la séance du site, deux virgule cinq pour cent. Le facteur v vaut un divisé par un virgule zéro deux cinq, soit zéro virgule neuf sept cinq six un zéro.",
+           "Le taux d'escompte vaut un moins v, soit zéro virgule zéro deux quatre trois neuf zéro. La force d'intérêt vaut le logarithme népérien de un virgule zéro deux cinq, soit zéro virgule zéro deux quatre six neuf trois.",
+           "On vérifie l'ordre attendu. Deux virgule quatre trois neuf pour cent, puis deux virgule quatre six neuf, puis deux virgule cinq. Les trois écritures décrivent exactement le même placement."]
+      en: ["Worked example, with the rate of the site's session, two point five percent. The factor v is one divided by one point zero two five, which is zero point nine seven five six one zero.",
+           "The discount rate is one minus v, which is zero point zero two four three nine zero. The force of interest is the natural logarithm of one point zero two five, which is zero point zero two four six nine three.",
+           "We check the expected order. Two point four three nine percent, then two point four six nine, then two point five. The three forms describe exactly the same investment."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "un prêt escompté", en: "a discounted loan"}
+    cartouche: {fr: "Moussa rembourse 1 000 € dans 1 an · taux d'escompte de 6 %", en: "Moussa repays €1,000 in 1 year · 6% discount rate"}
+    lignes:
+      - {largeur: 820, tex: {fr: '1\,000\times 0{,}06=60\ \text{€ retenus : }940\ \text{€ reçus}', en: '1{,}000\times 0.06=\text{€}60\ \text{withheld: €}940\ \text{received}'}, a: [0, 0.7]}
+      - {largeur: 820, tex: {fr: 'i=\dfrac{60}{940}=\dfrac{d}{1-d}=\dfrac{0{,}06}{0{,}94}', en: 'i=\dfrac{60}{940}=\dfrac{d}{1-d}=\dfrac{0.06}{0.94}'}, a: [1, 0.4]}
+    resultat: {tex: {fr: 'i=6{,}38\ \%', en: 'i=6.38\%'}, a: [1, 0.9]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "6 % d'escompte coûtent 6,38 % d'intérêt", en: "A 6% discount costs 6.38% interest"}
+    voix:
+      fr: ["Exemple résolu. Moussa emprunte mille euros remboursables dans un an, avec un taux d'escompte de six pour cent. La banque retient tout de suite soixante euros, et Moussa ne reçoit que neuf cent quarante euros.",
+           "Quel taux d'intérêt paie-t-il vraiment ? Soixante euros pour neuf cent quarante euros reçus, soit d divisé par un moins d, zéro virgule zéro six divisé par zéro virgule quatre-vingt-quatorze. Cela donne six virgule trois huit pour cent.",
+           "Un taux d'escompte de six pour cent cache donc un taux d'intérêt de six virgule trois huit pour cent. Compare toujours des offres avec le même type de taux."]
+      en: ["Worked example. Moussa borrows one thousand euros repayable in one year, with a discount rate of six percent. The bank immediately withholds sixty euros, and Moussa only receives nine hundred and forty euros.",
+           "What interest rate is he really paying? Sixty euros for nine hundred and forty euros received, which is d divided by one minus d, zero point zero six divided by zero point nine four. That gives six point three eight percent.",
+           "So a six percent discount rate hides an interest rate of six point three eight percent. Always compare offers using the same kind of rate."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "d et i, c'est pareil ?", en: "Are d and i the same thing?"}
+    faux: {fr: 'd=6\ \%\ \Rightarrow\ i=6\ \%', en: 'd=6\%\ \Rightarrow\ i=6\%'}
+    explication: {fr: 'i\ \text{rapporte l’intérêt au début de l’année,}\ d\ \text{à la fin}', en: 'i\ \text{compares interest to the start of the year,}\ d\ \text{to the end}'}
+    cartouche: {fr: "Un taux d'escompte cache toujours un taux d'intérêt plus élevé.", en: "A discount rate always hides a higher interest rate."}
+    correction: {fr: 'i=\dfrac{d}{1-d}=6{,}38\ \%\qquad d=\dfrac{i}{1+i}', en: 'i=\dfrac{d}{1-d}=6.38\%\qquad d=\dfrac{i}{1+i}'}
+    voix:
+      fr: ["Erreur fréquente, confondre le taux d'escompte et le taux d'intérêt. Un prêt escompté à six pour cent n'est pas un prêt à six pour cent d'intérêt.",
+           "L'intérêt est le même, soixante euros, mais d le compare aux mille euros de la fin, et i aux neuf cent quarante euros du début. Pour passer de l'un à l'autre, i égale d divisé par un moins d, et d égale i divisé par un plus i."]
+      en: ["A common mistake is confusing the discount rate with the interest rate. A loan discounted at six percent is not a loan at six percent interest.",
+           "The interest is the same, sixty euros, but d compares it to the thousand euros at the end, and i to the nine hundred and forty euros at the start. To switch from one to the other, i equals d divided by one minus d, and d equals i divided by one plus i."]
+
+  # ------------------------------------------------------------------ chapitre 3 · annuités certaines
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "annuités immédiate et due", en: "annuity-immediate and annuity-due"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: liasse-billets, x: 1000, y: 580, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Payer à la fin ou au début de l'année, ça change quoi ?", en: "Paying at the end or at the start of the year: what changes?"}, x: 1320, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre trois, les annuités certaines. Une annuité certaine est une suite de paiements réguliers, de même montant, à des dates connues, qui ne dépendent d'aucune condition, par exemple de survie.",
+           "Loyers, remboursements, rentes, primes d'assurance, on en trouve partout. Toute la question est de savoir si les paiements tombent en fin ou en début de période."]
+      en: ["Let us move on to chapter three, annuities certain. An annuity certain is a series of regular payments, of the same amount, at known dates, which depend on no condition, survival for instance.",
+           "Rents, loan repayments, pensions, insurance premiums: they are everywhere. The whole question is whether the payments fall at the end or at the start of each period."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'annuité certaine immédiate", en: "the annuity-immediate"}
+    hypotheses:
+      fr: "Une annuité immédiate verse 1 € aux dates 1, 2, …, n (en fin de période).\nSa valeur actuelle, notée a n, est une somme géométrique ; pour un taux i non nul :"
+      en: "An annuity-immediate pays €1 at times 1, 2, …, n (at the end of each period).\nIts present value, written a n, is a geometric sum; for a non-zero rate i:"
+    formule: 'a_{\overline{n}|}=v+v^{2}+\ldots+v^{n}=\dfrac{1-v^{n}}{i}'
+    lecture: {fr: "Si i = 0, chaque paiement vaut 1 : a n = n", en: "If i = 0, each payment is worth 1: a n = n"}
+    voix:
+      fr: ["Définition. Une annuité certaine immédiate verse un euro aux dates un, deux, jusqu'à n, c'est-à-dire en fin de chaque période. Sa valeur actuelle, notée a d'angle n, est la somme v plus v au carré, jusqu'à v puissance n. Pour un taux non nul, elle vaut un moins v puissance n, divisé par i.",
+           "Dit simplement, on actualise chaque paiement avec sa date, puis on additionne, et la formule fait ce travail d'un coup. Attention, à taux nul la formule divise par zéro. Il suffit alors de compter les paiements, et a d'angle n vaut n."]
+      en: ["Definition. An annuity-immediate pays one euro at times one, two, up to n, that is, at the end of each period. Its present value, written a angle n, is the sum v plus v squared, up to v to the power n. For a non-zero rate, it equals one minus v to the power n, divided by i.",
+           "Put simply, we discount each payment with its date, then add, and the formula does this work in one go. Careful, at a zero rate the formula divides by zero. Then just count the payments, and a angle n equals n."]
+
+  - type: calcul
+    titre: {fr: "DÉMONSTRATION", en: "PROOF"}
+    sous_titre: {fr: "d'où vient (1 − v puissance n) / i ?", en: "where does (1 − v to the power n) / i come from?"}
+    cartouche: {fr: "On multiplie la somme par (1 − v) : les termes du milieu s'annulent", en: "Multiply the sum by (1 − v): the middle terms cancel"}
+    lignes:
+      - {largeur: 820, tex: 'S=v+v^{2}+\ldots+v^{n}\qquad v\,S=v^{2}+\ldots+v^{n}+v^{n+1}', a: [0, 0.6]}
+      - {largeur: 820, tex: 'S-v\,S=v-v^{n+1}\ \Rightarrow\ S\,(1-v)=v\,(1-v^{n})', a: [1, 0.3]}
+      - {largeur: 820, tex: '1-v=i\,v\ \Rightarrow\ S\,i\,v=v\,(1-v^{n})', a: [2, 0.2]}
+    resultat: {tex: 'a_{\overline{n}|}=S=\dfrac{1-v^{n}}{i}', a: [2, 0.8]}
+    voix:
+      fr: ["Démonstration. Appelons S la somme v plus v au carré, jusqu'à v puissance n. Multiplions-la par v. On obtient v au carré, jusqu'à v puissance n plus un.",
+           "Soustrayons les deux lignes. Tous les termes du milieu s'annulent, et il reste v moins v puissance n plus un. Autrement dit, S fois un moins v égale v fois un moins v puissance n.",
+           "Or un moins v égale i fois v, comme on l'a vu au chapitre deux. On simplifie par v, et S vaut un moins v puissance n, divisé par i. C'est la formule de l'annuité immédiate."]
+      en: ["Proof. Let S be the sum v plus v squared, up to v to the power n. Multiply it by v. We get v squared, up to v to the power n plus one.",
+           "Subtract the two lines. All the middle terms cancel, and what remains is v minus v to the power n plus one. In other words, S times one minus v equals v times one minus v to the power n.",
+           "Now one minus v equals i times v, as we saw in chapter two. We simplify by v, and S equals one minus v to the power n, divided by i. This is the annuity-immediate formula."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "3 paiements de 1 000 € en fin d'année", en: "3 payments of €1,000 at year end"}
+    animation: actualisation
+    donnees: {taux: 2.5, flux: [[1, 1000], [2, 1000], [3, 1000]]}
+    perso: cubo-montre
+    bulle: {fr: "Même total avec la formule !", en: "Same total with the formula!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Un contrat verse mille euros à la fin de chaque année, pendant trois ans, au taux de deux virgule cinq pour cent. Les paiements tombent aux dates un, deux et trois.",
+           "Le facteur v vaut zéro virgule neuf sept cinq six un.",
+           "On actualise chaque paiement. Neuf cent soixante-quinze euros soixante et un, puis neuf cent cinquante et un euros quatre-vingt-un, puis neuf cent vingt-huit euros soixante.",
+           "La somme vaut deux mille huit cent cinquante-six euros deux. La formule donne la même chose, mille fois un moins v au cube divisé par zéro virgule zéro deux cinq, soit mille fois deux virgule huit cinq six zéro deux quatre."]
+      en: ["Worked example, taken from the site's session. A contract pays one thousand euros at the end of each year, for three years, at a rate of two point five percent. The payments fall at times one, two and three.",
+           "The factor v is zero point nine seven five six one.",
+           "We discount each payment. Nine hundred and seventy-five euros sixty-one, then nine hundred and fifty-one euros eighty-one, then nine hundred and twenty-eight euros sixty.",
+           "The sum is two thousand eight hundred and fifty-six euros two. The formula gives the same thing, one thousand times one minus v cubed divided by zero point zero two five, which is one thousand times two point eight five six zero two four."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "l'annuité certaine due", en: "the annuity-due"}
+    hypotheses:
+      fr: "Une annuité due verse 1 € aux dates 0, 1, …, n − 1 (en début de période) :\nchaque paiement arrive une période plus tôt, donc il est moins actualisé."
+      en: "An annuity-due pays €1 at times 0, 1, …, n − 1 (at the start of each period):\neach payment comes one period earlier, so it is discounted less."
+    formule: '\ddot{a}_{\overline{n}|}=1+v+\ldots+v^{n-1}=\dfrac{1-v^{n}}{d}=(1+i)\,a_{\overline{n}|}'
+    lecture: {fr: "Contrôle : annuité due = (1 + i) × annuité immédiate", en: "Check: annuity-due = (1 + i) × annuity-immediate"}
+    voix:
+      fr: ["Définition. Une annuité certaine due verse un euro aux dates zéro, un, jusqu'à n moins un, c'est-à-dire en début de chaque période. Sa valeur actuelle, notée a deux points d'angle n, vaut un plus v, jusqu'à v puissance n moins un. Elle vaut un moins v puissance n divisé par d, ou encore un plus i fois l'annuité immédiate.",
+           "Dit simplement, ce sont les mêmes paiements, mais chacun arrive un an plus tôt. Ils sont donc un peu moins actualisés, et l'annuité due vaut exactement un plus i fois l'annuité immédiate. C'est un excellent contrôle de tes calculs."]
+      en: ["Definition. An annuity-due pays one euro at times zero, one, up to n minus one, that is, at the start of each period. Its present value, written a double dot angle n, is one plus v, up to v to the power n minus one. It equals one minus v to the power n divided by d, or one plus i times the annuity-immediate.",
+           "Put simply, these are the same payments, but each one comes a year earlier. So they are discounted a little less, and the annuity-due is exactly one plus i times the annuity-immediate. It is an excellent check of your calculations."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "les mêmes paiements en début d'année", en: "the same payments at the start of the year"}
+    animation: actualisation
+    donnees: {taux: 2.5, flux: [[0, 1000], [1, 1000], [2, 1000]]}
+    perso: cubo-montre
+    bulle: {fr: "1,025 fois plus !", en: "1.025 times more!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Exemple résolu. Le même contrat verse maintenant ses mille euros au début de chaque année. Les paiements tombent aux dates zéro, un et deux.",
+           "Le facteur v ne change pas, zéro virgule neuf sept cinq six un.",
+           "Le premier paiement, à la date zéro, n'est pas actualisé du tout, il vaut mille euros. Les deux autres valent neuf cent soixante-quinze euros soixante et un, et neuf cent cinquante et un euros quatre-vingt-un.",
+           "La somme vaut deux mille neuf cent vingt-sept euros quarante-deux. Contrôle, un virgule zéro deux cinq fois deux mille huit cent cinquante-six euros deux redonne bien ce montant."]
+      en: ["Worked example. The same contract now pays its thousand euros at the start of each year. The payments fall at times zero, one and two.",
+           "The factor v does not change, zero point nine seven five six one.",
+           "The first payment, at time zero, is not discounted at all, it is worth one thousand euros. The other two are worth nine hundred and seventy-five euros sixty-one, and nine hundred and fifty-one euros eighty-one.",
+           "The sum is two thousand nine hundred and twenty-seven euros forty-two. Check, one point zero two five times two thousand eight hundred and fifty-six euros two does give this amount."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Et au début ?", en: "And at the start?"}
+    faux: {fr: '900\times a_{\overline{5}|}\ \text{(dates 0 à 4)}', en: '900\times a_{\overline{5}|}\ \text{(times 0 to 4)}'}
+    explication: {fr: '\text{dates }0\text{ à }n-1\ \Rightarrow\ \text{annuité due}\ \ddot{a}_{\overline{n}|}', en: '\text{times }0\text{ to }n-1\ \Rightarrow\ \text{annuity-due}\ \ddot{a}_{\overline{n}|}'}
+    cartouche: {fr: "Avant toute formule, écris les dates des paiements sur une frise.", en: "Before any formula, write the payment dates on a timeline."}
+    correction: {fr: '900\times\ddot{a}_{\overline{5}|}=900\times(1+i)\,a_{\overline{5}|}', en: '900\times\ddot{a}_{\overline{5}|}=900\times(1+i)\,a_{\overline{5}|}'}
+    voix:
+      fr: ["Erreur fréquente, utiliser l'annuité immédiate pour des paiements en début de période. On décale alors à tort chaque paiement d'un an, et le premier loyer, payé tout de suite, se retrouve actualisé.",
+           "Avant toute formule, écris les dates des paiements sur une frise. Dates un à n, c'est l'annuité immédiate. Dates zéro à n moins un, c'est l'annuité due."]
+      en: ["A common mistake is using the annuity-immediate for payments at the start of each period. Each payment is then wrongly shifted by a year, and the first rent, paid right away, ends up discounted.",
+           "Before any formula, write the payment dates on a timeline. Times one to n is the annuity-immediate. Times zero to n minus one is the annuity-due."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Loyer de 900 € payé en début d'année pendant 5 ans.\nValeur actuelle au taux de 3 % ?"
+      en: "€900 rent paid at the start of each year for 5 years.\nPresent value at a 3% rate?"
+    lignes:
+      - {largeur: 820, tex: {fr: 'a_{\overline{5}|}=\dfrac{1-1{,}03^{-5}}{0{,}03}=4{,}579707', en: 'a_{\overline{5}|}=\dfrac{1-1.03^{-5}}{0.03}=4.579707'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '\ddot{a}_{\overline{5}|}=1{,}03\times 4{,}579707=4{,}717098', en: '\ddot{a}_{\overline{5}|}=1.03\times 4.579707=4.717098'}, a: [2, 0.2]}
+      - {largeur: 820, tex: {fr: '900\times 4{,}717098=4\,245{,}39\ \text{€}', en: '900\times 4.717098=\text{€}4{,}245.39'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'VA=4\,245{,}39\ \text{€}', en: 'PV=\text{€}4{,}245.39'}}
+    voix:
+      fr: ["Exercice intermédiaire, tiré de la séance du site. Un loyer de neuf cents euros est payé au début de chaque année pendant cinq ans. Au taux de trois pour cent, quelle est sa valeur actuelle ? Mets la vidéo sur pause.",
+           "Les paiements tombent aux dates zéro à quatre, c'est donc une annuité due. On calcule d'abord l'annuité immédiate, un moins un virgule zéro trois puissance moins cinq, divisé par zéro virgule zéro trois, soit quatre virgule cinq sept neuf sept zéro sept.",
+           "L'annuité due vaut un virgule zéro trois fois ce nombre, soit quatre virgule sept un sept zéro neuf huit.",
+           "La valeur actuelle des loyers vaut neuf cents fois quatre virgule sept un sept zéro neuf huit, soit quatre mille deux cent quarante-cinq euros trente-neuf."]
+      en: ["Intermediate exercise, taken from the site's session. A rent of nine hundred euros is paid at the start of each year for five years. At a rate of three percent, what is its present value? Pause the video.",
+           "The payments fall at times zero to four, so it is an annuity-due. We first compute the annuity-immediate, one minus one point zero three to the power minus five, divided by zero point zero three, which is four point five seven nine seven zero seven.",
+           "The annuity-due is one point zero three times this number, which is four point seven one seven zero nine eight.",
+           "The present value of the rents is nine hundred times four point seven one seven zero nine eight, which is four thousand two hundred and forty-five euros thirty-nine."]
+
+  # ------------------------------------------------------------------ chapitre 4 · valeur acquise
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "valeur acquise d'une annuité", en: "accumulated value of an annuity"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: plantes-croissance, x: 1000, y: 600, hauteur: 280, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-surprise, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Enfin, combien à 65 ans ?", en: "So, how much at 65?"}, x: 1320, y: 340, largeur: 420, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la valeur acquise d'une annuité. Jusqu'ici, nous avons ramené les paiements à la date zéro.",
+           "Mais Marvette veut savoir ce qu'elle aura à la fin, à soixante-cinq ans. Il faut donc capitaliser chaque versement jusqu'à la date du dernier."]
+      en: ["Let us move on to chapter four, the accumulated value of an annuity. So far, we have brought payments back to time zero.",
+           "But Marvette wants to know what she will have at the end, at sixty-five. So we must accumulate each payment up to the date of the last one."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "valeur acquise s n", en: "accumulated value s n"}
+    hypotheses:
+      fr: "La valeur acquise à la date n d'une annuité immédiate de n paiements de 1 €\nest la somme des paiements capitalisés jusqu'à la date n :"
+      en: "The accumulated value at time n of an annuity-immediate of n payments of €1\nis the sum of the payments accumulated up to time n:"
+    formule: 's_{\overline{n}|}=\dfrac{(1+i)^{n}-1}{i}=(1+i)^{n}\,a_{\overline{n}|}'
+    lecture: {fr: "a n : valeur à la date 0 · s n : valeur à la date n", en: "a n: value at time 0 · s n: value at time n"}
+    voix:
+      fr: ["Définition. La valeur acquise à la date n d'une annuité immédiate de n paiements d'un euro, notée s d'angle n, est la somme des paiements capitalisés jusqu'à la date n. Elle vaut un plus i puissance n, moins un, divisé par i, ou encore un plus i puissance n fois a d'angle n.",
+           "Dit simplement, a d'angle n et s d'angle n décrivent les mêmes paiements, l'un à la date zéro, l'autre à la date n. Indique toujours la date à laquelle se rapporte une valeur financière."]
+      en: ["Definition. The accumulated value at time n of an annuity-immediate of n payments of one euro, written s angle n, is the sum of the payments accumulated up to time n. It equals one plus i to the power n, minus one, divided by i, or one plus i to the power n times a angle n.",
+           "Put simply, a angle n and s angle n describe the same payments, one at time zero, the other at time n. Always state the date to which a financial value refers."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "l'épargne de Marvette à 65 ans", en: "Marvette's savings at 65"}
+    cartouche: {fr: "Fil rouge · 1 200 € en fin d'année · 35 ans · 3 % par an", en: "Common thread · €1,200 at year end · 35 years · 3% a year"}
+    lignes:
+      - {largeur: 820, tex: {fr: 's_{\overline{35}|}=\dfrac{1{,}03^{35}-1}{0{,}03}=\dfrac{2{,}813862-1}{0{,}03}', en: 's_{\overline{35}|}=\dfrac{1.03^{35}-1}{0.03}=\dfrac{2.813862-1}{0.03}'}, a: [0, 0.7]}
+      - {largeur: 820, tex: {fr: 's_{\overline{35}|}=60{,}462082\qquad 1\,200\times 60{,}462082', en: 's_{\overline{35}|}=60.462082\qquad 1{,}200\times 60.462082'}, a: [1, 0.4]}
+    resultat: {tex: {fr: '72\,554{,}50\ \text{€}', en: '\text{€}72{,}554.50'}, a: [1, 0.9]}
+    verification:
+      a: [2, 0.2]
+      bulle: {fr: "42 000 € versés, 30 554,50 € d'intérêts !", en: "€42,000 paid in, €30,554.50 of interest!"}
+    voix:
+      fr: ["Exemple résolu, le fil rouge. Marvette verse mille deux cents euros à la fin de chaque année pendant trente-cinq ans, au taux de trois pour cent. On calcule s d'angle trente-cinq, un virgule zéro trois puissance trente-cinq moins un, divisé par zéro virgule zéro trois.",
+           "Un virgule zéro trois puissance trente-cinq vaut deux virgule huit un trois huit six deux, donc s d'angle trente-cinq vaut soixante virgule quatre six deux zéro huit deux. Mille deux cents fois ce nombre donne soixante-douze mille cinq cent cinquante-quatre euros cinquante.",
+           "Marvette aura versé quarante-deux mille euros, et elle aura plus de soixante-douze mille euros à soixante-cinq ans. Plus de trente mille euros viennent des intérêts. Dans la prochaine séance, nous verrons ce que changent des versements mensuels."]
+      en: ["Worked example, the common thread. Marvette pays one thousand two hundred euros at the end of each year for thirty-five years, at a rate of three percent. We compute s angle thirty-five, one point zero three to the power thirty-five minus one, divided by zero point zero three.",
+           "One point zero three to the power thirty-five is two point eight one three eight six two, so s angle thirty-five is sixty point four six two zero eight two. One thousand two hundred times this number gives seventy-two thousand five hundred and fifty-four euros fifty.",
+           "Marvette will have paid in forty-two thousand euros, and she will have more than seventy-two thousand euros at sixty-five. More than thirty thousand euros come from interest. In the next session, we will see what monthly payments change."]
+
+  - type: scene
+    titre: {fr: "SENSIBILITÉ ET LIMITES", en: "SENSITIVITY AND LIMITS"}
+    decor: bureau-executif
+    opacite_decor: 0.3
+    x_liste: 760
+    liste:
+      - {texte: {fr: "Taux plus haut : valeur actuelle plus basse", en: "Higher rate: lower present value"}, a: [0, 0.4]}
+      - {texte: {fr: "Les paiements lointains réagissent le plus", en: "Distant payments react the most"}, a: [1, 0.0]}
+      - {texte: {fr: "Modèle : taux fixe, flux certains, sans risque", en: "Model: fixed rate, certain flows, no risk"}, a: [2, 0.0]}
+    persos: [{nom: john-explique, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Deux remarques avant l'exercice final. Pour un taux positif, une hausse du taux fait baisser chaque facteur v puissance k, et donc la valeur actuelle d'une annuité.",
+           "Les paiements lointains sont les plus sensibles, car leur facteur d'actualisation dépend davantage du taux.",
+           "Enfin, ce modèle suppose un taux fixe et des paiements certains, sans inflation ni risque. Une vraie évaluation actuarielle ajoute des hypothèses de survie, de frais et de taux par échéance, que nous verrons plus loin dans le parcours."]
+      en: ["Two remarks before the final exercise. For a positive rate, a higher rate lowers each factor v to the power k, and therefore the present value of an annuity.",
+           "Distant payments are the most sensitive, because their discount factor depends more on the rate.",
+           "Finally, this model assumes a fixed rate and certain payments, with no inflation and no risk. A real actuarial valuation adds assumptions about survival, expenses and rates by maturity, which we will see later in the path."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "Flux : 2 000 € (t=1), 1 500 € (t=4), −300 € (t=2)\n(a) Valeur nette à 5 % ? (b) Taux nul ? (c) d et delta ?"
+      en: "Flows: €2,000 (t=1), €1,500 (t=4), −€300 (t=2)\n(a) Net value at 5%? (b) Zero rate? (c) d and delta?"
+    lignes:
+      - {largeur: 820, tex: {fr: '(a)\ 1\,904{,}76+1\,234{,}05', en: '(a)\ 1{,}904.76+1{,}234.05'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '-272{,}11=2\,866{,}71\ \text{€}', en: '-272.11=\text{€}2{,}866.71'}, a: [1, 0.8]}
+      - {largeur: 820, tex: {fr: '(b)\ 2\,000+1\,500-300=3\,200\ \text{€}', en: '(b)\ 2{,}000+1{,}500-300=\text{€}3{,}200'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '(c)\ d=4{,}76\ \%\quad \delta=4{,}88\ \%', en: '(c)\ d=4.76\%\quad \delta=4.88\%'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Un régime de retraite fictif verse deux mille euros à la date un et mille cinq cents euros à la date quatre, et reçoit trois cents euros à la date deux. Calcule la valeur actuelle nette à cinq pour cent, puis à taux nul, puis le taux d'escompte et la force d'intérêt à cinq pour cent. Mets la vidéo sur pause.",
+           "Pour la question a, on compte les prestations en positif et la somme reçue en négatif, chacune à sa date. Deux mille fois v donne mille neuf cent quatre euros soixante-seize. Mille cinq cents fois v puissance quatre donne mille deux cent trente-quatre euros cinq. Trois cents fois v au carré donne deux cent soixante-douze euros onze, à retrancher. La valeur actuelle nette vaut deux mille huit cent soixante-six euros soixante et onze.",
+           "Pour la question b, à taux nul, chaque facteur vaut un, et la valeur actuelle nette est la somme des flux, trois mille deux cents euros. C'est bien plus que deux mille huit cent soixante-six, ce qui confirme que l'actualisation fait baisser la valeur.",
+           "Pour la question c, d vaut zéro virgule zéro cinq divisé par un virgule zéro cinq, soit quatre virgule sept six pour cent. Delta vaut le logarithme de un virgule zéro cinq, soit quatre virgule huit huit pour cent. On retrouve bien d plus petit que delta, plus petit que i."]
+      en: ["Here is the exam-style problem from the start. A fictional pension plan pays two thousand euros at time one and one thousand five hundred euros at time four, and receives three hundred euros at time two. Compute the net present value at five percent, then at a zero rate, then the discount rate and the force of interest at five percent. Pause the video.",
+           "For question a, we count the benefits as positive and the amount received as negative, each at its date. Two thousand times v gives one thousand nine hundred and four euros seventy-six. One thousand five hundred times v to the power four gives one thousand two hundred and thirty-four euros five. Three hundred times v squared gives two hundred and seventy-two euros eleven, to subtract. The net present value is two thousand eight hundred and sixty-six euros seventy-one.",
+           "For question b, at a zero rate, each factor equals one, and the net present value is the sum of the flows, three thousand two hundred euros. That is well above two thousand eight hundred and sixty-six, which confirms that discounting lowers the value.",
+           "For question c, d is zero point zero five divided by one point zero five, which is four point seven six percent. Delta is the logarithm of one point zero five, which is four point eight eight percent. We do find d smaller than delta, smaller than i."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Capitaliser : (1 + i) puissance t · actualiser : v puissance t", en: "Accumulate: (1 + i) to the power t · discount: v to the power t"}, a: [0, 0.3]}
+      - {texte: {fr: "v = 1 / (1 + i) · d = 1 − v · delta = ln(1 + i)", en: "v = 1 / (1 + i) · d = 1 − v · delta = ln(1 + i)"}, a: [1, 0.1]}
+      - {texte: {fr: "Immédiate : dates 1 à n · due : dates 0 à n − 1", en: "Immediate: times 1 to n · due: times 0 to n − 1"}, a: [2, 0.1]}
+      - {texte: {fr: "Annuité due = (1 + i) × immédiate · s n à la date n", en: "Annuity-due = (1 + i) × immediate · s n at time n"}, a: [2, 0.6]}
+    persos: [{nom: john-joie, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Résumons. Capitaliser, c'est multiplier par un plus i puissance t. Actualiser, c'est multiplier par v puissance t. On n'additionne des flux qu'après les avoir ramenés à la même date, chacun avec son exposant.",
+           "Un même taux s'écrit de trois façons. Le facteur v égale un sur un plus i, le taux d'escompte d égale un moins v, et la force d'intérêt delta égale le logarithme de un plus i.",
+           "Une annuité immédiate paie aux dates un à n, et vaut un moins v puissance n, sur i. Une annuité due paie aux dates zéro à n moins un, et vaut un plus i fois l'annuité immédiate. La valeur acquise s d'angle n donne leur valeur à la date n."]
+      en: ["Let us sum up. Accumulating means multiplying by one plus i to the power t. Discounting means multiplying by v to the power t. Flows are only added after being brought to the same date, each with its own exponent.",
+           "One rate can be written in three ways. The factor v equals one over one plus i, the discount rate d equals one minus v, and the force of interest delta equals the logarithm of one plus i.",
+           "An annuity-immediate pays at times one to n, and is worth one minus v to the power n, over i. An annuity-due pays at times zero to n minus one, and is worth one plus i times the annuity-immediate. The accumulated value s angle n gives their value at time n."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'a_{\overline{n}|}=\dfrac{1-v^{n}}{i}\qquad \ddot{a}_{\overline{n}|}=(1+i)\,a_{\overline{n}|}\qquad s_{\overline{n}|}=\dfrac{(1+i)^{n}-1}{i}'
+    phrase:
+      fr: "Avant toute formule, trace la frise : chaque paiement a sa date, et on n'additionne qu'à une même date."
+      en: "Before any formula, draw the timeline: each payment has its date, and you only add at the same date."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Séance suivante : Taux nominaux et paiements mensuels", en: "Next session: Nominal rates and monthly payments"}
+    voix:
+      fr: ["À retenir, avant toute formule, trace la frise des paiements. Chaque paiement a sa date, et l'on n'additionne qu'à une même date. L'annuité due vaut toujours un plus i fois l'annuité immédiate.",
+           "Et toi, voici ta question. Un loyer de mille euros est payé au début de chaque année pendant trois ans, à trois pour cent. Que vaut-il aujourd'hui ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, taux nominaux et paiements mensuels, nous verrons pourquoi six pour cent par an ne font pas toujours six pour cent. À très bientôt !"]
+      en: ["Key takeaway, before any formula, draw the payment timeline. Each payment has its date, and you only add at the same date. The annuity-due is always one plus i times the annuity-immediate.",
+           "Now here is your question. A rent of one thousand euros is paid at the start of each year for three years, at three percent. What is it worth today? Give your answer in the comments, with your working! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done for making it to the end! In the next video, nominal rates and monthly payments, we will see why six percent a year is not always six percent. See you very soon!"]
+
+verifier:
+  - {expression: "2000 / 1.05", attendu: 1904.76, tolerance: 0.005, libelle: "Accroche et exercice 4.1 a : flux t = 1"}
+  - {expression: "1500 / 1.05 ** 4", attendu: 1234.05, tolerance: 0.005, libelle: "Exercice 4.1 a : flux t = 4"}
+  - {expression: "300 / 1.05 ** 2", attendu: 272.11, tolerance: 0.005, libelle: "Exercice 4.1 a : flux reçu t = 2"}
+  - {expression: "2000 / 1.05 + 1500 / 1.05 ** 4 - 300 / 1.05 ** 2", attendu: 2866.71, tolerance: 0.005, libelle: "Exercice 4.1 a : valeur actuelle nette"}
+  - {expression: "2000 + 1500 - 300", attendu: 3200, libelle: "Exercice 4.1 b : taux nul"}
+  - {expression: "0.05 / 1.05", attendu: 0.0476, tolerance: 0.00005, libelle: "Exercice 4.1 c : d"}
+  - {expression: "log(1.05)", attendu: 0.0488, tolerance: 0.00005, libelle: "Exercice 4.1 c : δ"}
+  - {expression: "1 / 1.04", attendu: 0.961538, tolerance: 0.000001, libelle: "Ex. 1.1 : v"}
+  - {expression: "1 / 1.04 ** 5", attendu: 0.821927, tolerance: 0.000001, libelle: "Ex. 1.1 : v puissance 5"}
+  - {expression: "10000 / 1.04 ** 5", attendu: 8219.27, tolerance: 0.005, libelle: "Ex. 1.1 : valeur actuelle"}
+  - {expression: "1 / 1.025", attendu: 0.975610, tolerance: 0.000001, libelle: "Ex. 1.2, 2.1, 3.1 : v à 2,5 %"}
+  - {expression: "1000 / 1.025 ** 5", attendu: 883.85, tolerance: 0.005, libelle: "Ex. 1.2 : flux t = 5"}
+  - {expression: "500 / 1.025 ** 10", attendu: 390.60, tolerance: 0.005, libelle: "Ex. 1.2 : flux t = 10"}
+  - {expression: "1000 / 1.025 ** 5 + 500 / 1.025 ** 10", attendu: 1274.45, tolerance: 0.005, libelle: "Ex. 1.2 : valeur actuelle"}
+  - {expression: "1.04 ** 2", attendu: 1.0816, tolerance: 0.000001, libelle: "Exercice 1.1 : facteur"}
+  - {expression: "500 / 1.04 ** 2", attendu: 462.28, tolerance: 0.005, libelle: "Exercice 1.1 : valeur actuelle"}
+  - {expression: "1 - 1 / 1.025", attendu: 0.024390, tolerance: 0.000001, libelle: "Ex. 2.1 : d"}
+  - {expression: "0.025 / 1.025", attendu: 0.024390, tolerance: 0.000001, libelle: "Ex. 2.1 : d = i/(1 + i)"}
+  - {expression: "log(1.025)", attendu: 0.024693, tolerance: 0.000001, libelle: "Ex. 2.1 : δ"}
+  - {expression: "1000 * 0.06", attendu: 60, tolerance: 0.000001, libelle: "Ex. 2.2 : intérêt retenu"}
+  - {expression: "0.06 / 0.94", attendu: 0.0638, tolerance: 0.00005, libelle: "Ex. 2.2 : i = d/(1 − d)"}
+  - {expression: "60 / 940", attendu: 0.0638, tolerance: 0.00005, libelle: "Ex. 2.2 : i = 60/940"}
+  - {expression: "1000 / 1.025", attendu: 975.61, tolerance: 0.005, libelle: "Ex. 3.1 : paiement 1"}
+  - {expression: "1000 / 1.025 ** 2", attendu: 951.81, tolerance: 0.005, libelle: "Ex. 3.1 : paiement 2"}
+  - {expression: "1000 / 1.025 ** 3", attendu: 928.60, tolerance: 0.005, libelle: "Ex. 3.1 : paiement 3"}
+  - {expression: "(1 - 1.025 ** -3) / 0.025", attendu: 2.856024, tolerance: 0.000001, libelle: "Ex. 3.1 : a angle 3"}
+  - {expression: "1000 * (1 - 1.025 ** -3) / 0.025", attendu: 2856.02, tolerance: 0.005, libelle: "Ex. 3.1 : valeur actuelle"}
+  - {expression: "1000 + 1000 / 1.025 + 1000 / 1.025 ** 2", attendu: 2927.42, tolerance: 0.005, libelle: "Ex. 3.2 : annuité due"}
+  - {expression: "1.025 * 1000 * (1 - 1.025 ** -3) / 0.025", attendu: 2927.42, tolerance: 0.005, libelle: "Ex. 3.2 : contrôle (1 + i) a"}
+  - {expression: "(1 - 1.03 ** -5) / 0.03", attendu: 4.579707, tolerance: 0.000001, libelle: "Exercice 3.1 : a angle 5"}
+  - {expression: "1.03 * (1 - 1.03 ** -5) / 0.03", attendu: 4.717098, tolerance: 0.000001, libelle: "Exercice 3.1 : annuité due"}
+  - {expression: "900 * 1.03 * (1 - 1.03 ** -5) / 0.03", attendu: 4245.39, tolerance: 0.005, libelle: "Exercice 3.1 : valeur actuelle"}
+  - {expression: "1.03 ** 35", attendu: 2.813862, tolerance: 0.000001, libelle: "Ex. 4.1 : facteur"}
+  - {expression: "(1.03 ** 35 - 1) / 0.03", attendu: 60.462082, tolerance: 0.000001, libelle: "Ex. 4.1 : s angle 35"}
+  - {expression: "1200 * (1.03 ** 35 - 1) / 0.03", attendu: 72554.50, tolerance: 0.005, libelle: "Ex. 4.1 : valeur acquise"}
+  - {expression: "1200 * (1.03 ** 35 - 1) / 0.03 - 42000", attendu: 30554.50, tolerance: 0.005, libelle: "Ex. 4.1 : part des intérêts"}
+  - {expression: "35 * 1200", attendu: 42000, libelle: "Ex. 4.1 : total versé"}
+  - {expression: "1000 + 1000 / 1.03 + 1000 / 1.03 ** 2", attendu: 2913.47, tolerance: 0.005, libelle: "Question du public"}

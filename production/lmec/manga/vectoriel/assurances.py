@@ -1,0 +1,412 @@
+"""Animations vectorielles des valeurs actuelles d'assurance vie (côté Manim) : le capital différé vu sur un groupe
+d'assurés, les paiements possibles d'une assurance décès (probabilités, actualisation, somme) et la sensibilité d'une
+vie entière au taux technique. Mêmes règles et mêmes outils qu'animations.py, qui enregistre ces animations à la fin."""
+from __future__ import annotations
+
+from animations import TRAIT, Repere, fmt, mots
+from rendu_manim import ALERTE, BLANC, BLEU, ENCRE, GRIS, OR
+
+
+def _num(v, lg, dec):
+    """Nombre écrit dans une formule mathtext (virgule et espace fine en français)."""
+    return fmt(v, lg, dec).replace(",", "{,}").replace(" ", r"\,")
+
+
+def _ajuste(o, m, larg):
+    if m.width > o.lg_px(larg):
+        m.scale(o.lg_px(larg) / m.width)
+    return m
+
+
+def _euros(v, lg, dec=0):
+    t = _num(v, lg, dec)
+    return (t + r"\ \text{€}") if lg == "fr" else (r"\text{€}" + t)
+
+
+def capital_differe(o, d):
+    """Capital différé sur un groupe : `assures` personnes d'âge `age` (100 points, chacun pour assures ÷ 100
+    personnes) ; une part 1 − `survie` meurt avant `age` + `duree` (points gris) ; les survivants touchent chacun
+    `montant` € à la date `duree` ; l'assureur place aujourd'hui la somme actualisée au taux `taux` (%) ; par assuré,
+    on retrouve v^n × nPx. Étapes : groupe ; survivants ; actualisation ; par assuré."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    N, p, n, a = int(d["assures"]), float(d["survie"]), int(d["duree"]), int(d["age"])
+    i = float(d["taux"]) / 100
+    C = float(d.get("montant", 1))
+    v_n = (1 + i) ** -n
+    vivants = round(100 * p)
+    surv = N * p
+    besoin = surv * C
+    place = besoin * v_n
+    E = v_n * p
+    # grille de 10 × 10 points, à gauche
+    gx0, gy0, pas = x0 + 90, y0 + 120, 62
+    points = []
+    for r in range(10):
+        for c in range(10):
+            points.append(mn.Dot(o.px(gx0 + c * pas, gy0 + r * pas), radius=o.lg_px(20), color=BLEU))
+    morts = points[vivants:]
+    t_groupe = o.texte(mots(lg, f"{fmt(N, lg, 0)} assurés de {a} ans", f"{fmt(N, lg, 0)} policyholders aged {a}"), 34)
+    t_groupe.move_to(o.px(gx0 + 4.5 * pas, y0 + 50))
+    t_point = o.texte(mots(lg, f"1 point = {fmt(N // 100, lg, 0)} personnes", f"1 dot = {fmt(N // 100, lg, 0)} people"),
+                      26, GRIS)
+    t_point.move_to(o.px(gx0 + 4.5 * pas, gy0 + 9 * pas + 60))
+    t_vivants = o.texte(mots(lg, f"{fmt(round(surv), lg, 0)} en vie à {a + n} ans",
+                             f"{fmt(round(surv), lg, 0)} alive at {a + n}"), 34, BLEU)
+    t_vivants.move_to(t_point.get_center() + mn.DOWN * o.lg_px(52))
+    # frise à droite : aujourd'hui (0) et la date n
+    fx0, fx1, fy = x0 + 820, x1 - 120, y0 + 330
+    frise = mn.Arrow(o.px(fx0 - 30, fy), o.px(fx1 + 60, fy), color=ENCRE, stroke_width=TRAIT, buff=0,
+                     max_tip_length_to_length_ratio=0.04)
+    marques = mn.VGroup()
+    for t, xx in ((0, fx0), (n, fx1)):
+        marques.add(mn.Line(o.px(xx, fy - 14), o.px(xx, fy + 14), color=ENCRE, stroke_width=5),
+                    o.texte(str(t), 30).move_to(o.px(xx, fy + 44)))
+    marques.add(o.texte(mots(lg, "années", "years"), 26, GRIS).move_to(o.px((fx0 + fx1) / 2, fy + 44)))
+    lr = 520
+    b_n = _ajuste(o, o.carte(o.formule(rf"{_num(round(surv), lg, 0)}\times {_euros(C, lg, 0 if C == int(C) else 2)}",
+                                       taille=48), fond=BLANC), lr)
+    b_n.move_to(o.px(fx1, fy - 90))
+    p_tex = o.formule(rf"{{}}_{{{n}}}p_{{{a}}}={_num(p, lg, 4)}", taille=46, couleur=BLEU)
+    p_tex.move_to(o.px(fx1, fy - 175))
+    import math
+    arc = mn.CurvedArrow(o.px(fx1, fy + 80), o.px(fx0 + 6, fy + 80), angle=-math.pi / 3, color=ALERTE,
+                         stroke_width=TRAIT - 1)
+    et = o.formule(rf"\times v^{{{n}}}=\times {_num(v_n, lg, 4)}", taille=48, couleur=ALERTE)
+    et.move_to(o.px((fx0 + fx1) / 2, fy + 80 + (fx1 - fx0) * 0.134 + 40))
+    b_0 = _ajuste(o, o.carte(o.formule(r"\approx " + _euros(place, lg, 0), taille=54), fond=OR), lr)
+    b_0.move_to(o.px(fx0 + 20, fy - 90))
+    carte = o.carte(mn.VGroup(
+        o.texte(mots(lg, "par assuré", "per policyholder"), 30, ENCRE),
+        o.formule(rf"{{}}_{{{n}}}E_{{{a}}}=v^{{{n}}}\times{{}}_{{{n}}}p_{{{a}}}={_num(v_n, lg, 4)}\times{_num(p, lg, 4)}"
+                  rf"={_num(E, lg, 4)}", taille=50)).arrange(mn.DOWN, buff=o.lg_px(8)), fond=OR)
+    _ajuste(o, carte, x1 - fx0 + 40)
+    carte.move_to(o.px((fx0 + x1) / 2 - 20, y1 - 110))
+    for m in (t_groupe, t_point, t_vivants, b_n, p_tex, et, b_0, carte):
+        o.dans_zone(m)
+
+    def e_groupe():
+        return o.Suite([[mn.Write(t_groupe)], [mn.LaggedStart(*[mn.FadeIn(pt, scale=1.6) for pt in points],
+                                                               lag_ratio=0.02)], [mn.FadeIn(t_point)]])
+
+    def e_survivants():
+        return o.Suite([[mn.Create(frise), mn.FadeIn(marques)],
+                        [mn.LaggedStart(*[pt.animate.set_color(GRIS).scale(0.6) for pt in morts], lag_ratio=0.05)],
+                        [mn.Write(t_vivants), mn.Write(p_tex)], [mn.FadeIn(b_n, shift=mn.DOWN * 0.3)]])
+
+    def e_actualisation():
+        return o.Suite([[mn.Create(arc)], [mn.Write(et)], [mn.FadeIn(b_0, scale=1.2)]])
+
+    def e_par_assure():
+        return o.Suite([[mn.FadeIn(carte, scale=1.1)], 0.6])
+
+    return [e_groupe, e_survivants, e_actualisation, e_par_assure]
+
+
+def flux_deces(o, d):
+    """Paiements possibles d'une assurance décès de capital 1 sur une petite table `l` (survivants aux âges `age`,
+    `age` + 1, …) au taux `taux` (%) et pour `duree` années : à chaque date k + 1, une barre de hauteur k|q = d ÷ l
+    (probabilité de payer à cette date) ; chaque barre est actualisée par v^(k+1) ; la somme donne la temporaire (ou la
+    vie entière si la durée va jusqu'au bout de la table). Avec `mixte`, une barre de survie au terme est ajoutée et
+    actualisée : capital différé, puis mixte. Étapes : frise ; probabilités ; actualisation ; somme (; mixte)."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    l = [float(v) for v in d["l"]]
+    a = int(d.get("age", 0))
+    i = float(d["taux"]) / 100
+    n = int(d.get("duree", len(l) - 1))
+    mixte = bool(d.get("mixte", False))
+    v = 1 / (1 + i)
+    q = [(l[k] - l[k + 1]) / l[0] for k in range(n)]
+    c = [v ** (k + 1) * q[k] for k in range(n)]
+    A = sum(c)
+    pn = l[n] / l[0]
+    En = v ** n * pn
+    hi = max(q + ([pn] if mixte else [])) * 1.25
+    W = x1 - x0
+    xg = x0 + 0.55 * W
+    R = Repere(o, x0 + 100, y0 + 150, xg - 40, y1 - 120)
+    larg = (R.x1 - R.x0) / (n + 0.6)
+
+    def X(t):
+        return R.x0 + larg * (t + 0.1)
+
+    def Y(val):
+        return R.y(val, 0, hi)
+
+    s_lx = r"\quad ".join(rf"l_{{{a + k}}}={_num(l[k], lg, 0)}" for k in range(len(l)))
+    e_table = _ajuste(o, o.formule(s_lx, taille=44), W - 60)
+    e_table.move_to(o.px((x0 + x1) / 2, y0 + 40))
+    e_v = o.formule(rf"v=\dfrac{{1}}{{{_num(1 + i, lg, 2)}}}", taille=46)
+    e_v.move_to(o.px(R.x0 + 90, R.y0 - 10))
+    axe = mn.Arrow(o.px(R.x0 - 20, R.y1), o.px(R.x1 + 40, R.y1), color=ENCRE, stroke_width=TRAIT, buff=0,
+                   max_tip_length_to_length_ratio=0.04)
+    marques = mn.VGroup()
+    for t in range(n + 1):
+        marques.add(mn.Line(o.px(X(t), R.y1 - 12), o.px(X(t), R.y1 + 12), color=ENCRE, stroke_width=5),
+                    o.texte(str(t), 30).move_to(o.px(X(t), R.y1 + 40)))
+    marques.add(o.texte(mots(lg, "date du paiement (années)", "payment date (years)"), 26, GRIS)
+                .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 82)))
+    bw = larg * 0.5
+    barres, eq, barres_v, ev = [], [], [], []
+    for k in range(n):
+        h = R.y1 - Y(q[k])
+        b = mn.Rectangle(width=o.lg_px(bw), height=o.lg_px(max(h, 1)), color=BLEU, stroke_width=4, fill_color=BLEU,
+                         fill_opacity=0.25).move_to(o.px(X(k + 1), R.y1 - h / 2))
+        barres.append(b)
+        eq.append(o.formule(_num(q[k], lg, 2), taille=40, couleur=BLEU).move_to(o.px(X(k + 1), R.y1 - h - 30)))
+        hv = R.y1 - Y(c[k])
+        bv = mn.Rectangle(width=o.lg_px(bw * 0.7), height=o.lg_px(max(hv, 1)), color=ENCRE, stroke_width=3,
+                          fill_color=OR, fill_opacity=1).move_to(o.px(X(k + 1), R.y1 - hv / 2))
+        barres_v.append(bv)
+        ev.append(o.formule(rf"\times v^{{{k + 1}}}", taille=36, couleur=ALERTE)
+                  .move_to(o.px(X(k + 1), R.y1 - h - 72)))
+    xc = xg + (x1 - xg) / 2
+    lr = x1 - xg - 30
+    nom = (rf"A^{{1}}_{{{a}:\overline{{{n}}}|}}" if n < len(l) - 1 else rf"A_{{{a}}}")
+    lignes = []
+    for k in range(n):
+        lignes.append(_ajuste(o, o.formule(rf"v^{{{k + 1}}}\times{_num(q[k], lg, 2)}={_num(c[k], lg, 5)}", taille=48),
+                              lr))
+    pas = min(70, (0.6 * (y1 - y0)) / max(n + 1, 1))
+    for k, m in enumerate(lignes):
+        m.move_to(o.px(xc, y0 + 140 + k * pas))
+    somme = _ajuste(o, o.carte(o.formule(rf"{nom}\approx{_num(A, lg, 4)}", taille=60), fond=OR), lr)
+    somme.move_to(o.px(xc, y0 + 140 + n * pas + 30))
+    extra = []
+    if mixte:
+        h = R.y1 - Y(pn)
+        bs = mn.Rectangle(width=o.lg_px(bw), height=o.lg_px(max(h, 1)), color=ENCRE, stroke_width=4,
+                          fill_color=GRIS, fill_opacity=0.25).move_to(o.px(X(n) + bw * 1.05, R.y1 - h / 2))
+        es = o.texte(mots(lg, "en vie", "alive"), 28, ENCRE).move_to(o.px(X(n) + bw * 1.05, R.y1 - h - 60))
+        eps = o.formule(_num(pn, lg, 2), taille=40).move_to(o.px(X(n) + bw * 1.05, R.y1 - h - 26))
+        hv = R.y1 - Y(En)
+        bsv = mn.Rectangle(width=o.lg_px(bw * 0.7), height=o.lg_px(max(hv, 1)), color=ENCRE, stroke_width=3,
+                           fill_color=OR, fill_opacity=1).move_to(o.px(X(n) + bw * 1.05, R.y1 - hv / 2))
+        fE = _ajuste(o, o.formule(rf"{{}}_{{{n}}}E_{{{a}}}=v^{{{n}}}\times{_num(pn, lg, 2)}={_num(En, lg, 5)}",
+                                  taille=48), lr)
+        carte_m = _ajuste(o, o.carte(o.formule(rf"A_{{{a}:\overline{{{n}}}|}}={_num(A, lg, 5)}+{_num(En, lg, 5)}"
+                                               rf"\approx{_num(A + En, lg, 4)}", taille=54), fond=OR), lr)
+        fE.move_to(somme.get_center() + mn.DOWN * o.lg_px(110))
+        carte_m.move_to(fE.get_center() + mn.DOWN * o.lg_px(110))
+        extra = [bs, es, eps, bsv, fE, carte_m]
+    for m in (e_table, e_v, somme, *lignes, *eq, *ev, *extra[1:3], *extra[4:]):
+        o.dans_zone(m)
+
+    def e_frise():
+        return o.Suite([[mn.Write(e_table)], [mn.Create(axe), mn.FadeIn(marques)], [mn.Write(e_v)]])
+
+    def e_probas():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.GrowFromEdge(b, mn.DOWN), mn.FadeIn(t))
+                                          for b, t in zip(barres, eq)], lag_ratio=0.5)]])
+
+    def e_actualisation():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.FadeIn(e), mn.GrowFromEdge(b, mn.DOWN))
+                                          for e, b in zip(ev, barres_v)], lag_ratio=0.5)],
+                        [mn.LaggedStart(*[mn.Write(m) for m in lignes], lag_ratio=0.4)]])
+
+    def e_somme():
+        return o.Suite([[mn.FadeIn(somme, scale=1.15)], 0.5])
+
+    etapes = [e_frise, e_probas, e_actualisation, e_somme]
+    if mixte:
+        bs, es, eps, bsv, fE, carte_m = extra
+
+        def e_mixte():
+            return o.Suite([[mn.GrowFromEdge(bs, mn.DOWN), mn.FadeIn(es), mn.FadeIn(eps)],
+                            [mn.GrowFromEdge(bsv, mn.DOWN), mn.Write(fE)], [mn.FadeIn(carte_m, scale=1.15)], 0.5])
+        etapes.append(e_mixte)
+    return etapes
+
+
+def sensibilite_taux(o, d):
+    """Vie entière A_x selon le taux technique, sur une table de Makeham l(x) = k × s^x × g^(c^x) : la limite 1 quand
+    le taux tend vers 0 ; la courbe décroissante de 0 à `tmax` % ; les points aux taux `taux` (%) ; la hausse relative
+    de la prime quand on passe du plus grand taux au plus petit. Étapes : axes ; courbe ; points ; carte."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    k_, s_, g_, c_ = (float(d[n]) for n in ("k", "s", "g", "c"))
+    om, a = int(d["omega"]), int(d["age"])
+    tmax = float(d.get("tmax", 6))
+    taux = sorted(float(t) for t in d["taux"])
+    l = [k_ * s_ ** x * g_ ** (c_ ** x) for x in range(om + 1)]
+
+    def Ax(pc):
+        v = 1 / (1 + pc / 100)
+        return sum(v ** (k + 1) * (l[a + k] - l[a + k + 1]) / l[a] for k in range(om - a))
+
+    W = x1 - x0
+    xg = x0 + 0.6 * W
+    R = Repere(o, x0 + 140, y0 + 70, xg - 30, y1 - 110)
+    lo = 0.4 if Ax(tmax) > 0.45 else 0.0
+
+    def X(pc):
+        return R.x0 + pc / tmax * (R.x1 - R.x0)
+
+    def Y(val):
+        return R.y(val, lo, 1.05)
+
+    gx = mn.VGroup()
+    for t in range(int(tmax) + 1):
+        gx.add(mn.Line(o.px(X(t), R.y1), o.px(X(t), R.y1 + 13), color=ENCRE, stroke_width=4))
+        gx.add(o.texte(f"{t} %", 24).move_to(o.px(X(t), R.y1 + 36)))
+    gx.add(o.texte(mots(lg, "taux technique i", "valuation rate i"), 26, GRIS)
+           .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 80)))
+    gy = R.graduation(lo, 1.0, 0.2 if lo == 0 else 0.1, lg, dec=1, taille=24)
+    un = mn.DashedLine(o.px(R.x0, Y(1)), o.px(R.x1, Y(1)), color=GRIS, stroke_width=4)
+    e_un = o.texte(mots(lg, "i = 0 : on paie 1, seule la date compte", "i = 0: we pay 1, only the date matters"),
+                   26, GRIS)
+    e_un.move_to(o.px(R.x0 + 20, Y(1) - 30)).shift(mn.RIGHT * e_un.width / 2)
+    pts = [tmax * j / 60 for j in range(61)]
+    courbe = mn.VMobject(color=BLEU, stroke_width=TRAIT).set_points_as_corners([o.px(X(t), Y(Ax(t))) for t in pts])
+    e_A = o.formule(rf"A_{{{a}}}", taille=64, couleur=BLEU)
+    e_A.move_to(o.px(X(tmax * 0.75), Y(Ax(tmax * 0.75)) - 60))
+    xc = xg + (x1 - xg) / 2
+    lr = x1 - xg - 30
+    pts_t, lect, f_t = [], [], []
+    for j, t in enumerate(taux):
+        val = Ax(t)
+        pts_t.append(mn.Dot(o.px(X(t), Y(val)), radius=o.lg_px(11), color=ALERTE))
+        lect.append(mn.DashedLine(o.px(X(t), R.y1), o.px(X(t), Y(val)), color=ALERTE, stroke_width=3))
+        f_t.append(_ajuste(o, o.formule(rf"i={_num(t, lg, 1)}\ \%:\ A_{{{a}}}={_num(val, lg, 4)}", taille=58,
+                                        couleur=ALERTE), lr))
+    for j, m in enumerate(f_t):
+        m.move_to(o.px(xc, y0 + (0.18 + 0.15 * j) * (y1 - y0)))
+    hausse = Ax(taux[0]) / Ax(taux[-1]) - 1
+    carte = o.carte(mn.VGroup(
+        o.formule(rf"\dfrac{{{_num(Ax(taux[0]), lg, 4)}}}{{{_num(Ax(taux[-1]), lg, 4)}}}-1"
+                  rf"=+{_num(100 * hausse, lg, 0)}\ \%", taille=60),
+        o.texte(mots(lg, "de prime quand le taux baisse", "more premium when the rate falls"), 30, ENCRE))
+        .arrange(mn.DOWN, buff=o.lg_px(8)), fond=OR)
+    _ajuste(o, carte, lr)
+    carte.move_to(o.px(xc, y0 + 0.68 * (y1 - y0)))
+    for m in (e_un, e_A, carte, *f_t):
+        o.dans_zone(m)
+
+    def e_axes():
+        return o.Suite([[mn.Create(R.axes()), mn.FadeIn(gx), mn.FadeIn(gy)], [mn.Create(un), mn.FadeIn(e_un)]])
+
+    def e_courbe():
+        return o.Suite([[mn.Create(courbe), mn.Write(e_A)]])
+
+    def e_points():
+        return o.Suite([[*(mn.Create(m) for m in lect), *(mn.FadeIn(m, scale=1.4) for m in pts_t)],
+                        [mn.LaggedStart(*[mn.Write(m) for m in f_t], lag_ratio=0.5)]])
+
+    def e_carte():
+        return o.Suite([[mn.FadeIn(carte, scale=1.15)], 0.6])
+
+    return [e_axes, e_courbe, e_points, e_carte]
+
+
+def rente_barres(o, d):
+    """Rente viagère due de 1 par an sur une petite table `l` (survivants aux âges `age`, `age` + 1, …) au taux `taux`
+    (%) : à chaque date k, une barre de hauteur k p (probabilité d'être en vie pour toucher le paiement) ; leur somme à
+    taux nul vaut 1 + e ; chaque barre est actualisée par v^k (capital différé kE) ; la somme donne la rente due ä.
+    Avec `differe` (n), les barres des dates n et plus changent de couleur : rente temporaire de n paiements, et rente
+    différée nE × ä(x + n). Étapes : frise ; survies ; actualisation ; somme (; découpage)."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    l = [float(v) for v in d["l"]]
+    a = int(d.get("age", 0))
+    i = float(d["taux"]) / 100
+    m = next((k for k, v in enumerate(l) if v <= 0), len(l))      # nombre de dates de paiement
+    nd = d.get("differe")
+    v = 1 / (1 + i)
+    p = [l[k] / l[0] for k in range(m)]
+    c = [v ** k * p[k] for k in range(m)]
+    ad = sum(c)
+    W = x1 - x0
+    xg = x0 + 0.55 * W
+    R = Repere(o, x0 + 100, y0 + 150, xg - 40, y1 - 120)
+    larg = (R.x1 - R.x0) / (m + 0.4)
+
+    def X(t):
+        return R.x0 + larg * (t + 0.6)
+
+    def Y(val):
+        return R.y(val, 0, 1.3)
+
+    s_lx = r"\quad ".join(rf"l_{{{a + k}}}={_num(l[k], lg, 0)}" for k in range(len(l)))
+    e_table = _ajuste(o, o.formule(s_lx, taille=44), W - 60)
+    e_table.move_to(o.px((x0 + x1) / 2, y0 + 40))
+    e_v = o.formule(rf"v=\dfrac{{1}}{{{_num(1 + i, lg, 2)}}}", taille=46)
+    e_v.move_to(o.px(R.x1 - 90, R.y0 - 10))
+    axe = mn.Arrow(o.px(R.x0 - 20, R.y1), o.px(R.x1 + 40, R.y1), color=ENCRE, stroke_width=TRAIT, buff=0,
+                   max_tip_length_to_length_ratio=0.04)
+    marques = mn.VGroup()
+    for t in range(m):
+        marques.add(mn.Line(o.px(X(t), R.y1 - 12), o.px(X(t), R.y1 + 12), color=ENCRE, stroke_width=5),
+                    o.texte(str(t), 30).move_to(o.px(X(t), R.y1 + 40)))
+    marques.add(o.texte(mots(lg, "date du paiement (années)", "payment date (years)"), 26, GRIS)
+                .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 82)))
+    bw = larg * 0.55
+    barres, ep, barres_v, ev = [], [], [], []
+    for k in range(m):
+        h = R.y1 - Y(p[k])
+        barres.append(mn.Rectangle(width=o.lg_px(bw), height=o.lg_px(max(h, 1)), color=BLEU, stroke_width=4,
+                                   fill_color=BLEU, fill_opacity=0.25).move_to(o.px(X(k), R.y1 - h / 2)))
+        ep.append(o.formule(_num(p[k], lg, 2), taille=40, couleur=BLEU).move_to(o.px(X(k), R.y1 - h - 30)))
+        hv = R.y1 - Y(c[k])
+        barres_v.append(mn.Rectangle(width=o.lg_px(bw * 0.7), height=o.lg_px(max(hv, 1)), color=ENCRE,
+                                     stroke_width=3, fill_color=OR, fill_opacity=1)
+                        .move_to(o.px(X(k), R.y1 - hv / 2)))
+        ev.append(o.formule(rf"\times v^{{{k}}}", taille=36, couleur=ALERTE).move_to(o.px(X(k), R.y1 - h - 72)))
+    xc = xg + (x1 - xg) / 2
+    lr = x1 - xg - 30
+    somme0 = _ajuste(o, o.formule(rf"i=0:\ {'+'.join(_num(x, lg, 2) for x in p)}={_num(sum(p), lg, 2)}=1+e_{{{a}}}",
+                                  taille=44, couleur=BLEU), lr)
+    somme0.move_to(o.px(xc, y0 + 120))
+    lignes = [_ajuste(o, o.formule(rf"v^{{{k}}}\times{_num(p[k], lg, 2)}={_num(c[k], lg, 5)}", taille=46), lr)
+              for k in range(m)]
+    pas = min(66, (0.5 * (y1 - y0)) / max(m, 1))
+    for k, li in enumerate(lignes):
+        li.move_to(o.px(xc, y0 + 200 + k * pas))
+    nom = rf"\ddot{{a}}_{{{a}}}"
+    somme = _ajuste(o, o.carte(o.formule(rf"{nom}\approx{_num(ad, lg, 4)}", taille=60), fond=OR), lr)
+    somme.move_to(o.px(xc, y0 + 200 + m * pas + 30))
+    extra = []
+    if nd is not None:
+        temp = sum(c[:nd])
+        En = c[nd]
+        ad_n = sum(v ** k * l[nd + k] / l[nd] for k in range(m - nd))
+        coul = [mn.AnimationGroup(barres_v[k].animate.set_fill(GRIS, 1)) for k in range(nd, m)]
+        crochet = mn.Brace(mn.VGroup(*barres_v[nd:]), direction=mn.UP, color=ALERTE)
+        crochet.next_to(mn.VGroup(*ep[nd:]), mn.UP, buff=o.lg_px(50))
+        e_cro = o.texte(mots(lg, "rente différée", "deferred annuity"), 28, ALERTE)
+        e_cro.next_to(crochet, mn.UP, buff=o.lg_px(6))
+        f1 = _ajuste(o, o.formule(rf"\ddot{{a}}_{{{a}:\overline{{{nd}}}|}}={_num(temp, lg, 4)}", taille=48), lr)
+        f2 = _ajuste(o, o.formule(rf"{{}}_{{{nd}|}}\ddot{{a}}_{{{a}}}={_num(En, lg, 4)}\times{_num(ad_n, lg, 4)}"
+                                  rf"={_num(En * ad_n, lg, 4)}", taille=48, couleur=ALERTE), lr)
+        f1.move_to(somme.get_center() + mn.DOWN * o.lg_px(105))
+        f2.move_to(f1.get_center() + mn.DOWN * o.lg_px(75))
+        extra = [coul, crochet, e_cro, f1, f2]
+    for mob in (e_table, e_v, somme0, somme, *lignes, *ep, *ev, *extra[1:]):
+        o.dans_zone(mob)
+
+    def e_frise():
+        return o.Suite([[mn.Write(e_table)], [mn.Create(axe), mn.FadeIn(marques)], [mn.Write(e_v)]])
+
+    def e_survies():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.GrowFromEdge(b, mn.DOWN), mn.FadeIn(t))
+                                          for b, t in zip(barres, ep)], lag_ratio=0.5)], [mn.Write(somme0)]])
+
+    def e_actualisation():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.FadeIn(e), mn.GrowFromEdge(b, mn.DOWN))
+                                          for e, b in zip(ev, barres_v)], lag_ratio=0.5)],
+                        [mn.LaggedStart(*[mn.Write(li) for li in lignes], lag_ratio=0.4)]])
+
+    def e_somme():
+        return o.Suite([[mn.FadeIn(somme, scale=1.15)], 0.5])
+
+    etapes = [e_frise, e_survies, e_actualisation, e_somme]
+    if nd is not None:
+        coul, crochet, e_cro, f1, f2 = extra
+
+        def e_decoupage():
+            return o.Suite([[*coul, mn.GrowFromCenter(crochet), mn.FadeIn(e_cro)], [mn.Write(f1), mn.Write(f2)], 1.0])
+        etapes.append(e_decoupage)
+    return etapes
+
+
+ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres)}

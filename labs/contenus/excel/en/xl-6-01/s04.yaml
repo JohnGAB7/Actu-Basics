@@ -1,0 +1,104 @@
+# English texts for session E6.01.04. Numbers, answers and tests live in contenus/excel/xl-6-01/s04.yaml.
+titre: Merge queries
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> <b>Merge Queries</b> <i>(Fusionner des requêtes)</i> adds to a table columns coming from another table, through a common column, the <b>key</b>. In the Home tab, you click Merge Queries and choose the key in both tables. The <b>join kind</b> says which rows you keep: <b>Left Outer</b> <i>(externe gauche)</i> keeps all rows of the first table; <b>Inner</b> <i>(interne)</i> only those found on both sides; <b>Left Anti</b> <i>(anti gauche)</i> those of the first table with no match.'
+  - p: 'In plain words: it is an XLOOKUP without a formula. After the merge, you expand the new column and tick only the useful columns, for example Name and Region.'
+  - p: <b>Example.</b> Policy P-306, code C04; in Advisors, C04 is Daniel, from the East. The Left Outer merge adds Daniel and East to the row of P-306.
+  - note: 'Common mistake: a badly written key. If P-308 carries the code “c04 ” with a space, the merge gives null, although C04 exists. Clean the key before merging: Trim, then UPPERCASE.'
+  - sources:
+    - titre: Excel path, Level 6, lesson 4. Merge queries
+      detail: Video and summary sheet of Level 6, Power Query
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: You want to keep every policy and add the advisor's name. Which join?
+    options:
+    - Left Outer
+    - Inner
+    - Left Anti
+    pourquoi:
+      rappel: Left Outer keeps all rows of the first table, matched or not.
+      exemple: A policy with no known advisor keeps its row, with null in Name.
+      piege: Inner would drop that policy; Left Anti would keep only it.
+      formule: \text{Policies} \leftarrow \text{Advisors}
+  - q: Advisors as first table, the quarter's Policies as second, Left Anti join. Who remains?
+    options:
+    - Emma (C05)
+    - Daniel (C04)
+    - Nobody
+    pourquoi:
+      rappel: Left Anti keeps the rows of the first table that have no match.
+      exemple: C01 to C04 all have at least one policy; C05, Emma, has none.
+      piege: Daniel has P-306 and P-308; “nobody” forgets C05.
+  - q: The merge gives null for P-308, whose code is written “c04 ”. What do you do?
+    options:
+    - Trim and turn the key into UPPERCASE, then merge again
+    - Change the join kind
+    - Delete P-308
+    pourquoi:
+      rappel: The key must be written exactly the same on both sides.
+      exemple: After cleaning, P-308 gets Daniel and East.
+      piege: Another join kind does not fix a badly written key; deleting the policy distorts the total.
+  - q: After the merge, how many columns do you add when expanding if you only want the name and the region?
+    options:
+    - '2'
+    - '3'
+    - '1'
+    pourquoi:
+      rappel: Expand only the useful columns.
+      exemple: You untick Code, which is already in the policies table.
+      piege: 3 copies Code twice; 1 forgets the region.
+      formule: \text{Name} + \text{Region}
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, merges its February and March policies (below) with the Advisors table: C01 Awa, North; C02 Bruno, South; C03 Chloé, North; C04 Daniel, East; C05 Emma, South. Left Outer join on Code, then Group By Region. Give: (1) the North total; (2) the South total; (3) the East total; (4) the number of advisors with no policy over these two months (Left Anti join, Advisors first).'
+  donnees:
+    entetes:
+    - Policy
+    - Date
+    - Code
+    - Product
+    - Premium (€)
+    lignes:
+    - - P-305
+      - '2026-02-02'
+      - C02
+      - Auto
+      - 1,000
+    - - P-306
+      - '2026-02-09'
+      - C04
+      - Auto
+      - 1,500
+    - - P-307
+      - '2026-02-16'
+      - C03
+      - Health
+      - 2,000
+    - - P-308
+      - '2026-03-02'
+      - C04
+      - Home
+      - '700'
+    - - P-309
+      - '2026-03-09'
+      - C01
+      - Auto
+      - 1,300
+    - - P-310
+      - '2026-03-16'
+      - C02
+      - Home
+      - '900'
+  champs:
+  - libelle: (1) North
+  - libelle: (2) South
+  - libelle: (3) East
+  - libelle: (4) No policy
+  solution: |-
+    The merge gives: P-305 Bruno, South; P-306 Daniel, East; P-307 Chloé, North; P-308 Daniel, East; P-309 Awa, North; P-310 Bruno, South.
+
+    (1) North: $2{,}000 + 1{,}300 = 3{,}300$ €. $\quad$ (2) South: $1{,}000 + 900 = 1{,}900$ €. $\quad$ (3) East: $1{,}500 + 700 = 2{,}200$ €. $\quad$ (4) Only Emma (C05) has no policy: $1$.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

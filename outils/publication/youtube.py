@@ -79,6 +79,24 @@ class YouTube:
         r.raise_for_status()
         return r.json()
 
+    def reprogrammer(self, video_id: str, publier_a: str | None) -> dict:
+        """Change la date de sortie d'une vidéo privée programmée. publier_a : RFC 3339 UTC ;
+        None = la remettre en attente (privée, sans date). Le reste du statut est conservé."""
+        r = self.s.get(f"{API}/videos", params={"part": "status", "id": video_id}, headers=self._h(), timeout=60)
+        r.raise_for_status()
+        items = r.json().get("items", [])
+        if not items:
+            raise RuntimeError(f"vidéo {video_id} introuvable")
+        statut = {k: v for k, v in items[0]["status"].items()
+                  if k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids", "containsSyntheticMedia")}
+        statut["privacyStatus"] = "private"
+        if publier_a:
+            statut["publishAt"] = publier_a
+        r = self.s.put(f"{API}/videos", params={"part": "status"}, headers=self._h(**{"Content-Type": "application/json"}),
+                       data=json.dumps({"id": video_id, "status": statut}), timeout=60)
+        r.raise_for_status()
+        return r.json()
+
     def chaine(self) -> str:
         """Nom et adresse de la chaîne liée au jeton (contrôle, ne modifie rien)."""
         r = self.s.get(f"{API}/channels", params={"part": "snippet", "mine": "true"}, headers=self._h(), timeout=60)

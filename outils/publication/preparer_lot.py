@@ -120,6 +120,16 @@ def main(argv=None) -> int:
         texte = yaml.safe_dump(brut, allow_unicode=True, sort_keys=False, width=1000)
         lot = L.charger(texte)
         print(f"Lot {lot.id} : {len(lot.publications)} publications, empreinte {lot.empreinte()}")
+        sans = [p.id for p in lot.publications
+                if p.plateforme in ("tiktok", "instagram", "facebook_reel") and not p.donnees.get("video_longue")]
+        if sans:  # règle du 26/12/2026 : un Short ne sort jamais avant sa vidéo longue
+            avis = (f"ATTENTION : {len(sans)} Short(s) sans champ « video_longue » (« <lot>:<publication> » "
+                    f"ou « deja_publiee ») : le robot ne pourra pas vérifier que la vidéo longue sort avant : "
+                    + ", ".join(sans))
+            print(avis)
+            if os.environ.get("GITHUB_STEP_SUMMARY"):
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                    f.write(f"> {avis}\n\n")
         if a.hors_ligne:
             print(texte)
             return 0

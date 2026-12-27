@@ -1,0 +1,170 @@
+# Séance 05 du module E5.01 (Tableaux croisés dynamiques), Parcours Excel (25/12/2026).
+# Suit la leçon 5 du Niveau 5 du dépôt Actu-Basics-Excel (video-production/level-5/N5-tableaux-croises/), avec des questions neuves sur la table de 8 contrats du classeur d'exemple.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-5-01/s05
+module: xl-5-01
+titre: Le graphique croisé dynamique
+en: The PivotChart
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> Un <b>graphique croisé dynamique</b> <i>(PivotChart)</i> est un graphique relié à un tableau croisé dynamique. On le crée dans l'onglet Analyse du tableau croisé dynamique, bouton Graphique croisé dynamique. Il montre les groupes du tableau, sans le total général.
+  - p: 'En clair : le tableau et le graphique restent ensemble. Tout filtre, tout segment ou tout tri appliqué au tableau change le graphique en même temps. Pour classer les barres, on trie le tableau du plus grand au plus petit.'
+  - p: '<b>Exemple.</b> Produit en lignes, Somme de Prime en valeurs, tri décroissant : trois barres, Auto 5 000 €, Santé 4 400 €, Habitation 1 500 €. Avec un segment Région sur Est, il reste Auto 1 000 € et Habitation 700 € : la barre Santé disparaît.'
+  - note: 'Erreur fréquente : chercher le total général dans le graphique. Il n''y est jamais : une barre de total écraserait toutes les autres.'
+  - sources:
+    - titre: Parcours Excel, Niveau 5, leçon 5. Le graphique croisé dynamique
+      detail: Vidéo et fiche-résumé du Niveau 5, Tableaux croisés dynamiques
+    - titre: Microsoft, créer un tableau croisé dynamique pour analyser des données
+      url: https://support.microsoft.com/fr-fr/office/cr%C3%A9er-un-tableau-crois%C3%A9-dynamique-pour-analyser-des-donn%C3%A9es-de-feuille-de-calcul-a9a84538-bfe9-40a9-a8e9-f99134456576
+      detail: Zones, calculs, actualisation
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Le graphique croisé dynamique montre-t-il le total général ?
+    options:
+    - Non, seulement les groupes
+    - Oui, en dernière barre
+    - Seulement si le tableau est trié
+    reponse: 0
+    pourquoi:
+      rappel: Le graphique reprend les groupes du tableau croisé, jamais la ligne Total général.
+      formule: 5\,000 + 4\,400 + 1\,500 = 10\,900
+      exemple: Trois barres pour trois produits ; le total de 10 900 € reste lisible dans le tableau.
+      piege: 'Une barre de 10 900 € écraserait les autres : Excel ne la trace pas.'
+  - q: Pour classer les barres de la plus haute à la plus basse, tu…
+    options:
+    - tries le tableau du plus grand au plus petit
+    - changes les couleurs du graphique
+    - ajoutes un segment
+    reponse: 0
+    pourquoi:
+      rappel: 'Le graphique suit l''ordre du tableau croisé : on trie le tableau.'
+      formule: 5\,000 > 4\,400 > 1\,500
+      exemple: 'Clic droit sur une valeur, Trier, Du plus grand au plus petit : les barres se rangent aussitôt.'
+      piege: Les couleurs et les segments ne changent pas l'ordre des barres.
+  - q: Où crées-tu le graphique croisé dynamique ?
+    options:
+    - Analyse du tableau croisé dynamique, Graphique croisé dynamique
+    - Insertion, Image
+    - Données, Trier
+    reponse: 0
+    pourquoi:
+      rappel: Le graphique naît du tableau croisé, dans son onglet Analyse, pour rester relié à lui.
+      formule: \text{tableau croisé} \leftrightarrow \text{graphique}
+      exemple: 'Il reprend aussitôt les champs du tableau : lignes en abscisse, valeurs en hauteur.'
+      piege: Une image ne suivrait aucun filtre ; Trier ne crée pas de graphique.
+  - q: 'Produit en lignes, Somme de Prime, segment Région sur Nord : combien de barres vois-tu ?'
+    options:
+    - '3'
+    - '2'
+    - '4'
+    reponse: 0
+    pourquoi:
+      rappel: Le segment filtre le tableau et le graphique ensemble ; on compte les produits qui ont au moins un contrat dans le Nord.
+      formule: 2\,500 + 800 + 2\,000 = 5\,300
+      exemple: 'Nord : Auto 2 500 € (P-201 et P-208), Habitation 800 €, Santé 2 000 €.'
+      piege: 4 compte les contrats du Nord, pas les produits ; 2 oublie un produit.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a la table de 8 contrats ci-dessous. Tableau croisé : Région en lignes, Somme de Sinistres en valeurs, trié du plus grand au plus petit, avec son graphique croisé dynamique en barres. Donne : (1) le nombre de barres ; (2) la hauteur de la première barre, en euros ; (3) avec un segment Produit sur Santé, le nombre de barres ; (4) avec ce segment, la hauteur de la barre Sud.'
+  donnees:
+    entetes:
+    - Contrat
+    - Date
+    - Région
+    - Produit
+    - Prime (€)
+    - Sinistres (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - Nord
+      - Auto
+      - 1 200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - Sud
+      - Santé
+      - 2 400
+      - 1 000
+    - - P-203
+      - '2026-01-28'
+      - Nord
+      - Habitation
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - Est
+      - Auto
+      - 1 000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - Sud
+      - Auto
+      - 1 500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - Nord
+      - Santé
+      - 2 000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - Est
+      - Habitation
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - Nord
+      - Auto
+      - 1 300
+      - '500'
+  champs:
+  - cle: barres
+    libelle: (1) Barres
+    valeur: 3
+    tolerance: 0.1
+  - cle: haute
+    libelle: (2) Première barre
+    valeur: 1700
+    tolerance: 0.5
+  - cle: barres_sante
+    libelle: (3) Barres avec Santé
+    valeur: 2
+    tolerance: 0.1
+  - cle: sud_sante
+    libelle: (4) Barre Sud avec Santé
+    valeur: 1000
+    tolerance: 0.5
+  solution: '(1) Trois régions, donc 3 barres ; pas de barre de total. $\quad$ (2) Tri décroissant : Nord $300 + 0 + 900 + 500 = 1\,700$ €, puis Sud $1\,000$ €, puis Est $800$ €.
+
+    (3) Les contrats Santé sont P-202 (Sud) et P-206 (Nord) : 2 barres, l''Est disparaît. $\quad$ (4) Sud : $1\,000$ € (P-202), devant Nord $900$ €.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Graphique croisé dynamique
+    - PivotChart
+    - The PivotChart updates when I click the slicer.
+  - - Trier du plus grand au plus petit
+    - sort largest to smallest
+    - I sorted the regions from largest to smallest claims.
+  - - Graphique en barres
+    - bar chart
+    - A bar chart compares the regions at a glance.
+  - - Relié au tableau
+    - linked to the table
+    - The chart is linked to the table, so they always match.

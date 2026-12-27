@@ -22,12 +22,18 @@ docs/
 ├── a-propos/index.html         À propos FR
 ├── en/about/index.html         About EN
 ├── lecons/A0-01/index.html     Leçon A0.01 FR
+├── labs/index.html             Les Labs FR (un Lab par parcours ; les Labs eux-mêmes sont construits depuis labs/)
+├── en/labs/index.html          The Labs EN
 ├── en/lessons/A0-01/index.html Lesson A0.01 EN
 └── assets/
     ├── css/main.css
     ├── js/site.js
     └── img/                    Logos officiels copiés depuis assets/brand/actu-basics/
 ```
+
+## Labs
+
+Les Labs (statistique, probabilités, actuariat) sont construits depuis `labs/` (voir `labs/README.md`) et publiés sous `/labs/<lab>/` par le workflow « Site et Labs » (`.github/workflows/site.yml`), qui assemble `docs/` et les Labs. Ce workflow suppose la source GitHub Pages « GitHub Actions ».
 
 ## Ajouter une leçon
 

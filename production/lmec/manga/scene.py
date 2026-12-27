@@ -69,6 +69,7 @@ class Plan:
     avant: float = AVANT          # silence avant la 1re réplique (allongé pour laisser passer un jingle)
     sons: list = field(default_factory=list)   # bruitages posés sur la page : (instant, nom, volume)
     ambiance: str | None = None   # son d'ambiance (assets/sons/manga/<nom>.wav|mp3|ogg), très bas sous la voix
+    alertes: list[str] = field(default_factory=list)          # défauts de lisibilité, signalés par --verifier
     # calculé
     debuts: list[float] = field(default_factory=list)
     durees: list[float] = field(default_factory=list)
@@ -254,6 +255,7 @@ def _lire_son(chemin: Path, sr: int = 48000) -> np.ndarray:
 
 
 def bruitage(nom: str) -> np.ndarray:
+    """Bruitage par son nom. Ni craie ni crayon : l'écriture est silencieuse (DEC-123)."""
     sr = 48000
     for ext in ("wav", "mp3", "ogg"):              # un enregistrement libre de droits (assets/sons/manga) l'emporte
         if (SONS / f"{nom}.{ext}").exists():
@@ -279,28 +281,6 @@ def bruitage(nom: str) -> np.ndarray:
         n = int(0.08 * sr)
         t = np.arange(n) / sr
         return 0.08 * np.sin(2 * np.pi * (500 + 900 * t / 0.08) * t) * np.exp(-t * 40)
-    if nom == "crayon":                      # crayon sur papier : bruit aigu, coups de trait irréguliers
-        n = int(1.6 * sr)
-        t = np.arange(n) / sr
-        x = rnd.normal(0, 1, n)
-        x = x - np.convolve(x, np.ones(6) / 6, mode="same")          # garde les aigus (frottement)
-        traits = 0.5 + 0.5 * np.sin(2 * np.pi * 3.1 * t + 2 * np.sin(2 * np.pi * 0.7 * t))
-        env = np.minimum(1, t / 0.08) * np.minimum(1, (1.6 - t) / 0.3)
-        return 0.035 * x * traits ** 2 * env
-    if nom == "craie":                       # craie sur ardoise : petits coups secs et un léger crissement
-        n = int(1.4 * sr)
-        t = np.arange(n) / sr
-        x = rnd.normal(0, 1, n)
-        x = x - np.convolve(x, np.ones(4) / 4, mode="same")
-        coups = np.zeros(n)
-        for debut in np.cumsum(rnd.uniform(0.06, 0.16, 14)):
-            a = int(debut * sr)
-            if a < n:
-                m = min(n - a, int(0.07 * sr))
-                coups[a:a + m] += np.exp(-np.arange(m) / (0.02 * sr))
-        crisse = 0.25 * np.sin(2 * np.pi * 2600 * t) * (rnd.random(n) < 0.002).cumsum() % 2
-        env = np.minimum(1, t / 0.05) * np.minimum(1, (1.4 - t) / 0.25)
-        return 0.05 * (x * coups + 0.02 * crisse) * env
     if nom == "tadam":
         parts = []
         for f, d in ((659.3, 0.13), (987.8, 0.5)):

@@ -1,0 +1,462 @@
+# English texts for session S03.01. Numbers, answers and tests live in contenus/statistique/stat-03/s01.yaml.
+titre: "Observing or experimenting, non-response and measurement error"
+
+fiche:
+  vue_ensemble:
+    question: "Does a gap between two groups prove a cause, and can the data we received be trusted?"
+    pourquoi: "“Clients with the app have half as many accidents” can be true and say nothing about the app. Taking that gap for a cause means granting discounts that reduce no risk. Likewise, a survey where only happy clients answer, a series whose method changed or a badly set scale give wrong figures with misleading precision. Knowing where a gap comes from and what a measurement is worth is asked in every SOA and CAS exam that deals with data, ratemaking or experience studies."
+    objectifs:
+      - "Tell apart an observational study, an experiment and a randomized trial."
+      - "Recognise a confounder and show, with a computation by subgroup, that an overall gap can vanish."
+      - "Compute a response rate and correct a respondents' mean by weighting with group sizes."
+      - "Spot a break in series and the usual file errors (duplicates, units, impossible values)."
+      - "Split a measurement into true value, bias and noise, and tell reliability from validity."
+    prerequis:
+      - "Sessions S01 and S02: population, sample, bias of a method."
+      - "Mean and percentages; product of two numbers."
+      - "No programming knowledge: the code exercise starts with a user guide."
+    carte:
+      - "Who chose the group? Observing, experimenting, drawing at random."
+      - "Is a gap a cause? The confounder and the computation by subgroup."
+      - "Who did not answer? Response rate and weighted mean."
+      - "Is the series comparable? Breaks in series and file errors."
+      - "What is the measurement worth? True value, bias, noise; reliability and validity."
+  cours_complet:
+    sections:
+      - titre: "1. Observing or experimenting"
+        contenu: "Definitions. In an observational study, we observe without intervening: each unit ends up in its group (treated or not) without the investigator putting it there. In an experiment, the investigator decides who gets the treatment. In a randomized trial, chance decides, for example a draw among volunteers. In plain words: the decisive question is “who chose the group?”. If the unit itself did, the groups may differ in many other ways than the treatment."
+      - titre: "2. Confounders and random assignment"
+        contenu: "Definition. A confounder is a characteristic linked both to the group and to the outcome. It creates a gap between the groups even when the treatment has no effect. Worked figures: 100 drivers have the app, 80 driving by day and 20 by night; 100 do not, 20 by day and 80 by night. By day, 5% of drivers have an accident in the year; by night, 20%, with or without the app. With the app: $80 \\times 0.05 + 20 \\times 0.20 = 4 + 4 = 8$ accidents, that is 8%. Without the app: $20 \\times 0.05 + 80 \\times 0.20 = 1 + 16 = 17$ accidents, that is 17%. The overall gap (8% against 17%) comes entirely from night driving: within each subgroup, the rate is the same. Random assignment cuts the link between the factor and the group: on average, both groups then have the same share of night drivers. In plain words: compare within comparable subgroups, or draw at random."
+        formules:
+          - formule: "\\text{overall rate} = \\sum_k \\text{share}_k \\times \\text{rate}_k"
+            explication: "With the app: $0.8 \\times 5\\,\\% + 0.2 \\times 20\\,\\% = 8\\,\\%$; without: $0.2 \\times 5\\,\\% + 0.8 \\times 20\\,\\% = 17\\,\\%$. The rates by subgroup are equal; only the shares differ."
+      - titre: "3. Non-response and weighting"
+        contenu: "Definitions. The response rate is the number of respondents divided by the number of units asked. There is non-response bias when answering depends on what is measured. Correction by weighting: if the population splits into groups of known sizes $N_k$, and if the respondents of each group resemble the non-respondents of the same group, replace the respondents' mean with the mean of the group means $\\bar{x}_k$ weighted by $N_k$. In plain words: each group weighs in the result according to its real size, not its number of respondents."
+        formules:
+          - formule: "\\bar{x}_{\\text{weighted}} = \\frac{\\sum_k N_k \\times \\bar{x}_k}{\\sum_k N_k}"
+            explication: "“By hand” step: $\\frac{600 \\times 4.5 + 400 \\times 2.5}{1\\,000} = 3.7$, whereas the respondents' mean is $\\frac{360 \\times 4.5 + 80 \\times 2.5}{440} \\approx 4.14$."
+      - titre: "4. Breaks in series and file errors"
+        contenu: "Definitions. A break in series is a change of definition, method or scope that makes two periods non-comparable: switching to online claim reporting, a new definition of unemployment, a region added. A file error is a wrong value introduced by data entry or processing: duplicate (the same unit twice), unit error (euros entered in cents, months in years), impossible value (negative age, claim date before the policy start), missing-value code taken for a number (999 for “unknown”). In plain words: before comparing or computing, read the documentation of the series and check the extreme values, the duplicates and the units."
+      - titre: "5. Noise, bias, reliability and validity"
+        contenu: "Definition. A measurement is written $x_i = v + b + e_i$: $v$ is the true value, $b$ the bias of the instrument (the same at every measurement), $e_i$ the noise (which changes from one measurement to the next, sometimes positive, sometimes negative). The mean of $n$ measurements is $v + b + \\frac{e_1 + \\dots + e_n}{n}$: as $n$ grows, positive and negative noises cancel out and their mean gets close to 0, but $b$ stays whole. An instrument is reliable if it gives almost the same result each time (little noise); it is valid if it measures what we want (no bias). In plain words: repetition reduces noise; only calibration, that is comparison with a known true value, removes bias."
+        formules:
+          - explication: "A 20 kg parcel weighed 4 times: 21.2; 20.9; 21.1; 20.8. Mean $84/4 = 21$, so $b = 21 - 20 = 1$ kg. The noises are $+0.2$; $-0.1$; $+0.1$; $-0.2$, with sum 0."
+  methodes:
+    methodes:
+      - titre: "Judging whether a gap is a cause"
+        quand_utiliser: "In front of any comparison of two groups presented as an effect."
+        etapes:
+          - "Who chose the group: the unit, the investigator or chance?"
+          - "If not chance, list the characteristics that can act both on the group and on the outcome."
+          - "Recompute the rate within each subgroup of those characteristics."
+          - "Conclude: the gap persists within the subgroups, or it vanishes."
+        controles:
+          - "The overall rate is the sum of the shares multiplied by the subgroup rates."
+        erreurs:
+          - "Taking an observed correlation for a cause."
+      - titre: "Correcting a respondents' mean"
+        quand_utiliser: "When the response rate differs from one known group to another."
+        etapes:
+          - "Compute the response rate of each group and the overall rate."
+          - "Compute the respondents' mean: each group weighs its number of respondents."
+          - "Compute the weighted mean: each group weighs its real size $N_k$."
+          - "Compare the two and say in which direction non-response distorted the result."
+        controles:
+          - "If the response rates are equal in all groups, the two means coincide."
+        erreurs:
+          - "Weighting by the number of respondents instead of the group size."
+      - titre: "Checking a series and a file"
+        quand_utiliser: "Before any comparison over time and any computation on a file received."
+        etapes:
+          - "Read the documentation: have definitions and methods changed? Note the break dates."
+          - "Only compare periods measured the same way."
+          - "Look for duplicates, impossible values, missing-value codes and inconsistent units."
+        controles:
+          - "Does a sudden jump coincide with a change of method?"
+        erreurs:
+          - "Computing an increase across a break in series."
+      - titre: "Separating the bias and the noise of an instrument"
+        quand_utiliser: "When repeated measurements of a quantity with a known true value are available."
+        etapes:
+          - "Compute the mean of the measurements."
+          - "Bias $=$ mean $-$ true value."
+          - "Noise of each measurement $=$ measurement $-$ mean; their sum is 0."
+          - "Judge: little noise, the instrument is reliable; zero bias, it is valid."
+        controles:
+          - "The sum of the noises is zero up to rounding."
+        erreurs:
+          - "Taking the range of the measurements for the bias."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · The app and night driving"
+        enonce: "Actu-Basics Insurance, a fictitious company, observes 200 drivers. 100 have the app (80 by day, 20 by night) and 100 do not (20 by day, 80 by night). By day, 5% of drivers have an accident in the year; by night, 20%, with or without the app. Compute the accident rate of each group and conclude."
+        raisonnement:
+          - "Observational study: the drivers chose the app themselves."
+          - "With the app: $80 \\times 0.05 = 4$ and $20 \\times 0.20 = 4$, that is 8 accidents out of 100: 8%."
+          - "Without the app: $20 \\times 0.05 = 1$ and $80 \\times 0.20 = 16$, that is 17 accidents out of 100: 17%."
+          - "Within each subgroup, the rate is the same with or without the app: 5% by day, 20% by night."
+        resultat: "8% against 17% overall, but no gap within the subgroups."
+        interpretation: "Night driving is a confounder: it makes the app rarer and accidents more frequent. Here the app has no effect."
+        controles:
+          - "$0.8 \\times 5\\,\\% + 0.2 \\times 20\\,\\% = 8\\,\\%$: the overall rate is indeed the weighted mean of the rates."
+      - titre: "Example 2 · A satisfaction survey that flatters"
+        enonce: "Of 1,000 clients with a claim, 600 were paid within a month (360 answer, mean score 4.5) and 400 after a month (80 answer, mean score 2.5). Compute the response rate, the respondents' mean and the weighted mean."
+        raisonnement:
+          - "Response rate: $(360 + 80)/1\\,000 = 0.44$."
+          - "Respondents' mean: $\\frac{360 \\times 4.5 + 80 \\times 2.5}{440} = \\frac{1\\,820}{440} \\approx 4.14$."
+          - "Weighted mean: $\\frac{600 \\times 4.5 + 400 \\times 2.5}{1\\,000} = \\frac{3\\,700}{1\\,000} = 3.7$."
+          - "Gap: $4.14 - 3.7 \\approx 0.44$ point."
+        resultat: "Rate 0.44; respondents' mean 4.14; weighted mean 3.7."
+        interpretation: "Clients paid late answer 3 times less often (20% against 60%) and are less satisfied: the raw mean makes satisfaction look better."
+        controles:
+          - "The weighted mean lies between 2.5 and 4.5, closer to 4.5 because that group is the biggest."
+      - titre: "Example 3 · A reliable but wrong scale"
+        enonce: "A 20 kg parcel is weighed 4 times: 21.2; 20.9; 21.1; 20.8 kg. Compute the bias, the noise of each weighing, and say whether the scale is reliable and valid."
+        raisonnement:
+          - "Mean: $(21.2 + 20.9 + 21.1 + 20.8)/4 = 84/4 = 21$ kg."
+          - "Bias: $21 - 20 = 1$ kg."
+          - "Noises: $21.2 - 21 = +0.2$; $-0.1$; $+0.1$; $-0.2$. Sum: 0."
+          - "The weighings are at most 0.2 kg away from their mean: little noise."
+        resultat: "Bias of 1 kg, noise of at most 0.2 kg."
+        interpretation: "The scale is reliable (it repeats almost the same result) but not valid (it overstates by 1 kg). Weighing 100 times will fix nothing; it must be calibrated."
+        controles:
+          - "The sum of the noises is zero."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Observing or experimenting?"
+        enonce: "For each study, say whether it is an observational study, an experiment or a randomized trial: a) we compare the claims of clients who installed an alarm with those of the others; b) the insurer offers the alarm to 500 clients drawn at random from 1,000 volunteers and compares the two halves; c) the insurer offers the alarm to the 500 clients of its pilot region."
+        corrige:
+          - "a) Observational: the clients chose to install the alarm."
+          - "b) Randomized trial: chance decides who gets the alarm."
+          - "c) Non-randomized experiment: the insurer decides, but by region, which may differ in many other ways."
+        feedback: "An experiment is not necessarily randomized: random assignment is what makes the groups comparable."
+      - titre: "Exercise 2 · A break in series"
+        enonce: "Claims reported per year: 200, 210, 220, then 480 and 500 after switching to online reporting. Compute the increase from the second to the third year, from the fourth to the fifth, then the naive “increase” from the third to the fourth."
+        corrige:
+          - "From 210 to 220: $220/210 \\approx 1.048$, that is about 4.8%."
+          - "From 480 to 500: $500/480 \\approx 1.042$, that is about 4.2%."
+          - "From 220 to 480: $480/220 \\approx 2.18$, that is 118%: this figure measures the change of method, not the risk."
+        feedback: "With the same method, reported claims grow by about 4% to 5% a year."
+      - titre: "Exercise 3 · The prevention option"
+        enonce: "200 clients chose the prevention option: 160 experienced drivers and 40 young ones. 200 did not: 40 experienced and 160 young. Among experienced drivers, 5% have a claim; among young ones, 15%, with or without the option. Compute the claim rate of each group and conclude."
+        corrige:
+          - "With the option: $160 \\times 0.05 + 40 \\times 0.15 = 8 + 6 = 14$ claims, that is $14/200 = 7$%."
+          - "Without the option: $40 \\times 0.05 + 160 \\times 0.15 = 2 + 24 = 26$ claims, that is $26/200 = 13$%."
+          - "Within each subgroup, the rate is identical: the 6-point gap comes from age, a confounder."
+        feedback: "To measure the effect of the option, it would have to be assigned at random, or young drivers compared with young drivers and experienced with experienced."
+      - titre: "Exercise 4 · Correcting non-response"
+        enonce: "A survey targets 700 urban clients (420 answer, mean score 3.8) and 300 rural clients (60 answer, mean score 2.6). Compute the overall response rate, the respondents' mean, the weighted mean and the gap."
+        corrige:
+          - "Rate: $(420 + 60)/1\\,000 = 0.48$."
+          - "Respondents: $\\frac{420 \\times 3.8 + 60 \\times 2.6}{480} = \\frac{1\\,596 + 156}{480} = \\frac{1\\,752}{480} = 3.65$."
+          - "Weighted: $\\frac{700 \\times 3.8 + 300 \\times 2.6}{1\\,000} = \\frac{2\\,660 + 780}{1\\,000} = 3.44$."
+          - "Gap: $3.65 - 3.44 = 0.21$ point."
+        feedback: "Rural clients answer at 20% against 60% for urban ones: without weighting, their opinion counts three times too little."
+      - titre: "Exercise 5 · Exam style: two scales"
+        enonce: "A 20 kg standard weight is weighed 4 times on two scales. Scale A: 20.4; 19.7; 20.2; 19.7. Scale B: 21.0; 21.1; 20.9; 21.0. a) Compute the bias and the largest gap from the mean of each scale. b) Which one is reliable, which one is valid? c) What does the mean of each scale become if we weigh 1,000 times? d) How can B be made usable?"
+        corrige:
+          - "a) A: mean $80/4 = 20$, bias 0; gaps $+0.4$; $-0.3$; $+0.2$; $-0.3$, largest gap 0.4 kg. B: mean $84/4 = 21$, bias 1 kg; gaps $0$; $+0.1$; $-0.1$; $0$, largest gap 0.1 kg."
+          - "b) A is valid (no bias) but not very reliable; B is reliable but not valid."
+          - "c) The noises cancel out: the mean of A gets close to 20 kg, that of B to 21 kg. Repeating does not fix the bias of B."
+          - "d) Calibrate B: subtract 1 kg from every weighing. This gives 20.0; 20.1; 19.9; 20.0: B becomes reliable and valid, hence better than A."
+        feedback: "Bias and noise are fixed by different means: noise by repetition, bias by calibration on a known value."
+  applications_labs:
+    applications:
+      - titre: "Reweighting a satisfaction survey"
+        contexte: "Actu-Basics Insurance, a fictitious company, publishes every quarter the satisfaction of its clients with a claim. Clients paid late answer much less often."
+        objectif: "Compute the response rate, the raw mean and the weighted mean, by hand, in Excel, then in Python."
+        entrees:
+          - "Paid within a month: 600 clients, 360 respondents, mean score 4.5."
+          - "Paid after a month: 400 clients, 80 respondents, mean score 2.5."
+        hypotheses:
+          - "Within each group, respondents resemble non-respondents."
+        procedure:
+          - "By hand: redo the three computations of the “By hand” step."
+          - "In Excel, sizes in B2:B3, respondents in C2:C3, scores in D2:D3; =SUM(C2:C3)/SUM(B2:B3), =SUMPRODUCT(C2:C3,D2:D3)/SUM(C2:C3) and =SUMPRODUCT(B2:B3,D2:D3)/SUM(B2:B3)."
+          - |
+            ```python
+            sizes, respondents, scores = [600, 400], [360, 80], [4.5, 2.5]
+            rate = sum(respondents) / sum(sizes)
+            raw = sum(r * s for r, s in zip(respondents, scores)) / sum(respondents)
+            weighted = sum(n * s for n, s in zip(sizes, scores)) / sum(sizes)
+            print(rate, round(raw, 2), weighted)  # 0.44 4.14 3.7
+            ```
+        sorties:
+          - "Rate 0.44; raw mean 4.14; weighted mean 3.7."
+        validation:
+          - "The three methods give the same values."
+        limites:
+          - "If, within the same group, non-respondents are less satisfied than respondents, weighting is not enough."
+      - titre: "Checking a claims file received"
+        contexte: "A partner sends a claims file; before any computation, the team checks it."
+        objectif: "List the checks and the number of suspicious rows for each."
+        entrees:
+          - "A file with claim number, policy number, policy start date, claim date, amount."
+        hypotheses:
+          - "One row per claim."
+        procedure:
+          - "Duplicates: does the same claim number appear twice?"
+          - "Dates: is a claim date earlier than the policy start?"
+          - "Amounts: are there negative amounts, 999s or values a hundred times too large?"
+          - "Series: did the reporting method change during the period?"
+        sorties:
+          - "A table of checks giving, for each, the number of rows concerned and the decision taken."
+        validation:
+          - "After correction, the number of rows and the total amount are explained."
+        limites:
+          - "Checks catch visible errors; a plausible error (a wrong but realistic amount) can slip through."
+  synthese_references:
+    memo:
+      - "Who chose the group? If not chance, look for confounders."
+      - "Overall rate $= \\sum_k \\text{share}_k \\times \\text{rate}_k$: compare within subgroups."
+      - "Non-response: weight each group mean by the real size of the group."
+      - "Never compute an increase across a break in series."
+      - "Measurement $=$ true value $+$ bias $+$ noise: repetition reduces noise, calibration removes bias."
+    glossaire:
+      - {definition: "A study in which we observe without choosing who gets the treatment."}
+      - {definition: "An experiment in which chance decides who gets the treatment."}
+      - {definition: "A characteristic linked both to the group and to the outcome."}
+      - {definition: "The number of respondents divided by the number of units asked."}
+      - {definition: "A bias that appears when answering depends on what is measured."}
+      - {definition: "A change of method or definition that makes two periods non-comparable."}
+      - {definition: "The ability of an instrument to give almost the same result again."}
+      - {definition: "The ability of an instrument to measure what we want, without bias."}
+    maitrise:
+      - "I can say whether a study is observational, experimental or randomized."
+      - "I can show with a computation by subgroup that a gap comes from a confounder."
+      - "I can correct a respondents' mean by weighting."
+      - "I can spot a break in series and the usual file errors."
+      - "I can separate the bias and the noise of an instrument."
+    references:
+      - {titre: "OpenIntro Statistics, chapter 1 (free textbook)", detail: "Observational studies, experiments, confounders."}
+      - {titre: "D. Freedman, R. Pisani, R. Purves, Statistics, chapters 1, 2 and 6", detail: "Controlled experiments, observational studies and measurement error, with many examples."}
+      - {titre: "S. L. Lohr, Sampling: Design and Analysis, chapter 8", detail: "Non-response and its correction by weighting."}
+
+etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics this session needs. A mistake? Read the explanation: it is enough to carry on."
+    questions:
+      - q: "What is (360 + 80) divided by 1,000?"
+        options: ["0.44", "4.4", "0.044"]
+        pourquoi:
+          rappel: >-
+            First compute the brackets, then the division.
+          exemple: >-
+            Dividing by 1,000 moves the decimal point three places to the left: 440 becomes 0.44.
+          piege: >-
+            4.4 only moves the point two places: that is dividing by 100.
+      - q: "Three clients give the score 4 and one client the score 2. What is the mean score?"
+        options: ["3", "3.5", "2.5"]
+        pourquoi:
+          rappel: >-
+            When a value repeats, multiply it by how many times it appears before adding.
+          exemple: >-
+            It is the same as $(4 + 4 + 4 + 2)/4$.
+          piege: >-
+            3 is the mean of 4 and 2 without taking into account the three clients who gave 4.
+      - q: "A parcel is weighed four times: 21; 19; 20; 20 kg. What is the mean of the weighings?"
+        options: ["19", "20", "21"]
+        pourquoi:
+          rappel: >-
+            The mean is the sum of the values divided by how many there are.
+          formule: |-
+            \frac{21 + 19 + 20 + 20}{4} = \frac{80}{4} = 20
+          exemple: >-
+            The gaps from 20 are $+1$, $-1$, 0 and 0: they cancel out.
+          piege: >-
+            21 is the largest weighing, not the mean.
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: observational study, experiment and randomized trial, confounders,
+      then missing data, breaks in series and file errors, and finally noise, bias, reliability and validity of a
+      measurement. Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definitions.</b> In an <b>observational study</b> <i>(étude observationnelle)</i>, you observe without
+          intervening: each unit ends up in its group without the investigator putting it there. In an <b>experiment</b>
+          <i>(expérience)</i>, the investigator decides who gets the treatment; in a <b>randomized trial</b> <i>(essai
+          randomisé)</i>, chance decides. A <b>confounder</b> <i>(facteur de confusion)</i> is a characteristic linked to both
+          the group and the outcome.
+      - p: >-
+          In plain words: if drivers choose the app themselves, and night drivers take it less often, the gap in
+          accidents may come from night driving, not from the app. Drawing at random cuts that link. A gap between groups
+          that chose themselves is never, on its own, proof of a cause.
+      - p: >-
+          <b>Non-response.</b> The <b>response rate</b> is the number of respondents divided by the number of units asked.
+          If not answering depends on what you measure, the respondents' mean is biased. When you know the size of each
+          group, weight each group mean by that size:
+      - formule: |
+          \bar{x}_{\text{weighted}} = \frac{\sum_k N_k\,\bar{x}_k}{\sum_k N_k}
+      - p: >-
+          <b>Measurement.</b> A measurement is $x_i = v + b + e_i$: the true value $v$, the <b>bias</b> $b$ (always the
+          same) and the <b>noise</b> $e_i$ (different each time). The mean of $n$ measurements is
+          $v + b + \frac{e_1 + \cdots + e_n}{n}$: the mean noise gets closer to 0 as $n$ grows, but $b$ stays. An instrument
+          is <b>reliable</b> if it gives the same result twice; it is <b>valid</b> if it measures what you want.
+      - note: >-
+          More data reduce noise, never bias. Before comparing a series over time, check that the definition and the method
+          have not changed: otherwise it is a <b>break in series</b>.
+      - sources:
+          - {titre: "Statistics path, video 3 and its summary sheet", detail: "Observing or experimenting, non-response, breaks in series, noise and bias"}
+          - {titre: "OpenIntro Statistics, chapter 1 (free textbook)", detail: "Observational studies, experiments and confounders"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "You compare clients who chose the prevention option with those who did not. This is…"
+        options: ["an experiment", "an observational study", "a randomized trial"]
+        pourquoi:
+          rappel: >-
+            The clients put themselves in their group: nobody intervened.
+          formule: |-
+            \text{group chosen by the unit} \Rightarrow \text{observational}
+          exemple: >-
+            Those who choose prevention may already be more careful: a possible confounder.
+          piege: >-
+            For a randomized trial, chance would have to assign the option.
+      - q: "A confounder is a characteristic linked…"
+        options: ["to the group only", "to the outcome only", "to both the group and the outcome"]
+        pourquoi:
+          rappel: >-
+            It distorts the comparison because it changes who is in each group and acts on the outcome.
+          formule: |-
+            \text{group} \leftarrow \text{factor} \rightarrow \text{outcome}
+          exemple: >-
+            Night driving makes the app less common and accidents more common.
+          piege: >-
+            A characteristic linked to the outcome only does not create a gap between the groups.
+      - q: "Reported claims: 200, 210, 220, then 480 and 500 after switching to online reporting. What is the rise of the last year, with the same method?"
+        options: ["about 4%", "about 127%", "about 118%"]
+        pourquoi:
+          rappel: >-
+            After a break in series, only compare years measured with the same method.
+          exemple: >-
+            $500 / 480 \approx 1.042$, a rise of about 4%.
+          piege: >-
+            127% comes from $500 / 220$ and 118% from $480 / 220$: they compare two different methods.
+      - q: "A 20 kg parcel is weighed 4 times: 21.2; 20.9; 21.1; 20.8 kg. What is the bias of the scale?"
+        options: ["0 kg", "1 kg", "0.4 kg"]
+        pourquoi:
+          rappel: >-
+            The bias is the mean of the measurements minus the true value.
+          exemple: >-
+            $84 / 4 = 21$, then $21 - 20 = 1$ kg: the scale is reliable but not accurate.
+          piege: >-
+            0.4 kg is the gap between the largest and the smallest weighing: that is noise, not bias.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, asks its 1,000 clients who had a claim about their satisfaction, from 1
+      to 5. Clients paid quickly answer more often. Compute the overall response rate, the respondents' mean, the mean
+      weighted by group size (if each group looks like its respondents) and the gap between the two.
+    donnees:
+      entetes: ['Group', 'Clients', 'Respondents', 'Respondents’ mean score']
+      lignes: [['Paid within a month', '600', '360', '4.5'], ['Paid after a month', '400', '80', '2.5']]
+    champs:
+      - {libelle: 'Response rate'}
+      - {libelle: 'Respondents’ mean'}
+      - {libelle: 'Weighted mean'}
+      - {libelle: 'Gap'}
+    solution: |
+      Rate: $(360 + 80) / 1{,}000 = 440 / 1{,}000 = 0.44$.
+      Respondents: $\frac{360 \times 4.5 + 80 \times 2.5}{440} = \frac{1{,}620 + 200}{440} = \frac{1{,}820}{440} \approx 4.14$.
+      Weighted: $\frac{600 \times 4.5 + 400 \times 2.5}{1{,}000} = \frac{2{,}700 + 1{,}000}{1{,}000} = 3.7$. $\quad$ Gap: $4.14 - 3.7 \approx 0.44$ point.
+      Unhappy clients rarely answer: the respondents' mean makes satisfaction look better.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will have Python compute the response rate, the weighted mean and the bias of a scale. If you have never coded,
+      open the user guide below first: everything you need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, asked its 1,000 clients with a claim (“By hand” step):
+      - donnees:
+          entetes: ['Group', 'Clients', 'Respondents', 'Respondents’ mean score']
+          lignes: [['Paid within a month', '600', '360', '4.5'], ['Paid after a month', '400', '80', '2.5']]
+      - p: >-
+          In Python, each column becomes a list, in the same order: <code>sizes = [600, 400]</code>,
+          <code>respondents = [360, 80]</code> and <code>means = [4.5, 2.5]</code>. Decimals are written with a point. A
+          scale also weighed a 20 kg parcel four times: <code>[21.2, 20.9, 21.1, 20.8]</code>.
+    fonctions:
+      - role: "Computes the response rate: the number of respondents divided by the number of units asked."
+        recoit: "<code>respondents</code> and <code>asked</code>, two numbers."
+        renvoie: "A number between 0 and 1."
+        exemple: "<code>response_rate(440, 1000)</code> returns <code>0.44</code>."
+      - role: "Computes the mean of the group means, each group weighing its weight."
+        recoit: "<code>means</code>, the list of group means, and <code>weights</code>, the list of weights, in the same order."
+        renvoie: "The sum of the products weight $\\times$ mean, divided by the sum of the weights."
+        exemple: "<code>weighted_mean([4.5, 2.5], [600, 400])</code> returns <code>3.7</code>; with the weights <code>[360, 80]</code>, about <code>4.14</code>."
+      - role: "Computes the bias of an instrument: the average of its measurements minus the true value."
+        recoit: "<code>measures</code>, the list of measurements, and <code>true_value</code>, the true value."
+        renvoie: "A number: 0 if the instrument is right on average."
+        exemple: "<code>measurement_bias([21.2, 20.9, 21.1, 20.8], 20)</code> returns about <code>1</code>."
+    exemple:
+      texte: >-
+        Two similar functions, fully solved: the total amount of a basket (prices multiplied by quantities), and the mean
+        of a list.
+      python: |
+        def basket_total(prices, quantities):
+            """Total amount: sum of the prices multiplied by the quantities."""
+            total = 0
+            for p, q in zip(prices, quantities):   # p and q move together through the two lists
+                total = total + p * q              # * is multiplication in Python
+            return total
+
+        def average(values):
+            """Mean of a list."""
+            return sum(values) / len(values)
+
+        print(basket_total([2.5, 4], [10, 3]))   # 37.0
+        print(average([21, 19, 20, 20]))         # 20.0
+      explication:
+        - "<code>zip(prices, quantities)</code> pairs the two lists item by item: first <code>(2.5, 10)</code>, then <code>(4, 3)</code>."
+        - "The loop receives each pair in <code>p</code> and <code>q</code> and adds $p \\times q$ to the total: $2.5 \\times 10 + 4 \\times 3 = 25 + 12 = 37$."
+        - "<code>average</code> fits on one line: <code>sum(values)</code> is 80, <code>len(values)</code> is 4, and $80 / 4 = 20$."
+    depart: |
+      def response_rate(respondents, asked):
+          """Response rate: respondents divided by asked."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def weighted_mean(means, weights):
+          """Weighted mean of group means: sum of weights × means, divided by the sum of the weights."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def measurement_bias(measures, true_value):
+          """Bias of an instrument: the average of its measures minus the true value."""
+          raise NotImplementedError   # delete this line and write your computation
+    tests:
+      - {nom: '440 respondents out of 1,000: rate 0.44'}
+      - {nom: 'The respondents’ mean is 1,820 / 440'}
+      - {nom: 'The mean weighted by group size is 3.7'}
+      - {nom: 'The scale of the 20 kg parcel has a bias of 1 kg'}
+      - {nom: 'Unbiased measurements give zero bias'}
+    indices:
+      - "<code>response_rate</code> fits on one line: <code>return respondents / asked</code>. Keep the 4 spaces at the start of the line."
+      - "<code>weighted_mean</code> follows the model of <code>basket_total</code>: go through <code>zip(means, weights)</code>, add <code>w * m</code> to the total, then divide the total by <code>sum(weights)</code>."
+      - "<code>measurement_bias</code>: the mean of the measurements is computed as in <code>average</code>; all that is left is to subtract <code>true_value</code>."
+      - "The tests compare within $10^{-9}$: a computation with decimals can give 0.9999999999 instead of 1, that is normal."
+    solution:
+      python: |
+        def response_rate(respondents, asked):
+            """Response rate: respondents divided by asked."""
+            return respondents / asked
+
+        def weighted_mean(means, weights):
+            """Weighted mean of group means: sum of weights × means, divided by the sum of the weights."""
+            total = 0
+            for m, w in zip(means, weights):
+                total = total + w * m
+            return total / sum(weights)
+
+        def measurement_bias(measures, true_value):
+            """Bias of an instrument: the average of its measures minus the true value."""
+            return sum(measures) / len(measures) - true_value
+      explication:
+        - "<code>response_rate(440, 1000)</code> computes $440 / 1\\,000 = 0.44$."
+        - "<code>weighted_mean([4.5, 2.5], [600, 400])</code> adds $600 \\times 4.5 = 2\\,700$ and $400 \\times 2.5 = 1\\,000$, then divides $3\\,700$ by $1\\,000$: $3.7$. With the respondents' weights, $1\\,820 / 440 \\approx 4.14$: same function, only the weights change."
+        - "<code>measurement_bias</code> computes $84 / 4 - 20 = 1$ for the scale, and $300 / 5 - 60 = 0$ for unbiased measurements."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

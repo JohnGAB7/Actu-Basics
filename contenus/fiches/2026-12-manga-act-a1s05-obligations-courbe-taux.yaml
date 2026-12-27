@@ -1,0 +1,636 @@
+# Parcours actuariel (DEC-086, DEC-089), vidéo de la séance A1 s05 d'Actuarial Lab : « Obligations et courbe des taux ».
+# BROUILLON, non validé par JG. Écrite le 16/12/2026 par le fil « Refaire le Parcours Actuariat en manga ».
+# Refonte manga, complète, de la vidéo en ligne « Obligations et courbe des taux : pourquoi le prix baisse quand les
+# taux montent ? » (YouTube FR YwZHuSKlGVc, EN qd5ev7cKIa8, intégrée à la séance du site).
+# Source de la matière : JohnGAB7/AB-Actuarial-Lab, contenus/a1/s05.yaml (cours, exemples guidés, exercices corrigés) ;
+# ses chiffres (obligation 1 000 €, coupon 5 %, 5 ans, rendements 4, 5 et 6 % ; courbe 3 %, 3,5 %, 4 % ; duration
+# 4,5571, duration modifiée 4,3818, convexité 24,4766 ; exercices coupon 4 % sur 4 ans à 5 % et choc de 0,5 point)
+# sont repris tels quels.
+# Compétences : prix d'une obligation au rendement ; prime, pair, décote ; taux spot et prix sur la courbe ; taux à
+# terme ; duration de Macaulay, duration modifiée, convexité et approximation du prix ; risques et limites.
+# Voix narratrice (DEC-088) : elle parle de John, Lina, Marvette et Cubo, jamais en leur nom ; bouches immobiles.
+# Le sigle YTM n'est jamais prononcé (la voix dit « taux de rendement à l'échéance »).
+# Actu-Basics Assurance / Insurance : entreprise fictive, annoncée. Images : objets déjà dans assets/.
+# Séance suivante dans le Lab : module A2 « Probabilités pour l'assurance » (non commandé, DEC-089) : la fin oriente
+# vers ce module sans annoncer de titre de vidéo.
+id: 2026-12-manga-act-a1s05-obligations-courbe-taux
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer le prix d'une obligation à partir de son rendement ou d'une courbe de taux spot, reconnaître prime, pair et décote, déduire les taux à terme, et mesurer la sensibilité du prix par la duration et la convexité"
+  en: "Compute the price of a bond from its yield or from a spot rate curve, recognize premium, par and discount, derive forward rates, and measure price sensitivity with duration and convexity"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Obligations et courbe des taux : pourquoi le prix baisse quand les taux montent ? | Parcours actuariel 7"
+    miniature: "TAUX +1 % = PRIX −4,26 %"
+    description: >-
+      Séance A1 s05 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat. Pourquoi le
+      prix d'une obligation baisse-t-il quand les taux montent ? Tu apprends à calculer le prix d'une obligation à
+      partir de son taux de rendement, à reconnaître prime, pair et décote, à valoriser une obligation sur une courbe
+      de taux spot, à en déduire les taux à terme, puis à mesurer la sensibilité du prix par la duration et la
+      convexité. Exemples fictifs. Définitions formelles, animation de la courbe prix-rendement, exemples résolus pas à
+      pas, erreurs fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#obligations", "#duration", "#examenFM", "#manga"]
+  en:
+    titre: "Bonds and the yield curve: why does the price fall when rates rise? | Actuarial path 7"
+    miniature: "RATES +1% = PRICE −4.26%"
+    description: >-
+      Session A1 s05 of the Actuarial path, from high school to professional actuarial exams. Why does a bond's price
+      fall when rates rise? You learn to compute the price of a bond from its yield, to recognize premium, par and
+      discount, to price a bond on a spot rate curve, to derive forward rates, then to measure price sensitivity with
+      duration and convexity. Fictional examples. Formal definitions, an animation of the price-yield curve, worked
+      examples step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#bonds", "#duration", "#examFM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: journal, x: 1000, y: 600, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-surprise, x: 1620, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Les taux montent… et mes obligations baissent ?", en: "Rates go up… and my bonds go down?"}, x: 1000, y: 210, largeur: 600, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Le prix d'une obligation = la valeur actuelle de ses flux", en: "A bond's price = the present value of its cash flows"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, voici la cinquième et dernière séance des mathématiques financières.",
+           "Actu-Basics Assurance, une entreprise fictive, place l'argent de ses clients en obligations, pour pouvoir payer plus tard ce qu'elle leur a promis.",
+           "Ce matin, Marvette lit dans le journal que les taux d'intérêt ont monté. Et la valeur des obligations de l'assureur a baissé. Pourquoi ?",
+           "Dans cette séance, tu apprends à calculer le prix d'une obligation, à lire une courbe des taux, et à mesurer la sensibilité de ce prix aux taux."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, here is the fifth and last session of financial mathematics.",
+           "Actu-Basics Insurance, a fictional company, invests its customers' money in bonds, so that it can later pay what it has promised them.",
+           "This morning, Marvette reads in the newspaper that interest rates have gone up. And the value of the insurer's bonds has gone down. Why?",
+           "In this session, you learn to compute the price of a bond, to read a yield curve, and to measure how sensitive this price is to rates."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 620
+    liste:
+      - {texte: {fr: "Obligation : 1 000 €, coupon 5 %, 5 ans", en: "Bond: €1,000, 5% coupon, 5 years"}, a: [0, 0.4]}
+      - {texte: {fr: "Prix si le rendement vaut 4 % ?", en: "Price at a 4% yield?"}, a: [0, 0.8]}
+      - {texte: {fr: "Variation si le rendement monte de 0,5 point ?", en: "Change if the yield rises by 0.5 point?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Une obligation fictive de nominal mille euros verse un coupon de cinq pour cent par an pendant cinq ans. Quel est son prix si son taux de rendement vaut quatre pour cent ?",
+           "Et de combien son prix varie-t-il si ce rendement monte d'un demi-point ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A fictional bond with a face value of one thousand euros pays a five percent coupon every year for five years. What is its price if its yield is four percent?",
+           "And by how much does its price change if this yield rises by half a point? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : les annuités certaines !", en: "Prerequisite: annuities certain!"}, x: 960, y: 230, largeur: 560, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut le facteur v et l'annuité immédiate a. Tout cela est dans la séance intérêt composé et annuités certaines."]
+      en: ["For this session, you need the factor v and the annuity-immediate a. All of this is in the session on compound interest and annuities certain."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Le prix d'une obligation", en: "The price of a bond"}, a: [1, 0.0]}
+      - {texte: {fr: "Prime, pair et décote", en: "Premium, par and discount"}, a: [2, 0.0]}
+      - {texte: {fr: "Courbe des taux et taux à terme", en: "Yield curve and forward rates"}, a: [3, 0.0]}
+      - {texte: {fr: "Duration et convexité", en: "Duration and convexity"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, le prix d'une obligation, calculé à partir de son taux de rendement.",
+           "Deux, la prime, le pair et la décote, et pourquoi le prix baisse quand le taux monte.",
+           "Trois, la courbe des taux spot, et les taux à terme qu'elle contient.",
+           "Quatre, la duration et la convexité, qui mesurent la sensibilité du prix aux taux."]
+      en: ["Here are the four chapters of this session.",
+           "One, the price of a bond, computed from its yield.",
+           "Two, premium, par and discount, and why the price falls when the rate rises.",
+           "Three, the spot rate curve, and the forward rates it contains.",
+           "Four, duration and convexity, which measure how sensitive the price is to rates."]
+
+  # ------------------------------------------------------------------ chapitre 1 · prix d'une obligation
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "le prix d'une obligation", en: "the price of a bond"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 580, hauteur: 280, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "5 coupons de 50 € + 1 000 € = 1 250 € ?", en: "5 coupons of €50 + €1,000 = €1,250?"}, x: 1320, y: 330, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre un, le prix d'une obligation. Une obligation est un prêt découpé en titres. Celui qui l'achète reçoit des coupons chaque année, puis le nominal à l'échéance.",
+           "Lina additionne tout ce que l'obligation promet, et trouve mille deux cent cinquante euros. Mais ces euros arrivent plus tard. Pour avoir un prix d'aujourd'hui, il faut les actualiser."]
+      en: ["Let us move on to chapter one, the price of a bond. A bond is a loan cut into securities. Whoever buys it receives coupons every year, then the face value at maturity.",
+           "Lina adds up everything the bond promises, and finds one thousand two hundred and fifty euros. But these euros come later. To get a price for today, we must discount them."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "prix et taux de rendement à l'échéance", en: "price and yield to maturity"}
+    hypotheses:
+      fr: "Une obligation de nominal F verse un coupon c = F q en fin d'année pendant n ans, puis F.\nAu taux de rendement à l'échéance y, son prix est la valeur actuelle de ces flux :"
+      en: "A bond with face value F pays a coupon c = F q at the end of each year for n years, then F.\nAt the yield to maturity y, its price is the present value of these cash flows:"
+    formule: 'P=\sum_{t=1}^{n}\dfrac{c}{(1+y)^{t}}+\dfrac{F}{(1+y)^{n}}=c\,a_{\overline{n}|y}+F\,v_{y}^{\,n}'
+    lecture: {fr: "Coupons = une annuité · nominal = un flux unique", en: "Coupons = an annuity · face value = a single payment"}
+    voix:
+      fr: ["Définition. Une obligation de nominal F verse chaque année un coupon c, égal au nominal fois le taux de coupon q, pendant n ans, puis rembourse le nominal. Son taux de rendement à l'échéance y est le taux qui actualise ces flux. Le prix vaut la somme des coupons actualisés, plus le nominal actualisé. C'est c fois l'annuité immédiate de n ans au taux y, plus F fois v puissance n.",
+           "Dit simplement, le prix est ce que valent aujourd'hui toutes les promesses de l'obligation. Les coupons forment une annuité, et le nominal est un seul flux, payé à la fin."]
+      en: ["Definition. A bond with face value F pays a coupon c each year, equal to the face value times the coupon rate q, for n years, then repays the face value. Its yield to maturity y is the rate that discounts these cash flows. The price is the sum of the discounted coupons, plus the discounted face value. It is c times the n-year annuity-immediate at rate y, plus F times v to the power n.",
+           "Put simply, the price is what all the bond's promises are worth today. The coupons form an annuity, and the face value is a single payment, made at the end."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "l'obligation de l'assureur", en: "the insurer's bond"}
+    cartouche: {fr: "1 000 € · coupon 5 % = 50 € par an · 5 ans · rendement 4 %", en: "€1,000 · 5% coupon = €50 a year · 5 years · 4% yield"}
+    taille: 62
+    lignes:
+      - {tex: {fr: 'a_{\overline{5}|4\%}=4{,}451822\qquad v^{5}=0{,}821927', en: 'a_{\overline{5}|4\%}=4.451822\qquad v^{5}=0.821927'}, a: [0, 0.6]}
+      - {largeur: 1000, tex: {fr: 'P=50\times 4{,}451822+1\,000\times 0{,}821927', en: 'P=50\times 4.451822+1{,}000\times 0.821927'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: 'P=222{,}59+821{,}93', en: 'P=222.59+821.93'}, a: [1, 0.9]}
+    resultat: {tex: {fr: '1\,044{,}52\ \text{€}', en: '\text{€}1{,}044.52'}, a: [2, 0.3]}
+    verification:
+      a: [3, 0.2]
+      bulle: {fr: "Moins que 1 250 € !", en: "Less than €1,250!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. L'obligation de l'assureur a un nominal de mille euros et un coupon de cinq pour cent, soit cinquante euros par an, pendant cinq ans. Au rendement de quatre pour cent, l'annuité immédiate de cinq ans vaut quatre virgule quatre cinq un huit deux deux, et v puissance cinq vaut zéro virgule huit deux un neuf deux sept.",
+           "Le prix vaut cinquante fois l'annuité, plus mille fois v puissance cinq.",
+           "Soit deux cent vingt-deux euros cinquante-neuf pour les coupons, plus huit cent vingt et un euros quatre-vingt-treize pour le nominal.",
+           "Le prix vaut mille quarante-quatre euros cinquante-deux.",
+           "C'est moins que les mille deux cent cinquante euros de Lina, car on a actualisé. Mais c'est plus que le nominal. On verra pourquoi au chapitre deux."]
+      en: ["Worked example, taken from the site's session. The insurer's bond has a face value of one thousand euros and a five percent coupon, which is fifty euros a year, for five years. At a four percent yield, the five-year annuity-immediate is four point four five one eight two two, and v to the power five is zero point eight two one nine two seven.",
+           "The price is fifty times the annuity, plus one thousand times v to the power five.",
+           "That is two hundred and twenty-two euros fifty-nine for the coupons, plus eight hundred and twenty-one euros ninety-three for the face value.",
+           "The price is one thousand and forty-four euros fifty-two.",
+           "It is less than Lina's one thousand two hundred and fifty euros, because we discounted. But it is more than the face value. We will see why in chapter two."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · direct application"}
+    pause: 6
+    enonce:
+      fr: "La même obligation (1 000 €, coupon 5 %, 5 ans).\nQuel est son prix si le rendement vaut 6 % ?"
+      en: "The same bond (€1,000, 5% coupon, 5 years).\nWhat is its price if the yield is 6%?"
+    taille: 62
+    lignes:
+      - {tex: {fr: 'a_{\overline{5}|6\%}=4{,}212364\qquad v^{5}=0{,}747258', en: 'a_{\overline{5}|6\%}=4.212364\qquad v^{5}=0.747258'}, a: [1, 0.4]}
+      - {tex: {fr: 'P=50\times 4{,}212364+1\,000\times 0{,}747258', en: 'P=50\times 4.212364+1{,}000\times 0.747258'}, a: [2, 0.3]}
+      - {largeur: 820, tex: {fr: 'P=210{,}62+747{,}26', en: 'P=210.62+747.26'}, a: [2, 0.9]}
+    resultat: {tex: {fr: '957{,}88\ \text{€}', en: '\text{€}957.88'}}
+    voix:
+      fr: ["À toi de jouer maintenant ! La même obligation, nominal mille euros, coupon de cinq pour cent, cinq ans. Quel est son prix si le rendement vaut six pour cent ? Mets la vidéo sur pause.",
+           "À six pour cent, l'annuité immédiate de cinq ans vaut quatre virgule deux un deux trois six quatre, et v puissance cinq vaut zéro virgule sept quatre sept deux cinq huit.",
+           "Le prix vaut cinquante fois l'annuité, plus mille fois v puissance cinq.",
+           "Soit deux cent dix euros soixante-deux, plus sept cent quarante-sept euros vingt-six.",
+           "Le prix vaut neuf cent cinquante-sept euros quatre-vingt-huit. Le rendement a monté, et le prix a baissé."]
+      en: ["Your turn now! The same bond, face value one thousand euros, five percent coupon, five years. What is its price if the yield is six percent? Pause the video.",
+           "At six percent, the five-year annuity-immediate is four point two one two three six four, and v to the power five is zero point seven four seven two five eight.",
+           "The price is fifty times the annuity, plus one thousand times v to the power five.",
+           "That is two hundred and ten euros sixty-two, plus seven hundred and forty-seven euros twenty-six.",
+           "The price is nine hundred and fifty-seven euros eighty-eight. The yield went up, and the price went down."]
+
+  # ------------------------------------------------------------------ chapitre 2 · prime, pair, décote
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "prime, pair et décote", en: "premium, par and discount"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 580, hauteur: 280, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Pourquoi payer plus que 1 000 € ?", en: "Why pay more than €1,000?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre deux, la prime, le pair et la décote. Marvette se demande pourquoi l'assureur paierait mille quarante-quatre euros pour récupérer mille euros.",
+           "La réponse est dans le coupon. Quand il paie plus que le marché, l'obligation vaut plus que son nominal."]
+      en: ["Let us move on to chapter two, premium, par and discount. Marvette wonders why the insurer would pay one thousand and forty-four euros to get back one thousand euros.",
+           "The answer is in the coupon. When it pays more than the market, the bond is worth more than its face value."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "prime, pair et décote", en: "premium, par and discount"}
+    hypotheses:
+      fr: "L'écart entre le prix et le nominal est la valeur actuelle de l'écart entre le coupon c et l'intérêt F y :\nprime si q > y, pair si q = y, décote si q < y."
+      en: "The gap between price and face value is the present value of the gap between the coupon c and the interest F y:\npremium if q > y, par if q = y, discount if q < y."
+    formule: 'P-F=(c-F\,y)\,a_{\overline{n}|y}'
+    lecture: {fr: "À flux fixés, le prix baisse quand y monte", en: "With fixed cash flows, the price falls when y rises"}
+    voix:
+      fr: ["Définition. L'écart entre le prix et le nominal, P moins F, vaut c moins F fois y, multiplié par l'annuité immédiate. Si le taux de coupon q dépasse le rendement y, le prix dépasse le nominal, c'est une prime. Si les deux sont égaux, le prix égale le nominal, on dit au pair. Si le coupon est plus faible, c'est une décote.",
+           "Dit simplement, chaque année, l'obligation paie c, alors que le marché ne demande que F fois y. L'acheteur paie aujourd'hui la valeur actuelle de ce surplus. Et comme les flux sont fixés par le contrat, le prix baisse toujours quand le rendement monte."]
+      en: ["Definition. The gap between the price and the face value, P minus F, equals c minus F times y, multiplied by the annuity-immediate. If the coupon rate q exceeds the yield y, the price exceeds the face value, which is a premium. If the two are equal, the price equals the face value, we say at par. If the coupon is lower, it is a discount.",
+           "Put simply, each year, the bond pays c, while the market only asks for F times y. The buyer pays today the present value of this surplus. And since the cash flows are fixed by the contract, the price always falls when the yield rises."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "le prix selon le rendement", en: "the price as a function of the yield"}
+    animation: prix_rendement
+    donnees: {nominal: 1000, coupon: 5, annees: 5, rendements: [4, 5, 6]}
+    perso: cubo-montre
+    bulle: {fr: "Le taux monte, le prix descend !", en: "The rate goes up, the price comes down!"}
+    a_bulle: [2, 0.8]
+    voix:
+      fr: ["Traçons le prix de l'obligation de l'assureur en fonction de son rendement. En abscisse, le rendement y. En ordonnée, le prix.",
+           "La courbe descend, de gauche à droite. Plus le rendement est élevé, plus les flux sont actualisés fortement, et plus le prix est bas. Elle est aussi bombée vers le bas. On dit qu'elle est convexe. La ligne en pointillé marque le pair, mille euros.",
+           "À quatre pour cent, le prix vaut mille quarante-quatre euros cinquante-deux, au-dessus du pair, c'est une prime. À cinq pour cent, le rendement égale le coupon, le prix vaut exactement mille euros. À six pour cent, il tombe à neuf cent cinquante-sept euros quatre-vingt-huit, c'est une décote.",
+           "La pente de la courbe dit à quelle vitesse le prix réagit aux taux. On la mesurera au chapitre quatre, avec la duration."]
+      en: ["Let us plot the price of the insurer's bond as a function of its yield. Along the horizontal axis, the yield y. Along the vertical axis, the price.",
+           "The curve goes down, from left to right. The higher the yield, the more strongly the cash flows are discounted, and the lower the price. It also bulges downwards. We say it is convex. The dashed line marks par, one thousand euros.",
+           "At four percent, the price is one thousand and forty-four euros fifty-two, above par, which is a premium. At five percent, the yield equals the coupon, and the price is exactly one thousand euros. At six percent, it drops to nine hundred and fifty-seven euros eighty-eight, which is a discount.",
+           "The slope of the curve tells how fast the price reacts to rates. We will measure it in chapter four, with duration."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "la prime, en une ligne", en: "the premium, in one line"}
+    cartouche: {fr: "c = 50 € · F y = 1 000 × 4 % = 40 € · a 5 à 4 % = 4,451822", en: "c = €50 · F y = 1,000 × 4% = €40 · a 5 at 4% = 4.451822"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'P-F=(50-40)\times 4{,}451822', en: 'P-F=(50-40)\times 4.451822'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 'P-F=44{,}52\ \text{€}', en: 'P-F=\text{€}44.52'}, a: [1, 0.3]}
+    resultat: {tex: {fr: 'P=1\,044{,}52\ \text{€}', en: 'P=\text{€}1{,}044.52'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Même prix qu'à l'exemple 1.1 !", en: "Same price as in example 1.1!"}
+    voix:
+      fr: ["Exemple résolu. Le coupon vaut cinquante euros, alors que le marché, à quatre pour cent, ne demande que quarante euros par an. L'écart de dix euros par an, pendant cinq ans, s'actualise avec l'annuité, quatre virgule quatre cinq un huit deux deux.",
+           "La prime vaut quarante-quatre euros cinquante-deux.",
+           "Le prix vaut donc mille quarante-quatre euros cinquante-deux, exactement comme à l'exemple un point un, mais en une seule ligne."]
+      en: ["Worked example. The coupon is fifty euros, while the market, at four percent, only asks for forty euros a year. The gap of ten euros a year, for five years, is discounted with the annuity, four point four five one eight two two.",
+           "The premium is forty-four euros fifty-two.",
+           "So the price is one thousand and forty-four euros fifty-two, exactly as in example one point one, but in a single line."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Et l'actualisation ?", en: "What about discounting?"}
+    faux: {fr: 'P=5\times 50+1\,000=1\,250\ \text{€}', en: 'P=5\times 50+1{,}000=\text{€}1{,}250'}
+    explication: {fr: '\text{chaque flux est actualisé}', en: '\text{each cash flow is discounted}'}
+    cartouche: {fr: "Un euro reçu dans cinq ans vaut moins qu'un euro aujourd'hui.", en: "A euro received in five years is worth less than a euro today."}
+    correction: {fr: 'P=50\,a_{\overline{5}|}+1\,000\,v^{5}=1\,044{,}52\ \text{€}', en: 'P=50\,a_{\overline{5}|}+1{,}000\,v^{5}=\text{€}1{,}044.52'}
+    voix:
+      fr: ["Erreur fréquente, additionner les flux sans les actualiser. On trouverait mille deux cent cinquante euros, quel que soit le taux.",
+           "Mais un euro reçu dans cinq ans vaut moins qu'un euro aujourd'hui. Chaque coupon et le nominal doivent être actualisés. Au rendement de quatre pour cent, on retrouve mille quarante-quatre euros cinquante-deux."]
+      en: ["A common mistake is adding up the cash flows without discounting them. We would find one thousand two hundred and fifty euros, whatever the rate.",
+           "But a euro received in five years is worth less than a euro today. Each coupon and the face value must be discounted. At a four percent yield, we get back one thousand and forty-four euros fifty-two."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 2.1 · fondamental", en: "exercise 2.1 · fundamental"}
+    pause: 8
+    enonce:
+      fr: "1 000 €, coupon 4 %, 4 ans, rendement 5 %.\nPrime, pair ou décote ? Quel est le prix ?"
+      en: "€1,000, 4% coupon, 4 years, 5% yield.\nPremium, par or discount? What is the price?"
+    taille: 62
+    lignes:
+      - {tex: {fr: '4\ \%<5\ \%\ :\ \text{décote}', en: '4\%<5\%:\ \text{discount}'}, a: [1, 0.4]}
+      - {tex: {fr: 'P=40\times 3{,}545951+1\,000\times 0{,}822702', en: 'P=40\times 3.545951+1{,}000\times 0.822702'}, a: [2, 0.3]}
+      - {largeur: 820, tex: {fr: 'P=141{,}84+822{,}70', en: 'P=141.84+822.70'}, a: [2, 0.9]}
+    resultat: {tex: {fr: '964{,}54\ \text{€}', en: '\text{€}964.54'}}
+    voix:
+      fr: ["À toi de jouer ! Une obligation de nominal mille euros verse un coupon de quatre pour cent pendant quatre ans. Son rendement vaut cinq pour cent. Est-elle en prime, au pair ou en décote ? Et quel est son prix ? Mets la vidéo sur pause.",
+           "Le taux de coupon, quatre pour cent, est plus faible que le rendement, cinq pour cent. L'obligation cote donc en décote.",
+           "Le coupon vaut quarante euros. À cinq pour cent, l'annuité de quatre ans vaut trois virgule cinq quatre cinq neuf cinq un, et v puissance quatre vaut zéro virgule huit deux deux sept zéro deux.",
+           "Soit cent quarante et un euros quatre-vingt-quatre, plus huit cent vingt-deux euros soixante-dix.",
+           "Le prix vaut neuf cent soixante-quatre euros cinquante-quatre, bien en dessous du nominal."]
+      en: ["Your turn! A bond with a face value of one thousand euros pays a four percent coupon for four years. Its yield is five percent. Is it at a premium, at par or at a discount? And what is its price? Pause the video.",
+           "The coupon rate, four percent, is lower than the yield, five percent. So the bond trades at a discount.",
+           "The coupon is forty euros. At five percent, the four-year annuity is three point five four five nine five one, and v to the power four is zero point eight two two seven zero two.",
+           "That is one hundred and forty-one euros eighty-four, plus eight hundred and twenty-two euros seventy.",
+           "The price is nine hundred and sixty-four euros fifty-four, well below the face value."]
+
+  # ------------------------------------------------------------------ chapitre 3 · courbe des taux et taux à terme
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "courbe des taux et taux à terme", en: "yield curve and forward rates"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 580, hauteur: 270, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-surprise, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Un taux différent pour chaque année ?", en: "A different rate for each year?"}, x: 1320, y: 340, largeur: 440, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre trois, la courbe des taux et les taux à terme. Sur les marchés, on ne prête pas au même taux pour un an, pour deux ans ou pour trois ans.",
+           "Lina découvre qu'il existe un taux pour chaque durée. L'ensemble de ces taux forme la courbe des taux."]
+      en: ["Let us move on to chapter three, the yield curve and forward rates. On the markets, money is not lent at the same rate for one year, two years or three years.",
+           "Lina discovers that there is a rate for each length of time. Together, these rates form the yield curve."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "taux spot et taux à terme", en: "spot rates and forward rates"}
+    hypotheses:
+      fr: "Le taux spot s t actualise un flux unique payé dans t ans. Le taux à terme f t−1,t est le taux\nimplicite entre les dates t − 1 et t : les deux placements doivent valoir autant."
+      en: "The spot rate s t discounts a single payment made in t years. The forward rate f t−1,t is the implied\nrate between times t − 1 and t: both investments must be worth the same."
+    formule: 'P=\sum_{t=1}^{n}\dfrac{C_{t}}{(1+s_{t})^{t}}\qquad 1+f_{t-1,t}=\dfrac{(1+s_{t})^{t}}{(1+s_{t-1})^{t-1}}'
+    lecture: {fr: "Chaque flux est actualisé à son propre taux", en: "Each cash flow is discounted at its own rate"}
+    voix:
+      fr: ["Définition. Le taux spot s t est le taux qui actualise un flux unique payé dans t ans. Le prix d'une obligation sur la courbe est la somme de chaque flux C t, actualisé à son propre taux spot.",
+           "Le taux à terme entre les dates t moins un et t est le taux implicite entre ces deux dates futures. Placer t ans au taux spot doit valoir autant que placer t moins un ans, puis encore un an au taux à terme. Sinon, il y aurait un gain sans risque. Un plus le taux à terme vaut donc un plus s t puissance t, divisé par un plus s t moins un, puissance t moins un."]
+      en: ["Definition. The spot rate s t is the rate that discounts a single payment made in t years. The price of a bond on the curve is the sum of each cash flow C t, discounted at its own spot rate.",
+           "The forward rate between times t minus one and t is the implied rate between these two future dates. Investing for t years at the spot rate must be worth as much as investing for t minus one years, then one more year at the forward rate. Otherwise, there would be a risk-free gain. So one plus the forward rate equals one plus s t to the power t, divided by one plus s t minus one, to the power t minus one."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "une obligation sur la courbe", en: "a bond on the curve"}
+    cartouche: {fr: "1 000 €, coupon 5 %, 3 ans · s1 = 3 % · s2 = 3,5 % · s3 = 4 %", en: "€1,000, 5% coupon, 3 years · s1 = 3% · s2 = 3.5% · s3 = 4%"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'P=\dfrac{50}{1{,}03}+\dfrac{50}{1{,}035^{2}}+\dfrac{1\,050}{1{,}04^{3}}', en: 'P=\dfrac{50}{1.03}+\dfrac{50}{1.035^{2}}+\dfrac{1{,}050}{1.04^{3}}'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 'P=48{,}54+46{,}68+933{,}45', en: 'P=48.54+46.68+933.45'}, a: [1, 0.5]}
+    resultat: {tex: {fr: '1\,028{,}67\ \text{€}', en: '\text{€}1{,}028.67'}, a: [2, 0.2]}
+    verification:
+      a: [3, 0.2]
+      bulle: {fr: "Rendement unique : 3,97 %, pas 4 %", en: "Single yield: 3.97%, not 4%"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Une obligation de nominal mille euros, coupon de cinq pour cent, sur trois ans. Les taux spot valent trois pour cent à un an, trois virgule cinq pour cent à deux ans et quatre pour cent à trois ans. On actualise chaque flux à son propre taux. Cinquante euros sur un virgule zéro trois, cinquante euros sur un virgule zéro trois cinq au carré, et mille cinquante euros sur un virgule zéro quatre au cube.",
+           "Cela donne quarante-huit euros cinquante-quatre, quarante-six euros soixante-huit, et neuf cent trente-trois euros quarante-cinq.",
+           "Le prix vaut mille vingt-huit euros soixante-sept.",
+           "Le taux de rendement unique qui redonne ce prix vaut environ trois virgule neuf sept pour cent. Ce n'est pas le taux spot à trois ans, car les coupons, actualisés à trois et trois virgule cinq pour cent, le tirent un peu vers le bas."]
+      en: ["Worked example, taken from the site's session. A bond with a face value of one thousand euros, a five percent coupon, over three years. The spot rates are three percent for one year, three point five percent for two years and four percent for three years. We discount each cash flow at its own rate. Fifty euros over one point zero three, fifty euros over one point zero three five squared, and one thousand and fifty euros over one point zero four cubed.",
+           "That gives forty-eight euros fifty-four, forty-six euros sixty-eight, and nine hundred and thirty-three euros forty-five.",
+           "The price is one thousand and twenty-eight euros sixty-seven.",
+           "The single yield that gives back this price is about three point nine seven percent. It is not the three-year spot rate, because the coupons, discounted at three and three point five percent, pull it down a little."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 3.2", en: "EXAMPLE 3.2"}
+    sous_titre: {fr: "les taux à terme de la courbe", en: "the forward rates of the curve"}
+    cartouche: {fr: "1,035 au carré = 1,071225 · 1,04 au cube = 1,124864", en: "1.035 squared = 1.071225 · 1.04 cubed = 1.124864"}
+    lignes:
+      - {largeur: 820, tex: {fr: '1+f_{1,2}=\dfrac{1{,}071225}{1{,}03}=1{,}040024', en: '1+f_{1,2}=\dfrac{1.071225}{1.03}=1.040024'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: '1+f_{2,3}=\dfrac{1{,}124864}{1{,}071225}=1{,}050073', en: '1+f_{2,3}=\dfrac{1.124864}{1.071225}=1.050073'}, a: [1, 0.5]}
+    resultat: {tex: {fr: 'f_{2,3}=5{,}01\ \%', en: 'f_{2,3}=5.01\%'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.9]
+      bulle: {fr: "Courbe qui monte : les taux à terme montent plus vite", en: "Rising curve: forward rates rise faster"}
+    voix:
+      fr: ["Exemple résolu. Avec la même courbe, cherchons les taux à terme. Entre un an et deux ans, un plus le taux à terme vaut un virgule zéro trois cinq au carré, soit un virgule zéro sept un deux deux cinq, divisé par un virgule zéro trois. Cela donne un virgule zéro quatre zéro zéro deux quatre.",
+           "Entre deux ans et trois ans, on divise un virgule zéro quatre au cube, un virgule un deux quatre huit six quatre, par un virgule zéro sept un deux deux cinq. Cela donne un virgule zéro cinq zéro zéro sept trois.",
+           "Les taux à terme valent environ quatre pour cent, puis cinq virgule zéro un pour cent. Quand la courbe monte, les taux à terme sont au-dessus des taux spot. Attention, ce sont des taux implicites, pas des prévisions des taux futurs."]
+      en: ["Worked example. With the same curve, let us find the forward rates. Between one year and two years, one plus the forward rate equals one point zero three five squared, which is one point zero seven one two two five, divided by one point zero three. That gives one point zero four zero zero two four.",
+           "Between two years and three years, we divide one point zero four cubed, one point one two four eight six four, by one point zero seven one two two five. That gives one point zero five zero zero seven three.",
+           "The forward rates are about four percent, then five point zero one percent. When the curve rises, the forward rates are above the spot rates. Careful, these are implied rates, not forecasts of future rates."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La moyenne des deux taux ?", en: "The average of the two rates?"}
+    faux: {fr: 'f_{1,2}=\dfrac{3\ \%+3{,}5\ \%}{2}=3{,}25\ \%', en: 'f_{1,2}=\dfrac{3\%+3.5\%}{2}=3.25\%'}
+    explication: {fr: '\text{on compare des placements}', en: '\text{we compare investments}'}
+    cartouche: {fr: "Deux ans au taux spot = un an au taux spot, puis un an au taux à terme.", en: "Two years at the spot rate = one year at the spot rate, then one year at the forward rate."}
+    correction: {fr: 'f_{1,2}=\dfrac{1{,}035^{2}}{1{,}03}-1=4{,}00\ \%', en: 'f_{1,2}=\dfrac{1.035^{2}}{1.03}-1=4.00\%'}
+    voix:
+      fr: ["Erreur fréquente, prendre la moyenne des deux taux spot. On trouverait trois virgule deux cinq pour cent, qui n'a aucun sens ici.",
+           "Le taux à terme vient de la comparaison de deux placements. Deux ans au taux spot de trois virgule cinq pour cent doivent valoir autant qu'un an à trois pour cent, puis un an au taux à terme. On trouve quatre pour cent, au-dessus des deux taux spot."]
+      en: ["A common mistake is taking the average of the two spot rates. We would find three point two five percent, which makes no sense here.",
+           "The forward rate comes from comparing two investments. Two years at the spot rate of three point five percent must be worth as much as one year at three percent, then one year at the forward rate. We find four percent, above both spot rates."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 7
+    enonce:
+      fr: "Taux spot : s1 = 2 % et s2 = 3 %.\nQuel est le taux à terme f 1,2 entre un an et deux ans ?"
+      en: "Spot rates: s1 = 2% and s2 = 3%.\nWhat is the forward rate f 1,2 from year 1 to year 2?"
+    lignes:
+      - {largeur: 820, tex: {fr: '1{,}03^{2}=1{,}0609', en: '1.03^{2}=1.0609'}, a: [1, 0.4]}
+      - {largeur: 820, tex: {fr: '1+f_{1,2}=\dfrac{1{,}0609}{1{,}02}=1{,}040098', en: '1+f_{1,2}=\dfrac{1.0609}{1.02}=1.040098'}, a: [2, 0.3]}
+    resultat: {tex: {fr: 'f_{1,2}=4{,}01\ \%', en: 'f_{1,2}=4.01\%'}}
+    voix:
+      fr: ["À toi de jouer ! Les taux spot valent deux pour cent à un an et trois pour cent à deux ans. Quel est le taux à terme entre un an et deux ans ? Mets la vidéo sur pause.",
+           "Un virgule zéro trois au carré vaut un virgule zéro six zéro neuf.",
+           "On le divise par un virgule zéro deux, et l'on trouve un virgule zéro quatre zéro zéro neuf huit.",
+           "Le taux à terme vaut environ quatre virgule zéro un pour cent, bien plus que la moyenne de deux virgule cinq pour cent."]
+      en: ["Your turn! The spot rates are two percent for one year and three percent for two years. What is the forward rate between one and two years? Pause the video.",
+           "One point zero three squared is one point zero six zero nine.",
+           "We divide it by one point zero two, and we find one point zero four zero zero nine eight.",
+           "The forward rate is about four point zero one percent, much more than the average of two point five percent."]
+
+  # ------------------------------------------------------------------ chapitre 4 · duration et convexité
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "duration et convexité", en: "duration and convexity"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 590, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Si les taux montent d'un point, on perd combien ?", en: "If rates rise by one point, how much do we lose?"}, x: 1320, y: 340, largeur: 460, a: [0, 0.6]}]
+    voix:
+      fr: ["Passons au chapitre quatre, la duration et la convexité. John doit dire à la direction de l'assureur combien vaudraient ses obligations si les taux montaient d'un point.",
+           "On pourrait tout recalculer. Mais deux nombres suffisent pour une bonne estimation, la duration et la convexité."]
+      en: ["Let us move on to chapter four, duration and convexity. John must tell the insurer's management how much its bonds would be worth if rates rose by one point.",
+           "We could recompute everything. But two numbers are enough for a good estimate, duration and convexity."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "duration et convexité", en: "duration and convexity"}
+    hypotheses:
+      fr: "La duration de Macaulay est la date moyenne des flux, pondérée par leurs valeurs actuelles ; la duration\nmodifiée et la convexité donnent la variation relative du prix pour un petit choc de rendement :"
+      en: "Macaulay duration is the average date of the cash flows, weighted by their present values; modified\nduration and convexity give the relative change in price for a small yield shock:"
+    formule: 'D_{Mac}=\dfrac{\sum t\,VA(C_{t})}{P}\quad D_{mod}=\dfrac{D_{Mac}}{1+y}\quad \dfrac{\Delta P}{P}\approx -D_{mod}\,\Delta y+\dfrac{1}{2}\,C\,(\Delta y)^{2}'
+    lecture: {fr: "C : convexité · choc en décimal (1 point = 0,01)", en: "C: convexity · shock as a decimal (1 point = 0.01)"}
+    voix:
+      fr: ["Définition. La duration de Macaulay est la date moyenne à laquelle l'obligation paie, chaque date étant pondérée par la valeur actuelle de son flux, divisée par le prix. Elle se mesure en années. La duration modifiée est la duration de Macaulay divisée par un plus y.",
+           "Pour un petit choc de rendement, delta y, la variation relative du prix vaut environ moins la duration modifiée fois delta y, plus un demi fois la convexité fois delta y au carré. La convexité mesure la courbure que l'on a vue au chapitre deux. Le choc s'écrit en décimal. Un point, c'est zéro virgule zéro un."]
+      en: ["Definition. Macaulay duration is the average date at which the bond pays, each date being weighted by the present value of its cash flow, divided by the price. It is measured in years. Modified duration is Macaulay duration divided by one plus y.",
+           "For a small yield shock, delta y, the relative change in price is about minus the modified duration times delta y, plus one half times the convexity times delta y squared. Convexity measures the curvature we saw in chapter two. The shock is written as a decimal. One point is zero point zero one."]
+
+  - type: tableau
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "la duration de l'obligation de l'assureur", en: "the duration of the insurer's bond"}
+    colonnes: [{fr: "Date t", en: "Time t"}, {fr: "Flux", en: "Cash flow"}, {fr: "Valeur actuelle à 4 %", en: "Present value at 4%"}, {fr: "t × valeur actuelle", en: "t × present value"}]
+    lignes:
+      - [{fr: "1", en: "1"}, {fr: "50 €", en: "€50"}, {fr: "48,08 €", en: "€48.08"}, {fr: "48,08", en: "48.08"}]
+      - [{fr: "2", en: "2"}, {fr: "50 €", en: "€50"}, {fr: "46,23 €", en: "€46.23"}, {fr: "92,46", en: "92.46"}]
+      - [{fr: "3", en: "3"}, {fr: "50 €", en: "€50"}, {fr: "44,45 €", en: "€44.45"}, {fr: "133,35", en: "133.35"}]
+      - [{fr: "4", en: "4"}, {fr: "50 €", en: "€50"}, {fr: "42,74 €", en: "€42.74"}, {fr: "170,96", en: "170.96"}]
+      - [{fr: "5", en: "5"}, {fr: "1 050 €", en: "€1,050"}, {fr: "863,02 €", en: "€863.02"}, {fr: "4 315,12", en: "4,315.12"}]
+      - [{fr: "Total", en: "Total"}, {fr: "", en: ""}, {fr: "1 044,52 €", en: "€1,044.52"}, {fr: "4 759,96", en: "4,759.96"}]
+    a_lignes: {0: [0, 0.3], 1: [0, 0.4], 2: [0, 0.5], 3: [0, 0.6], 4: [0, 0.7], 5: [0, 0.8]}
+    reponses: [2, 3]
+    a_reponses: {0: [1, 0.2], 1: [1, 0.4], 2: [1, 0.6], 3: [1, 0.8], 4: [1, 1.0], 5: [2, 0.3]}
+    surligne: [{ligne: 4, colonne: 2, a: [2, 0.9], etiquette: {fr: "83 % du prix", en: "83% of the price"}}]
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Pour l'obligation de l'assureur, à quatre pour cent, on liste les cinq flux, quatre coupons de cinquante euros, puis mille cinquante euros à la cinquième année.",
+           "On actualise chaque flux, puis on le multiplie par sa date. Le premier coupon vaut quarante-huit euros huit aujourd'hui. Le dernier flux vaut huit cent soixante-trois euros deux, et fois cinq, quatre mille trois cent quinze euros douze.",
+           "Les valeurs actuelles redonnent le prix, mille quarante-quatre euros cinquante-deux. Et la somme des dates pondérées vaut quatre mille sept cent cinquante-neuf virgule quatre-vingt-seize.",
+           "Le dernier flux pèse à lui seul quatre-vingt-trois pour cent du prix. La date moyenne sera donc proche de cinq ans."]
+      en: ["Worked example, taken from the site's session. For the insurer's bond, at four percent, we list the five cash flows, four coupons of fifty euros, then one thousand and fifty euros in the fifth year.",
+           "We discount each cash flow, then multiply it by its date. The first coupon is worth forty-eight euros eight today. The last cash flow is worth eight hundred and sixty-three euros two, and times five, four thousand three hundred and fifteen euros twelve.",
+           "The present values give back the price, one thousand and forty-four euros fifty-two. And the sum of the weighted dates is four thousand seven hundred and fifty-nine point nine six.",
+           "The last cash flow alone weighs eighty-three percent of the price. So the average date will be close to five years."]
+
+  - type: calcul
+    titre: {fr: "EXEMPLE 4.2", en: "EXAMPLE 4.2"}
+    sous_titre: {fr: "et si les taux montent d'un point ?", en: "what if rates rise by one point?"}
+    cartouche: {fr: "Convexité de l'obligation : C = 24,4766 · choc : 1 point = 0,01", en: "Convexity of the bond: C = 24.4766 · shock: 1 point = 0.01"}
+    lignes:
+      - {largeur: 820, tex: {fr: 'D_{Mac}=\dfrac{4\,759{,}96}{1\,044{,}52}=4{,}5571', en: 'D_{Mac}=\dfrac{4{,}759.96}{1{,}044.52}=4.5571'}, a: [0, 0.6]}
+      - {largeur: 820, tex: {fr: 'D_{mod}=\dfrac{4{,}5571}{1{,}04}=4{,}3818', en: 'D_{mod}=\dfrac{4.5571}{1.04}=4.3818'}, a: [1, 0.3]}
+      - {largeur: 820, tex: {fr: '-4{,}3818\times 0{,}01+\dfrac{1}{2}\times 24{,}4766\times 0{,}01^{2}', en: '-4.3818\times 0.01+\dfrac{1}{2}\times 24.4766\times 0.01^{2}'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '-4{,}26\ \%', en: '-4.26\%'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.9]
+      bulle: {fr: "Exact : −4,26 % aussi !", en: "Exact: −4.26% too!"}
+    voix:
+      fr: ["Exemple résolu. La duration de Macaulay vaut quatre mille sept cent cinquante-neuf virgule quatre-vingt-seize, divisé par le prix. Cela fait quatre virgule cinq cinq sept un ans.",
+           "La duration modifiée vaut ce nombre divisé par un virgule zéro quatre, soit quatre virgule trois huit un huit.",
+           "Pour un choc d'un point, on calcule moins quatre virgule trois huit un huit fois zéro virgule zéro un, plus un demi fois la convexité, vingt-quatre virgule quatre sept six six, fois zéro virgule zéro un au carré.",
+           "Le prix baisse d'environ quatre virgule deux six pour cent. La duration seule aurait annoncé moins quatre virgule trois huit pour cent. La convexité corrige la courbure.",
+           "Vérifions. À cinq pour cent, le prix exact vaut mille euros, soit une baisse de quatre virgule deux six pour cent. L'estimation est excellente."]
+      en: ["Worked example. Macaulay duration is four thousand seven hundred and fifty-nine point nine six, divided by the price. That makes four point five five seven one years.",
+           "Modified duration is this number divided by one point zero four, which is four point three eight one eight.",
+           "For a one-point shock, we compute minus four point three eight one eight times zero point zero one, plus one half times the convexity, twenty-four point four seven six six, times zero point zero one squared.",
+           "The price falls by about four point two six percent. Duration alone would have announced minus four point three eight percent. Convexity corrects for the curvature.",
+           "Let us check. At five percent, the exact price is one thousand euros, a fall of four point two six percent. The estimate is excellent."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Une baisse de 438 % ?", en: "A fall of 438%?"}
+    faux: {fr: '-4{,}3818\times 1=-438\ \%', en: '-4.3818\times 1=-438\%'}
+    explication: {fr: '\text{1 point = 0,01}', en: '\text{1 point = 0.01}'}
+    cartouche: {fr: "Le choc de rendement s'écrit toujours en décimal.", en: "The yield shock is always written as a decimal."}
+    correction: {fr: '-4{,}3818\times 0{,}01=-4{,}38\ \%', en: '-4.3818\times 0.01=-4.38\%'}
+    voix:
+      fr: ["Erreur fréquente, entrer un au lieu de zéro virgule zéro un pour un choc d'un point. On trouverait une baisse de quatre cent trente-huit pour cent, ce qui est absurde.",
+           "Le choc s'écrit toujours en décimal. Un point vaut zéro virgule zéro un, et la duration seule donne une baisse de quatre virgule trois huit pour cent."]
+      en: ["A common mistake is entering one instead of zero point zero one for a one-point shock. We would find a fall of four hundred and thirty-eight percent, which is absurd.",
+           "The shock is always written as a decimal. One point is zero point zero one, and duration alone gives a fall of four point three eight percent."]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET LIMITES", en: "ASSUMPTIONS AND LIMITS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Coupons annuels, taux effectifs, flux certains", en: "Annual coupons, effective rates, certain flows"}, a: [0, 0.3]}
+      - {texte: {fr: "Risques : défaut, liquidité, réinvestissement", en: "Risks: default, liquidity, reinvestment"}, a: [0, 0.8]}
+      - {texte: {fr: "Duration et convexité : petits chocs seulement", en: "Duration and convexity: small shocks only"}, a: [1, 0.3]}
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Ces calculs supposent des coupons annuels, des taux effectifs, et des flux certains, sans option ni frais. Dans la réalité, l'émetteur peut faire défaut, l'obligation peut être difficile à revendre, et les coupons se réinvestissent à des taux inconnus. Le taux de rendement à l'échéance n'est donc pas un rendement garanti.",
+           "Enfin, la duration et la convexité sont des approximations locales. Pour un grand choc de taux, on recalcule le prix exact."]
+      en: ["These calculations assume annual coupons, effective rates, and certain cash flows, with no options or fees. In reality, the issuer may default, the bond may be hard to sell, and the coupons are reinvested at unknown rates. So the yield to maturity is not a guaranteed return.",
+           "Finally, duration and convexity are local approximations. For a large rate shock, we recompute the exact price."]
+
+  - type: exercice
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "1 000 €, coupon 5 %, 5 ans, rendement 4 %. (a) Prix ?\n(b) Variation si y monte de 0,5 point ?"
+      en: "€1,000, 5% coupon, 5 years, 4% yield. (a) Price?\n(b) Change if y rises by 0.5 point?"
+    taille: 62
+    lignes:
+      - {tex: {fr: '(a)\ P=50\,a_{\overline{5}|}+1\,000\,v^{5}=1\,044{,}52\ \text{€}', en: '(a)\ P=50\,a_{\overline{5}|}+1{,}000\,v^{5}=\text{€}1{,}044.52'}, a: [1, 0.5]}
+      - {tex: {fr: '(b)\ -4{,}3818\times 0{,}005=-2{,}1909\ \%', en: '(b)\ -4.3818\times 0.005=-2.1909\%'}, a: [2, 0.3]}
+      - {largeur: 820, tex: {fr: '+\dfrac{1}{2}\times 24{,}4766\times 0{,}005^{2}=+0{,}0306\ \%', en: '+\dfrac{1}{2}\times 24.4766\times 0.005^{2}=+0.0306\%'}, a: [2, 0.8]}
+    resultat: {tex: {fr: '-2{,}16\ \%', en: '-2.16\%'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Une obligation de nominal mille euros, coupon de cinq pour cent, cinq ans, au rendement de quatre pour cent. Calcule son prix, puis estime sa variation si le rendement monte d'un demi-point. Sa duration modifiée vaut quatre virgule trois huit un huit et sa convexité vingt-quatre virgule quatre sept six six. Mets la vidéo sur pause.",
+           "Le prix, on l'a calculé au chapitre un. Il vaut mille quarante-quatre euros cinquante-deux, en prime.",
+           "Un demi-point s'écrit zéro virgule zéro zéro cinq. On calcule moins la duration modifiée fois zéro virgule zéro zéro cinq, plus un demi fois la convexité fois zéro virgule zéro zéro cinq au carré.",
+           "Le prix baisse d'environ deux virgule un six pour cent, soit environ vingt-deux euros cinquante-six. Le prix exact au rendement de quatre virgule cinq pour cent donne la même baisse au centième près."]
+      en: ["Here is the exam-style problem from the start. A bond with a face value of one thousand euros, a five percent coupon, five years, at a four percent yield. Compute its price, then estimate its change if the yield rises by half a point. Its modified duration is four point three eight one eight and its convexity twenty-four point four seven six six. Pause the video.",
+           "We computed the price in chapter one. It is one thousand and forty-four euros fifty-two, at a premium.",
+           "Half a point is written zero point zero zero five. We compute minus the modified duration times zero point zero zero five, plus one half times the convexity times zero point zero zero five squared.",
+           "The price falls by about two point one six percent, roughly twenty-two euros fifty-six. The exact price at a yield of four point five percent gives the same fall to the hundredth."]
+
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Prix = c a n + F v puissance n", en: "Price = c a n + F v to the n"}, a: [0, 0.3]}
+      - {texte: {fr: "Coupon > rendement : prime, sinon décote", en: "Coupon > yield: premium, else discount"}, a: [1, 0.2]}
+      - {texte: {fr: "Courbe spot : un taux par date · taux à terme", en: "Spot curve: one rate per date · forward rates"}, a: [2, 0.2]}
+      - {texte: {fr: "Sensibilité : duration, puis convexité", en: "Sensitivity: duration, then convexity"}, a: [3, 0.2]}
+    persos: [{nom: john-joie, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Résumons. Le prix d'une obligation est la valeur actuelle de ses coupons et de son nominal, c fois l'annuité plus F fois v puissance n.",
+           "Si le coupon dépasse le rendement, l'obligation cote en prime. S'il est plus faible, en décote. Et le prix baisse toujours quand le rendement monte.",
+           "Sur une courbe des taux, chaque flux est actualisé à son propre taux spot, et les taux à terme se déduisent en comparant des placements.",
+           "Enfin, la variation relative du prix vaut environ moins la duration modifiée fois le choc, plus un demi fois la convexité fois le choc au carré."]
+      en: ["Let us sum up. The price of a bond is the present value of its coupons and its face value, c times the annuity plus F times v to the power n.",
+           "If the coupon exceeds the yield, the bond trades at a premium. If it is lower, at a discount. And the price always falls when the yield rises.",
+           "On a yield curve, each cash flow is discounted at its own spot rate, and forward rates are derived by comparing investments.",
+           "Finally, the relative change in price is about minus the modified duration times the shock, plus one half times the convexity times the shock squared."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'P=c\,a_{\overline{n}|y}+F\,v_{y}^{\,n}\qquad \dfrac{\Delta P}{P}\approx -D_{mod}\,\Delta y'
+    phrase:
+      fr: "Les flux d'une obligation sont fixés : quand les taux montent, ils valent moins aujourd'hui, et le prix baisse."
+      en: "A bond's cash flows are fixed: when rates rise, they are worth less today, and the price falls."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Module suivant : Probabilités pour l'assurance", en: "Next module: Probability for insurance"}
+    voix:
+      fr: ["À retenir, les flux d'une obligation sont fixés par le contrat. Quand les taux montent, ils valent moins aujourd'hui, et le prix baisse. La duration dit de combien.",
+           "Et toi, voici ta question. Une obligation de nominal mille euros verse un coupon de six pour cent pendant trois ans, et son rendement vaut six pour cent. Quel est son prix, sans aucun calcul ? Donne ta réponse en commentaire, avec ton explication ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! C'était la dernière séance des mathématiques financières. La suite du parcours, c'est le module probabilités pour l'assurance. À très bientôt !"]
+      en: ["Key takeaway, a bond's cash flows are fixed by the contract. When rates rise, they are worth less today, and the price falls. Duration tells by how much.",
+           "Now here is your question. A bond with a face value of one thousand euros pays a six percent coupon for three years, and its yield is six percent. What is its price, without any calculation? Give your answer in the comments, with your explanation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done for making it to the end! This was the last session of financial mathematics. Next on the path is the module on probability for insurance. See you very soon!"]
+
+verifier:
+  - {expression: "(1 - 1.04 ** -5) / 0.04", attendu: 4.451822, tolerance: 0.000001, libelle: "Ex. 1.1 : a 5 à 4 %"}
+  - {expression: "1.04 ** -5", attendu: 0.821927, tolerance: 0.000001, libelle: "Ex. 1.1 : v puissance 5 à 4 %"}
+  - {expression: "50 * (1 - 1.04 ** -5) / 0.04", attendu: 222.59, tolerance: 0.005, libelle: "Ex. 1.1 : coupons"}
+  - {expression: "1000 * 1.04 ** -5", attendu: 821.93, tolerance: 0.005, libelle: "Ex. 1.1 : nominal actualisé"}
+  - {expression: "50 * (1 - 1.04 ** -5) / 0.04 + 1000 * 1.04 ** -5", attendu: 1044.52, tolerance: 0.005, libelle: "Ex. 1.1, 2.1, 4.1 : prix à 4 %"}
+  - {expression: "5 * 50 + 1000", attendu: 1250, tolerance: 0.000001, libelle: "Ouverture et erreur : somme sans actualiser"}
+  - {expression: "(1 - 1.06 ** -5) / 0.06", attendu: 4.212364, tolerance: 0.000001, libelle: "Exercice 1.1 : a 5 à 6 %"}
+  - {expression: "1.06 ** -5", attendu: 0.747258, tolerance: 0.000001, libelle: "Exercice 1.1 : v puissance 5 à 6 %"}
+  - {expression: "50 * (1 - 1.06 ** -5) / 0.06", attendu: 210.62, tolerance: 0.005, libelle: "Exercice 1.1 : coupons"}
+  - {expression: "1000 * 1.06 ** -5", attendu: 747.26, tolerance: 0.005, libelle: "Exercice 1.1 : nominal actualisé"}
+  - {expression: "50 * (1 - 1.06 ** -5) / 0.06 + 1000 * 1.06 ** -5", attendu: 957.88, tolerance: 0.005, libelle: "Exercice 1.1 et ex. 2.1 : prix à 6 %"}
+  - {expression: "50 * (1 - 1.05 ** -5) / 0.05 + 1000 * 1.05 ** -5", attendu: 1000, tolerance: 0.000001, libelle: "Ex. 2.1 : prix au pair à 5 %"}
+  - {expression: "(50 - 1000 * 0.04) * (1 - 1.04 ** -5) / 0.04", attendu: 44.52, tolerance: 0.005, libelle: "Ex. 2.2 : prime"}
+  - {expression: "(1 - 1.05 ** -4) / 0.05", attendu: 3.545951, tolerance: 0.000001, libelle: "Exercice 2.1 : a 4 à 5 %"}
+  - {expression: "1.05 ** -4", attendu: 0.822702, tolerance: 0.000001, libelle: "Exercice 2.1 : v puissance 4"}
+  - {expression: "40 * 3.545951", attendu: 141.84, tolerance: 0.005, libelle: "Exercice 2.1 : coupons"}
+  - {expression: "40 * (1 - 1.05 ** -4) / 0.05 + 1000 * 1.05 ** -4", attendu: 964.54, tolerance: 0.005, libelle: "Exercice 2.1 : prix"}
+  - {expression: "50 / 1.03", attendu: 48.54, tolerance: 0.005, libelle: "Ex. 3.1 : flux 1"}
+  - {expression: "50 / 1.035 ** 2", attendu: 46.68, tolerance: 0.005, libelle: "Ex. 3.1 : flux 2"}
+  - {expression: "1050 / 1.04 ** 3", attendu: 933.45, tolerance: 0.005, libelle: "Ex. 3.1 : flux 3"}
+  - {expression: "50 / 1.03 + 50 / 1.035 ** 2 + 1050 / 1.04 ** 3", attendu: 1028.67, tolerance: 0.005, libelle: "Ex. 3.1 : prix sur la courbe"}
+  - {expression: "50 / 1.039677 + 50 / 1.039677 ** 2 + 1050 / 1.039677 ** 3", attendu: 1028.67, tolerance: 0.01, libelle: "Ex. 3.1 : rendement unique 3,9677 %"}
+  - {expression: "1.035 ** 2", attendu: 1.071225, tolerance: 0.000001, libelle: "Ex. 3.2 : 1,035 au carré"}
+  - {expression: "1.04 ** 3", attendu: 1.124864, tolerance: 0.000001, libelle: "Ex. 3.2 : 1,04 au cube"}
+  - {expression: "1.035 ** 2 / 1.03", attendu: 1.040024, tolerance: 0.000001, libelle: "Ex. 3.2 et erreur : f 1,2"}
+  - {expression: "1.04 ** 3 / 1.035 ** 2", attendu: 1.050073, tolerance: 0.000001, libelle: "Ex. 3.2 : f 2,3"}
+  - {expression: "(3 + 3.5) / 2", attendu: 3.25, tolerance: 0.000001, libelle: "Erreur : moyenne"}
+  - {expression: "1.03 ** 2", attendu: 1.0609, tolerance: 0.000001, libelle: "Exercice 3.1 : 1,03 au carré"}
+  - {expression: "1.03 ** 2 / 1.02", attendu: 1.040098, tolerance: 0.000001, libelle: "Exercice 3.1 : f 1,2"}
+  - {expression: "50 / 1.04", attendu: 48.08, tolerance: 0.005, libelle: "Ex. 4.1 : VA 1"}
+  - {expression: "50 / 1.04 ** 2", attendu: 46.23, tolerance: 0.005, libelle: "Ex. 4.1 : VA 2"}
+  - {expression: "50 / 1.04 ** 3", attendu: 44.45, tolerance: 0.005, libelle: "Ex. 4.1 : VA 3"}
+  - {expression: "50 / 1.04 ** 4", attendu: 42.74, tolerance: 0.005, libelle: "Ex. 4.1 : VA 4"}
+  - {expression: "1050 / 1.04 ** 5", attendu: 863.02, tolerance: 0.005, libelle: "Ex. 4.1 : VA 5"}
+  - {expression: "2 * 50 / 1.04 ** 2", attendu: 92.46, tolerance: 0.005, libelle: "Ex. 4.1 : t VA 2"}
+  - {expression: "3 * 50 / 1.04 ** 3", attendu: 133.35, tolerance: 0.005, libelle: "Ex. 4.1 : t VA 3"}
+  - {expression: "4 * 50 / 1.04 ** 4", attendu: 170.96, tolerance: 0.005, libelle: "Ex. 4.1 : t VA 4"}
+  - {expression: "5 * 1050 / 1.04 ** 5", attendu: 4315.12, tolerance: 0.005, libelle: "Ex. 4.1 : t VA 5"}
+  - {expression: "50 / 1.04 + 2 * 50 / 1.04 ** 2 + 3 * 50 / 1.04 ** 3 + 4 * 50 / 1.04 ** 4 + 5 * 1050 / 1.04 ** 5", attendu: 4759.96, tolerance: 0.005, libelle: "Ex. 4.1 : somme des dates pondérées"}
+  - {expression: "1050 / 1.04 ** 5 / 1044.5182", attendu: 0.83, tolerance: 0.005, libelle: "Ex. 4.1 : poids du dernier flux (83 %)"}
+  - {expression: "4759.9601 / 1044.5182", attendu: 4.5571, tolerance: 0.00005, libelle: "Ex. 4.2 : duration de Macaulay"}
+  - {expression: "4.557087 / 1.04", attendu: 4.3818, tolerance: 0.00005, libelle: "Ex. 4.2 : duration modifiée"}
+  - {expression: "(2 * 50 / 1.04 + 6 * 50 / 1.04 ** 2 + 12 * 50 / 1.04 ** 3 + 20 * 50 / 1.04 ** 4 + 30 * 1050 / 1.04 ** 5) / 1044.5182 / 1.04 ** 2", attendu: 24.4766, tolerance: 0.00005, libelle: "Ex. 4.2 : convexité"}
+  - {expression: "-4.3818 * 0.01 + 0.5 * 24.4766 * 0.01 ** 2", attendu: -0.042594, tolerance: 0.000001, libelle: "Ex. 4.2 : variation estimée (+1 point)"}
+  - {expression: "1000 / 1044.5182 - 1", attendu: -0.042621, tolerance: 0.000001, libelle: "Ex. 4.2 : variation exacte (+1 point)"}
+  - {expression: "-4.3818 * 0.01", attendu: -0.043818, tolerance: 0.000001, libelle: "Ex. 4.2 et erreur : duration seule"}
+  - {expression: "-4.3818 * 1", attendu: -4.3818, tolerance: 0.000001, libelle: "Erreur : choc entré à 1 (−438 %)"}
+  - {expression: "-4.3818 * 0.005 + 0.5 * 24.4766 * 0.005 ** 2", attendu: -0.021603, tolerance: 0.000001, libelle: "Exercice 4.1 b : variation estimée"}
+  - {expression: "(50 * (1 - 1.045 ** -5) / 0.045 + 1000 * 1.045 ** -5) / 1044.5182 - 1", attendu: -0.021606, tolerance: 0.000001, libelle: "Exercice 4.1 b : variation exacte"}
+  - {expression: "-4.3818 * 0.005", attendu: -0.021909, tolerance: 0.000001, libelle: "Exercice 4.1 b : terme de duration"}
+  - {expression: "0.5 * 24.4766 * 0.005 ** 2", attendu: 0.000306, tolerance: 0.000001, libelle: "Exercice 4.1 b : terme de convexité"}
+  - {expression: "1044.5182 * 0.021603", attendu: 22.56, tolerance: 0.005, libelle: "Exercice 4.1 b : baisse en euros"}
+  - {expression: "60 * (1 - 1.06 ** -3) / 0.06 + 1000 * 1.06 ** -3", attendu: 1000, tolerance: 0.000001, libelle: "Question du public : au pair"}

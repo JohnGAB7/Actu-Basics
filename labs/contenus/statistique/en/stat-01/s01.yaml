@@ -1,0 +1,486 @@
+# English texts for session S01.01. Numbers, answers and tests live in contenus/statistique/stat-01/s01.yaml.
+titre: "Population, variables, scales and claim frequency"
+
+fiche:
+  vue_ensemble:
+    question: "Before any computation, what exactly does one row of my table describe, and which computations make sense on each column?"
+    pourquoi: "A description error can never be fixed by a finer computation. If you get the population, the unit or the scale wrong, an exact mean becomes a wrong answer to the right question. In insurance, dividing claims by a number of policies instead of an exposure distorts the frequency, and therefore the premium. This session sets the vocabulary that the SOA and CAS exams take for granted from the very first question."
+    objectifs:
+      - "Identify, in a problem, the population, the statistical unit and the sample, and compute the sampling fraction $f = n/N$."
+      - "Classify a variable (nominal or ordinal qualitative, discrete or continuous quantitative) and justify the classification."
+      - "Determine the measurement scale of a variable from its admissible transformations, and deduce which summaries make sense."
+      - "Read the grain of a table and spot double counting before a join."
+      - "Compute an exposure in policy-years, a claim frequency and the share of policies with a claim, without mixing them up."
+    prerequis:
+      - "Fractions, percentages and sums of a few numbers (end of high school level)."
+      - "Reading a two-way table."
+      - "No programming knowledge: the coding exercise starts with a user guide."
+    carte:
+      - "Who do we observe? Population, statistical unit, sample, sampling fraction."
+      - "What do we record? Qualitative and quantitative variables."
+      - "What can we compute? The four measurement scales and their admissible transformations."
+      - "How is the information stored? Table, row, column, grain."
+      - "First actuarial measure: exposure, claim frequency, share of policies with a claim."
+    duree_minutes: 60
+  cours_complet:
+    sections:
+      - titre: "1. Population, statistical unit, sample"
+        contenu: "Definition. The population is the set $\\Omega$ of all the units the question is about; its size is written $N$. A statistical unit is an element $\\omega$ of $\\Omega$. The sample is the part of the population actually observed, of size $n \\le N$. When $n = N$, it is a census. The sampling fraction is the share of the population that is observed. In plain words: the population answers “who is my question about?”, the sample answers “who do I actually have data on?”. The same study can change unit: the policy, the policyholder, the vehicle or the claim. Say which one before counting."
+        formules:
+          - formule: "f = \\frac{n}{N}, \\qquad 0 < f \\le 1"
+            explication: "With 200 clients surveyed out of 5,000, $f = 200/5\\,000 = 0.04$, that is 4%. Swapping $n$ and $N$ gives 25, which is not a share."
+      - titre: "2. Qualitative and quantitative variables"
+        contenu: "Definition. A variable is a map $X$ that assigns to each unit $\\omega$ a value $X(\\omega)$ taken from a set $E$. It is qualitative if $E$ is a set of categories, quantitative if $X(\\omega)$ is a number that measures or counts something. A qualitative variable is nominal if its categories have no natural order (city, colour, vehicle type), ordinal if they do (satisfaction from 1 to 5, low, medium or high risk). A quantitative variable is discrete if it takes isolated values, typically a count (number of claims), continuous if it can take any value in an interval (amount, duration, exact age). In plain words: a numeric code does not make a variable quantitative. Coding Dakar as 1 and Lomé as 3 does not make Lomé “three times Dakar”."
+      - titre: "3. Measurement scales and admissible transformations"
+        contenu: "Definition (Stevens, 1946). The scale of a variable is characterised by the transformations that can be applied to its values without changing the information. Nominal: any one-to-one mapping, you may rename the categories. Ordinal: any strictly increasing function, only the order matters. Interval: affine functions $y = ax + b$ with $a > 0$, the origin is a convention (temperature in °C). Ratio: functions $y = ax$ with $a > 0$, zero is a true zero (amount, duration, number of claims). Golden rule: a summary makes sense on a scale if its conclusion survives every admissible transformation. The median survives an increasing function, so it suits an ordinal scale; the mean survives an affine function, so it suits the interval scale and above; a “twice as much” ratio only survives $y = ax$, so it requires a ratio scale. In plain words: each scale adds one permitted operation to the previous one."
+        formules:
+          - formule: "\\text{nominal} \\subset \\text{ordinal} \\subset \\text{interval} \\subset \\text{ratio}"
+            explication: "Read as permitted operations: $=$ and $\\neq$; then $<$; then differences; then ratios. A richer scale allows everything the previous ones allow."
+          - formule: "y = \\tfrac{9}{5}x + 32 : \\quad \\frac{68}{50} = 1{,}36 \\neq \\frac{20}{10} = 2"
+            explication: "Going from °C to °F is an admissible affine transformation. The ratio “20 °C is twice 10 °C” does not survive: it was not information, just an artefact of the chosen zero."
+      - titre: "4. Data table and grain"
+        contenu: "Definition. A data table stores the observations: one row per statistical unit, one column per variable, one value per cell. The grain is what a row represents: a policy, a policy and a year, a claim. Two tables can only be joined safely if you know how their grains match. Joining a policy table (one row per policy) to a claims table (one row per claim) duplicates each policy as many times as it has claims. Counting rows or summing premiums after the join then counts policies with two claims twice. In plain words: before counting, ask yourself what a row is."
+      - titre: "5. Exposure, claim frequency and share of policies with a claim"
+        contenu: "Definition. The exposure $e_j$ of policy $j$ is its coverage time over the period studied, measured in years: 6 months is $0.5$ policy-year. The total exposure of a portfolio of $m$ policies is $E = \\sum_{j=1}^{m} e_j$. If $s_j$ is the number of claims of policy $j$ and $S = \\sum_{j=1}^{m} s_j$, the claim frequency is $S/E$, in claims per policy-year. The share of policies with a claim is the number of policies with at least one claim divided by $m$. In plain words: the frequency answers “how many claims per year of coverage?”, the share answers “what proportion of policies had at least one claim?”. They are two different questions, and dividing $S$ by $m$ answers neither once coverage times differ."
+        formules:
+          - formule: "E = \\sum_{j=1}^{m} e_j, \\qquad \\text{frequency} = \\frac{S}{E}, \\qquad \\text{share} = \\frac{\\#\\{j : s_j \\ge 1\\}}{m}"
+            explication: "With the 8 motorbike taxis of the session: $E = 6$, $S = 5$, frequency $5/6 \\approx 0.83$; 4 policies out of 8 have at least one claim, share $0.5$. The naive $5/8 = 0.625$ understates the frequency."
+  methodes:
+    methodes:
+      - titre: "Describe a study in five questions"
+        quand_utiliser: "At the start of every exercise, every dataset and every exam question that presents a study."
+        etapes:
+          - "Who is the question about? Write the population and its size $N$."
+          - "What is a unit? Choose a single statistical unit and write it down."
+          - "Who do we have data on? Write the sample, $n$ and the sampling fraction $f = n/N$."
+          - "What do we record? List the variables and their type."
+          - "What can we compute? Give the scale of each variable and the permitted summaries."
+        controles:
+          - "$f$ lies between 0 and 1; otherwise $n$ and $N$ are swapped."
+          - "Every variable is defined on the same unit as the population."
+        erreurs:
+          - "Taking the sample for the population."
+          - "Changing unit halfway (policy, then policyholder)."
+      - titre: "Classify a variable and choose its summaries"
+        quand_utiliser: "Before computing a mean, a median or a ratio."
+        etapes:
+          - "Are the values categories or quantities? Ignore numeric codes."
+          - "Categories: do they have a natural order? Yes: ordinal; no: nominal."
+          - "Quantities: a count or a measurement? Discrete or continuous."
+          - "Look for the admissible transformations: one-to-one, increasing, affine or linear."
+          - "Deduce the permitted summaries: mode; median; mean; ratios."
+        controles:
+          - "Does the summary keep its conclusion if the unit or the coding changes?"
+        erreurs:
+          - "Computing the mean of city codes."
+          - "Saying “twice as hot” on an interval scale."
+      - titre: "Compute a claim frequency"
+        quand_utiliser: "Whenever policies do not all cover the same length of time."
+        etapes:
+          - "Convert each coverage time into years: months divided by 12, days by 365."
+          - "Add up the exposures: $E$."
+          - "Add up the claims: $S$."
+          - "Divide: $S/E$, and give the unit (claims per policy-year)."
+        controles:
+          - "$E$ is at most the number of policies for a one-year period."
+          - "If every policy covers a full year, $S/E = S/m$."
+        erreurs:
+          - "Dividing by the number of policies instead of the exposure."
+          - "Mixing up frequency and share of policies with a claim."
+      - titre: "Check the grain before a join"
+        quand_utiliser: "Before joining two tables or summing a column after a join."
+        etapes:
+          - "Write the grain of each table: one row per what?"
+          - "Find the common key and check whether it is unique in each table."
+          - "Count the rows before and after the join."
+        controles:
+          - "Joining a table to another whose key is unique does not change the number of rows."
+        erreurs:
+          - "Summing premiums after a join on claims: policies with several claims count several times."
+  exemples_guides:
+    exemples:
+      - titre: "Example 1 · Describe a telematics study"
+        enonce: "Actu-Basics Insurance, a fictitious company, fits 300 of its 12,000 insured vehicles with a box that records, over one year, the number of harsh braking events, the distance driven in km, the vehicle type (motorbike, car, van) and a driving grade from A (best) to E. Describe the study."
+        raisonnement:
+          - "The question is about the insured vehicles: population of $N = 12\\,000$ vehicles; statistical unit: the vehicle."
+          - "Actual data on 300 vehicles: $n = 300$, sampling fraction $f = 300/12\\,000 = 0.025$, that is 2.5%."
+          - "Harsh braking events: discrete quantitative, ratio scale (zero braking events is a true zero)."
+          - "Distance: continuous quantitative, ratio scale."
+          - "Vehicle type: nominal qualitative (no natural order)."
+          - "Grade from A to E: ordinal qualitative (ordered, but differences are not defined)."
+        resultat: "Population: 12,000 vehicles; sample: 300 vehicles; $f = 2.5$%; two quantitative ratio variables, one nominal, one ordinal."
+        interpretation: "We may compute a mean distance and say “twice as many braking events”, but for the grade we stick to counts, the median and quantiles."
+        controles:
+          - "$f$ does lie between 0 and 1."
+          - "Every variable is measured on the vehicle, the same unit as the population."
+      - titre: "Example 2 · Frequency with partial coverage"
+        enonce: "Six policies, covered for 12, 12, 6, 6, 3 and 9 months of the year respectively, had 0, 1, 1, 0, 1 and 0 claims. Compute the exposure, the claim frequency and the share of policies with a claim."
+        raisonnement:
+          - "Exposure of each policy in years: $12/12 = 1$, $1$, $6/12 = 0.5$, $0.5$, $3/12 = 0.25$, $9/12 = 0.75$."
+          - "Total exposure: $E = 1 + 1 + 0.5 + 0.5 + 0.25 + 0.75 = 4$ policy-years."
+          - "Claims: $S = 0 + 1 + 1 + 0 + 1 + 0 = 3$."
+          - "Frequency: $S/E = 3/4 = 0.75$ claim per policy-year."
+          - "Policies with a claim: policies 2, 3 and 5, that is $3/6 = 0.5$."
+        resultat: "$E = 4$; frequency $= 0.75$; share of policies with a claim $= 0.5$."
+        interpretation: "The naive $3/6 = 0.5$ would suggest a frequency of 0.5: it understates the risk by a third, because two policies covered only 6 months, one 3 months and one 9 months."
+        controles:
+          - "$E = 4 \\le 6$ policies: consistent over a one-year period."
+          - "Here frequency and share differ: they are two distinct measures."
+      - titre: "Example 3 · Which summary for a satisfaction score?"
+        enonce: "Five clients rate their satisfaction from 1 (very dissatisfied) to 5 (very satisfied): 1, 2, 2, 4, 5. An analyst reports a mean of 2.8. What should we make of it?"
+        raisonnement:
+          - "The score is ordinal qualitative: the order makes sense, the differences do not (going from 1 to 2 is not necessarily “as much” as from 4 to 5)."
+          - "Admissible transformation: any increasing function, for example recoding 1, 2, 3, 4, 5 as 1, 2, 3, 4, 10."
+          - "Mean before: $(1 + 2 + 2 + 4 + 5)/5 = 14/5 = 2.8$. After: $(1 + 2 + 2 + 4 + 10)/5 = 19/5 = 3.8$."
+          - "Median before: the 3rd sorted value, 2. After: the 3rd sorted value, still 2."
+        resultat: "The median (2) is the relevant summary; the mean 2.8 depends on the chosen coding."
+        interpretation: "A conclusion that changes when the coding changes is not information about the clients. The median holds."
+        controles:
+          - "The recoding keeps the order: it is indeed admissible for an ordinal scale."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercise 1 · Describe a survey"
+        enonce: "Actu-Basics Insurance, a fictitious company, surveys 250 of its 10,000 motor policyholders. For each one, it records age, city, satisfaction from 1 to 5, the number of claims last year and the annual premium in euros. Give the population, the unit, the sample, the sampling fraction, then the type and scale of each variable."
+        corrige:
+          - "Population: the 10,000 motor policyholders; statistical unit: the policyholder."
+          - "Sample: the 250 policyholders surveyed; $f = 250/10\\,000 = 0.025$, that is 2.5%."
+          - "Age: continuous quantitative, ratio scale (it is often rounded to the year, but it measures a duration)."
+          - "City: nominal qualitative. Satisfaction: ordinal qualitative."
+          - "Number of claims: discrete quantitative, ratio scale. Premium: continuous quantitative, ratio scale."
+        feedback: "If you wrote “quantitative” for satisfaction, reread section 3: ordered scores are not measurements."
+      - titre: "Exercise 2 · Permitted summaries"
+        enonce: "For each statement, say whether it makes sense and why. a) “The mean city of our clients is 2.4.” b) “The median satisfaction is 4.” c) “Policy A has twice as many claims as policy B.” d) “It is twice as hot at 30 °C as at 15 °C.”"
+        corrige:
+          - "a) No: city is nominal, the mean of its codes depends on the coding. Report the mode."
+          - "b) Yes: the median is preserved by any increasing function, it suits an ordinal scale."
+          - "c) Yes: the number of claims is on a ratio scale, its zero is a true zero."
+          - "d) No: in °F, 30 °C and 15 °C become 86 °F and 59 °F, and $86/59 \\approx 1.46 \\ne 2$."
+        feedback: "The test is always the same: does the conclusion survive an admissible change of coding or unit?"
+      - titre: "Exercise 3 · Exposure and frequency"
+        enonce: "Five policies are covered for 12, 6, 3, 9 and 12 months of the year and had 1, 0, 1, 2 and 0 claims. Compute the total exposure, the claim frequency, the share of policies with a claim, then the result of the naive $S/m$."
+        corrige:
+          - "Exposures: $1$; $0.5$; $0.25$; $0.75$; $1$. Total $E = 42/12 = 3.5$ policy-years."
+          - "Claims: $S = 1 + 0 + 1 + 2 + 0 = 4$."
+          - "Frequency: $4/3.5 = 8/7 \\approx 1.14$ claims per policy-year."
+          - "Policies with a claim: 3 out of 5, share $0.6$."
+          - "Naive computation: $4/5 = 0.8$, which understates the frequency by about 30%."
+        feedback: "A frequency can exceed 1: a policy can have several claims a year. A share, never."
+      - titre: "Exercise 4 · The join trap"
+        enonce: "The policy table has 4 rows: P1 (premium 500), P2 (400), P3 (600), P4 (300). The claims table has 3 rows: two claims for P1, one for P3. We join policies to claims, keeping every policy. How many rows do we get? What is the sum of premiums computed on the joined table, and what should it be?"
+        corrige:
+          - "Grains: one policy per row on one side, one claim per row on the other."
+          - "After the join: P1 appears 2 times, P2, P3 and P4 once each, so 5 rows."
+          - "Sum on the joined table: $500 + 500 + 400 + 600 + 300 = 2\\,300$."
+          - "True sum of premiums: $500 + 400 + 600 + 300 = 1\\,800$: the join counted P1's premium twice."
+        feedback: "Before summing a column, check that the table still has that column's grain."
+      - titre: "Exercise 5 · Exam style: calendar-year earned exposure"
+        enonce: "Annual policies (12 months) were written on 1 July 2025, 1 October 2025, 1 January 2026, 1 April 2026 and 1 July 2026. During calendar year 2026, 3 claims occurred on these policies. Compute the 2026 earned exposure and the 2026 claim frequency. Which frequency would an analyst get by dividing by the number of policies in force at some point in the year?"
+        corrige:
+          - "For each policy, count only the part of its coverage that falls between 1 January and 31 December 2026."
+          - "Written on 1 July 2025: covered until 30 June 2026, so 6 months in 2026: $0.5$."
+          - "Written on 1 October 2025: covered until 30 September 2026, so 9 months: $0.75$."
+          - "Written on 1 January 2026: the whole year: $1$. Written on 1 April 2026: 9 months: $0.75$. Written on 1 July 2026: 6 months: $0.5$."
+          - "2026 earned exposure: $E = 0.5 + 0.75 + 1 + 0.75 + 0.5 = 3.5$ policy-years."
+          - "2026 frequency: $3/3.5 = 6/7 \\approx 0.857$. Dividing by policies in force gives $3/5 = 0.6$, 30% less."
+        feedback: "This is the earned exposure logic of ratemaking exams: split each policy by the period studied before adding up."
+  applications_labs:
+    applications:
+      - titre: "Measure the claims experience of a small portfolio"
+        contexte: "Actu-Basics Insurance, a fictitious company, insures 8 motorbike taxis. Management wants a reliable claim frequency, although several policies covered only part of the year."
+        objectif: "Compute the exposure, the frequency and the share of policies with a claim by hand, in Excel then in Python, and check that the three methods agree."
+        entrees:
+          - "Exposures in years: 1; 0.5; 1; 0.25; 0.75; 1; 0.5; 1."
+          - "Claims: 1; 0; 2; 0; 1; 0; 1; 0."
+        hypotheses:
+          - "One row per policy; exposure is already in years."
+          - "Claims are counted over the same period as the exposure."
+        procedure:
+          - "By hand: compute the two sums, then the quotient, as in the “By hand” step."
+          - "In Excel, enter the exposures in B2:B9 and the claims in C2:C9, then =SUM(C2:C9)/SUM(B2:B9) for the frequency and =COUNTIF(C2:C9,\">0\")/COUNTA(C2:C9) for the share."
+          - |
+            ```python
+            exposures = [1, 0.5, 1, 0.25, 0.75, 1, 0.5, 1]
+            claims = [1, 0, 2, 0, 1, 0, 1, 0]
+            frequency = sum(claims) / sum(exposures)
+            share = sum(1 for c in claims if c >= 1) / len(claims)
+            print(round(frequency, 4), share)  # 0.8333 0.5
+            ```
+        sorties:
+          - "Total exposure 6; claims 5; frequency 0.8333; share of policies with a claim 0.5."
+        validation:
+          - "The three methods give the same values."
+          - "If every exposure were 1, the frequency would be 5/8: the computation reduces to the simple case."
+        limites:
+          - "Eight policies are not enough for pricing: the observed frequency varies a lot from one sample to another, which the Probability path will measure."
+      - titre: "Write the data dictionary of a study"
+        contexte: "Before analysing a file, a team documents each column to avoid unit and scale errors."
+        objectif: "Produce, for a table, a chart that gives for each variable its name, definition, type, scale, unit and permitted summaries."
+        entrees:
+          - "The table of the 250 policyholders from exercise 1: age, city, satisfaction, number of claims, premium."
+        hypotheses:
+          - "One row per policyholder."
+        procedure:
+          - "Write the grain of the table in one sentence."
+          - "For each column, fill in: definition, type, scale, unit, permitted summaries."
+          - "Flag the columns coded with numbers that are not quantities."
+        sorties:
+          - "A 5-row data dictionary the whole team can reuse."
+        validation:
+          - "A colleague who does not know the study can tell, by reading the dictionary, whether a mean makes sense on each column."
+        limites:
+          - "The dictionary describes the data; it does not say whether the sample represents the population well, the topic of session S02."
+  synthese_references:
+    memo:
+      - "Describe first, compute second: population, unit, sample, variables, scales."
+      - "Sampling fraction: $f = n/N$, always between 0 and 1."
+      - "Nominal: $=$; ordinal: $<$; interval: differences; ratio: ratios. A summary makes sense if it survives the admissible transformations."
+      - "One row, one unit: check the grain before any join."
+      - "Frequency $= S/E$ in claims per policy-year; share $=$ policies with at least one claim divided by $m$."
+    glossaire:
+      - {definition: "The set of all the units the study is about."}
+      - {definition: "An element of the population on which the variables are observed."}
+      - {definition: "The part of the population actually observed."}
+      - {definition: "The share of the population observed, n divided by N."}
+      - {definition: "A variable whose categories have no natural order."}
+      - {definition: "A variable with ordered categories whose differences are not defined."}
+      - {definition: "A quantitative scale with a true zero, on which ratios make sense."}
+      - {definition: "What one row of a table represents."}
+      - {definition: "The coverage time of a policy, in policy-years."}
+      - {definition: "The number of claims divided by the total exposure."}
+    maitrise:
+      - "I can name the population, the unit and the sample of a study and compute the sampling fraction."
+      - "I can classify a variable without being fooled by a numeric coding."
+      - "I can tell, through admissible transformations, whether a mean, a median or a ratio makes sense."
+      - "I can spot double counting caused by a join."
+      - "I can compute an earned exposure, a frequency and a share of policies with a claim without mixing them up."
+    references:
+      - {titre: "S. S. Stevens, On the Theory of Scales of Measurement, Science, 1946", detail: "The founding paper on the four measurement scales and their admissible transformations."}
+      - {titre: "Casualty Actuarial Society, Werner and Modlin, Basic Ratemaking, chapter on exposure", detail: "The CAS ratemaking exam reference for earned exposure and claim frequency."}
+      - {titre: "Society of Actuaries, Exam P (Probability)", detail: "The vocabulary of claims and frequency, used throughout the path."}
+
+etapes:
+  - titre: "Placement test"
+    intro: "Three questions to check the basics the session needs. A mistake? Read the explanation, it is enough to carry on."
+    questions:
+      - q: "What is 150 divided by 3,000, as a percentage?"
+        options: ["0.5%", "5%", "50%"]
+        pourquoi:
+          rappel: >-
+            A percentage is a fraction of 100: divide, then multiply by 100.
+          exemple: >-
+            $0.05 \times 100 = 5$, so 5%.
+          piege: >-
+            0.5% comes from a misplaced decimal point: $150 / 3\,000$ is smaller than $1/10$, but larger than $1/100$.
+      - q: "How many years are 9 months?"
+        options: ["0.9", "0.75", "0.09"]
+        pourquoi:
+          rappel: >-
+            A year has 12 months: to convert months into years, divide by 12.
+          exemple: >-
+            6 months are $6/12 = 0.5$ year, 3 months are $0.25$ year.
+          piege: >-
+            0.9 confuses 9 months with 9 tenths of a year: a year does not have 10 months.
+      - q: "In a table, the “Claims” column is 1, 0, 2 and 0 for four policies. What is their sum?"
+        options: ["2", "3", "4"]
+        pourquoi:
+          rappel: >-
+            Add up every value in the column, zeros included.
+          exemple: >-
+            There are 3 claims in all, but only 2 policies with a claim: do not confuse the two.
+          piege: >-
+            2 counts the policies with a claim, not the claims.
+
+  - titre: "The session video"
+    texte: >-
+      The whole session in one Actu-Basics video: population and sample, types of variables, the four measurement
+      scales, then the data table and the claim frequency, with solved exercises.
+      Watch it all before the recap.
+
+  - titre: "The recap"
+    blocs:
+      - p: >-
+          <b>Definition.</b> The <b>population</b> <i>(population)</i> is the set of all the units the study is about,
+          of size $N$. A <b>statistical unit</b> <i>(unité statistique)</i> is one element of it. The <b>sample</b>
+          <i>(échantillon)</i> is the part of the population actually observed, of size $n$. A <b>variable</b> $X$
+          gives each unit a value or a category. In plain words: the unit is "who" or "what" you observe,
+          the variable is "what you record" about it.
+      - formule: |
+          \text{sampling fraction} = \frac{n}{N}
+      - p: >-
+          A variable is <b>nominal</b> if its categories have no order (the city), <b>ordinal</b> if they do
+          (a satisfaction score from 1 to 5), <b>discrete quantitative</b> if you count it (a number of claims) and
+          <b>continuous quantitative</b> if it can take any value in an interval (an amount, a duration).
+      - p: >-
+          The <b>measurement scale</b> says which operations make sense. Nominal: $=$ and $\neq$ (counts, mode).
+          Ordinal: also $<$ (median, quantiles). Interval: also differences, with a conventional zero
+          (mean, standard deviation). Ratio: also ratios, with a true zero ("twice as much").
+      - p: >-
+          In a <b>table</b>, one row is one unit and one column one variable. The <b>grain</b> <i>(granularité)</i>
+          says what a row stands for. The <b>exposure</b> <i>(exposition)</i> of a policy is its length of cover
+          in years: 6 months count as 0.5 policy-year. The claim frequency is taken over the total exposure:
+      - formule: |
+          \text{frequency} = \frac{\text{number of claims}}{\text{total exposure}}
+      - note: >-
+          First: population, unit, grain, scale. Only then do you compute. Dividing by the number of policies
+          instead of the exposure gives a wrong frequency as soon as some policies do not cover a full year.
+      - sources:
+          - {titre: "Statistics path, video 1 and its summary sheet", detail: "Population, sample, variables, measurement scales, exposure"}
+          - {titre: "SOA, Exam P (Probability)", detail: "Claims and frequency vocabulary, used throughout the path"}
+
+  - titre: "Check"
+    intro: "Four questions. Answer without rereading the recap."
+    questions:
+      - q: "You survey 150 of the 3,000 clients of a branch. What is the sampling fraction?"
+        options: ["5%", "20%", "150%"]
+        pourquoi:
+          rappel: >-
+            The sampling fraction is the share of the population that goes into the sample.
+          exemple: >-
+            $150 / 3{,}000 = 0.05$, that is 5%.
+          piege: >-
+            20% comes from $3{,}000 / 150 = 20$: $n$ and $N$ were swapped.
+      - q: "The variable \"city of residence\" coded 1 = Dakar, 2 = Abidjan, 3 = Lomé is…"
+        options: ["discrete quantitative", "nominal", "ordinal"]
+        pourquoi:
+          rappel: >-
+            Categories with no order make a nominal variable, even when they are coded with numbers.
+          exemple: >-
+            You report counts per city and the mode; the mean of the codes means nothing.
+          piege: >-
+            The numeric code does not make the variable quantitative, and Lomé is not "more" than Dakar.
+      - q: "Why is \"20 °C is twice as hot as 10 °C\" wrong?"
+        options: ["Because temperature is qualitative", "Because Celsius is an interval scale: its zero is a convention", "Because 20 / 10 is not 2"]
+        pourquoi:
+          rappel: >-
+            On an interval scale, differences make sense but ratios do not, because the zero is chosen by convention.
+          exemple: >-
+            In Fahrenheit, 20 °C and 10 °C become 68 °F and 50 °F, and $68 / 50 = 1.36$, not 2.
+          piege: >-
+            The calculation $20 / 10 = 2$ is right; its interpretation is wrong.
+      - q: "4 policies: 3 covered all year, 1 covered 6 months; 2 claims in total. What is the claim frequency?"
+        options: ["0.5", "about 0.57", "2"]
+        pourquoi:
+          rappel: >-
+            The frequency divides the number of claims by the total exposure, in policy-years.
+          exemple: >-
+            Exposure $1 + 1 + 1 + 0.5 = 3.5$; frequency $2 / 3.5 \approx 0.57$.
+          piege: >-
+            0.5 divides by 4 policies as if each had covered a full year.
+
+  - titre: "By hand"
+    intro: >-
+      Actu-Basics Insurance, a fictional company, insures 8 motorbike taxis. Each row of the table is one policy. Exposure is in years.
+      Compute the total exposure $E$, the number of claims $S$, the frequency $S/E$ and the share of policies with at least one claim.
+    donnees:
+      entetes: ['Policy', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8']
+      lignes: [['Exposure', '1', '0.5', '1', '0.25', '0.75', '1', '0.5', '1'], ['Claims', '1', '0', '2', '0', '1', '0', '1', '0']]
+    champs:
+      - {}
+      - {}
+      - {}
+      - {libelle: 'Share of policies with a claim'}
+    solution: |
+      Exposure: $1 + 0.5 + 1 + 0.25 + 0.75 + 1 + 0.5 + 1 = 6$ policy-years. $\quad$ Claims: $1 + 0 + 2 + 0 + 1 + 0 + 1 + 0 = 5$.
+      Frequency: $5 / 6 \approx 0.83$ claim per policy-year. $\quad$ Policies with a claim: C1, C3, C5, C7, so $4 / 8 = 0.5$.
+      Trap: $5 / 8 = 0.625$ divides by the number of policies and understates the frequency.
+
+  - titre: "Your turn to code"
+    intro: >-
+      You will write the three computations of the session in Python. If you have never coded, open the user guide
+      below first: everything you need is there. Write without AI; the hints are there if you get stuck.
+    enonce:
+      - p: >-
+          Actu-Basics Insurance, a fictitious company, insures the 8 motorbike taxis of the “By hand” step. Each row of the table is one policy.
+          To give these data to Python, we write them as two lists, in the order of policies C1 to C8:
+      - donnees:
+          entetes: ['Policy', 'C1', 'C2', 'C3', 'C4', 'C5', 'C6', 'C7', 'C8']
+          lignes: [['Exposure (years)', '1', '0.5', '1', '0.25', '0.75', '1', '0.5', '1'], ['Claims', '1', '0', '2', '0', '1', '0', '1', '0']]
+      - p: >-
+          In Python: <code>exposures = [1, 0.5, 1, 0.25, 0.75, 1, 0.5, 1]</code> and <code>claims = [1, 0, 2, 0, 1, 0, 1, 0]</code>.
+          The tests call your functions with these lists, and with other known values, then compare your results with the right answers.
+    fonctions:
+      - role: "Computes the sampling fraction: the share of the population that enters the sample."
+        recoit: "<code>n</code>, the sample size, and <code>N</code>, the population size (two numbers)."
+        renvoie: "The number <code>n / N</code>."
+        exemple: "<code>sampling_rate(200, 5000)</code> returns <code>0.04</code>, that is 4%."
+      - role: "Computes the claim frequency: the total number of claims divided by the total exposure."
+        recoit: "<code>claims</code>, the list of claims of each policy, and <code>exposures</code>, the list of their exposures in years."
+        renvoie: "The number of claims per policy-year."
+        exemple: "With the two motorbike-taxi lists: <code>5 / 6</code>, about <code>0.833</code>."
+      - role: "Computes the share of policies that had at least one claim."
+        recoit: "<code>claims</code>, the list of claims of each policy."
+        renvoie: "A number between 0 and 1."
+        exemple: "With the motorbike-taxi list: 4 policies out of 8, so <code>0.5</code>."
+    exemple:
+      texte: >-
+        A similar function, fully solved, so you see the moves before making them yourself:
+        the mean premium of a list of premiums, and the number of premiums above a threshold.
+      python: |
+        def mean_premium(premiums):
+            """Mean premium: sum of the premiums divided by how many there are."""
+            total = sum(premiums)        # sum of the elements of the list
+            count = len(premiums)        # number of elements in the list
+            return total / count         # the result given back
+
+        def count_above(premiums, threshold):
+            """Number of premiums strictly above the threshold."""
+            count = 0                    # counter, starting at zero
+            for p in premiums:           # p takes each premium, one after the other
+                if p > threshold:        # only if the condition is true…
+                    count = count + 1    # …add 1 to the counter
+            return count
+
+        print(mean_premium([400, 500, 600]))       # 500.0
+        print(count_above([400, 500, 600], 450))   # 2
+      explication:
+        - "<code>def mean_premium(premiums):</code> creates the function; <code>premiums</code> is the list it will receive."
+        - "<code>sum(premiums)</code> is $400 + 500 + 600 = 1\\,500$ and <code>len(premiums)</code> is 3."
+        - "<code>return total / count</code> gives back $1\\,500 / 3 = 500$: Python displays <code>500.0</code>, because a division gives a decimal number."
+        - "In <code>count_above</code>, the <code>for</code> loop looks at 400, then 500, then 600. Only 500 and 600 are above 450: the counter ends at 2."
+        - "Note: the lines indented under <code>for</code> and under <code>if</code> run for each element, then only when the condition is true."
+    depart: |
+      def sampling_rate(n, N):
+          """Sampling fraction: n divided by N."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def claim_frequency(claims, exposures):
+          """Total number of claims divided by the total exposure."""
+          raise NotImplementedError   # delete this line and write your computation
+
+      def share_with_claim(claims):
+          """Share of policies with at least one claim."""
+          raise NotImplementedError   # delete this line and write your computation
+    tests:
+      - {nom: 'The sampling fraction of 200 clients out of 5,000 is 4%'}
+      - {nom: 'The frequency of the 8 motorbike taxis is 5/6'}
+      - {nom: 'The frequency divides by exposure, not by the number of policies'}
+      - {nom: 'Half of the 8 policies have at least one claim'}
+    indices:
+      - "<code>sampling_rate</code> fits on one line: replace <code>raise NotImplementedError</code> with <code>return n / N</code>. Keep the 4 spaces at the start of the line."
+      - "<code>claim_frequency</code>: the total number of claims is <code>sum(claims)</code>, the total exposure is <code>sum(exposures)</code>. All that is left is to divide one by the other."
+      - "<code>share_with_claim</code>: count the policies with at least one claim the way <code>count_above</code> counts the premiums above the threshold, with the condition <code>c >= 1</code>, then divide by <code>len(claims)</code>."
+      - "If a test stays red, read its message: “unexpected value” means the computation runs but gives another number. Check what you divide by."
+    solution:
+      python: |
+        def sampling_rate(n, N):
+            """Sampling fraction: n divided by N."""
+            return n / N
+
+        def claim_frequency(claims, exposures):
+            """Total number of claims divided by the total exposure."""
+            return sum(claims) / sum(exposures)
+
+        def share_with_claim(claims):
+            """Share of policies with at least one claim."""
+            count = 0
+            for c in claims:
+                if c >= 1:
+                    count = count + 1
+            return count / len(claims)
+      explication:
+        - "<code>sampling_rate</code> translates the formula $f = n/N$ directly: $200 / 5\\,000 = 0.04$."
+        - "<code>claim_frequency</code> divides $S = 5$ by $E = 6$, not by the number of policies: that is what the test checks with a single policy covered 6 months with 2 claims, whose frequency is $2 / 0.5 = 4$."
+        - "<code>share_with_claim</code> counts C1, C3, C5 and C7, that is 4 policies, then divides by 8: $0.5$. We test <code>c >= 1</code> and not <code>c == 1</code>, because C3 has 2 claims and still counts."
+
+  - titre: "Vocabulary"
+    intro: "Tap a card: the French term and a job-interview sentence."

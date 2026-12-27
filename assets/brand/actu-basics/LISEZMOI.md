@@ -19,3 +19,7 @@ Fichiers fournis par JG le 1er novembre 2026 : « actu-basics-logo-dark.png » e
 - S'il manque un fichier, rien n'est dessiné à sa place et le rendu final est refusé.
 - Au-delà de la largeur du fichier (environ 1160 à 1182 px), le logo serait agrandi et flou : le rapport le signale.
 - Chaque logo porte le slogan de sa langue : aucun slogan n'est écrit en plus sous le logo.
+
+## Icônes carrées
+
+Photos de profil avec ou sans mention (« Stats · Probas · Actuariat », « Stats · Probability · Actuarial », « Excel ») : dossier [`icones/`](icones/LISEZMOI.md).

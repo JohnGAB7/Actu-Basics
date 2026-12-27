@@ -1,0 +1,616 @@
+# Parcours actuariel (DEC-086), vidéo 12 : séance A2 s05 « Fréquence, sévérité et charge totale ».
+# BROUILLON. Écrite le 24/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris, consigne de JG du 23/12). Première vidéo écrite selon la règle DEC-119 (JG, 24/12/2026) : démonstrations
+# à la craie ligne par ligne (pages `demonstration`), calculs écrits au crayon (`ecriture: main`), graphique chiffré
+# en vectoriel (`charge_totale`).
+# Source de la matière : labs/contenus/actuariat/a2/s05.yaml (cours, exemples guidés, exercices corrigés, quiz) ;
+# chiffres repris : binomiale 100 contrats à 10 % et 5 000 € (50 000 €, écart-type 15 000 €) ; Poisson 20 et 3 000 €
+# (60 000 €, 13 416,41 €) ; binomiale 50 à 10 % et exponentielle 1 000 € (5 000 €, 9 500 000 €²) ; Poisson 50 et
+# exponentielle 2 000 € (100 000 €, 20 000 €, 14 142 € en cas d'erreur) ; Poisson 10 et montants 1 ou 2 (15 et 25) ;
+# au-delà de 130 000 € (6,68 %) ; fréquence surdispersée (24 494,90 €). Problème d'examen neuf : Poisson 40, montants
+# 1 000 € (80 %) ou 6 000 € (20 %), au-delà de 110 000 €.
+# Compétences : charge totale comme somme aléatoire ; espérance par conditionnement ; variance de la somme aléatoire ;
+# Poisson composé et second moment ; approximation normale de la charge.
+# Prérequis enseignés avant : vidéo 8 (probabilités totales, indépendance), vidéo 9 (espérance, variance, E[X²],
+# binomiale, Poisson), vidéo 10 (exponentielle : moyenne et variance), vidéo 11 (somme de risques, loi normale,
+# centrage-réduction). La moyenne conditionnelle est construite ici. Vidéo suivante : « Prime pure, franchise et prime
+# commerciale » (A2 s06).
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a2s05-frequence-severite-charge-totale
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer l'espérance, la variance et une probabilité de dépassement de la charge totale d'un portefeuille à partir de la fréquence et de la sévérité des sinistres, notamment pour un Poisson composé"
+  en: "Compute the mean, the variance and an exceedance probability of a portfolio's aggregate loss from claim frequency and severity, in particular for a compound Poisson model"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Fréquence, sévérité et charge totale : somme aléatoire, Poisson composé, approximation normale | Parcours actuariel 12"
+    miniature: "COMBIEN × COMBIEN = ?"
+    description: >-
+      Séance A2 s05 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen P de la
+      Society of Actuaries, examen MAS-I de la Casualty Actuarial Society). Combien de sinistres, et combien coûte
+      chacun ? Tu apprends à écrire la charge totale d'un portefeuille comme une somme d'un nombre aléatoire de
+      montants, à démontrer au tableau sa moyenne et sa variance, à utiliser le modèle de Poisson composé et à
+      approcher la probabilité d'une année très chère par la loi normale. Exemples fictifs d'Actu-Basics Assurance,
+      entreprise fictive. Définitions formelles, démonstrations écrites à la main, exemples résolus pas à pas, erreurs
+      fréquentes et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#probabilites", "#poissoncompose", "#examenP", "#manga"]
+  en:
+    titre: "Frequency, severity and aggregate loss: random sum, compound Poisson, normal approximation | Actuarial path 12"
+    miniature: "HOW MANY × HOW MUCH = ?"
+    description: >-
+      Session A2 s05 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries
+      Exam P, Casualty Actuarial Society Exam MAS-I). How many claims, and how much does each one cost? You learn to
+      write a portfolio's aggregate loss as a sum of a random number of amounts, to prove its mean and variance on the
+      blackboard, to use the compound Poisson model and to approximate the probability of a very expensive year with
+      the normal distribution. Fictional examples from Actu-Basics Insurance, a fictional company. Formal definitions,
+      handwritten proofs, worked examples step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#probability", "#compoundpoisson", "#examP", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossiers-sinistres, x: 1000, y: 600, hauteur: 250, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Combien de sinistres ? Et combien chacun ?", en: "How many claims? And how much each?"}, x: 1000, y: 210, largeur: 600, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Deux hasards en un", en: "Two kinds of chance in one"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue le module sur les probabilités pour l'assurance.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Marvette prépare le budget des sinistres de l'an prochain pour un portefeuille d'habitations.",
+           "Elle ne connaît ni le nombre de sinistres, ni le montant de chacun. Deux hasards s'additionnent. Comment calculer la charge totale ?",
+           "John lui montre comment combiner la fréquence et la sévérité. Dans cette séance, on démontre ensemble au tableau la moyenne et la variance de la charge totale."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the module on probability for insurance.",
+           "At Actu-Basics Insurance, a fictional company, Marvette is preparing next year's claims budget for a home insurance portfolio.",
+           "She knows neither the number of claims nor the amount of each one. Two kinds of chance add up. How can she compute the aggregate loss?",
+           "John shows her how to combine frequency and severity. In this session, we prove together on the blackboard the mean and the variance of the aggregate loss."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Nombre de sinistres : loi de Poisson de moyenne 40", en: "Number of claims: Poisson with mean 40"}, a: [0, 0.4]}
+      - {texte: {fr: "Un sinistre : 1 000 € (80 %) ou 6 000 € (20 %)", en: "One claim: €1,000 (80%) or €6,000 (20%)"}, a: [0, 0.9]}
+      - {texte: {fr: "Probabilité que la charge dépasse 110 000 € ?", en: "Probability that the aggregate loss exceeds €110,000?"}, a: [1, 0.2]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Le nombre de sinistres suit une loi de Poisson de moyenne quarante. Chaque sinistre coûte mille euros avec la probabilité zéro virgule huit, ou six mille euros avec la probabilité zéro virgule deux.",
+           "Quelle est, environ, la probabilité que la charge totale de l'année dépasse cent dix mille euros ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. The number of claims follows a Poisson distribution with mean forty. Each claim costs one thousand euros with probability zero point eight, or six thousand euros with probability zero point two.",
+           "What is, approximately, the probability that the year's aggregate loss exceeds one hundred and ten thousand euros? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 8 à 11 !", en: "Prerequisite: videos 8 to 11!"}, x: 960, y: 230, largeur: 600, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut la formule des probabilités totales de la vidéo huit, l'espérance, la variance, les lois binomiale et de Poisson de la vidéo neuf, la loi exponentielle de la vidéo dix, et la loi normale de la vidéo onze."]
+      en: ["For this session, you need the law of total probability from video eight, the expected value, variance, binomial and Poisson distributions from video nine, the exponential distribution from video ten, and the normal distribution from video eleven."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La charge totale et sa moyenne", en: "The aggregate loss and its mean"}, a: [1, 0.0]}
+      - {texte: {fr: "La variance de la charge totale", en: "The variance of the aggregate loss"}, a: [2, 0.0]}
+      - {texte: {fr: "Le modèle de Poisson composé", en: "The compound Poisson model"}, a: [3, 0.0]}
+      - {texte: {fr: "Les années très chères", en: "Very expensive years"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la charge totale et sa moyenne.",
+           "Deux, la variance de la charge totale.",
+           "Trois, le modèle de Poisson composé.",
+           "Quatre, la probabilité d'une année très chère."]
+      en: ["Here are the four chapters of this session.",
+           "One, the aggregate loss and its mean.",
+           "Two, the variance of the aggregate loss.",
+           "Three, the compound Poisson model.",
+           "Four, the probability of a very expensive year."]
+
+  # ------------------------------------------------------------------ chapitre 1 · charge totale et moyenne
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la charge totale et sa moyenne", en: "the aggregate loss and its mean"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Une somme… dont on ne connaît pas le nombre de termes !", en: "A sum… with an unknown number of terms!"}, x: 1320, y: 320, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la charge totale et sa moyenne. John écrit la charge totale de l'année comme la somme des montants de tous les sinistres.",
+           "La difficulté, c'est que le nombre de termes de cette somme est lui-même aléatoire. On ne sait pas d'avance combien de sinistres il y aura."]
+      en: ["Let us move on to chapter one, the aggregate loss and its mean. John writes the year's aggregate loss as the sum of the amounts of all the claims.",
+           "The difficulty is that the number of terms in this sum is itself random. We do not know in advance how many claims there will be."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "fréquence, sévérité et charge totale", en: "frequency, severity and aggregate loss"}
+    hypotheses:
+      fr: "La fréquence N est le nombre de sinistres de l'année. La sévérité X i est le montant du sinistre numéro i. On suppose les X i indépendants, de même loi qu'une variable X, et indépendants de N.\nLa charge totale S est la somme des N montants (S = 0 si N = 0) :"
+      en: "The frequency N is the number of claims in the year. The severity X i is the amount of claim number i. We assume the X i are independent, with the same distribution as a variable X, and independent of N.\nThe aggregate loss S is the sum of the N amounts (S = 0 if N = 0):"
+    formule: 'S=\sum_{i=1}^{N}X_{i}=X_{1}+X_{2}+\dots+X_{N}'
+    lecture: {fr: "Deux sources de hasard : combien de sinistres, et combien chacun", en: "Two sources of chance: how many claims, and how much each"}
+    voix:
+      fr: ["Définition. La fréquence N est le nombre de sinistres de l'année. La sévérité X i est le montant du sinistre numéro i. On suppose que les montants sont indépendants, de même loi qu'une variable X, et indépendants du nombre de sinistres. La charge totale S est la somme des N montants. Elle vaut zéro s'il n'y a aucun sinistre.",
+           "Dit simplement, la charge totale combine deux hasards. Le premier décide combien de sinistres arrivent, le second décide combien coûte chacun. On appelle aussi ce modèle le modèle collectif."]
+      en: ["Definition. The frequency N is the number of claims in the year. The severity X i is the amount of claim number i. We assume that the amounts are independent, with the same distribution as a variable X, and independent of the number of claims. The aggregate loss S is the sum of the N amounts. It equals zero if there is no claim.",
+           "Put simply, the aggregate loss combines two kinds of chance. The first decides how many claims happen, the second decides how much each one costs. This model is also called the collective risk model."]
+
+  - type: demonstration
+    sous_titre: {fr: "la moyenne de la charge totale", en: "the mean of the aggregate loss"}
+    enonce: {fr: "À démontrer : E[S] = E[N] × E[X]. Outils : probabilités totales (vidéo 8), définition de l'espérance (vidéo 9), espérance d'une somme (vidéo 11).", en: "To prove: E[S] = E[N] × E[X]. Tools: total probability (video 8), definition of expected value (video 9), expected value of a sum (video 11)."}
+    lignes:
+      - {tex: 'E[S\mid N=n]=E[X_{1}+\dots+X_{n}]=n\times E[X]'}
+      - {tex: 'E[S]=\sum_{s}s\times P(S=s)=\sum_{s}s\times\sum_{n}P(N=n)\times P(S=s\mid N=n)'}
+      - {tex: 'E[S]=\sum_{n}P(N=n)\times E[S\mid N=n]'}
+      - {tex: 'E[S]=\sum_{n}P(N=n)\times n\times E[X]'}
+      - {tex: 'E[S]=E[X]\times\sum_{n}n\times P(N=n)=E[N]\times E[X]', encadre: true}
+    largeur_croquis: 300
+    croquis:
+      - {forme: segment, de: [0, 50], vers: [30, 90]}
+      - {forme: segment, de: [0, 50], vers: [30, 50]}
+      - {forme: segment, de: [0, 50], vers: [30, 10]}
+      - {forme: texte, texte: {fr: "N=0 : 0", en: "N=0: 0"}, position: [74, 90]}
+      - {forme: texte, texte: {fr: "N=1 : E[X]", en: "N=1: E[X]"}, position: [76, 50]}
+      - {forme: texte, texte: {fr: "N=2 : 2 × E[X]", en: "N=2: 2 × E[X]"}, position: [76, 10]}
+    voix:
+      fr: ["Démonstration au tableau. On veut montrer que la moyenne de la charge totale est égale au nombre moyen de sinistres multiplié par le montant moyen d'un sinistre. On raisonne cas par cas, selon le nombre de sinistres.",
+           "Premier cas, on suppose qu'il y a exactement n sinistres. Les montants sont indépendants du nombre de sinistres, donc savoir que N vaut n ne change pas leur loi. La charge est alors une somme de n montants, et, comme on l'a vu dans la vidéo onze, l'espérance d'une somme est la somme des espérances. La moyenne de la charge sachant N égal n vaut donc n fois E de X.",
+           "D'où vient la moyenne générale ? Par la définition de la vidéo neuf, E de S est la somme des valeurs s, chacune multipliée par sa probabilité. Et chaque probabilité P de S égal s se découpe selon le nombre de sinistres, avec la formule des probabilités totales de la vidéo huit.",
+           "On échange l'ordre des deux sommes. Pour chaque n, il reste P de N égal n, multiplié par la somme des s fois P de S égal s sachant N égal n. Cette dernière somme est la moyenne de S sachant N égal n. La moyenne générale est donc la moyenne des moyennes par cas, pondérée par la probabilité de chaque cas. Pour des montants continus, les sommes sur s deviennent des intégrales, comme dans la vidéo dix, et le raisonnement reste le même.",
+           "On remplace chaque moyenne par cas par n fois E de X, trouvé à la première ligne.",
+           "E de X ne dépend pas de n, on le sort de la somme. Il reste la somme des n fois P de N égal n. C'est la définition de l'espérance de N, vue dans la vidéo neuf. La moyenne de la charge totale vaut E de N fois E de X."]
+      en: ["Proof on the blackboard. We want to show that the mean of the aggregate loss equals the average number of claims multiplied by the average amount of one claim. We reason case by case, according to the number of claims.",
+           "First case, we assume there are exactly n claims. The amounts are independent of the number of claims, so knowing that N equals n does not change their distribution. The loss is then a sum of n amounts, and, as we saw in video eleven, the expected value of a sum is the sum of the expected values. So the mean of the loss given N equals n is n times E of X.",
+           "Where does the overall mean come from? By the definition of video nine, E of S is the sum of the values s, each multiplied by its probability. And each probability P of S equals s splits according to the number of claims, with the law of total probability of video eight.",
+           "We swap the order of the two sums. For each n, what remains is P of N equals n, multiplied by the sum of s times P of S equals s given N equals n. This last sum is the mean of S given N equals n. So the overall mean is the average of the case means, weighted by the probability of each case. For continuous amounts, the sums over s become integrals, as in video ten, and the reasoning stays the same.",
+           "We replace each case mean by n times E of X, found on the first line.",
+           "E of X does not depend on n, so we take it out of the sum. What remains is the sum of n times P of N equals n. That is the definition of the expected value of N, seen in video nine. The mean of the aggregate loss is E of N times E of X."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "100 contrats à 10 %, 5 000 € par sinistre", en: "100 policies at 10%, €5,000 per claim"}
+    cartouche: {fr: "N binomiale (n = 100, p = 0,1), montant fixe de 5 000 €", en: "N binomial (n = 100, p = 0.1), fixed amount of €5,000"}
+    lignes:
+      - {tex: {fr: 'E[N]=100\times 0{,}1=10', en: 'E[N]=100\times 0.1=10'}, a: [0, 0.6]}
+      - {tex: {fr: 'E[X]=5\,000\ \text{€}', en: 'E[X]=5{,}000'}, a: [1, 0.3]}
+      - {tex: {fr: 'E[S]=10\times 5\,000', en: 'E[S]=10\times 5{,}000'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '50\,000\ \text{€}', en: '50{,}000'}, a: [2, 0.5]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "10 sinistres de 5 000 € en moyenne !", en: "10 claims of €5,000 on average!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Cent contrats ont chacun dix pour cent de risque de sinistre. Le nombre de sinistres suit une binomiale, de moyenne cent fois zéro virgule un, soit dix.",
+           "Chaque sinistre coûte exactement cinq mille euros, donc E de X vaut cinq mille euros.",
+           "La charge moyenne vaut dix fois cinq mille, soit cinquante mille euros. C'est le budget moyen des sinistres du portefeuille."]
+      en: ["Worked example, taken from the site's session. One hundred policies each have a ten percent risk of a claim. The number of claims follows a binomial distribution, with mean one hundred times zero point one, which is ten.",
+           "Each claim costs exactly five thousand euros, so E of X is five thousand euros.",
+           "The mean loss is ten times five thousand, which is fifty thousand euros. It is the portfolio's average claims budget."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "E[S] = N × E[X] ?", en: "E[S] = N × E[X]?"}
+    faux: {fr: 'E[S]=N\times E[X]', en: 'E[S]=N\times E[X]'}
+    explication: {fr: '\text{c''est encore aléatoire : c''est }E[S\mid N]', en: '\text{still random: it is }E[S\mid N]'}
+    cartouche: {fr: "Une espérance est un nombre : on fait aussi la moyenne sur N.", en: "An expected value is a number: also average over N."}
+    correction: {fr: 'E[S]=E[N]\times E[X]', en: 'E[S]=E[N]\times E[X]'}
+    voix:
+      fr: ["Erreur fréquente, écrire que la moyenne de la charge vaut N fois E de X. Cette quantité dépend encore du nombre de sinistres, elle est donc aléatoire.",
+           "C'est la moyenne sachant N, pas la moyenne tout court. Une espérance est un nombre. On fait encore la moyenne sur N, et l'on obtient E de N fois E de X."]
+      en: ["A common mistake is writing that the mean loss is N times E of X. This quantity still depends on the number of claims, so it is random.",
+           "It is the mean given N, not the mean itself. An expected value is a number. We still average over N, and we get E of N times E of X."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · fondamental", en: "exercise 1.1 · fundamental"}
+    pause: 6
+    enonce:
+      fr: "N suit une Poisson de moyenne 20.\nChaque sinistre coûte 3 000 €. Charge moyenne E[S] ?"
+      en: "N follows a Poisson distribution with mean 20.\nEach claim costs €3,000. Mean loss E[S]?"
+    lignes:
+      - {tex: {fr: 'E[N]=20\qquad E[X]=3\,000\ \text{€}', en: 'E[N]=20\qquad E[X]=3{,}000'}, a: [1, 0.4]}
+      - {tex: {fr: 'E[S]=20\times 3\,000', en: 'E[S]=20\times 3{,}000'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '60\,000\ \text{€}', en: '60{,}000'}}
+    voix:
+      fr: ["À toi de jouer ! Le nombre de sinistres suit une loi de Poisson de moyenne vingt, et chaque sinistre coûte trois mille euros. Quelle est la charge moyenne ? Mets la vidéo sur pause.",
+           "La moyenne d'une loi de Poisson est son paramètre, donc E de N vaut vingt. E de X vaut trois mille euros.",
+           "On multiplie vingt par trois mille.",
+           "La charge moyenne vaut soixante mille euros."]
+      en: ["Your turn! The number of claims follows a Poisson distribution with mean twenty, and each claim costs three thousand euros. What is the mean loss? Pause the video.",
+           "The mean of a Poisson distribution is its parameter, so E of N is twenty. E of X is three thousand euros.",
+           "We multiply twenty by three thousand.",
+           "The mean loss is sixty thousand euros."]
+
+  # ------------------------------------------------------------------ chapitre 2 · variance
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la variance de la charge totale", en: "the variance of the aggregate loss"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: carnet-comptes, x: 1000, y: 600, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: andrea-reflechie, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "La moyenne ne suffit pas : de combien la charge peut-elle varier ?", en: "The mean is not enough: how much can the loss vary?"}, x: 1320, y: 330, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux, la variance de la charge totale. Andrea connaît maintenant la charge moyenne.",
+           "Mais pour prévoir des réserves, elle doit savoir de combien la charge peut s'écarter de cette moyenne. Il faut la variance."]
+      en: ["Let us move on to chapter two, the variance of the aggregate loss. Andrea now knows the mean loss.",
+           "But to plan reserves, she must know how far the loss can stray from this mean. She needs the variance."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "PROPRIÉTÉ", en: "PROPERTY"}
+    sous_titre: {fr: "variance de la charge totale", en: "variance of the aggregate loss"}
+    hypotheses:
+      fr: "Sous les hypothèses du modèle collectif (montants indépendants, de même loi, indépendants de N),\nla variance de la charge totale a deux termes :"
+      en: "Under the assumptions of the collective risk model (amounts independent, identically distributed, independent of N),\nthe variance of the aggregate loss has two terms:"
+    formule: '\mathrm{Var}(S)=E[N]\times \mathrm{Var}(X)+\mathrm{Var}(N)\times (E[X])^{2}'
+    lecture: {fr: "Premier terme : sévérité · second terme : fréquence", en: "First term: severity · second term: frequency"}
+    voix:
+      fr: ["Propriété. Sous les hypothèses du modèle collectif, la variance de la charge totale vaut E de N fois la variance de X, plus la variance de N fois E de X au carré.",
+           "Dit simplement, il y a deux sources d'incertitude. Le premier terme vient de la sévérité, le montant de chaque sinistre varie. Le second vient de la fréquence, le nombre de sinistres varie. On le démontre tout de suite."]
+      en: ["Property. Under the assumptions of the collective risk model, the variance of the aggregate loss equals E of N times the variance of X, plus the variance of N times E of X squared.",
+           "Put simply, there are two sources of uncertainty. The first term comes from severity, the amount of each claim varies. The second comes from frequency, the number of claims varies. We prove it right away."]
+
+  - type: demonstration
+    sous_titre: {fr: "la variance de la charge totale", en: "the variance of the aggregate loss"}
+    enonce: {fr: "Outil de la vidéo 9 : Var(Y) = E[Y²] − (E[Y])², donc E[Y²] = Var(Y) + (E[Y])². On calcule E[S²] cas par cas.", en: "Tool from video 9: Var(Y) = E[Y²] − (E[Y])², so E[Y²] = Var(Y) + (E[Y])². We compute E[S²] case by case."}
+    lignes:
+      - {tex: 'E[S^{2}\mid N=n]=n\times \mathrm{Var}(X)+n^{2}\times (E[X])^{2}'}
+      - {tex: 'E[S^{2}]=E[N]\times \mathrm{Var}(X)+E[N^{2}]\times (E[X])^{2}'}
+      - {tex: '\mathrm{Var}(S)=E[S^{2}]-(E[N]\times E[X])^{2}'}
+      - {tex: '\mathrm{Var}(S)=E[N]\times \mathrm{Var}(X)+\left(E[N^{2}]-E[N]^{2}\right)\times (E[X])^{2}'}
+      - {tex: '\mathrm{Var}(S)=E[N]\times \mathrm{Var}(X)+\mathrm{Var}(N)\times (E[X])^{2}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Dans la vidéo neuf, la variance est l'espérance du carré, moins le carré de l'espérance. En faisant passer ce carré de l'autre côté, l'espérance du carré vaut la variance plus le carré de l'espérance. On calcule l'espérance de S au carré, cas par cas.",
+           "Sachant n sinistres, S est une somme de n montants indépendants. D'après la vidéo onze, sa moyenne vaut n fois E de X, et sa variance n fois la variance de X, car les variances de variables indépendantes s'additionnent. L'espérance de son carré vaut donc n fois la variance de X, plus le carré de n fois E de X, soit n au carré fois le carré de E de X.",
+           "On fait la moyenne sur N, exactement comme dans la démonstration précédente. La moyenne générale est la moyenne des moyennes par cas, pondérée par la probabilité de chaque cas. La somme des n fois P de N égal n donne E de N. La somme des n au carré fois P de N égal n donne l'espérance de N au carré, avec la même définition de la vidéo neuf.",
+           "La variance de S est l'espérance de S au carré, moins le carré de sa moyenne. Cette moyenne vaut E de N fois E de X, d'après la démonstration précédente.",
+           "On remplace l'espérance de S au carré par la deuxième ligne. Le carré d'un produit est le produit des carrés, donc le carré de E de N fois E de X vaut le carré de E de N, fois le carré de E de X. On regroupe les deux termes qui contiennent le carré de E de X. Il apparaît l'espérance de N au carré, moins le carré de E de N.",
+           "Par la définition de la vidéo neuf, cette différence est exactement la variance de N. On obtient la formule, E de N fois la variance de X, plus la variance de N fois le carré de E de X."]
+      en: ["Proof on the blackboard. In video nine, the variance is the expected value of the square, minus the square of the expected value. Moving that square to the other side, the expected value of the square equals the variance plus the square of the expected value. We compute the expected value of S squared, case by case.",
+           "Given n claims, S is a sum of n independent amounts. From video eleven, its mean is n times E of X, and its variance is n times the variance of X, because variances of independent variables add up. So the expected value of its square is n times the variance of X, plus the square of n times E of X, that is n squared times the square of E of X.",
+           "We average over N, exactly as in the previous proof. The overall mean is the average of the case means, weighted by the probability of each case. The sum of n times P of N equals n gives E of N. The sum of n squared times P of N equals n gives the expected value of N squared, with the same definition from video nine.",
+           "The variance of S is the expected value of S squared, minus the square of its mean. That mean is E of N times E of X, from the previous proof.",
+           "We replace the expected value of S squared by the second line. The square of a product is the product of the squares, so the square of E of N times E of X is the square of E of N, times the square of E of X. We group the two terms that contain the square of E of X. We get the expected value of N squared, minus the square of E of N.",
+           "By the definition of video nine, this difference is exactly the variance of N. We obtain the formula, E of N times the variance of X, plus the variance of N times the square of E of X."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "même portefeuille : 100 contrats à 10 %, 5 000 €", en: "same portfolio: 100 policies at 10%, €5,000"}
+    cartouche: {fr: "Montant fixe : Var(X) = 0", en: "Fixed amount: Var(X) = 0"}
+    lignes:
+      - {tex: {fr: '\mathrm{Var}(N)=100\times 0{,}1\times 0{,}9=9', en: '\mathrm{Var}(N)=100\times 0.1\times 0.9=9'}, a: [0, 0.6]}
+      - {largeur: 640, tex: {fr: '\mathrm{Var}(S)=0+9\times 5\,000^{2}=225\,000\,000', en: '\mathrm{Var}(S)=0+9\times 5{,}000^{2}=225{,}000{,}000'}, a: [1, 0.3]}
+      - {largeur: 640, tex: {fr: '\sigma_{S}=\sqrt{225\,000\,000}', en: '\sigma_{S}=\sqrt{225{,}000{,}000}'}, a: [2, 0.1]}
+    resultat: {tex: {fr: '15\,000\ \text{€}', en: '15{,}000'}, a: [2, 0.5]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "Tout le risque vient de la fréquence !", en: "All the risk comes from frequency!"}
+    voix:
+      fr: ["Exemple résolu, même portefeuille. Le nombre de sinistres est binomial, de variance cent fois zéro virgule un fois zéro virgule neuf, soit neuf.",
+           "Le montant est fixe, donc sa variance est nulle. Le premier terme vaut dix fois zéro. Le second vaut neuf fois cinq mille au carré, soit deux cent vingt-cinq millions.",
+           "L'écart-type vaut la racine, quinze mille euros. Ici, tout le risque vient du nombre de sinistres."]
+      en: ["Worked example, same portfolio. The number of claims is binomial, with variance one hundred times zero point one times zero point nine, which is nine.",
+           "The amount is fixed, so its variance is zero. The first term is ten times zero. The second is nine times five thousand squared, which is two hundred and twenty-five million.",
+           "The standard deviation is the square root, fifteen thousand euros. Here, all the risk comes from the number of claims."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Un seul terme ?", en: "Just one term?"}
+    faux: {fr: '\mathrm{Var}(S)=10\times 0=0', en: '\mathrm{Var}(S)=10\times 0=0'}
+    explication: {fr: '\text{oubli du terme de fréquence }\mathrm{Var}(N)\times (E[X])^{2}', en: '\text{the frequency term }\mathrm{Var}(N)\times (E[X])^{2}\text{ is missing}'}
+    cartouche: {fr: "Le nombre de sinistres varie aussi : ne jamais oublier le second terme.", en: "The number of claims varies too: never forget the second term."}
+    correction: {fr: '\mathrm{Var}(S)=0+9\times 5\,000^{2}=225\,000\,000', en: '\mathrm{Var}(S)=0+9\times 5{,}000^{2}=225{,}000{,}000'}
+    voix:
+      fr: ["Erreur fréquente, ne garder que le terme de sévérité. Dans l'exemple, on trouverait une variance nulle, comme si la charge était certaine.",
+           "Or le nombre de sinistres varie, entre sept et treize la plupart des années. Le second terme, la variance de N fois E de X au carré, donne deux cent vingt-cinq millions."]
+      en: ["A common mistake is keeping only the severity term. In the example, we would find a variance of zero, as if the loss were certain.",
+           "But the number of claims varies, between seven and thirteen in most years. The second term, the variance of N times E of X squared, gives two hundred and twenty-five million."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "N binomiale (n = 50, p = 0,1). Montants exponentiels de moyenne 1 000 €.\nE[S] et Var(S) ?"
+      en: "N binomial (n = 50, p = 0.1). Exponential amounts with mean €1,000.\nE[S] and Var(S)?"
+    lignes:
+      - {tex: {fr: 'E[N]=5\quad \mathrm{Var}(N)=4{,}5\quad E[X]=1\,000\quad \mathrm{Var}(X)=1\,000^{2}', en: 'E[N]=5\quad \mathrm{Var}(N)=4.5\quad E[X]=1{,}000\quad \mathrm{Var}(X)=1{,}000^{2}'}, a: [1, 0.4]}
+      - {tex: {fr: 'E[S]=5\times 1\,000=5\,000\ \text{€}', en: 'E[S]=5\times 1{,}000=5{,}000'}, a: [2, 0.3]}
+      - {tex: {fr: '\mathrm{Var}(S)=5\times 1\,000\,000+4{,}5\times 1\,000^{2}', en: '\mathrm{Var}(S)=5\times 1{,}000{,}000+4.5\times 1{,}000^{2}'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '9\,500\,000', en: '9{,}500{,}000'}}
+    voix:
+      fr: ["À toi de jouer ! Le nombre de sinistres est binomial, avec cinquante contrats à dix pour cent. Les montants suivent une loi exponentielle de moyenne mille euros. Calcule la moyenne et la variance de la charge. Mets la vidéo sur pause.",
+           "E de N vaut cinquante fois zéro virgule un, soit cinq, et la variance de N vaut cinq fois zéro virgule neuf, soit quatre virgule cinq. Pour l'exponentielle, vue dans la vidéo dix, la moyenne vaut mille et la variance mille au carré.",
+           "La charge moyenne vaut cinq fois mille, soit cinq mille euros.",
+           "La variance vaut cinq fois un million, plus quatre virgule cinq fois mille au carré.",
+           "Elle vaut neuf millions cinq cent mille. N n'est pas une Poisson, on utilise bien la formule générale."]
+      en: ["Your turn! The number of claims is binomial, with fifty policies at ten percent. The amounts follow an exponential distribution with mean one thousand euros. Compute the mean and the variance of the loss. Pause the video.",
+           "E of N is fifty times zero point one, which is five, and the variance of N is five times zero point nine, which is four point five. For the exponential, seen in video ten, the mean is one thousand and the variance one thousand squared.",
+           "The mean loss is five times one thousand, which is five thousand euros.",
+           "The variance is five times one million, plus four point five times one thousand squared.",
+           "It equals nine million five hundred thousand. N is not Poisson, so we do use the general formula."]
+
+  # ------------------------------------------------------------------ chapitre 3 · Poisson composé
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "le modèle de Poisson composé", en: "the compound Poisson model"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: maison, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 520}]
+    bulles: [{texte: {fr: "Et si le nombre de sinistres suit une loi de Poisson ?", en: "And if the number of claims is Poisson?"}, x: 1320, y: 330, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois, le modèle de Poisson composé. Lina se souvient de la vidéo neuf, le nombre de sinistres d'un grand portefeuille suit souvent une loi de Poisson.",
+           "Dans ce cas, la moyenne et la variance de N sont égales. La formule de la variance devient alors beaucoup plus simple."]
+      en: ["Let us move on to chapter three, the compound Poisson model. Lina remembers video nine, the number of claims in a large portfolio often follows a Poisson distribution.",
+           "In that case, the mean and the variance of N are equal. The variance formula then becomes much simpler."]
+
+  - type: demonstration
+    sous_titre: {fr: "Poisson composé et second moment", en: "compound Poisson and second moment"}
+    enonce: {fr: "Vidéo 9 : si N suit une Poisson de paramètre lambda, alors E[N] = Var(N) = lambda. On l'appelle modèle de Poisson composé.", en: "Video 9: if N follows a Poisson distribution with parameter lambda, then E[N] = Var(N) = lambda. This is the compound Poisson model."}
+    lignes:
+      - {tex: '\mathrm{Var}(S)=\lambda\times \mathrm{Var}(X)+\lambda\times (E[X])^{2}'}
+      - {tex: '\mathrm{Var}(S)=\lambda\times\left(\mathrm{Var}(X)+(E[X])^{2}\right)'}
+      - {tex: 'E[S]=\lambda\times E[X]\qquad \mathrm{Var}(S)=\lambda\times E[X^{2}]', encadre: true}
+      - {texte: {fr: "Montants exponentiels de moyenne thêta (vidéo 10) :", en: "Exponential amounts with mean theta (video 10):"}}
+      - {tex: 'E[X^{2}]=\mathrm{Var}(X)+(E[X])^{2}=\theta^{2}+\theta^{2}=2\theta^{2}'}
+    voix:
+      fr: ["Démonstration au tableau. Dans la vidéo neuf, on a vu que si N suit une loi de Poisson de paramètre lambda, sa moyenne et sa variance valent toutes deux lambda. On parle alors de modèle de Poisson composé.",
+           "Dans la formule de la variance démontrée au chapitre deux, on remplace E de N et la variance de N par lambda.",
+           "On met lambda en facteur. Entre parenthèses, on reconnaît la variance plus le carré de la moyenne.",
+           "D'après l'outil de la vidéo neuf, c'est l'espérance de X au carré, le second moment. Pour un Poisson composé, la moyenne vaut lambda fois E de X, et la variance vaut lambda fois l'espérance de X au carré.",
+           "Cas fréquent, des montants exponentiels de moyenne thêta, comme dans la vidéo dix.",
+           "La vidéo dix a donné leur moyenne, thêta, et leur variance, thêta au carré. Avec le même outil, le second moment vaut la variance plus le carré de la moyenne, soit thêta au carré plus thêta au carré, deux thêta au carré."]
+      en: ["Proof on the blackboard. In video nine, we saw that if N follows a Poisson distribution with parameter lambda, its mean and its variance are both equal to lambda. We then speak of the compound Poisson model.",
+           "In the variance formula proved in chapter two, we replace E of N and the variance of N by lambda.",
+           "We factor out lambda. Inside the brackets, we recognise the variance plus the square of the mean.",
+           "By the tool of video nine, that is the expected value of X squared, the second moment. For a compound Poisson, the mean is lambda times E of X, and the variance is lambda times the expected value of X squared.",
+           "A frequent case, exponential amounts with mean theta, as in video ten.",
+           "Video ten gave their mean, theta, and their variance, theta squared. With the same tool, the second moment is the variance plus the square of the mean, that is theta squared plus theta squared, two theta squared."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "Poisson de moyenne 50, montants exponentiels de moyenne 2 000 €", en: "Poisson with mean 50, exponential amounts with mean €2,000"}
+    cartouche: {fr: "Lambda = 50, thêta = 2 000 €", en: "Lambda = 50, theta = €2,000"}
+    lignes:
+      - {largeur: 680, tex: {fr: 'E[S]=50\times 2\,000=100\,000\ \text{€}', en: 'E[S]=50\times 2{,}000=100{,}000'}, a: [0, 0.6]}
+      - {largeur: 680, tex: {fr: 'E[X^{2}]=2\times 2\,000^{2}=8\,000\,000', en: 'E[X^{2}]=2\times 2{,}000^{2}=8{,}000{,}000'}, a: [1, 0.3]}
+      - {largeur: 680, tex: {fr: '\mathrm{Var}(S)=50\times 8\,000\,000=400\,000\,000', en: '\mathrm{Var}(S)=50\times 8{,}000{,}000=400{,}000{,}000'}, a: [2, 0.3]}
+    resultat: {tex: {fr: '\sigma_{S}=20\,000\ \text{€}', en: '\sigma_{S}=20{,}000'}, a: [3, 0.2]}
+    verification:
+      a: [3, 0.8]
+      bulle: {fr: "Écart-type : 20 % de la moyenne !", en: "Standard deviation: 20% of the mean!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Le nombre de sinistres suit une Poisson de moyenne cinquante, et les montants une exponentielle de moyenne deux mille euros. La charge moyenne vaut cinquante fois deux mille, soit cent mille euros.",
+           "Le second moment vaut deux fois deux mille au carré, soit huit millions.",
+           "La variance vaut cinquante fois huit millions, soit quatre cents millions.",
+           "L'écart-type vaut la racine de quatre cents millions, vingt mille euros, soit vingt pour cent de la charge moyenne."]
+      en: ["Worked example, taken from the site's session. The number of claims follows a Poisson distribution with mean fifty, and the amounts an exponential with mean two thousand euros. The mean loss is fifty times two thousand, which is one hundred thousand euros.",
+           "The second moment is two times two thousand squared, which is eight million.",
+           "The variance is fifty times eight million, which is four hundred million.",
+           "The standard deviation is the square root of four hundred million, twenty thousand euros, which is twenty percent of the mean loss."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Var(S) = lambda Var(X) ?", en: "Var(S) = lambda Var(X)?"}
+    faux: {fr: '\sigma_{S}=\sqrt{50\times 2\,000^{2}}=14\,142\ \text{€}', en: '\sigma_{S}=\sqrt{50\times 2{,}000^{2}}=14{,}142'}
+    explication: {fr: '\text{il faut le second moment }E[X^{2}]\text{, pas }\mathrm{Var}(X)', en: '\text{use the second moment }E[X^{2}]\text{, not }\mathrm{Var}(X)'}
+    cartouche: {fr: "Lambda fois la variance oublie le nombre de sinistres.", en: "Lambda times the variance forgets the number of claims."}
+    correction: {fr: '\sigma_{S}=\sqrt{50\times 8\,000\,000}=20\,000\ \text{€}', en: '\sigma_{S}=\sqrt{50\times 8{,}000{,}000}=20{,}000'}
+    voix:
+      fr: ["Erreur fréquente, multiplier lambda par la variance de X au lieu du second moment. On trouverait un écart-type de quatorze mille cent quarante-deux euros.",
+           "Ce calcul oublie l'incertitude sur le nombre de sinistres. Avec le second moment, huit millions, on trouve bien vingt mille euros."]
+      en: ["A common mistake is multiplying lambda by the variance of X instead of the second moment. We would find a standard deviation of fourteen thousand one hundred and forty-two euros.",
+           "This calculation forgets the uncertainty on the number of claims. With the second moment, eight million, we do find twenty thousand euros."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · avancé", en: "exercise 3.1 · advanced"}
+    pause: 8
+    enonce:
+      fr: "N Poisson de moyenne 10. Chaque sinistre vaut 1 ou 2 (en milliers d'euros), à 50 %.\nE[S], Var(S) et P(S = 0) ?"
+      en: "N Poisson with mean 10. Each claim is 1 or 2 (thousand euros), 50% each.\nE[S], Var(S) and P(S = 0)?"
+    lignes:
+      - {tex: {fr: 'E[X]=\dfrac{1+2}{2}=1{,}5\qquad E[X^{2}]=\dfrac{1+4}{2}=2{,}5', en: 'E[X]=\dfrac{1+2}{2}=1.5\qquad E[X^{2}]=\dfrac{1+4}{2}=2.5'}, a: [1, 0.4]}
+      - {tex: {fr: 'E[S]=10\times 1{,}5=15\qquad \mathrm{Var}(S)=10\times 2{,}5=25', en: 'E[S]=10\times 1.5=15\qquad \mathrm{Var}(S)=10\times 2.5=25'}, a: [2, 0.3]}
+      - {tex: {fr: 'P(S=0)=P(N=0)=e^{-10}', en: 'P(S=0)=P(N=0)=e^{-10}'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '0{,}0000454', en: '0.0000454'}}
+    voix:
+      fr: ["À toi de jouer ! Le nombre de sinistres suit une Poisson de moyenne dix. Chaque sinistre vaut un ou deux milliers d'euros, avec la même probabilité. Calcule la charge moyenne, sa variance et la probabilité d'une charge nulle. Mets la vidéo sur pause.",
+           "Le montant moyen vaut un plus deux, divisé par deux, soit un virgule cinq. Le second moment vaut un plus quatre, divisé par deux, soit deux virgule cinq.",
+           "La charge moyenne vaut dix fois un virgule cinq, soit quinze. La variance vaut dix fois deux virgule cinq, soit vingt-cinq, et l'écart-type cinq.",
+           "Les montants sont strictement positifs, donc la charge est nulle seulement s'il n'y a aucun sinistre. Sa probabilité vaut e puissance moins dix.",
+           "Elle vaut environ zéro virgule zéro zéro zéro zéro quatre cinq quatre. Une année sans aucun sinistre est quasiment impossible."]
+      en: ["Your turn! The number of claims follows a Poisson distribution with mean ten. Each claim is worth one or two thousand euros, with equal probability. Compute the mean loss, its variance and the probability of a zero loss. Pause the video.",
+           "The mean amount is one plus two, divided by two, which is one point five. The second moment is one plus four, divided by two, which is two point five.",
+           "The mean loss is ten times one point five, which is fifteen. The variance is ten times two point five, which is twenty-five, and the standard deviation is five.",
+           "The amounts are strictly positive, so the loss is zero only if there is no claim. Its probability is e to the power minus ten.",
+           "It is about zero point zero zero zero zero four five four. A year without any claim is almost impossible."]
+
+  # ------------------------------------------------------------------ chapitre 4 · années très chères
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "les années très chères", en: "very expensive years"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: liasse-billets, x: 1000, y: 610, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-surprise, x: 330, hauteur: 540}]
+    bulles: [{texte: {fr: "Quelle chance de dépasser 130 000 € ?", en: "What chance of exceeding €130,000?"}, x: 1320, y: 330, largeur: 500, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, les années très chères. Marvette a prévu cent mille euros de charge moyenne, avec un écart-type de vingt mille euros.",
+           "Elle veut savoir quelle est la probabilité que la charge dépasse cent trente mille euros. Pour un grand nombre de sinistres, la loi normale de la vidéo onze donne une bonne approximation."]
+      en: ["Let us move on to chapter four, very expensive years. Marvette has planned a mean loss of one hundred thousand euros, with a standard deviation of twenty thousand euros.",
+           "She wants to know the probability that the loss exceeds one hundred and thirty thousand euros. For a large number of claims, the normal distribution from video eleven gives a good approximation."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 4.1", en: "EXAMPLE 4.1"}
+    sous_titre: {fr: "4 000 années simulées et la loi normale", en: "4,000 simulated years and the normal curve"}
+    animation: charge_totale
+    donnees: {frequence: 50, exponentielle: 2000, seuil: 130000, graine: 5}
+    perso: cubo-montre
+    bulle: {fr: "Environ une année sur 15 !", en: "About one year in 15!"}
+    a_bulle: [3, 0.6]
+    voix:
+      fr: ["Voici quatre mille années simulées du portefeuille, avec cinquante sinistres en moyenne et des montants exponentiels de moyenne deux mille euros. Chaque barre compte les années dont la charge tombe dans cet intervalle.",
+           "Les années se regroupent autour de la moyenne, cent mille euros. L'écart-type, vingt mille euros, mesure la largeur de la cloche.",
+           "La courbe orange est la loi normale de même moyenne et de même variance. Elle épouse presque parfaitement l'histogramme, comme l'annonce le théorème central limite.",
+           "Au-delà de cent trente mille euros, z vaut trente mille divisé par vingt mille, soit un virgule cinq. La probabilité vaut un moins grand Phi de un virgule cinq, soit six virgule soixante-huit pour cent, proche des sept virgule un pour cent observés en simulation."]
+      en: ["Here are four thousand simulated years of the portfolio, with fifty claims on average and exponential amounts with mean two thousand euros. Each bar counts the years whose loss falls in that interval.",
+           "The years cluster around the mean, one hundred thousand euros. The standard deviation, twenty thousand euros, measures the width of the bell.",
+           "The orange curve is the normal distribution with the same mean and the same variance. It fits the histogram almost perfectly, as the central limit theorem predicts.",
+           "Above one hundred and thirty thousand euros, z is thirty thousand divided by twenty thousand, which is one point five. The probability is one minus capital Phi of one point five, which is six point six eight percent, close to the seven point one percent observed in the simulation."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 4.2", en: "EXAMPLE 4.2"}
+    sous_titre: {fr: "fréquence plus dispersée : Var(N) = 100 au lieu de 50", en: "more dispersed frequency: Var(N) = 100 instead of 50"}
+    cartouche: {fr: "Même moyenne de 50 sinistres, mais N plus variable qu'une Poisson", en: "Same mean of 50 claims, but N more variable than a Poisson"}
+    lignes:
+      - {largeur: 680, tex: {fr: '\mathrm{Var}(S)=50\times 2\,000^{2}+100\times 2\,000^{2}', en: '\mathrm{Var}(S)=50\times 2{,}000^{2}+100\times 2{,}000^{2}'}, a: [0, 0.6]}
+      - {largeur: 680, tex: {fr: '\mathrm{Var}(S)=200\,000\,000+400\,000\,000=600\,000\,000', en: '\mathrm{Var}(S)=200{,}000{,}000+400{,}000{,}000=600{,}000{,}000'}, a: [1, 0.3]}
+    resultat: {tex: {fr: '\sigma_{S}=24\,494{,}90\ \text{€}', en: '\sigma_{S}=24{,}494.90'}, a: [2, 0.2]}
+    verification:
+      a: [2, 0.8]
+      bulle: {fr: "22 % de risque en plus !", en: "22% more risk!"}
+    voix:
+      fr: ["Exemple résolu, tiré de la séance du site. Même moyenne de cinquante sinistres, mais une variance du nombre de sinistres de cent au lieu de cinquante. N n'est plus une Poisson, on reprend la formule générale. Le premier terme vaut cinquante fois deux mille au carré, le second cent fois deux mille au carré.",
+           "La variance vaut deux cents millions plus quatre cents millions, soit six cents millions.",
+           "L'écart-type vaut vingt-quatre mille quatre cent quatre-vingt-quinze euros. Une fréquence plus dispersée alourdit le risque d'environ vingt-deux pour cent, sans changer la moyenne."]
+      en: ["Worked example, taken from the site's session. Same mean of fifty claims, but a variance of the number of claims of one hundred instead of fifty. N is no longer Poisson, so we go back to the general formula. The first term is fifty times two thousand squared, the second one hundred times two thousand squared.",
+           "The variance is two hundred million plus four hundred million, which is six hundred million.",
+           "The standard deviation is twenty-four thousand four hundred and ninety-five euros. A more dispersed frequency raises the risk by about twenty-two percent, without changing the mean."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam style"}
+    pause: 10
+    enonce:
+      fr: "N Poisson de moyenne 40. Sinistre : 1 000 € (80 %) ou 6 000 € (20 %).\nP(S > 110 000 €) ? Table : Phi(1,68) = 0,9535"
+      en: "N Poisson with mean 40. Claim: €1,000 (80%) or €6,000 (20%).\nP(S > €110,000)? Table: Phi(1.68) = 0.9535"
+    lignes:
+      - {tex: {fr: 'E[X]=2\,000\qquad E[X^{2}]=0{,}8\times 1\,000^{2}+0{,}2\times 6\,000^{2}=8\,000\,000', en: 'E[X]=2{,}000\qquad E[X^{2}]=0.8\times 1{,}000^{2}+0.2\times 6{,}000^{2}=8{,}000{,}000'}, a: [1, 0.4]}
+      - {tex: {fr: 'E[S]=80\,000\qquad \sigma_{S}=\sqrt{40\times 8\,000\,000}=17\,888{,}54', en: 'E[S]=80{,}000\qquad \sigma_{S}=\sqrt{40\times 8{,}000{,}000}=17{,}888.54'}, a: [2, 0.3]}
+      - {tex: {fr: 'z=\dfrac{110\,000-80\,000}{17\,888{,}54}=1{,}68', en: 'z=\dfrac{110{,}000-80{,}000}{17{,}888.54}=1.68'}, a: [3, 0.3]}
+      - {tex: {fr: 'P(S>110\,000)\approx 1-0{,}9535', en: 'P(S>110{,}000)\approx 1-0.9535'}, a: [4, 0.3]}
+    resultat: {tex: {fr: '0{,}0465', en: '0.0465'}}
+    voix:
+      fr: ["Voici le problème de type examen du début. Le nombre de sinistres suit une Poisson de moyenne quarante. Un sinistre coûte mille euros avec la probabilité zéro virgule huit, ou six mille euros avec la probabilité zéro virgule deux. Quelle est la probabilité que la charge dépasse cent dix mille euros ? La table donne grand Phi de un virgule soixante-huit, égal à zéro virgule neuf cinq trois cinq. Mets la vidéo sur pause.",
+           "Le montant moyen vaut zéro virgule huit fois mille plus zéro virgule deux fois six mille, soit deux mille euros. Le second moment vaut zéro virgule huit fois mille au carré, plus zéro virgule deux fois six mille au carré, soit huit millions.",
+           "C'est un Poisson composé. La charge moyenne vaut quarante fois deux mille, soit quatre-vingt mille euros. La variance vaut quarante fois huit millions, et l'écart-type environ dix-sept mille huit cent quatre-vingt-neuf euros.",
+           "On centre et on réduit. Trente mille divisé par dix-sept mille huit cent quatre-vingt-neuf donne environ un virgule soixante-huit.",
+           "La probabilité vaut un moins grand Phi de un virgule soixante-huit, soit un moins zéro virgule neuf cinq trois cinq.",
+           "Elle vaut environ zéro virgule zéro quatre six cinq, soit à peu près quatre virgule six pour cent. Une telle année arrive environ une fois sur vingt-deux."]
+      en: ["Here is the exam-style problem from the start. The number of claims follows a Poisson distribution with mean forty. A claim costs one thousand euros with probability zero point eight, or six thousand euros with probability zero point two. What is the probability that the loss exceeds one hundred and ten thousand euros? The table gives capital Phi of one point six eight, equal to zero point nine five three five. Pause the video.",
+           "The mean amount is zero point eight times one thousand plus zero point two times six thousand, which is two thousand euros. The second moment is zero point eight times one thousand squared, plus zero point two times six thousand squared, which is eight million.",
+           "This is a compound Poisson. The mean loss is forty times two thousand, which is eighty thousand euros. The variance is forty times eight million, and the standard deviation about seventeen thousand eight hundred and eighty-nine euros.",
+           "We standardise. Thirty thousand divided by seventeen thousand eight hundred and eighty-nine gives about one point six eight.",
+           "The probability is one minus capital Phi of one point six eight, which is one minus zero point nine five three five.",
+           "It is about zero point zero four six five, roughly four point six percent. Such a year happens about once in twenty-two years."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Charge totale : somme de N montants", en: "Aggregate loss: sum of N amounts"}, a: [0, 0.3]}
+      - {texte: {fr: "Moyenne : E[N] × E[X]", en: "Mean: E[N] × E[X]"}, a: [1, 0.3]}
+      - {texte: {fr: "Variance : sévérité + fréquence", en: "Variance: severity + frequency"}, a: [2, 0.3]}
+      - {texte: {fr: "Poisson composé : variance lambda × E[X²]", en: "Compound Poisson: variance lambda × E[X²]"}, a: [3, 0.3]}
+      - {texte: {fr: "Années chères : loi normale", en: "Expensive years: normal distribution"}, a: [4, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La charge totale est la somme d'un nombre aléatoire de montants, sous l'hypothèse que les montants sont indépendants entre eux et du nombre de sinistres.",
+           "Sa moyenne vaut E de N fois E de X, démontrée en raisonnant cas par cas.",
+           "Sa variance a deux termes, E de N fois la variance de X pour la sévérité, et la variance de N fois E de X au carré pour la fréquence.",
+           "Pour un Poisson composé, la moyenne vaut lambda fois E de X, et la variance lambda fois le second moment.",
+           "Enfin, pour un grand portefeuille, la loi normale donne la probabilité d'une année très chère."]
+      en: ["Let us sum up. The aggregate loss is the sum of a random number of amounts, assuming the amounts are independent of each other and of the number of claims.",
+           "Its mean is E of N times E of X, proved by reasoning case by case.",
+           "Its variance has two terms, E of N times the variance of X for severity, and the variance of N times E of X squared for frequency.",
+           "For a compound Poisson, the mean is lambda times E of X, and the variance is lambda times the second moment.",
+           "Finally, for a large portfolio, the normal distribution gives the probability of a very expensive year."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'E[S]=E[N]\times E[X]'
+    phrase:
+      fr: "La charge moyenne est la fréquence moyenne fois la sévérité moyenne ; sa variance ajoute le risque des deux."
+      en: "The mean loss is mean frequency times mean severity; its variance adds the risk of both."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo suivante : Prime pure, franchise et prime commerciale", en: "Next video: Pure premium, deductible and gross premium"}
+    voix:
+      fr: ["À retenir, la charge moyenne est la fréquence moyenne multipliée par la sévérité moyenne, et sa variance additionne le risque de la sévérité et celui de la fréquence.",
+           "Et toi, voici ta question. Le nombre de sinistres suit une Poisson de moyenne cent, et chaque sinistre coûte exactement mille euros. Quel est l'écart-type de la charge totale ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance, et bravo d'être allé jusqu'au bout ! Dans la prochaine vidéo, prime pure, franchise et prime commerciale, tu passeras de la charge totale au prix que paie chaque assuré. À très bientôt !"]
+      en: ["Key takeaway, the mean loss is mean frequency multiplied by mean severity, and its variance adds the risk from severity and the risk from frequency.",
+           "Now here is your question. The number of claims follows a Poisson distribution with mean one hundred, and each claim costs exactly one thousand euros. What is the standard deviation of the aggregate loss? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session, and well done for making it to the end! In the next video, pure premium, deductible and gross premium, you will go from the aggregate loss to the price each policyholder pays. See you very soon!"]
+
+verifier:
+  - {expression: "100 * 0.1", attendu: 10, tolerance: 0.000001, libelle: "Ex. 1.1 : E[N]"}
+  - {expression: "10 * 5000", attendu: 50000, tolerance: 0.001, libelle: "Ex. 1.1 : E[S]"}
+  - {expression: "20 * 3000", attendu: 60000, tolerance: 0.001, libelle: "Exercice 1.1 : E[S]"}
+  - {expression: "100 * 0.1 * 0.9", attendu: 9, tolerance: 0.000001, libelle: "Ex. 2.1 : Var(N)"}
+  - {expression: "10 * 0 + 9 * 5000 ** 2", attendu: 225000000, tolerance: 0.5, libelle: "Ex. 2.1 : Var(S)"}
+  - {expression: "225000000 ** 0.5", attendu: 15000, tolerance: 0.001, libelle: "Ex. 2.1 : écart-type"}
+  - {expression: "100 * 0.1 - 9 ** 0.5", attendu: 7, tolerance: 0.000001, libelle: "Erreur : moyenne moins un écart-type (7 à 13)"}
+  - {expression: "50 * 0.1", attendu: 5, tolerance: 0.000001, libelle: "Exercice 2.1 : E[N]"}
+  - {expression: "5 * 0.9", attendu: 4.5, tolerance: 0.000001, libelle: "Exercice 2.1 : Var(N)"}
+  - {expression: "5 * 1000", attendu: 5000, tolerance: 0.001, libelle: "Exercice 2.1 : E[S]"}
+  - {expression: "5 * 1000000 + 4.5 * 1000 ** 2", attendu: 9500000, tolerance: 0.5, libelle: "Exercice 2.1 : Var(S)"}
+  - {expression: "50 * 2000", attendu: 100000, tolerance: 0.001, libelle: "Ex. 3.1 : E[S]"}
+  - {expression: "2 * 2000 ** 2", attendu: 8000000, tolerance: 0.5, libelle: "Ex. 3.1 : E[X²]"}
+  - {expression: "50 * 8000000", attendu: 400000000, tolerance: 0.5, libelle: "Ex. 3.1 : Var(S)"}
+  - {expression: "400000000 ** 0.5", attendu: 20000, tolerance: 0.001, libelle: "Ex. 3.1 : écart-type"}
+  - {expression: "(50 * 2000 ** 2) ** 0.5", attendu: 14142.14, tolerance: 0.005, libelle: "Erreur : lambda Var(X)"}
+  - {expression: "(1 + 2) / 2", attendu: 1.5, tolerance: 0.000001, libelle: "Exercice 3.1 : E[X]"}
+  - {expression: "(1 + 4) / 2", attendu: 2.5, tolerance: 0.000001, libelle: "Exercice 3.1 : E[X²]"}
+  - {expression: "10 * 1.5", attendu: 15, tolerance: 0.000001, libelle: "Exercice 3.1 : E[S]"}
+  - {expression: "10 * 2.5", attendu: 25, tolerance: 0.000001, libelle: "Exercice 3.1 : Var(S)"}
+  - {expression: "exp(-10)", attendu: 0.0000454, tolerance: 0.0000001, libelle: "Exercice 3.1 : P(S = 0)"}
+  - {expression: "(130000 - 100000) / 20000", attendu: 1.5, tolerance: 0.000001, libelle: "Ex. 4.1 : z"}
+  - {expression: "1 - 0.5 * (1 + erf(1.5 / 2 ** 0.5))", attendu: 0.0668, tolerance: 0.00005, libelle: "Ex. 4.1 : probabilité"}
+  - {expression: "50 * 2000 ** 2 + 100 * 2000 ** 2", attendu: 600000000, tolerance: 0.5, libelle: "Ex. 4.2 : Var(S)"}
+  - {expression: "600000000 ** 0.5", attendu: 24494.90, tolerance: 0.005, libelle: "Ex. 4.2 : écart-type"}
+  - {expression: "600000000 ** 0.5 / 20000", attendu: 1.22, tolerance: 0.005, libelle: "Ex. 4.2 : 22 % de plus"}
+  - {expression: "0.8 * 1000 + 0.2 * 6000", attendu: 2000, tolerance: 0.001, libelle: "Exercice 4.1 : E[X]"}
+  - {expression: "0.8 * 1000 ** 2 + 0.2 * 6000 ** 2", attendu: 8000000, tolerance: 0.5, libelle: "Exercice 4.1 : E[X²]"}
+  - {expression: "40 * 2000", attendu: 80000, tolerance: 0.001, libelle: "Exercice 4.1 : E[S]"}
+  - {expression: "(40 * 8000000) ** 0.5", attendu: 17888.54, tolerance: 0.005, libelle: "Exercice 4.1 : écart-type"}
+  - {expression: "30000 / (40 * 8000000) ** 0.5", attendu: 1.68, tolerance: 0.005, libelle: "Exercice 4.1 : z"}
+  - {expression: "0.5 * (1 + erf(1.68 / 2 ** 0.5))", attendu: 0.9535, tolerance: 0.00005, libelle: "Exercice 4.1 : Phi(1,68)"}
+  - {expression: "1 - 0.9535", attendu: 0.0465, tolerance: 0.000001, libelle: "Exercice 4.1 : probabilité"}
+  - {expression: "1 / 0.0465", attendu: 21.5, tolerance: 0.05, libelle: "Exercice 4.1 : une année sur 22 environ"}
+  - {expression: "(100 * 1000 ** 2) ** 0.5", attendu: 10000, tolerance: 0.001, libelle: "Question du public : 10 000 €"}

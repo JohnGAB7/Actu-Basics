@@ -1,0 +1,323 @@
+# Séance 1 du module E1.02 (Classeur, feuille, cellule et plage), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon F01-02 du dépôt Actu-Basics-Excel (courses/01-foundations), sa fiche mémo, son atelier et son quiz (data/assessments.json).
+# Fiche autonome au modèle du parcours actuariat. Exemple fictif ; les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-1-02/s01
+module: xl-1-02
+titre: Classeur, feuille, cellule et plage
+en: Workbook, worksheet, cell and range
+duree: 17
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment Excel range-t-il l'information, et combien de cellules contient une plage comme A1:G10 ?
+    pourquoi: 'Toute formule vise des cellules ou des plages : une somme sur une plage, un tri sur une plage, un graphique sur une plage. Savoir lire une adresse et compter une plage, c''est savoir exactement sur quoi porte un calcul.'
+    objectifs:
+    - Distinguer classeur, feuille, cellule et plage.
+    - Lire une adresse de cellule et une adresse de plage.
+    - Compter les colonnes, les lignes et les cellules d'une plage.
+    prerequis:
+    - 'Leçon 1 : la zone de nom et la cellule active.'
+    carte:
+    - Classeur = le fichier.
+    - Feuille = un onglet du classeur.
+    - Cellule = colonne × ligne.
+    - Plage = un rectangle de cellules, de A1 à C4.
+    duree_minutes: 20
+  cours_complet:
+    sections:
+    - titre: '1. Les quatre niveaux : définitions'
+      contenu: 'Classeur : le fichier Excel, en général au format .xlsx. Feuille : un onglet de travail dans le classeur ; un classeur peut en contenir plusieurs. Cellule : une case, à l''intersection d''une colonne et d''une ligne. Plage : un ensemble rectangulaire d''une ou de plusieurs cellules. Une feuille appartient à un classeur, et non l''inverse.'
+    - titre: 2. Lire une adresse
+      contenu: L'adresse C4 désigne la colonne C et la ligne 4. La plage A1:C4 commence en A1, en haut à gauche, et finit en C4, en bas à droite ; les deux-points se lisent « jusqu'à ».
+    - titre: 3. Compter une plage
+      contenu: 'Nombre de colonnes : de A à C, on compte A, B, C, soit 3. Nombre de lignes : de 1 à 4, soit 4 − 1 + 1 = 4 ; on ajoute 1 parce que les deux bornes sont comprises. Nombre de cellules : colonnes × lignes = 3 × 4 = 12. De même, B2:D6 a 3 colonnes et 6 − 2 + 1 = 5 lignes, donc 3 × 5 = 15 cellules.'
+    - titre: 4. Démonstration
+      contenu: 'En A1, écris Produit ; en B1, Quantité ; en A2, Cahier ; en B2, 12. Sélectionne A1:B2 en faisant glisser la souris : pendant la sélection, Excel indique 2L × 2C (2 lignes, 2 colonnes). Ajoute une feuille avec le bouton +, puis renomme-la Synthèse par un double-clic sur son onglet.'
+    - titre: 5. Erreurs fréquentes
+      contenu: 'Oublier une borne en comptant les lignes : de 2 à 6, il y a 5 lignes, pas 4. Additionner colonnes et lignes au lieu de les multiplier : A1:G10 contient 7 × 10 = 70 cellules, pas 17. Croire qu''une feuille est un fichier : c''est un onglet du classeur.'
+    - titre: 6. En bref
+      contenu: Un classeur est le fichier ; une feuille, un onglet ; une cellule, l'intersection d'une colonne et d'une ligne ; une plage, un rectangle de cellules. Cellules d'une plage = colonnes × lignes, en comptant les deux bornes.
+  methodes:
+    methodes:
+    - titre: Compter les cellules d'une plage
+      quand_utiliser: Avant de sélectionner, de copier ou de calculer sur une plage.
+      etapes:
+      - Lire la première cellule (en haut à gauche) et la dernière (en bas à droite).
+      - 'Colonnes : compter les lettres de la première à la dernière, bornes comprises.'
+      - 'Lignes : dernière ligne − première ligne + 1.'
+      - 'Cellules : colonnes × lignes.'
+      controles:
+      - 'Pendant la sélection, Excel affiche le format lignes × colonnes : il doit correspondre.'
+      erreurs:
+      - 'Oublier le + 1 : la ligne de départ compte aussi.'
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · La plage A1:C4
+      enonce: Combien de cellules contient A1:C4 ?
+      raisonnement:
+      - 'Colonnes A, B, C : 3.'
+      - 'Lignes : 4 − 1 + 1 = 4.'
+      - 'Cellules : 3 × 4 = 12.'
+      resultat: 12 cellules.
+      interpretation: 'Une plage est un rectangle : sa taille est le produit de ses deux côtés.'
+      controles:
+      - 'Sélectionne A1:C4 : Excel affiche 4L × 3C.'
+    - titre: Exemple 2 · La plage B2:D6
+      enonce: Combien de lignes, de colonnes et de cellules dans B2:D6 ?
+      raisonnement:
+      - 'Colonnes B, C, D : 3.'
+      - 'Lignes : 6 − 2 + 1 = 5.'
+      - 'Cellules : 3 × 5 = 15.'
+      resultat: 5 lignes, 3 colonnes, 15 cellules.
+      interpretation: Une plage qui ne commence pas en A1 se compte de la même façon.
+      controles:
+      - 4 lignes serait oublier la ligne 2.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 1 · Le classeur d'exercices
+      niveau: fondamental
+      enonce: Dans le classeur d'exercices, sélectionne A1:G10. Donne la première et la dernière cellule, le nombre de colonnes, de lignes et de cellules.
+      corrige:
+      - A1 et G10.
+      - 'Colonnes A à G : 7 ; lignes 1 à 10 : 10.'
+      - 7 × 10 = 70 cellules.
+      feedback: '17 serait une addition : une plage se compte par multiplication.'
+    - titre: Exercice 2 · Une ligne
+      niveau: fondamental
+      enonce: Que contient la plage A1:C1 ?
+      corrige:
+      - Les trois cellules A1, B1 et C1 d'une même ligne.
+      feedback: 1 ligne × 3 colonnes = 3 cellules.
+    - titre: Exercice 3 · Type examen
+      niveau: intermediaire
+      enonce: Une plage commence en C3 et compte 4 colonnes et 6 lignes. Quelle est sa dernière cellule, et combien de cellules contient-elle ?
+      corrige:
+      - 'Colonnes C, D, E, F : la dernière colonne est F.'
+      - 'Lignes 3 à 3 + 6 − 1 = 8 : la dernière ligne est 8.'
+      - Plage C3:F8 ; 4 × 6 = 24 cellules.
+      feedback: Le − 1 vient de ce que la ligne de départ compte déjà pour une.
+  applications_labs:
+    applications:
+    - titre: Cartographier le classeur du Niveau 1
+      contexte: Le classeur d'exercices contient plusieurs feuilles, dont Ventes, avec des données fictives.
+      objectif: Décrire la plage de données de la feuille Ventes.
+      entrees:
+      - La feuille Ventes du classeur du Niveau 1.
+      hypotheses:
+      - Une ligne d'en-têtes, puis une ligne par vente.
+      procedure:
+      - Repérer la première et la dernière cellule remplies.
+      - Écrire l'adresse de la plage, par exemple A1:G10.
+      - Compter colonnes, lignes et cellules, puis vérifier avec la sélection.
+      sorties:
+      - L'adresse de la plage et son nombre de cellules.
+      validation:
+      - L'affichage lignes × colonnes d'Excel confirme le compte.
+      limites:
+      - 'Une ligne d''en-têtes fait partie de la plage : la compter.'
+      outils:
+      - excel
+  synthese_references:
+    memo:
+    - Classeur = fichier ; feuille = onglet ; cellule = colonne et ligne ; plage = rectangle.
+    - Lignes d'une plage = dernière − première + 1.
+    - 'Cellules = colonnes × lignes : A1:G10 = 7 × 10 = 70.'
+    glossaire:
+    - terme_fr: Classeur
+      terme_en: Workbook
+      definition: Le fichier Excel.
+    - terme_fr: Feuille de calcul
+      terme_en: Worksheet
+      definition: Un onglet du classeur.
+    - terme_fr: Cellule
+      terme_en: Cell
+      definition: Intersection d'une colonne et d'une ligne.
+    - terme_fr: Plage
+      terme_en: Range
+      definition: Rectangle de cellules, comme A1:C4.
+    maitrise:
+    - Je lis une adresse de plage et je compte ses cellules sans erreur de borne.
+    references:
+    - titre: 'Parcours Excel, Niveau 1, leçon 2 : Classeur, feuille, cellule et plage'
+      detail: Vidéo du cours complet du Niveau 1 et classeur d'exercices
+    - titre: 'Microsoft, aide d''Excel : prise en main'
+      detail: Documentation officielle de Microsoft sur l'interface, la saisie et les formules
+      url: https://support.microsoft.com/excel
+etapes:
+- type: quiz
+  titre: Test de positionnement
+  minutes: 2
+  intro: 'Trois questions sur la leçon précédente. Une erreur ? Lis l''explication : elle suffit pour continuer.'
+  questions:
+  - q: Tu sélectionnes D5. Quelle information dois-tu retrouver dans la zone de nom ?
+    options:
+    - D5
+    - 5D
+    - D
+    reponse: 0
+    pourquoi:
+      rappel: 'La zone de nom affiche l’adresse complète de la cellule active : lettre de colonne puis numéro de ligne.'
+      formule: \text{D5}
+      exemple: 'D5 : colonne D, ligne 5. La lettre vient toujours d''abord.'
+      piege: 5D inverse l'ordre ; D seul désigne toute une colonne.
+  - q: Pourquoi la barre de formule est-elle utile lorsque le contenu dépasse la largeur de la cellule ?
+    options:
+    - Elle permet de lire le contenu complet de la cellule active
+    - Elle agrandit automatiquement toutes les colonnes
+    - Elle convertit le texte en nombre
+    reponse: 0
+    pourquoi:
+      rappel: La barre de formule permet de consulter le contenu complet, même si la cellule ne l’affiche pas entièrement.
+      formule: \text{cellule étroite} \to \text{barre de formule}
+      exemple: Un long titre en B3 déborde ou se coupe ; la barre de formule l'affiche en entier.
+  - q: Pourquoi l’interface peut-elle être légèrement différente sur Windows, Mac et Excel pour le Web ?
+    options:
+    - Les versions et plateformes n’organisent pas toujours les commandes de la même façon
+    - Les cellules changent de sens
+    - Les formules n’existent pas sur Mac
+    reponse: 0
+    pourquoi:
+      rappel: Les commandes et leur emplacement peuvent varier selon la version et la plateforme.
+      formule: \text{Windows} \ne \text{Mac} \ne \text{Web}
+      exemple: Sur Mac, certains menus sont dans la barre du haut ; sur le Web, certains onglets sont plus courts.
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définitions.</b> Le <b>classeur</b> <i>(workbook)</i> est le fichier Excel ; une <b>feuille</b> <i>(worksheet)</i> est un onglet du classeur ; une <b>cellule</b> <i>(cell)</i> est à l''intersection d''une colonne et d''une ligne ; une <b>plage</b> <i>(range)</i> est un rectangle de cellules, noté de sa première à sa dernière cellule : A1:C4.'
+  - p: 'En clair : pour compter une plage, on compte ses colonnes, puis ses lignes (dernière − première + 1), et on multiplie. A1:C4 = 3 colonnes × 4 lignes = 12 cellules.'
+  - p: '<b>Exemple.</b> B2:D6 : colonnes B, C, D, soit 3 ; lignes 6 − 2 + 1 = 5 ; donc 3 × 5 = 15 cellules.'
+  - note: 'Erreur fréquente : additionner au lieu de multiplier. A1:G10 contient 7 × 10 = 70 cellules, pas 7 + 10 = 17.'
+  - sources:
+    - titre: Fiche autonome de la leçon 2
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, les méthodes, les exemples et les exercices corrigés'
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Sept questions, issues du quiz de la leçon. Réponds sans relire le rappel.
+  questions:
+  - q: Un classeur Excel correspond à…
+    options:
+    - Une cellule
+    - Le fichier qui contient les feuilles
+    - Une plage
+    reponse: 1
+    pourquoi:
+      rappel: Le classeur est le fichier ; il peut contenir plusieurs feuilles.
+      formule: \text{classeur} \supset \text{feuilles}
+      exemple: Ventes_2026.xlsx est un classeur ; Ventes et Calculs en sont deux feuilles.
+  - q: Que représente l’adresse C4 ?
+    options:
+    - Colonne C, ligne 4
+    - Ligne C, colonne 4
+    - La plage C à 4
+    reponse: 0
+    pourquoi:
+      rappel: Une adresse combine la lettre de colonne et le numéro de ligne.
+      formule: \text{C4} = \text{colonne C} \cdot \text{ligne 4}
+      exemple: C4 est la troisième colonne, quatrième ligne.
+      piege: Une adresse ne commence jamais par la ligne.
+  - q: Combien de cellules contient la plage A1:C4 ?
+    options:
+    - '7'
+    - '12'
+    - '16'
+    reponse: 1
+    pourquoi:
+      rappel: Trois colonnes multipliées par quatre lignes donnent 12 cellules.
+      formule: 3 \times 4 = 12
+      exemple: 'A1:C4 : colonnes A, B, C et lignes 1 à 4.'
+      piege: 7 additionne 3 et 4 ; 16 compte 4 × 4.
+  - q: Une feuille de calcul est…
+    options:
+    - Un onglet à l’intérieur d’un classeur
+    - Un fichier indépendant obligatoire
+    - Une formule
+    reponse: 0
+    pourquoi:
+      rappel: Une feuille appartient à un classeur.
+      formule: \text{feuille} \subset \text{classeur}
+      exemple: La feuille Synthèse est un onglet du classeur, pas un fichier à part.
+  - q: La plage B2:D6 contient combien de lignes ?
+    options:
+    - '3'
+    - '5'
+    - '6'
+    reponse: 1
+    pourquoi:
+      rappel: 'De la ligne 2 à la ligne 6 incluses : cinq lignes.'
+      formule: 6 - 2 + 1 = 5
+      exemple: 'Lignes 2, 3, 4, 5 et 6 : cinq lignes.'
+      piege: 6 − 2 = 4 oublie la ligne 2.
+  - q: Combien de cellules contient la plage A1:G10 ?
+    options:
+    - '17'
+    - '70'
+    - '700'
+    reponse: 1
+    pourquoi:
+      rappel: Sept colonnes multipliées par dix lignes donnent 70 cellules.
+      formule: 7 \times 10 = 70
+      exemple: 'A à G : 7 colonnes ; 1 à 10 : 10 lignes.'
+      piege: 17 est une addition ; 700 multiplie par 100.
+  - q: Combien de cellules contient B2:D6 ?
+    options:
+    - '12'
+    - '15'
+    - '18'
+    reponse: 1
+    pourquoi:
+      rappel: B à D représente trois colonnes ; 2 à 6 représente cinq lignes. 3 × 5 = 15.
+      formule: 3 \times 5 = 15
+      exemple: 'B2:D6 : colonnes B, C, D ; lignes 2 à 6.'
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Pour chaque plage du tableau, compte les colonnes et les lignes, bornes comprises. Donne : (1) le nombre de colonnes de A1:G10 ; (2) son nombre de lignes ; (3) son nombre de cellules ; (4) le nombre de cellules de B2:D6.'
+  donnees:
+    entetes:
+    - Plage
+    - Première cellule
+    - Dernière cellule
+    lignes:
+    - - A1:G10
+      - A1
+      - G10
+    - - B2:D6
+      - B2
+      - D6
+  champs:
+  - cle: cols
+    libelle: (1) Colonnes de A1:G10
+    valeur: 7
+    tolerance: 0.1
+  - cle: lignes
+    libelle: (2) Lignes de A1:G10
+    valeur: 10
+    tolerance: 0.1
+  - cle: cellules
+    libelle: (3) Cellules de A1:G10
+    valeur: 70
+    tolerance: 0.1
+  - cle: b2d6
+    libelle: (4) Cellules de B2:D6
+    valeur: 15
+    tolerance: 0.1
+  solution: '(1) A, B, C, D, E, F, G : 7 colonnes. $\quad$ (2) $10 - 1 + 1 = 10$ lignes. $\quad$ (3) $7 \times 10 = 70$ cellules. $\quad$ (4) B2:D6 : 3 colonnes et $6 - 2 + 1 = 5$ lignes, donc $3 \times 5 = 15$ cellules.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Classeur
+    - workbook
+    - I keep one workbook per project.
+  - - Feuille de calcul
+    - worksheet
+    - The workbook has a Sales worksheet and a Summary worksheet.
+  - - Plage
+    - range
+    - The range A1:G10 holds 70 cells.
+  - - Cellule
+    - cell
+    - Cell C4 is in column C, row 4.

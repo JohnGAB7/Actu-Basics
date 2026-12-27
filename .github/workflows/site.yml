@@ -1,0 +1,160 @@
+# SITE ET LABS — construit et publie le site Actu-Basics (dossier docs/) avec les Labs (labs/, un Lab par parcours).
+# Décision de JG du 19/12/2026 : le site Actuarial Lab est migré dans le site Actu-Basics, et chaque parcours a son Lab.
+#
+# Sur une pull request : tests des Labs et construction, publiée comme artefact (rien n'est mis en ligne).
+# Après fusion sur main : publication sur GitHub Pages (docs/ + labs/_site/<lab> servi sous /labs/<lab>/).
+# Prérequis, une seule fois (JG) : Settings > Pages > Source = « GitHub Actions » ; tant que la source reste
+# « Deploy from a branch », le site continue d'être servi depuis docs/ et ce workflow ne change rien en ligne.
+# Comptes des Labs : variables publiques SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY (Settings > Secrets and variables >
+# Actions > Variables). Seule la clé publique sb_publishable_… est acceptée ; sans elles, les comptes sont désactivés.
+name: Site et Labs
+
+on:
+  pull_request:
+    paths: ["docs/**", "labs/**", "assets/brand/actu-basics/**", ".github/workflows/site.yml"]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  construire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -r labs/requirements.txt
+      - name: Tests des Labs (chiffres recalculés, contenus, moteur)
+        working-directory: labs
+        run: python -m pytest
+      - name: Construction des Labs
+        working-directory: labs
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_PUBLISHABLE_KEY: ${{ vars.SUPABASE_PUBLISHABLE_KEY }}
+        run: python tools/construire.py --tous
+      - name: Assemblage du site (docs/ + Labs)
+        run: |
+          mkdir -p _publication
+          cp -r docs/. _publication/
+          # Compte commun à tout Actu-Basics (JG, 20/12/2026) : /compte/ (FR) et /compte/en/ (EN).
+          rm -rf _publication/compte && mkdir -p _publication/compte && cp -r labs/_site/_compte/. _publication/compte/
+          for lab in labs/_site/*/; do
+            nom=$(basename "$lab")
+            [ "$nom" = "_compte" ] && continue
+            rm -rf "_publication/labs/$nom"
+            mkdir -p "_publication/labs/$nom"
+            cp -r "$lab". "_publication/labs/$nom/"
+          done
+          # Classeurs du parcours Excel (JG, 25/12/2026) : aucun .xlsx dans labs/, ils sont copiés ici depuis le dépôt
+          # public Actu-Basics-Excel, d'après labs/contenus/excel/fichiers/sources.yaml, et servis sous /labs/excel/fichiers/.
+          git clone -q --depth 1 https://github.com/JohnGAB7/Actu-Basics-Excel.git _excel_fichiers
+          python3 -c "import yaml,shutil; s=yaml.safe_load(open('labs/contenus/excel/fichiers/sources.yaml')); [shutil.copy('_excel_fichiers/'+src, '_publication/labs/excel/fichiers/'+nom) for nom, src in s['fichiers'].items()]"
+          ls -la _publication/labs/excel/fichiers
+          touch _publication/.nojekyll
+          if grep -q '"url"' _publication/labs/actuariat/assets/config.js; then
+            echo "::notice title=Comptes::Comptes des Labs activés"
+          else
+            echo "::warning title=Comptes::Variables SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY absentes : comptes des Labs désactivés"
+          fi
+          du -sh _publication
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _publication
+  publier:
+    needs: construire
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - id: deploiement
+        uses: actions/deploy-pages@v4
+        # Tant que JG n'a pas choisi la source « GitHub Actions » (Settings > Pages), la publication est refusée :
+        # le site reste servi depuis docs/ et le workflow ne doit pas apparaître en échec. À retirer après la bascule.
+        continue-on-error: true
+
+  # COPIE SUR CLOUDFLARE PAGES (JG, 24/12/2026) : au Cameroun, l'adresse github.io ne s'ouvrait pas ; le site
+  # JG's Learning English a été mis sur Cloudflare pour cette raison. Même site, même construction, seconde adresse :
+  # https://<projet>.pages.dev (projet « actu-basics » par défaut, variable CLOUDFLARE_PROJET pour en changer).
+  # L'adresse GitHub Pages reste en service : rien ne change pour les liens déjà publiés.
+  # Prérequis, une seule fois (JG) : secrets CLOUDFLARE_API_TOKEN (droit « Cloudflare Pages : Edit ») et
+  # CLOUDFLARE_ACCOUNT_ID. Sans eux, ce travail s'arrête proprement avec une note, sans échec.
+  cloudflare:
+    needs: construire
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Clés Cloudflare présentes ?
+        id: cles
+        env:
+          JETON: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          COMPTE: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -n "$JETON" ] && [ -n "$COMPTE" ]; then
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice title=Cloudflare::Secrets CLOUDFLARE_API_TOKEN et CLOUDFLARE_ACCOUNT_ID absents : copie Cloudflare non publiée"
+          fi
+      - uses: actions/download-artifact@v4
+        if: steps.cles.outputs.ok == '1'
+        with:
+          name: github-pages
+          path: _artefact
+      - uses: actions/setup-node@v4
+        if: steps.cles.outputs.ok == '1'
+        with:
+          node-version: "22"
+      - name: Préparation pour Cloudflare
+        if: steps.cles.outputs.ok == '1'
+        run: |
+          mkdir -p _publication
+          tar -xf _artefact/artifact.tar -C _publication
+          # Site Excel (JG, 24/12/2026 : le site Excel est un parcours d'Actu-Basics, sans copie Cloudflare à lui) : ses
+          # pages (niveaux, fiches, pratique), liées par le parcours Excel, sont reconstruites comme dans le dépôt
+          # Actu-Basics-Excel (pages.yml) et servies ici sous /excel-site/, pour ne renvoyer vers aucune adresse github.io.
+          git clone -q --depth 1 https://github.com/JohnGAB7/Actu-Basics-Excel.git _excel
+          (cd _excel && npm install --no-audit --no-fund)
+          mkdir -p _publication/excel-site
+          cp _excel/*.html _excel/robots.txt _excel/sitemap.xml _publication/excel-site/
+          cp -R _excel/assets _excel/data _excel/courses _excel/exercises _excel/projects _excel/fiches _excel/videos _publication/excel-site/
+          (cd _excel && node scripts/prerender_english.mjs --root ../_publication/excel-site)
+          grep -rlZ --include='*.html' --include='*.js' --include='*.json' --include='*.xml' --include='*.txt' 'https://johngab7.github.io/Actu-Basics-Excel' _publication \
+            | xargs -0 -r sed -i -e 's#https://johngab7.github.io/Actu-Basics-Excel/#/excel-site/#g' -e 's#https://johngab7.github.io/Actu-Basics-Excel"#/excel-site/"#g'
+          # Cloudflare Pages refuse tout fichier de plus de 25 Mio (les MP4 ne sont liés par aucune page).
+          find _publication -type f -size +24M -print -delete
+          # Les liens absolus vers l'adresse github.io deviennent relatifs à la racine, pour rester sur Cloudflare.
+          grep -rlZ --include='*.html' --include='*.js' --include='*.xml' --include='*.json' --include='*.txt' 'https://johngab7.github.io/Actu-Basics/' _publication \
+            | xargs -0 -r sed -i 's#https://johngab7.github.io/Actu-Basics/#/#g'
+          # Contrôle : plus aucune adresse github.io dans les pages publiées.
+          reste=$(grep -rlE --include='*.html' --include='*.js' --include='*.json' 'https://johngab7\.github\.io/Actu-Basics' _publication | wc -l)
+          echo "Fichiers encore liés à github.io : $reste"
+          [ "$reste" -eq 0 ] || grep -rlE --include='*.html' --include='*.js' --include='*.json' 'https://johngab7\.github\.io/Actu-Basics' _publication | head -20
+          n=$(find _publication -type f | wc -l)
+          echo "Fichiers : $n"
+          # Limite de Cloudflare Pages (gratuit) : 20 000 fichiers.
+          [ "$n" -lt 19500 ] || { echo "::error title=Cloudflare::$n fichiers, au-delà de la limite de 20 000"; exit 1; }
+      - name: Publication sur Cloudflare Pages
+        if: steps.cles.outputs.ok == '1'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PROJET: ${{ vars.CLOUDFLARE_PROJET || 'actu-basics' }}
+        run: |
+          # Crée le projet au premier passage ; ensuite la commande dit seulement qu'il existe déjà.
+          npx --yes wrangler@4 pages project create "$PROJET" --production-branch=main || true
+          npx --yes wrangler@4 pages deploy _publication --project-name="$PROJET" --branch=main --commit-dirty=true

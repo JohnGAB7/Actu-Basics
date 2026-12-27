@@ -1,0 +1,174 @@
+# Séance 04 du module E5.01 (Tableaux croisés dynamiques), Parcours Excel (25/12/2026).
+# Suit la leçon 4 du Niveau 5 du dépôt Actu-Basics-Excel (video-production/level-5/N5-tableaux-croises/), avec des questions neuves sur la table de 8 contrats du classeur d'exemple.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-5-01/s04
+module: xl-5-01
+titre: Segments et chronologies
+en: Slicers and timelines
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définitions.</b> Un <b>segment</b> <i>(slicer)</i> est un panneau de boutons, un bouton par valeur d''un champ, par exemple un bouton par produit : un clic filtre le tableau croisé. Une <b>chronologie</b> <i>(timeline)</i> fait la même chose pour un champ de dates, avec une barre de mois ou de trimestres. On les ajoute dans l''onglet Analyse du tableau croisé dynamique, avec Insérer un segment et Insérer une chronologie.'
+  - p: 'En clair : leur grand avantage est que le filtre en cours reste visible. Avec la touche Ctrl, on garde plusieurs boutons d''un segment ; le bouton Effacer le filtre remet tout.'
+  - p: '<b>Exemple.</b> Région en lignes, Somme de Prime en valeurs, segment Produit sur Santé : il reste Sud 2 400 € et Nord 2 000 €, total 4 400 € ; l''Est disparaît, car il n''a aucun contrat Santé.'
+  - note: 'Erreur fréquente : copier un total alors qu''un segment est resté actif. Avant de copier, regarde les segments et clique sur Effacer le filtre si besoin.'
+  - sources:
+    - titre: Parcours Excel, Niveau 5, leçon 4. Segments et chronologies
+      detail: Vidéo et fiche-résumé du Niveau 5, Tableaux croisés dynamiques
+    - titre: Microsoft, créer un tableau croisé dynamique pour analyser des données
+      url: https://support.microsoft.com/fr-fr/office/cr%C3%A9er-un-tableau-crois%C3%A9-dynamique-pour-analyser-des-donn%C3%A9es-de-feuille-de-calcul-a9a84538-bfe9-40a9-a8e9-f99134456576
+      detail: Zones, calculs, actualisation
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Pour filtrer les contrats par mois avec une barre de temps, tu insères…
+    options:
+    - une chronologie
+    - un segment sur Contrat
+    - un graphique croisé dynamique
+    reponse: 0
+    pourquoi:
+      rappel: 'La chronologie est le segment des dates : une barre de jours, mois, trimestres ou années.'
+      formule: \text{janvier} \to \text{mars}
+      exemple: 'Tu fais glisser la barre de janvier à février : P-207 et P-208, de mars, sortent du tableau.'
+      piege: Un segment sur Contrat afficherait un bouton par contrat, pas une barre de temps.
+  - q: 'Segment Produit : tu cliques sur Auto, puis Ctrl et Santé. Combien de contrats restent ?'
+    options:
+    - '6'
+    - '2'
+    - '4'
+    reponse: 0
+    pourquoi:
+      rappel: 'Avec Ctrl, le segment garde plusieurs boutons : on additionne les contrats des produits choisis.'
+      formule: 4 + 2 = 6
+      exemple: 'Auto : P-201, P-204, P-205, P-208 ; Santé : P-202, P-206.'
+      piege: 'Sans Ctrl, le second clic remplace le premier : il resterait 2 contrats Santé ; 4 ne compte que l''Auto.'
+  - q: 'Segment Région sur Sud seul : quel total général des primes lis-tu ?'
+    options:
+    - 3 900 €
+    - 10 900 €
+    - 2 400 €
+    reponse: 0
+    pourquoi:
+      rappel: Le segment filtre tout le tableau, total général compris.
+      formule: 2\,400 + 1\,500 = 3\,900
+      exemple: 'Le Sud a deux contrats : P-202 et P-205.'
+      piege: 10 900 € est le total sans filtre ; 2 400 € n'est que P-202.
+  - q: Tu dois copier le total des primes, mais le segment Région est resté sur Nord. Que fais-tu d'abord ?
+    options:
+    - Je clique sur Effacer le filtre du segment
+    - J'actualise le tableau
+    - Rien, le total est juste
+    reponse: 0
+    pourquoi:
+      rappel: Le total affiché est celui du filtre en cours ; le segment le montre.
+      formule: 5\,300 \ne 10\,900
+      exemple: Après Effacer le filtre, le total remonte de 5 300 € à 10 900 €.
+      piege: Actualiser recharge la source mais garde le filtre du segment.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a la table de 8 contrats ci-dessous. Région en lignes, Somme de Prime en valeurs ; segment Produit sur Auto, et chronologie de février à mars. Donne : (1) la ligne Nord ; (2) la ligne Sud ; (3) la ligne Est ; (4) le total général ; (5) le total des sinistres avec les mêmes filtres, en mettant Somme de Sinistres en valeurs.'
+  donnees:
+    entetes:
+    - Contrat
+    - Date
+    - Région
+    - Produit
+    - Prime (€)
+    - Sinistres (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - Nord
+      - Auto
+      - 1 200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - Sud
+      - Santé
+      - 2 400
+      - 1 000
+    - - P-203
+      - '2026-01-28'
+      - Nord
+      - Habitation
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - Est
+      - Auto
+      - 1 000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - Sud
+      - Auto
+      - 1 500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - Nord
+      - Santé
+      - 2 000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - Est
+      - Habitation
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - Nord
+      - Auto
+      - 1 300
+      - '500'
+  champs:
+  - cle: nord
+    libelle: (1) Nord
+    valeur: 1300
+    tolerance: 0.5
+  - cle: sud
+    libelle: (2) Sud
+    valeur: 1500
+    tolerance: 0.5
+  - cle: est
+    libelle: (3) Est
+    valeur: 1000
+    tolerance: 0.5
+  - cle: total
+    libelle: (4) Total général
+    valeur: 3800
+    tolerance: 0.5
+  - cle: sin
+    libelle: (5) Sinistres
+    valeur: 1100
+    tolerance: 0.5
+  solution: 'Les contrats Auto de février à mars sont P-204 (Est), P-205 (Sud) et P-208 (Nord) ; P-201, de janvier, est exclu par la chronologie.
+
+    (1) Nord : $1\,300$ €. $\quad$ (2) Sud : $1\,500$ €. $\quad$ (3) Est : $1\,000$ €. $\quad$ (4) $1\,300 + 1\,500 + 1\,000 = 3\,800$ €. $\quad$ (5) $500 + 0 + 600 = 1\,100$ €.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Segment
+    - slicer
+    - I added a Product slicer so the manager can filter in one click.
+  - - Chronologie
+    - timeline
+    - The timeline shows only the first quarter.
+  - - Effacer le filtre
+    - Clear Filter
+    - Before sending the report, I clear every filter.
+  - - Sélection multiple
+    - multi-select
+    - With Ctrl, the slicer keeps several products.

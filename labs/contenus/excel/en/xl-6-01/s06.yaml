@@ -1,0 +1,120 @@
+# English texts for session E6.01.06. Numbers, answers and tests live in contenus/excel/xl-6-01/s06.yaml.
+titre: Conditional columns and parameters
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> A <b>conditional column</b> <i>(colonne conditionnelle)</i> is created in the Add Column tab, with rules of the form if… then… else. Power Query tests the rules from top to bottom, and the first true rule wins. A <b>parameter</b> is a named value, created with <b>Manage Parameters</b> <i>(Gérer les paramètres)</i>, that the steps can use. A <b>custom column</b> <i>(colonne personnalisée)</i> makes a calculation on each row, for example <code>[Premium] * Rate</code>.
+  - p: 'In plain words: write the rules from the strictest to the broadest. For a policy size: if Premium ≥ 2,000 then Large, else if Premium ≥ 1,000 then Medium, else Small. The commission rate, which can change, becomes a parameter: you change it in one place, then Refresh All.'
+  - p: '<b>Example.</b> P-302, premium €2,400: the first rule is true, it is Large. With the parameter Rate = 0.08, its commission is $2{,}400 \times 0.08 = 192$ €.'
+  - note: 'Common mistake: writing the broad rule first. With “if Premium ≥ 1,000 then Medium” on top, P-302 (€2,400) stops at the first true rule and becomes Medium: there is no Large any more.'
+  - sources:
+    - titre: Excel path, Level 6, lesson 6. Conditional columns and parameters
+      detail: Video and summary sheet of Level 6, Power Query
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: 'Rules: if Premium ≥ 2,000 then Large, else if Premium ≥ 1,000 then Medium, else Small. Which size for P-312, premium €1,900?'
+    options:
+    - Medium
+    - Large
+    - Small
+    pourquoi:
+      rappel: Power Query tests the rules from top to bottom; the first true one wins.
+      exemple: 'The first rule is false, the second is true: Medium.'
+      piege: Large needs at least €2,000; Small only comes if both rules are false.
+  - q: 'You swap the order: the rule “≥ 1,000 then Medium” comes first. How many Large policies remain among the twelve?'
+    options:
+    - '0'
+    - '2'
+    - '9'
+    pourquoi:
+      rappel: 'Any premium of at least €2,000 is also at least €1,000: it stops at the first rule.'
+      exemple: P-302 and P-307 become Medium.
+      piege: 2 is the right count with the right order; 9 counts the Medium policies with the swapped order.
+  - q: The Rate parameter goes from 0.08 to 0.10. What do you do to recalculate the commissions?
+    options:
+    - I change the parameter value, then Refresh All
+    - I rewrite the custom column
+    - I redo the whole query
+    pourquoi:
+      rappel: A parameter is changed in one place; every step that uses it follows.
+      exemple: The total of commissions goes from €1,312 to €1,640.
+      piege: Rewriting the formula is exactly what the parameter avoids.
+  - q: Custom column <code>[Premium] * Rate</code> with Rate = 0.08. Commission of P-306, premium €1,500?
+    options:
+    - €120
+    - €12
+    - €1,200
+    pourquoi:
+      rappel: The custom column calculates row by row.
+      exemple: Each policy gets its own commission.
+      piege: €12 moves the decimal point one place; €1,200 multiplies by 0.8.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, has the twelve combined policies below. Conditional column Size: if Premium ≥ 2,000 then Large, else if Premium ≥ 1,000 then Medium, else Small. Parameter Rate = 0.08 and custom column Commission = Premium × Rate. Give: (1) the number of Medium policies; (2) the total of Large premiums; (3) the total of Small premiums; (4) the total of commissions; (5) the total of commissions if Rate goes to 0.10.'
+  donnees:
+    entetes:
+    - Policy
+    - Product
+    - Region
+    - Premium (€)
+    lignes:
+    - - P-301
+      - Auto
+      - North
+      - 1,200
+    - - P-302
+      - Health
+      - South
+      - 2,400
+    - - P-303
+      - Home
+      - North
+      - '800'
+    - - P-304
+      - Health
+      - North
+      - 1,600
+    - - P-305
+      - Auto
+      - South
+      - 1,000
+    - - P-306
+      - Auto
+      - East
+      - 1,500
+    - - P-307
+      - Health
+      - North
+      - 2,000
+    - - P-308
+      - Home
+      - East
+      - '700'
+    - - P-309
+      - Auto
+      - North
+      - 1,300
+    - - P-310
+      - Home
+      - South
+      - '900'
+    - - P-311
+      - Auto
+      - North
+      - 1,100
+    - - P-312
+      - Health
+      - East
+      - 1,900
+  champs:
+  - libelle: (1) Medium policies
+  - libelle: (2) Large premiums
+  - libelle: (3) Small premiums
+  - libelle: (4) Commissions
+  - libelle: (5) Commissions at 0.10
+  solution: |-
+    Large: P-302 and P-307; Small: P-303, P-308 and P-310; the other seven are Medium.
+
+    (1) $12 - 2 - 3 = 7$. $\quad$ (2) $2{,}400 + 2{,}000 = 4{,}400$ €. $\quad$ (3) $800 + 700 + 900 = 2{,}400$ €. $\quad$ (4) $16{,}400 \times 0.08 = 1{,}312$ €. $\quad$ (5) $16{,}400 \times 0.10 = 1{,}640$ €.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

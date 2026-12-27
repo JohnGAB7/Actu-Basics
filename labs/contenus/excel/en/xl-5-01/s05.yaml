@@ -1,0 +1,123 @@
+# English texts for session E5.01.05. Numbers, answers and tests live in contenus/excel/xl-5-01/s05.yaml.
+titre: The PivotChart
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> A <b>PivotChart</b> <i>(graphique croisé dynamique)</i> is a chart linked to a PivotTable. You create it in the PivotTable Analyze tab, PivotChart button. It shows the groups of the table, without the grand total.
+  - p: 'In plain words: the table and the chart stay together. Any filter, slicer or sort applied to the table changes the chart at the same time. To rank the bars, sort the table from largest to smallest.'
+  - p: '<b>Example.</b> Product in rows, Sum of Premium in values, descending sort: three bars, Auto €5,000, Health €4,400, Home €1,500. With a Region slicer on East, Auto €1,000 and Home €700 remain: the Health bar disappears.'
+  - note: 'Common mistake: looking for the grand total in the chart. It is never there: a total bar would dwarf all the others.'
+  - sources:
+    - titre: Excel path, Level 5, lesson 5. The PivotChart
+      detail: Video and summary sheet of Level 5, PivotTables
+    - titre: Microsoft, create a PivotTable to analyze worksheet data
+      detail: Areas, calculations, refresh
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: Does the PivotChart show the grand total?
+    options:
+    - No, only the groups
+    - Yes, as the last bar
+    - Only if the table is sorted
+    pourquoi:
+      rappel: The chart takes the groups of the PivotTable, never the Grand Total row.
+      exemple: Three bars for three products; the total of €10,900 stays readable in the table.
+      piege: 'A €10,900 bar would dwarf the others: Excel does not draw it.'
+  - q: To rank the bars from highest to lowest, you…
+    options:
+    - sort the table from largest to smallest
+    - change the chart colours
+    - add a slicer
+    pourquoi:
+      rappel: 'The chart follows the order of the PivotTable: sort the table.'
+      exemple: 'Right-click a value, Sort, Largest to Smallest: the bars line up at once.'
+      piege: Colours and slicers do not change the order of the bars.
+  - q: Where do you create the PivotChart?
+    options:
+    - PivotTable Analyze, PivotChart
+    - Insert, Picture
+    - Data, Sort
+    pourquoi:
+      rappel: The chart is born from the PivotTable, in its Analyze tab, to stay linked to it.
+      exemple: 'It takes the table''s fields at once: rows along the axis, values as heights.'
+      piege: A picture would follow no filter; Sort does not create a chart.
+      formule: \text{PivotTable} \leftrightarrow \text{chart}
+  - q: 'Product in rows, Sum of Premium, Region slicer on North: how many bars do you see?'
+    options:
+    - '3'
+    - '2'
+    - '4'
+    pourquoi:
+      rappel: The slicer filters the table and the chart together; count the products with at least one policy in the North.
+      exemple: 'North: Auto €2,500 (P-201 and P-208), Home €800, Health €2,000.'
+      piege: 4 counts the North policies, not the products; 2 forgets a product.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, has the table of 8 policies below. PivotTable: Region in rows, Sum of Claims in values, sorted from largest to smallest, with its PivotChart as bars. Give: (1) the number of bars; (2) the height of the first bar, in euros; (3) with a Product slicer on Health, the number of bars; (4) with this slicer, the height of the South bar.'
+  donnees:
+    entetes:
+    - Policy
+    - Date
+    - Region
+    - Product
+    - Premium (€)
+    - Claims (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - North
+      - Auto
+      - 1,200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - South
+      - Health
+      - 2,400
+      - 1,000
+    - - P-203
+      - '2026-01-28'
+      - North
+      - Home
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - East
+      - Auto
+      - 1,000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - South
+      - Auto
+      - 1,500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - North
+      - Health
+      - 2,000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - East
+      - Home
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - North
+      - Auto
+      - 1,300
+      - '500'
+  champs:
+  - libelle: (1) Bars
+  - libelle: (2) First bar
+  - libelle: (3) Bars with Health
+  - libelle: (4) South bar with Health
+  solution: '(1) Three regions, so 3 bars; no total bar. $\quad$ (2) Descending sort: North $300 + 0 + 900 + 500 = 1{,}700$ €, then South $1{,}000$ €, then East $800$ €.
+
+    (3) The Health policies are P-202 (South) and P-206 (North): 2 bars, the East disappears. $\quad$ (4) South: $1{,}000$ € (P-202), ahead of North $900$ €.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

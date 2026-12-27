@@ -1,0 +1,82 @@
+# English texts for session E6.01.01. Numbers, answers and tests live in contenus/excel/xl-6-01/s01.yaml.
+titre: Import with Power Query
+etapes:
+- titre: The recap
+  blocs:
+  - p: '<b>Definition.</b> <b>Power Query</b> is the Excel tool that imports data and prepares it before putting it in a sheet. You open it in the Data tab, with <b>Get Data</b> <i>(Obtenir des données)</i>, from a text file, a workbook, a folder or a table. The editor shows a preview and the list of <b>Applied Steps</b> <i>(étapes appliquées)</i>: each transformation becomes a recorded step.'
+  - p: 'In plain words: Power Query records your recipe instead of editing the data by hand. <b>Close &amp; Load</b> sends the result to a sheet, and <b>Refresh</b> replays the whole recipe on the new data. For a small lookup table, <b>Connection Only</b> keeps the query without creating a sheet.'
+  - p: '<b>Example.</b> The file <code>n6-raw-2026-01-with-title.csv</code> starts with a title line, “Export of…”. In the editor: Remove Rows, 1 top row, then Use First Row as Headers, then Premium as whole number. Three applied steps, 4 policies, €6,000 of premiums.'
+  - note: 'Common mistake: loading without checking the headers. If the title line is taken as the header, every column is named Column1, Column2… and the real names end up in the first data row.'
+  - sources:
+    - titre: Excel path, Level 6, lesson 1. Import with Power Query
+      detail: Video and summary sheet of Level 6, Power Query
+- titre: Check
+  intro: Four questions. Answer without rereading the recap.
+  questions:
+  - q: Where do you open Power Query to import a CSV file?
+    options:
+    - Data tab, Get Data, From Text/CSV
+    - Insert tab, Table
+    - Formulas tab, Name Manager
+    pourquoi:
+      rappel: Power Query always opens through Get Data, in the Data tab.
+      exemple: You pick the file, then Transform Data to open the editor.
+      piege: Insert Table formats a range already there; it imports nothing.
+      formule: \text{Data} \to \text{Get Data}
+  - q: 'The raw file has 6 lines: the title line, the header line and 4 policies. How many data rows remain after Remove 1 top row and Use First Row as Headers?'
+    options:
+    - '4'
+    - '5'
+    - '6'
+    pourquoi:
+      rappel: The first step removes the title; the second turns the header line into column names.
+      exemple: P-301, P-302, P-303 and P-304 remain.
+      piege: 5 forgets that the header line becomes the column names; 6 removes nothing.
+  - q: You click an earlier step in Applied Steps. What happens?
+    options:
+    - The preview shows the data at that point of the recipe
+    - The later steps are deleted
+    - The source file is changed
+    pourquoi:
+      rappel: Clicking a step shows the preview at that point; nothing is erased.
+      exemple: On the Source step, you see the title line “Export of…” again.
+      piege: To delete a step, you click its cross; the source file is never changed.
+  - q: The Advisors table only serves to complete other queries. How do you load it?
+    options:
+    - Close &amp; Load To…, Connection Only
+    - Close &amp; Load, to a new sheet
+    - Copy and paste its values
+    pourquoi:
+      rappel: Connection Only keeps the query available without creating a sheet.
+      exemple: The merge of lesson 4 will use this query.
+      piege: One more sheet clutters the workbook; a copy-paste no longer refreshes.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, exports its policies every month. Here are the lines of the file <code>n6-raw-2026-01-with-title.csv</code>, as Power Query reads them (semicolon separator; dates written here as year-month-day). You apply: Remove 1 top row, Use First Row as Headers, Premium as whole number. Give: (1) the number of data rows; (2) the number of columns; (3) the total of premiums; (4) the total of Health premiums.'
+  donnees:
+    entetes:
+    - Line
+    - File content
+    lignes:
+    - - '1'
+      - Export of… (title line)
+    - - '2'
+      - Policy;Date;Code;Product;Premium
+    - - '3'
+      - P-301;2026-01-05;C01;Auto;1200
+    - - '4'
+      - P-302;2026-01-12;C02;Health;2400
+    - - '5'
+      - P-303;2026-01-19;C03;Home;800
+    - - '6'
+      - P-304;2026-01-26;C01;Health;1600
+  champs:
+  - libelle: (1) Data rows
+  - libelle: (2) Columns
+  - libelle: (3) Total premiums
+  - libelle: (4) Health premiums
+  solution: |-
+    After the first two steps, the headers are Policy, Date, Code, Product and Premium, and lines 3 to 6 remain.
+
+    (1) $6 - 2 = 4$ rows. $\quad$ (2) $5$ columns. $\quad$ (3) $1{,}200 + 2{,}400 + 800 + 1{,}600 = 6{,}000$ €. $\quad$ (4) Health: P-302 and P-304, $2{,}400 + 1{,}600 = 4{,}000$ €.
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

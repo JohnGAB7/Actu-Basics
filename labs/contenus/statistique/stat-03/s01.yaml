@@ -1,0 +1,529 @@
+# Séance 1 du module S03 (Observer ou expérimenter, mesurer juste), troisième séance du Parcours statistique (JG, 24/12/2026).
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: stat-03/s01
+module: stat-03
+titre: "Observer ou expérimenter, non-réponse et erreurs de mesure"
+en: "Observing or experimenting, non-response and measurement error"
+duree: 51
+
+actu_basics:
+  # Vidéo manga 3 du Parcours statistique (DEC-086 : une vidéo par séance).
+  episode: "S03 · Observing, experimenting, measuring"
+  statut: "vidéo manga publiée sur YouTube le 19/12/2026"
+  accroche_fr: "Les chauffeurs qui utilisent l'appli ont deux fois moins d'accidents. L'appli en est-elle la cause ?"
+  accroche_en: "Drivers who use the app have half as many accidents. Is the app the cause?"
+  videos:
+    - {id: "9HLhXjJA64Y", langue: fr, titre: "Observer ou expérimenter, mesurer juste et repérer les erreurs de données"}
+    - {id: "UPXeP4ItvU0", langue: en, titre: "Observing or experimenting, measuring well and spotting data errors"}
+
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: "Un écart entre deux groupes prouve-t-il une cause, et peut-on se fier aux données qu'on a reçues ?"
+    pourquoi: "« Les clients qui ont l'appli ont deux fois moins d'accidents » peut être vrai et ne rien dire de l'appli. Si l'on prend cet écart pour une cause, on offre des remises qui ne réduisent aucun risque. De même, une enquête où seuls les clients contents répondent, une série dont la méthode a changé ou une balance mal réglée donnent des chiffres faux avec une précision trompeuse. Savoir d'où vient un écart et ce que vaut une mesure est demandé dans tous les examens SOA et CAS qui parlent de données, de tarification ou d'études d'expérience."
+    objectifs:
+      - "Distinguer une étude observationnelle, une expérience et un essai randomisé."
+      - "Reconnaître un facteur de confusion et montrer, par un calcul par sous-groupe, qu'un écart global peut disparaître."
+      - "Calculer un taux de réponse et corriger une moyenne de répondants par pondération selon la taille des groupes."
+      - "Repérer une rupture de série et les erreurs de fichier courantes (doublons, unités, valeurs impossibles)."
+      - "Décomposer une mesure en vraie valeur, biais et bruit, et distinguer fiabilité et validité."
+    prerequis:
+      - "Séances S01 et S02 : population, échantillon, biais d'une méthode."
+      - "Moyenne et pourcentages ; produit de deux nombres."
+      - "Aucune connaissance en programmation : l'exercice de code commence par un mode d'emploi."
+    carte:
+      - "Qui a choisi le groupe ? Observer, expérimenter, tirer au sort."
+      - "Un écart est-il une cause ? Le facteur de confusion et le calcul par sous-groupe."
+      - "Qui n'a pas répondu ? Taux de réponse et moyenne pondérée."
+      - "La série est-elle comparable ? Ruptures de série et erreurs de fichier."
+      - "Que vaut la mesure ? Vraie valeur, biais, bruit ; fiabilité et validité."
+    duree_minutes: 50
+  cours_complet:
+    sections:
+      - titre: "1. Observer ou expérimenter"
+        contenu: "Définitions. Dans une étude observationnelle, on observe sans intervenir : chaque unité se retrouve dans son groupe (traité ou non traité) sans que l'enquêteur l'y ait mise. Dans une expérience, l'enquêteur décide qui reçoit le traitement. Dans un essai randomisé, c'est le hasard qui décide, par exemple un tirage au sort parmi les volontaires. En clair : la question décisive est « qui a choisi le groupe ? ». Si c'est l'unité elle-même, les groupes peuvent différer sur bien d'autres choses que le traitement."
+      - titre: "2. Facteur de confusion et tirage au sort"
+        contenu: "Définition. Un facteur de confusion est une caractéristique liée à la fois au groupe et au résultat. Il crée un écart entre les groupes même quand le traitement n'a aucun effet. Exemple chiffré : 100 chauffeurs ont l'appli, dont 80 de jour et 20 de nuit ; 100 ne l'ont pas, dont 20 de jour et 80 de nuit. Le jour, 5 % des chauffeurs ont un accident dans l'année ; la nuit, 20 %, avec ou sans l'appli. Avec l'appli : $80 \\times 0{,}05 + 20 \\times 0{,}20 = 4 + 4 = 8$ accidents, soit 8 %. Sans l'appli : $20 \\times 0{,}05 + 80 \\times 0{,}20 = 1 + 16 = 17$ accidents, soit 17 %. L'écart global (8 % contre 17 %) vient entièrement de la nuit : dans chaque sous-groupe, le taux est le même. Le tirage au sort coupe le lien entre le facteur et le groupe : en moyenne, les deux groupes ont alors la même part de chauffeurs de nuit. En clair : comparer à l'intérieur de sous-groupes comparables, ou tirer au sort."
+        formules:
+          - formule: "\\text{taux global} = \\sum_k \\text{part}_k \\times \\text{taux}_k"
+            explication: "Avec l'appli : $0{,}8 \\times 5\\,\\% + 0{,}2 \\times 20\\,\\% = 8\\,\\%$ ; sans : $0{,}2 \\times 5\\,\\% + 0{,}8 \\times 20\\,\\% = 17\\,\\%$. Les taux par sous-groupe sont égaux ; seules les parts diffèrent."
+      - titre: "3. Non-réponse et pondération"
+        contenu: "Définitions. Le taux de réponse est le nombre de répondants divisé par le nombre d'unités interrogées. Il y a biais de non-réponse quand le fait de répondre dépend de ce que l'on mesure. Correction par pondération : si la population se découpe en groupes de tailles connues $N_k$, et si les répondants de chaque groupe ressemblent aux non-répondants du même groupe, on remplace la moyenne des répondants par la moyenne des moyennes de groupe $\\bar{x}_k$ pondérées par $N_k$. En clair : chaque groupe pèse dans le résultat selon sa taille réelle, pas selon son nombre de répondants."
+        formules:
+          - formule: "\\bar{x}_{\\text{pondérée}} = \\frac{\\sum_k N_k \\times \\bar{x}_k}{\\sum_k N_k}"
+            explication: "Étape « À la main » : $\\frac{600 \\times 4{,}5 + 400 \\times 2{,}5}{1\\,000} = 3{,}7$, alors que la moyenne des répondants vaut $\\frac{360 \\times 4{,}5 + 80 \\times 2{,}5}{440} \\approx 4{,}14$."
+      - titre: "4. Ruptures de série et erreurs de fichier"
+        contenu: "Définitions. Une rupture de série est un changement de définition, de méthode ou de champ qui rend deux périodes non comparables : passage à la déclaration en ligne, nouvelle définition du chômage, ajout d'une région. Une erreur de fichier est une valeur fausse introduite par la saisie ou le traitement : doublon (la même unité deux fois), erreur d'unité (des euros saisis en centimes, des mois en années), valeur impossible (âge négatif, date de sinistre avant la souscription), code de valeur manquante pris pour un nombre (999 pour « inconnu »). En clair : avant de comparer ou de calculer, lire la documentation de la série et contrôler les valeurs extrêmes, les doublons et les unités."
+      - titre: "5. Bruit, biais, fiabilité et validité"
+        contenu: "Définition. Une mesure s'écrit $x_i = v + b + e_i$ : $v$ est la vraie valeur, $b$ le biais de l'instrument (le même à chaque mesure), $e_i$ le bruit (qui change d'une mesure à l'autre, tantôt positif, tantôt négatif). La moyenne de $n$ mesures vaut $v + b + \\frac{e_1 + \\dots + e_n}{n}$ : quand $n$ grandit, les bruits positifs et négatifs se compensent et leur moyenne se rapproche de 0, mais $b$ reste entier. Un instrument est fiable s'il donne presque le même résultat chaque fois (peu de bruit) ; il est valide s'il mesure bien ce que l'on veut (pas de biais). En clair : la répétition réduit le bruit ; seul un étalonnage, c'est-à-dire la comparaison avec une vraie valeur connue, enlève le biais."
+        formules:
+          - formule: "\\frac{x_1 + \\dots + x_n}{n} = v + b + \\frac{e_1 + \\dots + e_n}{n}"
+            explication: "Colis de 20 kg pesé 4 fois : 21,2 ; 20,9 ; 21,1 ; 20,8. Moyenne $84/4 = 21$, donc $b = 21 - 20 = 1$ kg. Les bruits valent $+0{,}2$ ; $-0{,}1$ ; $+0{,}1$ ; $-0{,}2$, de somme 0."
+  methodes:
+    methodes:
+      - titre: "Juger si un écart est une cause"
+        quand_utiliser: "Devant toute comparaison de deux groupes présentée comme un effet."
+        etapes:
+          - "Qui a choisi le groupe : l'unité, l'enquêteur ou le hasard ?"
+          - "Si ce n'est pas le hasard, lister les caractéristiques qui peuvent jouer à la fois sur le groupe et sur le résultat."
+          - "Recalculer le taux dans chaque sous-groupe de ces caractéristiques."
+          - "Conclure : l'écart persiste dans les sous-groupes, ou il disparaît."
+        controles:
+          - "Le taux global est la somme des parts multipliées par les taux de sous-groupe."
+        erreurs:
+          - "Prendre une corrélation observée pour une cause."
+      - titre: "Corriger une moyenne de répondants"
+        quand_utiliser: "Quand le taux de réponse diffère d'un groupe connu à l'autre."
+        etapes:
+          - "Calculer le taux de réponse de chaque groupe et le taux global."
+          - "Calculer la moyenne des répondants : chaque groupe pèse son nombre de répondants."
+          - "Calculer la moyenne pondérée : chaque groupe pèse sa taille réelle $N_k$."
+          - "Comparer les deux et dire dans quel sens la non-réponse déformait le résultat."
+        controles:
+          - "Si les taux de réponse sont égaux dans tous les groupes, les deux moyennes coïncident."
+        erreurs:
+          - "Pondérer par le nombre de répondants au lieu de la taille du groupe."
+      - titre: "Contrôler une série et un fichier"
+        quand_utiliser: "Avant toute comparaison dans le temps et tout calcul sur un fichier reçu."
+        etapes:
+          - "Lire la documentation : définitions et méthodes ont-elles changé ? Noter les dates de rupture."
+          - "Ne comparer que des périodes mesurées de la même façon."
+          - "Chercher les doublons, les valeurs impossibles, les codes de valeur manquante et les unités incohérentes."
+        controles:
+          - "Un saut brutal coïncide-t-il avec un changement de méthode ?"
+        erreurs:
+          - "Calculer une hausse à travers une rupture de série."
+      - titre: "Séparer biais et bruit d'un instrument"
+        quand_utiliser: "Quand on dispose de mesures répétées d'une grandeur dont on connaît la vraie valeur."
+        etapes:
+          - "Calculer la moyenne des mesures."
+          - "Biais $=$ moyenne $-$ vraie valeur."
+          - "Bruit de chaque mesure $=$ mesure $-$ moyenne ; leur somme vaut 0."
+          - "Juger : peu de bruit, l'instrument est fiable ; biais nul, il est valide."
+        controles:
+          - "La somme des bruits est nulle à l'arrondi près."
+        erreurs:
+          - "Prendre l'étendue des mesures pour le biais."
+  exemples_guides:
+    exemples:
+      - titre: "Exemple 1 · L'appli et la conduite de nuit"
+        enonce: "Actu-Basics Assurance, une entreprise fictive, observe 200 chauffeurs. 100 ont l'appli (80 de jour, 20 de nuit) et 100 ne l'ont pas (20 de jour, 80 de nuit). Le jour, 5 % des chauffeurs ont un accident dans l'année ; la nuit, 20 %, avec ou sans l'appli. Calcule le taux d'accidents de chaque groupe et conclus."
+        raisonnement:
+          - "Étude observationnelle : les chauffeurs ont choisi l'appli eux-mêmes."
+          - "Avec l'appli : $80 \\times 0{,}05 = 4$ et $20 \\times 0{,}20 = 4$, soit 8 accidents sur 100 : 8 %."
+          - "Sans l'appli : $20 \\times 0{,}05 = 1$ et $80 \\times 0{,}20 = 16$, soit 17 accidents sur 100 : 17 %."
+          - "Dans chaque sous-groupe, le taux est le même avec ou sans l'appli : 5 % le jour, 20 % la nuit."
+        resultat: "8 % contre 17 % au total, mais aucun écart dans les sous-groupes."
+        interpretation: "La conduite de nuit est un facteur de confusion : elle rend l'appli plus rare et les accidents plus fréquents. L'appli n'a ici aucun effet."
+        controles:
+          - "$0{,}8 \\times 5\\,\\% + 0{,}2 \\times 20\\,\\% = 8\\,\\%$ : le taux global est bien la moyenne pondérée des taux."
+      - titre: "Exemple 2 · Une enquête de satisfaction trop flatteuse"
+        enonce: "Sur 1 000 clients sinistrés, 600 ont été réglés en moins d'un mois (360 répondent, note moyenne 4,5) et 400 après un mois (80 répondent, note moyenne 2,5). Calcule le taux de réponse, la moyenne des répondants et la moyenne pondérée."
+        raisonnement:
+          - "Taux de réponse : $(360 + 80)/1\\,000 = 0{,}44$."
+          - "Moyenne des répondants : $\\frac{360 \\times 4{,}5 + 80 \\times 2{,}5}{440} = \\frac{1\\,820}{440} \\approx 4{,}14$."
+          - "Moyenne pondérée : $\\frac{600 \\times 4{,}5 + 400 \\times 2{,}5}{1\\,000} = \\frac{3\\,700}{1\\,000} = 3{,}7$."
+          - "Écart : $4{,}14 - 3{,}7 \\approx 0{,}44$ point."
+        resultat: "Taux 0,44 ; moyenne des répondants 4,14 ; moyenne pondérée 3,7."
+        interpretation: "Les clients réglés tard répondent 3 fois moins (20 % contre 60 %) et sont moins satisfaits : la moyenne brute embellit la satisfaction."
+        controles:
+          - "La moyenne pondérée est entre 2,5 et 4,5, plus proche de 4,5 car ce groupe est le plus grand."
+      - titre: "Exemple 3 · Une balance fiable mais fausse"
+        enonce: "Un colis de 20 kg est pesé 4 fois : 21,2 ; 20,9 ; 21,1 ; 20,8 kg. Calcule le biais, le bruit de chaque pesée, et dis si la balance est fiable et valide."
+        raisonnement:
+          - "Moyenne : $(21{,}2 + 20{,}9 + 21{,}1 + 20{,}8)/4 = 84/4 = 21$ kg."
+          - "Biais : $21 - 20 = 1$ kg."
+          - "Bruits : $21{,}2 - 21 = +0{,}2$ ; $-0{,}1$ ; $+0{,}1$ ; $-0{,}2$. Somme : 0."
+          - "Les pesées s'écartent d'au plus 0,2 kg de leur moyenne : peu de bruit."
+        resultat: "Biais de 1 kg, bruit d'au plus 0,2 kg."
+        interpretation: "La balance est fiable (elle répète presque le même résultat) mais pas valide (elle surestime de 1 kg). Peser 100 fois ne corrigera rien ; il faut l'étalonner."
+        controles:
+          - "La somme des bruits est nulle."
+  exercices_corriges:
+    exercices:
+      - titre: "Exercice 1 · Observer ou expérimenter ?"
+        niveau: fondamental
+        enonce: "Pour chaque étude, dis s'il s'agit d'une étude observationnelle, d'une expérience ou d'un essai randomisé : a) on compare les sinistres des clients qui ont installé une alarme à ceux des autres ; b) l'assureur offre l'alarme à 500 clients tirés au sort parmi 1 000 volontaires et compare les deux moitiés ; c) l'assureur offre l'alarme aux 500 clients de sa région pilote."
+        corrige:
+          - "a) Observationnelle : les clients ont choisi d'installer l'alarme."
+          - "b) Essai randomisé : le hasard décide qui reçoit l'alarme."
+          - "c) Expérience non randomisée : l'assureur décide, mais par région, qui peut différer sur bien d'autres points."
+        feedback: "Une expérience n'est pas forcément randomisée : c'est le tirage au sort qui rend les groupes comparables."
+      - titre: "Exercice 2 · Une rupture de série"
+        niveau: fondamental
+        enonce: "Sinistres déclarés par an : 200, 210, 220, puis 480 et 500 après le passage à la déclaration en ligne. Calcule la hausse de la deuxième à la troisième année, de la quatrième à la cinquième, puis la « hausse » naïve de la troisième à la quatrième."
+        corrige:
+          - "De 210 à 220 : $220/210 \\approx 1{,}048$, soit environ 4,8 %."
+          - "De 480 à 500 : $500/480 \\approx 1{,}042$, soit environ 4,2 %."
+          - "De 220 à 480 : $480/220 \\approx 2{,}18$, soit 118 % : ce chiffre mesure le changement de méthode, pas le risque."
+        feedback: "À méthode égale, la sinistralité déclarée progresse d'environ 4 % à 5 % par an."
+      - titre: "Exercice 3 · L'option prévention"
+        niveau: intermediaire
+        enonce: "200 clients ont choisi l'option prévention : 160 conducteurs expérimentés et 40 jeunes. 200 ne l'ont pas choisie : 40 expérimentés et 160 jeunes. Chez les expérimentés, 5 % ont un sinistre ; chez les jeunes, 15 %, avec ou sans l'option. Calcule le taux de sinistres de chaque groupe et conclus."
+        corrige:
+          - "Avec l'option : $160 \\times 0{,}05 + 40 \\times 0{,}15 = 8 + 6 = 14$ sinistres, soit $14/200 = 7$ %."
+          - "Sans l'option : $40 \\times 0{,}05 + 160 \\times 0{,}15 = 2 + 24 = 26$ sinistres, soit $26/200 = 13$ %."
+          - "Dans chaque sous-groupe, le taux est identique : l'écart de 6 points vient de l'âge, facteur de confusion."
+        feedback: "Pour mesurer l'effet de l'option, il faudrait la tirer au sort, ou comparer jeunes avec jeunes et expérimentés avec expérimentés."
+      - titre: "Exercice 4 · Corriger la non-réponse"
+        niveau: intermediaire
+        enonce: "Une enquête vise 700 clients urbains (420 répondent, note moyenne 3,8) et 300 clients ruraux (60 répondent, note moyenne 2,6). Calcule le taux de réponse global, la moyenne des répondants, la moyenne pondérée et l'écart."
+        corrige:
+          - "Taux : $(420 + 60)/1\\,000 = 0{,}48$."
+          - "Répondants : $\\frac{420 \\times 3{,}8 + 60 \\times 2{,}6}{480} = \\frac{1\\,596 + 156}{480} = \\frac{1\\,752}{480} = 3{,}65$."
+          - "Pondérée : $\\frac{700 \\times 3{,}8 + 300 \\times 2{,}6}{1\\,000} = \\frac{2\\,660 + 780}{1\\,000} = 3{,}44$."
+          - "Écart : $3{,}65 - 3{,}44 = 0{,}21$ point."
+        feedback: "Les ruraux répondent à 20 % contre 60 % pour les urbains : sans pondération, leur avis compte trois fois trop peu."
+      - titre: "Exercice 5 · Type examen : deux balances"
+        niveau: avance
+        enonce: "Un poids étalon de 20 kg est pesé 4 fois sur deux balances. Balance A : 20,4 ; 19,7 ; 20,2 ; 19,7. Balance B : 21,0 ; 21,1 ; 20,9 ; 21,0. a) Calcule le biais et l'écart maximal à la moyenne de chaque balance. b) Laquelle est fiable, laquelle est valide ? c) Que devient la moyenne de chaque balance si l'on pèse 1 000 fois ? d) Comment rendre B utilisable ?"
+        corrige:
+          - "a) A : moyenne $80/4 = 20$, biais 0 ; écarts $+0{,}4$ ; $-0{,}3$ ; $+0{,}2$ ; $-0{,}3$, écart maximal 0,4 kg. B : moyenne $84/4 = 21$, biais 1 kg ; écarts $0$ ; $+0{,}1$ ; $-0{,}1$ ; $0$, écart maximal 0,1 kg."
+          - "b) A est valide (sans biais) mais peu fiable ; B est fiable mais pas valide."
+          - "c) Les bruits se compensent : la moyenne de A se rapproche de 20 kg, celle de B de 21 kg. Répéter ne corrige pas le biais de B."
+          - "d) Étalonner B : soustraire 1 kg à chaque pesée. On obtient 20,0 ; 20,1 ; 19,9 ; 20,0 : B devient fiable et valide, donc meilleure que A."
+        feedback: "Biais et bruit se corrigent par des moyens différents : le bruit par la répétition, le biais par l'étalonnage sur une valeur connue."
+  applications_labs:
+    applications:
+      - titre: "Redresser une enquête de satisfaction"
+        contexte: "Actu-Basics Assurance, une entreprise fictive, publie chaque trimestre la satisfaction de ses clients sinistrés. Les clients réglés tard répondent beaucoup moins."
+        objectif: "Calculer le taux de réponse, la moyenne brute et la moyenne pondérée, à la main, dans Excel puis en Python."
+        outils: [sans-code, excel, python]
+        entrees:
+          - "Réglés en moins d'un mois : 600 clients, 360 répondants, note moyenne 4,5."
+          - "Réglés après un mois : 400 clients, 80 répondants, note moyenne 2,5."
+        hypotheses:
+          - "Dans chaque groupe, les répondants ressemblent aux non-répondants."
+        procedure:
+          - "À la main : refaire les trois calculs de l'étape « À la main »."
+          - "Dans Excel, tailles en B2:B3, répondants en C2:C3, notes en D2:D3 ; =SOMME(C2:C3)/SOMME(B2:B3), =SOMMEPROD(C2:C3;D2:D3)/SOMME(C2:C3) et =SOMMEPROD(B2:B3;D2:D3)/SOMME(B2:B3)."
+          - |
+            ```python
+            tailles, repondants, notes = [600, 400], [360, 80], [4.5, 2.5]
+            taux = sum(repondants) / sum(tailles)
+            brute = sum(r * n for r, n in zip(repondants, notes)) / sum(repondants)
+            ponderee = sum(t * n for t, n in zip(tailles, notes)) / sum(tailles)
+            print(taux, round(brute, 2), ponderee)  # 0.44 4.14 3.7
+            ```
+        sorties:
+          - "Taux 0,44 ; moyenne brute 4,14 ; moyenne pondérée 3,7."
+        validation:
+          - "Les trois méthodes donnent les mêmes valeurs."
+        limites:
+          - "Si, dans un même groupe, les non-répondants sont plus mécontents que les répondants, la pondération ne suffit pas."
+      - titre: "Contrôler un fichier de sinistres reçu"
+        contexte: "Un partenaire envoie un fichier de sinistres ; avant tout calcul, l'équipe le contrôle."
+        objectif: "Dresser la liste des contrôles et le nombre de lignes suspectes pour chacun."
+        outils: [sans-code, excel]
+        entrees:
+          - "Un fichier avec numéro de sinistre, numéro de contrat, date de souscription, date de sinistre, montant."
+        hypotheses:
+          - "Une ligne par sinistre."
+        procedure:
+          - "Doublons : le même numéro de sinistre apparaît-il deux fois ?"
+          - "Dates : une date de sinistre est-elle antérieure à la souscription ?"
+          - "Montants : y a-t-il des montants négatifs, des 999 ou des valeurs cent fois trop grandes ?"
+          - "Série : la méthode de déclaration a-t-elle changé pendant la période ?"
+        sorties:
+          - "Un tableau de contrôles avec, pour chacun, le nombre de lignes concernées et la décision prise."
+        validation:
+          - "Après correction, le nombre de lignes et le total des montants sont expliqués."
+        limites:
+          - "Les contrôles repèrent les erreurs visibles ; une erreur plausible (un montant faux mais réaliste) peut passer."
+  synthese_references:
+    memo:
+      - "Qui a choisi le groupe ? Si ce n'est pas le hasard, chercher les facteurs de confusion."
+      - "Taux global $= \\sum_k \\text{part}_k \\times \\text{taux}_k$ : comparer dans les sous-groupes."
+      - "Non-réponse : pondérer chaque moyenne de groupe par la taille réelle du groupe."
+      - "Ne jamais calculer une hausse à travers une rupture de série."
+      - "Mesure $=$ vraie valeur $+$ biais $+$ bruit : la répétition réduit le bruit, l'étalonnage enlève le biais."
+    glossaire:
+      - {terme_fr: "Étude observationnelle", terme_en: "Observational study", definition: "Étude où l'on observe sans choisir qui reçoit le traitement."}
+      - {terme_fr: "Essai randomisé", terme_en: "Randomized trial", definition: "Expérience où le hasard décide qui reçoit le traitement."}
+      - {terme_fr: "Facteur de confusion", terme_en: "Confounder", definition: "Caractéristique liée à la fois au groupe et au résultat."}
+      - {terme_fr: "Taux de réponse", terme_en: "Response rate", definition: "Nombre de répondants divisé par le nombre d'unités interrogées."}
+      - {terme_fr: "Biais de non-réponse", terme_en: "Non-response bias", definition: "Biais qui apparaît quand répondre dépend de ce que l'on mesure."}
+      - {terme_fr: "Rupture de série", terme_en: "Break in series", definition: "Changement de méthode ou de définition qui rend deux périodes non comparables."}
+      - {terme_fr: "Fiabilité", terme_en: "Reliability", definition: "Capacité d'un instrument à redonner presque le même résultat."}
+      - {terme_fr: "Validité", terme_en: "Validity", definition: "Capacité d'un instrument à mesurer ce que l'on veut, sans biais."}
+    maitrise:
+      - "Je sais dire si une étude est observationnelle, expérimentale ou randomisée."
+      - "Je sais montrer par un calcul par sous-groupe qu'un écart vient d'un facteur de confusion."
+      - "Je sais corriger une moyenne de répondants par pondération."
+      - "Je sais repérer une rupture de série et les erreurs de fichier courantes."
+      - "Je sais séparer le biais et le bruit d'un instrument."
+    references:
+      - {titre: "OpenIntro Statistics, chapitre 1 (manuel libre)", detail: "Études observationnelles, expériences, facteurs de confusion.", url: "https://www.openintro.org/book/os/"}
+      - {titre: "D. Freedman, R. Pisani, R. Purves, Statistics, chapitres 1, 2 et 6", detail: "Expériences contrôlées, études observationnelles et erreurs de mesure, avec de nombreux exemples."}
+      - {titre: "S. L. Lohr, Sampling: Design and Analysis, chapitre 8", detail: "La non-réponse et sa correction par pondération."}
+
+etapes:
+  - type: quiz
+    titre: "Test de positionnement"
+    minutes: 3
+    intro: "Trois questions pour vérifier les bases utiles à la séance. Une erreur ? Lis l'explication, elle suffit pour continuer."
+    questions:
+      - q: "Que vaut (360 + 80) divisé par 1 000 ?"
+        options: ["0,44", "4,4", "0,044"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            On calcule d'abord la parenthèse, puis la division.
+          formule: |-
+            \frac{360 + 80}{1\,000} = \frac{440}{1\,000} = 0{,}44
+          exemple: >-
+            Diviser par 1 000 décale la virgule de trois rangs vers la gauche : 440 devient 0,44.
+          piege: >-
+            4,4 ne décale la virgule que de deux rangs : c'est diviser par 100.
+      - q: "Trois clients donnent la note 4 et un client la note 2. Quelle est la note moyenne ?"
+        options: ["3", "3,5", "2,5"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Quand une valeur se répète, on la multiplie par son nombre d'apparitions avant d'additionner.
+          formule: |-
+            \frac{3 \times 4 + 1 \times 2}{4} = \frac{14}{4} = 3{,}5
+          exemple: >-
+            C'est la même chose que $(4 + 4 + 4 + 2)/4$.
+          piege: >-
+            3 est la moyenne de 4 et 2 sans tenir compte des trois clients qui ont donné 4.
+      - q: "Un colis est pesé quatre fois : 21 ; 19 ; 20 ; 20 kg. Quelle est la moyenne des pesées ?"
+        options: ["19", "20", "21"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            La moyenne est la somme des valeurs divisée par leur nombre.
+          formule: |-
+            \frac{21 + 19 + 20 + 20}{4} = \frac{80}{4} = 20
+          exemple: >-
+            Les écarts à 20 valent $+1$, $-1$, 0 et 0 : ils se compensent.
+          piege: >-
+            21 est la plus grande pesée, pas la moyenne.
+
+  - type: video
+    titre: "La vidéo de la séance"
+    minutes: 18
+    texte: >-
+      Toute la séance en une vidéo Actu-Basics : étude observationnelle, expérience et essai randomisé, facteur de
+      confusion, puis données manquantes, ruptures de série et erreurs de fichier, et enfin bruit, biais, fiabilité et
+      validité d'une mesure. Regarde-la en entier avant le rappel.
+
+  - type: rappel
+    titre: "Le rappel"
+    minutes: 6
+    blocs:
+      - p: >-
+          <b>Définitions.</b> Dans une <b>étude observationnelle</b> <i>(observational study)</i>, on observe sans
+          intervenir : chaque unité se retrouve dans son groupe sans que l'enquêteur l'y ait mise. Dans une
+          <b>expérience</b> <i>(experiment)</i>, l'enquêteur décide qui reçoit le traitement ; dans un <b>essai randomisé</b>
+          <i>(randomized trial)</i>, c'est le hasard qui décide. Un <b>facteur de confusion</b> <i>(confounder)</i> est une
+          caractéristique liée à la fois au groupe et au résultat.
+      - p: >-
+          En clair : si les chauffeurs choisissent eux-mêmes l'appli, et que ceux qui conduisent la nuit la prennent
+          moins, l'écart d'accidents peut venir de la nuit et non de l'appli. Le tirage au sort coupe ce lien. Un écart entre
+          groupes qui se sont choisis eux-mêmes n'est jamais, à lui seul, la preuve d'une cause.
+      - p: >-
+          <b>Non-réponse.</b> Le <b>taux de réponse</b> est le nombre de répondants divisé par le nombre d'unités
+          interrogées. Si ne pas répondre dépend de ce que l'on mesure, la moyenne des répondants est biaisée. Quand on
+          connaît la taille de chaque groupe, on pondère chaque moyenne de groupe par cette taille :
+      - formule: |
+          \bar{x}_{\text{pondérée}} = \frac{\sum_k N_k\,\bar{x}_k}{\sum_k N_k}
+      - p: >-
+          <b>Mesure.</b> Une mesure s'écrit $x_i = v + b + e_i$ : la vraie valeur $v$, le <b>biais</b> $b$ (toujours le même)
+          et le <b>bruit</b> $e_i$ (qui change à chaque fois). La moyenne de $n$ mesures vaut
+          $v + b + \frac{e_1 + \cdots + e_n}{n}$ : la moyenne des bruits se rapproche de 0 quand $n$ grandit, mais $b$ reste.
+          Un instrument <b>fiable</b> donne le même résultat deux fois ; il est <b>valide</b> s'il mesure ce que l'on veut.
+      - note: >-
+          Plus de données réduisent le bruit, jamais le biais. Avant de comparer une série dans le temps, vérifie que la
+          définition et la méthode n'ont pas changé : sinon, c'est une <b>rupture de série</b>.
+      - sources:
+          - {titre: "Parcours statistique, vidéo 3 et sa fiche-résumé", detail: "Observer ou expérimenter, non-réponse, rupture de série, bruit et biais"}
+          - {titre: "OpenIntro Statistics, chapitre 1 (manuel libre)", url: "https://www.openintro.org/book/os/", detail: "Études observationnelles, expériences et facteurs de confusion"}
+
+  - type: quiz
+    titre: "Vérifie"
+    minutes: 3
+    intro: "Quatre questions. Réponds sans relire le rappel."
+    questions:
+      - q: "On compare les clients qui ont choisi l'option prévention à ceux qui ne l'ont pas choisie. C'est…"
+        options: ["une expérience", "une étude observationnelle", "un essai randomisé"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Les clients se sont mis eux-mêmes dans leur groupe : personne n'est intervenu.
+          formule: |-
+            \text{groupe choisi par l'unité} \Rightarrow \text{observationnelle}
+          exemple: >-
+            Ceux qui choisissent la prévention sont peut-être déjà plus prudents : c'est un facteur de confusion possible.
+          piege: >-
+            Pour un essai randomisé, il faudrait que le hasard attribue l'option.
+      - q: "Un facteur de confusion est une caractéristique liée…"
+        options: ["au groupe seulement", "au résultat seulement", "à la fois au groupe et au résultat"]
+        reponse: 2
+        pourquoi:
+          rappel: >-
+            Il fausse la comparaison parce qu'il change la composition des groupes et agit sur le résultat.
+          formule: |-
+            \text{groupe} \leftarrow \text{facteur} \rightarrow \text{résultat}
+          exemple: >-
+            Conduire la nuit rend l'appli moins fréquente et les accidents plus fréquents.
+          piege: >-
+            Une caractéristique liée au seul résultat ne crée pas d'écart entre les groupes.
+      - q: "Sinistres déclarés : 200, 210, 220, puis 480 et 500 après le passage à la déclaration en ligne. Quelle hausse de la dernière année, à méthode égale ?"
+        options: ["environ 4 %", "environ 127 %", "environ 118 %"]
+        reponse: 0
+        pourquoi:
+          rappel: >-
+            Après une rupture de série, on ne compare que des années mesurées avec la même méthode.
+          formule: |-
+            \frac{500}{480}
+          exemple: >-
+            $500 / 480 \approx 1{,}042$, soit environ 4 % de hausse.
+          piege: >-
+            127 % vient de $500 / 220$ et 118 % de $480 / 220$ : ils comparent deux méthodes différentes.
+      - q: "Un colis de 20 kg est pesé 4 fois : 21,2 ; 20,9 ; 21,1 ; 20,8 kg. Quel est le biais de la balance ?"
+        options: ["0 kg", "1 kg", "0,4 kg"]
+        reponse: 1
+        pourquoi:
+          rappel: >-
+            Le biais est la moyenne des mesures moins la vraie valeur.
+          formule: |-
+            \frac{21{,}2 + 20{,}9 + 21{,}1 + 20{,}8}{4} - 20
+          exemple: >-
+            $84 / 4 = 21$, puis $21 - 20 = 1$ kg : la balance est fiable mais pas juste.
+          piege: >-
+            0,4 kg est l'écart entre la plus grande et la plus petite pesée : c'est le bruit, pas le biais.
+
+  - type: calcul
+    titre: "À la main"
+    minutes: 5
+    intro: >-
+      Actu-Basics Assurance, une entreprise fictive, interroge ses 1 000 clients sinistrés sur leur satisfaction, de 1 à 5.
+      Les clients réglés vite répondent plus souvent. Calcule le taux de réponse global, la moyenne des répondants, la
+      moyenne pondérée par la taille des groupes (si chaque groupe ressemble à ses répondants) et l'écart entre les deux.
+    donnees:
+      entetes: ['Groupe', 'Clients', 'Répondants', 'Note moyenne des répondants']
+      lignes: [['Réglés en moins d’un mois', '600', '360', '4,5'], ['Réglés après un mois', '400', '80', '2,5']]
+    champs:
+      - {cle: taux, libelle: 'Taux de réponse', valeur: 0.44, tolerance: 0.005}
+      - {cle: repondants, libelle: 'Moyenne des répondants', valeur: 4.136364, tolerance: 0.005}
+      - {cle: ponderee, libelle: 'Moyenne pondérée', valeur: 3.7, tolerance: 0.005}
+      - {cle: ecart, libelle: 'Écart', valeur: 0.436364, tolerance: 0.005}
+    solution: |
+      Taux : $(360 + 80) / 1\,000 = 440 / 1\,000 = 0{,}44$.
+      Répondants : $\frac{360 \times 4{,}5 + 80 \times 2{,}5}{440} = \frac{1\,620 + 200}{440} = \frac{1\,820}{440} \approx 4{,}14$.
+      Pondérée : $\frac{600 \times 4{,}5 + 400 \times 2{,}5}{1\,000} = \frac{2\,700 + 1\,000}{1\,000} = 3{,}7$. $\quad$ Écart : $4{,}14 - 3{,}7 \approx 0{,}44$ point.
+      Les clients mécontents répondent peu : la moyenne des répondants embellit la satisfaction.
+
+  - type: code
+    titre: "À toi de coder"
+    minutes: 15
+    intro: >-
+      Tu vas faire calculer par Python le taux de réponse, la moyenne pondérée et le biais d'une balance. Si tu n'as
+      jamais codé, ouvre d'abord le mode d'emploi ci-dessous : tout ce dont tu as besoin y est. Écris sans IA ; les
+      indices sont là si tu bloques.
+    fichier: exercices/stat_03/s01_mesures.py
+    enonce:
+      - p: >-
+          Actu-Basics Assurance, une entreprise fictive, a interrogé ses 1 000 clients sinistrés (étape « À la main ») :
+      - donnees:
+          entetes: ['Groupe', 'Clients', 'Répondants', 'Note moyenne des répondants']
+          lignes: [['Réglés en moins d’un mois', '600', '360', '4,5'], ['Réglés après un mois', '400', '80', '2,5']]
+      - p: >-
+          En Python, chaque colonne devient une liste, dans le même ordre : <code>sizes = [600, 400]</code>,
+          <code>respondents = [360, 80]</code> et <code>means = [4.5, 2.5]</code>. Les décimales s'écrivent avec un
+          point. Une balance a aussi pesé quatre fois un colis de 20 kg : <code>[21.2, 20.9, 21.1, 20.8]</code>.
+    fonctions:
+      - signature: "response_rate(respondents, asked)"
+        role: "Calcule le taux de réponse : le nombre de répondants divisé par le nombre d'unités interrogées."
+        recoit: "<code>respondents</code> et <code>asked</code>, deux nombres."
+        renvoie: "Un nombre entre 0 et 1."
+        exemple: "<code>response_rate(440, 1000)</code> renvoie <code>0.44</code>."
+      - signature: "weighted_mean(means, weights)"
+        role: "Calcule la moyenne des moyennes de groupe, chaque groupe pesant son poids."
+        recoit: "<code>means</code>, la liste des moyennes de groupe, et <code>weights</code>, la liste des poids, dans le même ordre."
+        renvoie: "La somme des produits poids $\\times$ moyenne, divisée par la somme des poids."
+        exemple: "<code>weighted_mean([4.5, 2.5], [600, 400])</code> renvoie <code>3.7</code> ; avec les poids <code>[360, 80]</code>, environ <code>4.14</code>."
+      - signature: "measurement_bias(measures, true_value)"
+        role: "Calcule le biais d'un instrument : la moyenne de ses mesures moins la vraie valeur."
+        recoit: "<code>measures</code>, la liste des mesures, et <code>true_value</code>, la vraie valeur."
+        renvoie: "Un nombre : 0 si l'instrument est juste en moyenne."
+        exemple: "<code>measurement_bias([21.2, 20.9, 21.1, 20.8], 20)</code> renvoie environ <code>1</code>."
+    exemple:
+      texte: >-
+        Deux fonctions proches, entièrement résolues : le montant total d'un panier (prix multipliés par les quantités),
+        et la moyenne d'une liste.
+      python: |
+        def basket_total(prices, quantities):
+            """Montant total : somme des prix multipliés par les quantités."""
+            total = 0
+            for p, q in zip(prices, quantities):   # p et q avancent ensemble dans les deux listes
+                total = total + p * q              # * est la multiplication en Python
+            return total
+
+        def average(values):
+            """Moyenne d'une liste."""
+            return sum(values) / len(values)
+
+        print(basket_total([2.5, 4], [10, 3]))   # 37.0
+        print(average([21, 19, 20, 20]))         # 20.0
+      explication:
+        - "<code>zip(prices, quantities)</code> associe les deux listes élément par élément : d'abord <code>(2.5, 10)</code>, puis <code>(4, 3)</code>."
+        - "La boucle reçoit chaque paire dans <code>p</code> et <code>q</code> et ajoute $p \\times q$ au total : $2{,}5 \\times 10 + 4 \\times 3 = 25 + 12 = 37$."
+        - "<code>average</code> tient en une ligne : <code>sum(values)</code> vaut 80, <code>len(values)</code> vaut 4, et $80 / 4 = 20$."
+    depart: |
+      def response_rate(respondents, asked):
+          """Taux de réponse : respondents divisé par asked."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def weighted_mean(means, weights):
+          """Moyenne des moyennes de groupe pondérée : somme des poids × moyennes, divisée par la somme des poids."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+
+      def measurement_bias(measures, true_value):
+          """Biais d'un instrument : moyenne des mesures moins la vraie valeur."""
+          raise NotImplementedError   # efface cette ligne et écris ton calcul
+    tests:
+      - {nom: '440 répondants sur 1 000 : taux de 0,44', expr: "abs(response_rate(440, 1000) - 0.44) < 1e-12"}
+      - {nom: 'La moyenne des répondants vaut 1 820 / 440', expr: "abs(weighted_mean([4.5, 2.5], [360, 80]) - 1820 / 440) < 1e-12"}
+      - {nom: 'La moyenne pondérée par la taille des groupes vaut 3,7', expr: "abs(weighted_mean([4.5, 2.5], [600, 400]) - 3.7) < 1e-12"}
+      - {nom: 'La balance du colis de 20 kg a un biais de 1 kg', expr: "abs(measurement_bias([21.2, 20.9, 21.1, 20.8], 20) - 1) < 1e-9"}
+      - {nom: 'Des mesures sans biais donnent un biais nul', expr: "abs(measurement_bias([60.3, 59.8, 60.1, 59.9, 59.9], 60)) < 1e-9"}
+    indices:
+      - "<code>response_rate</code> tient en une ligne : <code>return respondents / asked</code>. Garde les 4 espaces au début de la ligne."
+      - "<code>weighted_mean</code> suit le modèle de <code>basket_total</code> : parcours <code>zip(means, weights)</code>, ajoute <code>w * m</code> au total, puis divise le total par <code>sum(weights)</code>."
+      - "<code>measurement_bias</code> : la moyenne des mesures se calcule comme dans <code>average</code> ; il reste à soustraire <code>true_value</code>."
+      - "Les tests comparent à $10^{-9}$ près : un calcul avec des décimales peut donner 0.9999999999 au lieu de 1, c'est normal."
+    solution:
+      python: |
+        def response_rate(respondents, asked):
+            """Taux de réponse : respondents divisé par asked."""
+            return respondents / asked
+
+        def weighted_mean(means, weights):
+            """Moyenne des moyennes de groupe pondérée : somme des poids × moyennes, divisée par la somme des poids."""
+            total = 0
+            for m, w in zip(means, weights):
+                total = total + w * m
+            return total / sum(weights)
+
+        def measurement_bias(measures, true_value):
+            """Biais d'un instrument : moyenne des mesures moins la vraie valeur."""
+            return sum(measures) / len(measures) - true_value
+      explication:
+        - "<code>response_rate(440, 1000)</code> calcule $440 / 1\\,000 = 0{,}44$."
+        - "<code>weighted_mean([4.5, 2.5], [600, 400])</code> additionne $600 \\times 4{,}5 = 2\\,700$ et $400 \\times 2{,}5 = 1\\,000$, puis divise $3\\,700$ par $1\\,000$ : $3{,}7$. Avec les poids des répondants, $1\\,820 / 440 \\approx 4{,}14$ : c'est la même fonction, seuls les poids changent."
+        - "<code>measurement_bias</code> calcule $84 / 4 - 20 = 1$ pour la balance, et $300 / 5 - 60 = 0$ pour des mesures sans biais."
+
+  - type: vocabulaire
+    titre: "Vocabulaire anglais"
+    minutes: 1
+    intro: "Clique sur une carte : le terme anglais et une phrase d'entretien d'embauche."
+    cartes:
+      - ["Étude observationnelle", "observational study", "This is an observational study, so I can't claim the app causes fewer accidents."]
+      - ["Essai randomisé", "randomized trial", "In a randomized trial, chance decides who gets the treatment."]
+      - ["Facteur de confusion", "confounder", "Night driving is a confounder: it affects both app use and accidents."]
+      - ["Taux de réponse", "response rate", "With a 44% response rate, I checked who was missing."]
+      - ["Rupture de série", "break in series", "The jump in 2026 is a break in series, not a real increase."]
+      - ["Bruit et biais", "noise and bias", "More data reduces noise, but not bias."]
+      - ["Fiable, valide", "reliable, valid", "The scale is reliable but not valid until it is calibrated."]

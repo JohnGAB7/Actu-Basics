@@ -1,0 +1,243 @@
+# English texts for session xl-1-04/s01. Numbers, answers and tests live in contenus/excel/xl-1-04/s01.yaml.
+titre: Data types and formats
+fiche:
+  vue_ensemble:
+    question: Why does 0.05 display as 5%, and why does 5 in Percentage format give 500%?
+    pourquoi: 'The format changes what you see, not what Excel calculates. A discount rate entered wrongly (5 instead of 0.05) multiplies a price a hundred times too much: one of the costliest spreadsheet mistakes. Telling value from display protects you from these mistakes.'
+    objectifs:
+    - Tell the stored value from its display.
+    - Apply the Number, Currency, Percentage, Date and Text formats.
+    - Enter a percentage correctly and take regional settings into account.
+    prerequis:
+    - 'Lesson 3: entering a value, a single data type per column.'
+    carte:
+    - Stored value ≠ display.
+    - 'Percentage: display × 100 with the % sign.'
+    - 0.05 → 5%; 5 → 500%.
+    - 'Regional settings: comma or point, function names.'
+  cours_complet:
+    sections:
+    - titre: '1. Value and display: definitions'
+      contenu: 'A cell contains a value (or a formula). Its number format only determines how that value is shown. The value 0.15 can be displayed as 0.15 or 15%: it is the same value. The format does not turn the content into another value.'
+    - titre: 2. Common formats
+      contenu: 'General: Excel chooses the display. Number: a fixed number of decimals. Currency: the amount with a symbol, for example €. Percentage: the value multiplied by 100 for display, followed by %. Date: a date value shown in a pattern, such as 05/01/2026. Text: the content is read as text, useful for a postal code that starts with 0.'
+    - titre: 3. The percentage, step by step
+      contenu: 'A 5% discount is 5 / 100 = 0.05. If you enter 0.05 then apply Percentage format, Excel displays 0.05 × 100 = 5%. If you enter 5 then apply the format, Excel displays 5 × 100 = 500%: the stored value is 5, a hundred times too large. To get 5%, type 5% directly, or 0.05 then the format.'
+    - titre: 4. Displayed decimals
+      contenu: 'Number format with two decimals rounds the display, not the value: 2.3456 shows as 2.35 but a calculation uses 2.3456. So the cell multiplied by 100 gives 234.56, not 235.'
+    - titre: 5. Walkthrough
+      contenu: 'In the Sales worksheet, select column A and apply a date format; column E, a currency format in euros; column F, Percentage format. Compare the display before and after: the values did not move, only their presentation changed.'
+    - titre: 6. Regional settings and common mistakes
+      contenu: 'Depending on the configuration, Excel uses a decimal comma or point and a different argument separator in formulas; function names can also be translated. Common mistakes: entering 5 instead of 0.05 for a rate; believing that rounding the display rounds the value; losing the leading 0 of a postal code for lack of Text format.'
+  methodes:
+    methodes:
+    - titre: Enter and format a rate
+      quand_utiliser: For a discount, an interest rate, a market share.
+      etapes:
+      - 'Write the rate as a fraction of 1: 5% = 5 / 100 = 0.05.'
+      - Enter 0.05, or 5% directly.
+      - Apply Percentage format.
+      controles:
+      - 'The formula bar shows 0.05 or 5%: never 5.'
+      erreurs:
+      - 'Entering 5 then the format: 500%.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · 0.05 in Percentage format
+      enonce: A cell contains 0.05. What display does Percentage format give?
+      raisonnement:
+      - The format multiplies the display by 100.
+      - 0.05 × 100 = 5.
+      resultat: 5%.
+      interpretation: 'The stored value stays 0.05: a calculation with this cell uses 0.05.'
+      controles:
+      - The formula bar shows 5% and the calculation stays right.
+    - titre: Example 2 · The 5 trap
+      enonce: You enter 5, then apply Percentage format. What do you read, and what price do you get when applying this “discount” to €100?
+      raisonnement:
+      - 'Display: 5 × 100 = 500%.'
+      - 'Discounted price: 100 × (1 − 5) = −400.'
+      resultat: 500% and a negative price of −400 euros.
+      interpretation: With 0.05, the price would be 100 × (1 − 0.05) = €95.
+      controles:
+      - A discount rate must be between 0 and 1.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 1 · Read displays
+      enonce: What display does Percentage format give for 0.15, for 0.05 and for 5?
+      corrige:
+      - 0.15 × 100 = 15%.
+      - 0.05 × 100 = 5%.
+      - 5 × 100 = 500%.
+      feedback: 'The format never divides by 100: it multiplies the display.'
+    - titre: Exercise 2 · Explain
+      enonce: Explain why a value 0.05 displayed as 5% is not equal to a value 5 displayed as 500%.
+      corrige:
+      - The stored values are 0.05 and 5.
+      - '5 / 0.05 = 100: the second is a hundred times larger; the format only shows them.'
+      feedback: Always compare the formula bar, not the display.
+    - titre: Exercise 3 · Exam style
+      enonce: A cell displays 2.35 in Number format with two decimals, but contains 2.3456. What does this cell times 100 give?
+      corrige:
+      - 'The calculation uses the stored value: 2.3456 × 100 = 234.56.'
+      - Not 2.35 × 100 = 235.
+      feedback: Display rounding does not round the value.
+  applications_labs:
+    applications:
+    - titre: Format the Sales worksheet
+      contexte: The Sales worksheet contains dates, prices and discounts as raw values.
+      objectif: Make the worksheet readable without changing a single value.
+      entrees:
+      - 'Column A: dates; column E: unit prices; column F: discounts (0.05, 0, 0.10…).'
+      hypotheses:
+      - Discounts are stored as fractions of 1.
+      procedure:
+      - 'Column A: Short Date format.'
+      - 'Column E: Currency format, euros, two decimals.'
+      - 'Column F: Percentage format.'
+      sorties:
+      - A worksheet where 0.05 shows as 5% and 4.9 shows as €4.90.
+      validation:
+      - The formula bar still shows the same values as before.
+      limites:
+      - The display of the symbol and separator depends on regional settings.
+  synthese_references:
+    memo:
+    - The format changes the display, never the stored value.
+    - 'Percentage: 0.05 → 5%; 5 → 500%.'
+    - Text format for identifiers that start with 0.
+    glossaire:
+    - definition: How a value is displayed.
+    - definition: Amount with a currency symbol.
+    - definition: Display × 100 with %.
+    - definition: Excel's separators and language.
+    maitrise:
+    - I can predict the display of a value in Percentage format and enter a rate without an error by a factor of 100.
+    references:
+    - titre: 'Excel path, Level 1, lesson 4: Data types and formats'
+      detail: Level 1 full-course video and exercise workbook
+    - titre: 'Microsoft, Excel help: getting started'
+      detail: Microsoft's official documentation on the interface, data entry and formulas
+etapes:
+- titre: Placement test
+  intro: 'Three questions on the previous lesson. A mistake? Read the explanation: it is enough to carry on.'
+  questions:
+  - q: Why put the unit in the header instead of every numeric value?
+    options:
+    - To keep numeric values easy to calculate
+    - To make cells more colorful
+    - To prevent sorting
+    pourquoi:
+      rappel: A numeric column stays numeric when the unit is placed in the header, e.g. Price (€).
+      exemple: 'Price (€) as header, 4.90 in the cell: the sum works.'
+  - q: Why avoid merged cells inside a dataset?
+    options:
+    - They complicate sorting, filtering and analysis
+    - They make calculations faster
+    - They automatically create IDs
+    pourquoi:
+      rappel: Merged cells disrupt the rectangular structure expected by data tools.
+      exemple: A cell merged over two rows stops Excel from sorting those rows separately.
+  - q: Which structure is best for a sales dataset?
+    options:
+    - One column per field and one row per sale
+    - One column per sale and one row per file
+    - Several fields mixed in each cell
+    pourquoi:
+      rappel: Each row represents one sale and each column one attribute of that sale.
+      exemple: '9 sales: 9 data rows under the header row.'
+- titre: The recap
+  blocs:
+  - p: <b>Definitions.</b> A cell stores a <b>value</b>; its <b>number format</b> <i>(format de nombre)</i> only changes the <b>display</b>. <b>Percentage</b> format <i>(Pourcentage)</i> shows the value multiplied by 100, followed by %; <b>Currency</b> format <i>(Monétaire)</i> adds a symbol; <b>Text</b> format <i>(Texte)</i> keeps the content as is, leading zeros included.
+  - p: 'In plain words: 5% is 0.05. Enter 0.05 (or 5%) then the format: display 5%. Enter 5 then the format: display 500%, and a value a hundred times too large.'
+  - p: '<b>Example.</b> 0.15 in Percentage format: 0.15 × 100 = 15%. A price 4.9 in Currency format: €4.90. In both cases, the formula bar keeps 0.15 and 4.9.'
+  - note: 'Common mistake: believing that showing two decimals rounds the value. 2.3456 displayed as 2.35 stays 2.3456 in calculations.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 4
+      detail: '“Sheet” button at the top of the session: the full lesson, methods, examples and worked exercises'
+- titre: Check
+  intro: Seven questions from the lesson quiz. Answer without rereading the recap.
+  questions:
+  - q: A cell contains 0.05 and uses Percentage format. What is displayed?
+    options:
+    - 0.05%
+    - 5%
+    - 50%
+    pourquoi:
+      rappel: Percentage format displays 0.05 as 5%.
+      exemple: 'Brussels, Binder discount: 0.05 stored, 5% displayed.'
+      piege: 0.05% would be 0.0005.
+  - q: You enter 5 and apply Percentage format. What is displayed?
+    options:
+    - 5%
+    - 50%
+    - 500%
+    pourquoi:
+      rappel: The value 5 multiplied by 100 for display becomes 500%.
+      exemple: '5 entered instead of 0.05: the display becomes 500%.'
+  - q: Does a cell's format necessarily change the stored value?
+    options:
+    - Yes, always
+    - No, it mainly changes display
+    - Only if the cell is empty
+    pourquoi:
+      rappel: Formatting changes presentation, not the stored value itself.
+      exemple: 0.05 in Percentage format stays 0.05 in the formula bar.
+  - q: Which format is generally suitable for a price in euros?
+    options:
+    - Currency
+    - Text
+    - Percentage
+    pourquoi:
+      rappel: Currency format displays the amount with a currency symbol.
+      formule: \text{Currency} \to \text{€}
+      exemple: The unit price 4.9 displays as €4.90 in Currency format.
+  - q: Why check regional settings before entering numbers or formulas?
+    options:
+    - Separators and function names may vary
+    - Cells change color
+    - Worksheets are deleted
+    pourquoi:
+      rappel: Commas, decimal points and some function names depend on regional settings.
+      formule: \text{comma} \;|\; \text{point}
+      exemple: In French, Excel uses a decimal comma and a semicolon between arguments; in English, a decimal point and a comma.
+  - q: Which format is most suitable for an amount in euros?
+    options:
+    - Currency
+    - Percentage
+    - Text
+    pourquoi:
+      rappel: Currency format displays the amount with the chosen currency symbol.
+      exemple: A total of 1,250 displays as €1,250.00 in Currency format.
+  - q: A cell contains 0.15. What does Percentage format display?
+    options:
+    - 15%
+    - 0.15%
+    - 150%
+    pourquoi:
+      rappel: 'Percentage format multiplies the display by 100: 0.15 becomes 15%.'
+      exemple: '0.15 × 100 = 15: display 15%.'
+      piege: 150% would come from 1.5.
+- titre: By hand
+  intro: 'Predict the display in Percentage format, then a calculation. Give, as a number without the % sign: (1) the display of 0.05; (2) the display of 5; (3) the display of 0.15; (4) the result of the cell containing 2.3456 (displayed 2.35) multiplied by 100.'
+  donnees:
+    entetes:
+    - Stored value
+    - Format
+    lignes:
+    - - '0.05'
+      - Percentage
+    - - '5'
+      - Percentage
+    - - '0.15'
+      - Percentage
+    - - '2.3456'
+      - Number, 2 decimals
+  champs:
+  - libelle: (1) 0.05 in Percentage format
+  - libelle: (2) 5 in Percentage format
+  - libelle: (3) 0.15 in Percentage format
+  - libelle: (4) 2.3456 × 100
+  solution: '(1) $0.05 \times 100 = 5$: 5%. $\quad$ (2) $5 \times 100 = 500$: 500%. $\quad$ (3) $0.15 \times 100 = 15$: 15%. $\quad$ (4) The calculation uses the stored value: $2.3456 \times 100 = 234.56$, not $2.35 \times 100 = 235$.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

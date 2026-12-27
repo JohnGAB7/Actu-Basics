@@ -1,0 +1,36 @@
+# Relance du robot de publication (demande de JG du 26/12/2026) : le 26/12, les horaires de GitHub
+# ont sauté les passages du robot de 4 h 26 à 10 h 54 (Bruxelles). Ce second déclencheur, à d'autres
+# minutes, relance le robot si aucun passage n'a commencé depuis 25 minutes. Il ne publie rien lui-même.
+name: Relance du robot
+
+on:
+  schedule:
+    - cron: "3,18,33,48 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+concurrency:
+  group: relance-robot
+  cancel-in-progress: true
+
+jobs:
+  relancer:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Relancer si le robot n'est pas passé depuis 25 minutes
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          R: ${{ github.repository }}
+        run: |
+          dernier=$(gh api "repos/$R/actions/workflows/publication.yml/runs?per_page=1" --jq '.workflow_runs[0].created_at')
+          ecart=$(( $(date -u +%s) - $(date -u -d "$dernier" +%s) ))
+          echo "Dernier passage du robot : $dernier (il y a $((ecart / 60)) min)"
+          if [ "$ecart" -gt 1500 ]; then
+            gh api -X POST "repos/$R/actions/workflows/publication.yml/dispatches" -f ref=main -f "inputs[essai]=false"
+            echo "Robot relancé." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Robot passé il y a $((ecart / 60)) min : rien à faire." >> "$GITHUB_STEP_SUMMARY"
+          fi

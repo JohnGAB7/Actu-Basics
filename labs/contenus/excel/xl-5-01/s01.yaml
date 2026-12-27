@@ -1,0 +1,174 @@
+# Séance 01 du module E5.01 (Tableaux croisés dynamiques), Parcours Excel (25/12/2026).
+# Suit la leçon 1 du Niveau 5 du dépôt Actu-Basics-Excel (video-production/level-5/N5-tableaux-croises/), avec des questions neuves sur la table de 8 contrats du classeur d'exemple.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-5-01/s01
+module: xl-5-01
+titre: Créer un tableau croisé dynamique
+en: Create a PivotTable
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définition.</b> Un <b>tableau croisé dynamique</b> <i>(PivotTable)</i> résume une table de données : il regroupe les lignes qui ont la même valeur dans un champ (par exemple la même région), puis calcule un résumé pour chaque groupe, le plus souvent une somme ou un nombre de lignes. On le construit en plaçant des champs dans quatre zones : <b>lignes</b>, <b>colonnes</b>, <b>valeurs</b> et <b>filtres</b>. On le crée dans l''onglet Insertion, bouton Tableau croisé dynamique, à partir d''un tableau structuré.'
+  - p: 'En clair : ce qu''on regroupe va en lignes, ce qu''on calcule va en valeurs. Un champ en colonnes croise un deuxième critère. Dans Paramètres des champs de valeurs, on choisit Somme ou Nombre.'
+  - p: '<b>Exemple.</b> Avec la table des 8 contrats ci-dessous, Région en lignes et Somme de Prime en valeurs donnent trois lignes, Nord, Sud et Est, et un total général. Le contrôle : ce total général doit égaler la somme de la colonne Prime de la table.'
+  - note: 'Erreur fréquente : laisser « Nombre de Prime » au lieu de « Somme de Prime ». Excel compte alors les lignes (8) au lieu d''additionner les montants.'
+  - sources:
+    - titre: Parcours Excel, Niveau 5, leçon 1. Créer un tableau croisé dynamique
+      detail: Vidéo et fiche-résumé du Niveau 5, Tableaux croisés dynamiques
+    - titre: Microsoft, créer un tableau croisé dynamique pour analyser des données
+      url: https://support.microsoft.com/fr-fr/office/cr%C3%A9er-un-tableau-crois%C3%A9-dynamique-pour-analyser-des-donn%C3%A9es-de-feuille-de-calcul-a9a84538-bfe9-40a9-a8e9-f99134456576
+      detail: Zones, calculs, actualisation
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Pour obtenir une ligne par région, où places-tu le champ Région ?
+    options:
+    - Dans la zone Lignes
+    - Dans la zone Valeurs
+    - Dans la zone Filtres
+    reponse: 0
+    pourquoi:
+      rappel: Ce qu'on regroupe va en lignes ; ce qu'on calcule va en valeurs.
+      formule: '\text{Lignes : Région} \qquad \text{Valeurs : Somme de Prime}'
+      exemple: 'On obtient trois lignes : Nord, Sud et Est.'
+      piege: En valeurs, Excel compterait les régions ; en filtres, il n'en garderait qu'une à la fois.
+  - q: 'Somme de Sinistres par produit, sur la table des 8 contrats : quel total général dois-tu lire ?'
+    options:
+    - 3 500 €
+    - 10 900 €
+    - 1 900 €
+    reponse: 0
+    pourquoi:
+      rappel: Le total général d'un tableau croisé égale le total de la colonne résumée dans la table.
+      formule: 300 + 1\,000 + 0 + 600 + 0 + 900 + 200 + 500 = 3\,500
+      exemple: 'Par produit : Auto 1 400 €, Habitation 200 €, Santé 1 900 €, et $1\,400 + 200 + 1\,900 = 3\,500$.'
+      piege: 10 900 € est le total des primes ; 1 900 € n'est que le groupe Santé.
+  - q: 'Tu mets Prime en valeurs, et Excel affiche « Nombre de Prime » : 8. Que fais-tu ?'
+    options:
+    - Je passe à Somme dans Paramètres des champs de valeurs
+    - Je supprime le tableau et je recommence
+    - Je trie le tableau
+    reponse: 0
+    pourquoi:
+      rappel: 'Dans Paramètres des champs de valeurs, on choisit le calcul : Somme, Nombre, Moyenne…'
+      formule: \text{Nombre} = 8 \qquad \text{Somme} = 10\,900
+      exemple: Excel choisit Nombre quand la colonne contient du texte ou des cellules vides ; il suffit de changer le calcul.
+      piege: Recommencer ou trier ne change pas le calcul résumé.
+  - q: 'Région en lignes, Produit en colonnes, Somme de Prime en valeurs : que vaut la case Nord et Auto ?'
+    options:
+    - 2 500 €
+    - 1 200 €
+    - 5 300 €
+    reponse: 0
+    pourquoi:
+      rappel: 'Un champ en colonnes croise un deuxième critère : chaque case additionne les contrats qui vérifient les deux.'
+      formule: 1\,200 + 1\,300 = 2\,500
+      exemple: Les contrats Nord et Auto sont P-201 (1 200 €) et P-208 (1 300 €).
+      piege: 1 200 € oublie P-208 ; 5 300 € est tout le Nord, tous produits confondus.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a la table de 8 contrats ci-dessous. Tu crées un tableau croisé dynamique avec Région en lignes et Somme de Prime en valeurs. Donne : (1) la ligne Nord ; (2) la ligne Sud ; (3) la ligne Est ; (4) le total général ; (5) le nombre de contrats du Nord, avec Nombre de Contrat en valeurs.'
+  donnees:
+    entetes:
+    - Contrat
+    - Date
+    - Région
+    - Produit
+    - Prime (€)
+    - Sinistres (€)
+    lignes:
+    - - P-201
+      - '2026-01-15'
+      - Nord
+      - Auto
+      - 1 200
+      - '300'
+    - - P-202
+      - '2026-01-20'
+      - Sud
+      - Santé
+      - 2 400
+      - 1 000
+    - - P-203
+      - '2026-01-28'
+      - Nord
+      - Habitation
+      - '800'
+      - '0'
+    - - P-204
+      - '2026-02-05'
+      - Est
+      - Auto
+      - 1 000
+      - '600'
+    - - P-205
+      - '2026-02-12'
+      - Sud
+      - Auto
+      - 1 500
+      - '0'
+    - - P-206
+      - '2026-02-18'
+      - Nord
+      - Santé
+      - 2 000
+      - '900'
+    - - P-207
+      - '2026-03-03'
+      - Est
+      - Habitation
+      - '700'
+      - '200'
+    - - P-208
+      - '2026-03-10'
+      - Nord
+      - Auto
+      - 1 300
+      - '500'
+  champs:
+  - cle: nord
+    libelle: (1) Nord
+    valeur: 5300
+    tolerance: 0.5
+  - cle: sud
+    libelle: (2) Sud
+    valeur: 3900
+    tolerance: 0.5
+  - cle: est
+    libelle: (3) Est
+    valeur: 1700
+    tolerance: 0.5
+  - cle: total
+    libelle: (4) Total général
+    valeur: 10900
+    tolerance: 0.5
+  - cle: nb_nord
+    libelle: (5) Contrats du Nord
+    valeur: 4
+    tolerance: 0.1
+  solution: '(1) Nord : $1\,200 + 800 + 2\,000 + 1\,300 = 5\,300$ €. $\quad$ (2) Sud : $2\,400 + 1\,500 = 3\,900$ €. $\quad$ (3) Est : $1\,000 + 700 = 1\,700$ €.
+
+    (4) $5\,300 + 3\,900 + 1\,700 = 10\,900$ €, le total de la colonne Prime. $\quad$ (5) Le Nord compte 4 contrats : P-201, P-203, P-206 et P-208.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Tableau croisé dynamique
+    - PivotTable
+    - I summarized ten thousand policies with a PivotTable in two minutes.
+  - - Zone Lignes, zone Valeurs
+    - Rows area, Values area
+    - Region goes in the Rows area, Sum of Premium in the Values area.
+  - - Total général
+    - grand total
+    - The grand total matches the total of the source table.
+  - - Paramètres des champs de valeurs
+    - Value Field Settings
+    - I switched Count to Sum in Value Field Settings.

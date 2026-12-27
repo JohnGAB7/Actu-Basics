@@ -1,0 +1,216 @@
+# English texts for session xl-4-06/s01. Numbers, answers and tests live in contenus/excel/xl-4-06/s01.yaml.
+titre: FILTER, SORT and UNIQUE
+fiche:
+  vue_ensemble:
+    question: How do you get a filtered, sorted, duplicate-free list from a single formula?
+    pourquoi: In plain words, it is a report that rebuilds itself. A single formula produces as many rows as needed. Add a policy to the table, and the list grows by itself.
+    objectifs:
+    - 'Define: A formula that returns a whole list, spilled into the neighbouring cells.'
+    - Redo example 1 · The list without duplicates on your own.
+    - Redo example 2 · Filter with a formula on your own.
+    - Redo example 3 · Filter, then sort on your own.
+    - 'Avoid the common mistake: #SPILL!, the space is taken.'
+    prerequis:
+    - 'Level 3: structured tables and clean data.'
+    - 'Level 4, lesson 5: Date functions.'
+    carte:
+    - One formula, a whole list that updates
+    - UNIQUE without duplicates, FILTER by a condition, SORT in order
+    - 'Nest them: SORT(FILTER(…))'
+    - '#SPILL!: free up the destination cells'
+  cours_complet:
+    sections:
+    - titre: Definition · A formula that returns a whole list, spilled into the neighbouring cells
+      contenu: 'These three functions return a whole list, not a single value. UNIQUE returns each value of a range only once. FILTER returns the rows where a condition is true. SORT orders a range, with one for ascending order and minus one for descending order. You type the formula in a single cell, and the result spills into the neighbouring cells. They exist in Microsoft 365 and Excel 2021. On screen: =UNIQUE(array): each value only once ; =FILTER(array, include): the rows where the condition is true ; =SORT(array, sort_index, 1 or -1): ascending or descending order ; The result spills and updates by itself.'
+    - titre: In plain words · A report that rebuilds itself
+      contenu: 'In plain words, it is a report that rebuilds itself. A single formula produces as many rows as needed. Add a policy to the table, and the list grows by itself. On screen: One formula, as many rows as needed ; A new policy? The list grows by itself.'
+    - titre: 'Common mistake · #SPILL!, the space is taken'
+      contenu: 'The formula is right, and yet Excel shows #SPILL! The result must spill from D2 to D4, but cell D3 is already taken by a text. Excel refuses to overwrite your content. Cells (columns A to D), row by row — 1: Policy · Product · Premium · Auto policies / 2: P-101 · Auto · €1,200 · #SPILL! / 3: P-102 · Health · €2,500 · Note / 4: P-103 · Auto · €900 / 5: P-104 · Home · €1,600 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000. In D2, enter =FILTER(Policies[Policy],Policies[Product]="Auto"). The result needs D2 to D4, but D3 already holds "Note". Result: The space is free, the list spills. We clear cell D3, and the list spills at once.'
+    - titre: Key points · One formula, a whole list that updates
+      contenu: 'UNIQUE removes duplicates, FILTER keeps the rows that meet a condition, and SORT puts them in order. You can nest them, for example to sort the result of a filter. And if Excel shows a spill error, free up the cells where the result must spill. On screen: UNIQUE without duplicates, FILTER by a condition, SORT in order ; Nest them: SORT(FILTER(…)) ; #SPILL!: free up the destination cells.'
+  methodes:
+    methodes:
+    - titre: Method · FILTER, SORT and UNIQUE
+      quand_utiliser: A formula that returns a whole list, spilled into the neighbouring cells.
+      etapes:
+      - '=UNIQUE(array): each value only once'
+      - '=FILTER(array, include): the rows where the condition is true'
+      - '=SORT(array, sort_index, 1 or -1): ascending or descending order'
+      - The result spills and updates by itself
+      controles:
+      - UNIQUE without duplicates, FILTER by a condition, SORT in order
+      - 'Nest them: SORT(FILTER(…))'
+      - '#SPILL!: free up the destination cells'
+      erreurs:
+      - '#SPILL!, the space is taken: The formula is right, and yet Excel shows #SPILL! The result must spill from D2 to D4, but cell D3 is already taken by a text. Excel refuses to overwrite your content.'
+  exemples_guides:
+    exemples:
+    - titre: Example 1 · The list without duplicates
+      enonce: 'We want the list of products sold, without duplicates. In D2, we type =UNIQUE(Policies[Product]). Cells (columns A to D), row by row — 1: Policy · Product · Premium · Products / 2: P-101 · Auto · €1,200 / 3: P-102 · Health · €2,500 / 4: P-103 · Auto · €900 / 5: P-104 · Home · €1,600 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000.'
+      raisonnement:
+      - Enter =UNIQUE(Policies[Product]).
+      - Auto, Health, Auto, Home, Auto, Health.
+      resultat: Three products, each one only once
+      interpretation: Auto, Health and Home.
+      controles:
+      - Auto, Health, Auto, Home, Auto, Health
+    - titre: Example 2 · Filter with a formula
+      enonce: 'We want the list of Auto policies. In D2, we type =FILTER(Policies[Policy],Policies[Product]="Auto"). Cells (columns A to D), row by row — 1: Policy · Product · Premium · Auto policies / 2: P-101 · Auto · €1,200 / 3: P-102 · Health · €2,500 / 4: P-103 · Auto · €900 / 5: P-104 · Home · €1,600 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000.'
+      raisonnement:
+      - Enter =FILTER(Policies[Policy],Policies[Product]="Auto").
+      - TRUE, FALSE, TRUE, FALSE, TRUE, FALSE.
+      resultat: The three Auto policies
+      interpretation: FILTER returns the policies of the true rows, P-101, P-103 and P-105.
+      controles:
+      - TRUE, FALSE, TRUE, FALSE, TRUE, FALSE
+    - titre: Example 3 · Filter, then sort
+      enonce: 'We want the Auto premiums, from highest to lowest. In D2, we type =SORT(FILTER(Policies[Premium],Policies[Product]="Auto"),1,-1). Cells (columns A to D), row by row — 1: Policy · Product · Premium · Sorted Auto / 2: P-101 · Auto · €1,200 / 3: P-102 · Health · €2,500 / 4: P-103 · Auto · €900 / 5: P-104 · Home · €1,600 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000.'
+      raisonnement:
+      - Enter =SORT(FILTER(Policies[Premium],Policies[Product]="Auto"),1,-1).
+      - FILTER gives €1,200, €900, €1,500.
+      - Minus one, so from largest to smallest.
+      resultat: Auto premiums, from highest to lowest
+      interpretation: Excel first computes the inner function.
+      controles:
+      - Excel first computes the inner function.
+  exercices_corriges:
+    exercices:
+    - titre: Exercise 6 · exam style · Filter and sort whole rows
+      enonce: 'In D2, we type =SORT(FILTER(Policies,Policies[Product]="Health"),3,-1). Here, the name Policies means the whole table, without its headers. Which rows appear, and in what order? And what happens if cell E3 already holds a value? Cells (columns A to C), row by row — 1: Policy · Product · Premium / 2: P-201 · Health · €1,800 / 3: P-202 · Auto · €1,100 / 4: P-203 · Health · €2,400 / 5: P-204 · Home · €1,300 / 6: P-205 · Auto · €700.'
+      corrige:
+      - In D2, enter =SORT(FILTER(Policies,Policies[Product]="Health"),3,-1).
+      - 'Health: P-201 (€1,800) and P-203 (€2,400).'
+      - 'Column 3, order -1: €2,400 before €1,800.'
+      - 'Result: 2 rows × 3 columns · E3 taken: #SPILL!.'
+      feedback: If E3 already holds a value, Excel shows a spill error in D2.
+    - titre: 'Spot the mistake · #SPILL!, the space is taken'
+      enonce: 'Cells (columns A to D), row by row — 1: Policy · Product · Premium · Auto policies / 2: P-101 · Auto · €1,200 · #SPILL! / 3: P-102 · Health · €2,500 · Note / 4: P-103 · Auto · €900 / 5: P-104 · Home · €1,600 / 6: P-105 · Auto · €1,500 / 7: P-106 · Health · €2,000. What does =FILTER(Policies[Policy],Policies[Product]="Auto") return, and why is it wrong? Give the right formula.'
+      corrige:
+      - In D2, enter =FILTER(Policies[Policy],Policies[Product]="Auto").
+      - The result needs D2 to D4, but D3 already holds "Note".
+      - 'Result: The space is free, the list spills.'
+      feedback: We clear cell D3, and the list spills at once.
+  applications_labs:
+    applications:
+    - titre: Level 4 project · Two tables, one checked summary
+      contexte: There are four steps. One, fill the Region column of the Policies table, with a single XLOOKUP formula. Two, compute the total premium of the North, the South and the East with SUMIFS. Three, check that the sum of the regions equals the total premium. Four, choose the chart that compares the regions.
+      objectif: Bring every lesson of Level 4 together in one table, with formulas that can be copied.
+      entrees:
+      - 'Cells (columns A to F), row by row — 1: Policy · Code · Premium · Region · Code · Region / 2: P-101 · C02 · €1,200 · (empty) · C01 · North / 3: P-102 · C01 · €2,500 · (empty) · C02 · South / 4: P-103 · C04 · €900 · (empty) · C03 · North / 5: P-104 · C03 · €1,600 · (empty) · C04 · East / 6: P-105 · C01 · €1,500 / 7: P-106 · C02 · €2,000.'
+      hypotheses:
+      - Fictitious data from Actu-Basics Insurance, a fictitious company.
+      procedure:
+      - Enter =XLOOKUP([@Code],Advisors[Code],Advisors[Region]).
+      - In C9, enter =SUMIFS(Policies[Premium],Policies[Region],"North").
+      sorties:
+      - 'North: €5,600 · check correct'
+      validation:
+      - 2,500 + 1,600 + 1,500 = €5,600.
+      - 'South: 1,200 + 2,000 = €3,200 · East: €900.'
+      - 5,600 + 3,200 + 900 = €9,700 = total premium.
+      limites:
+      - The project assumes the Level 4 lessons were done in order.
+  synthese_references:
+    memo:
+    - UNIQUE removes duplicates, FILTER keeps the rows that meet a condition, and SORT puts them in order.
+    - You can nest them, for example to sort the result of a filter.
+    - And if Excel shows a spill error, free up the cells where the result must spill.
+    glossaire:
+    - definition: Formula written in one cell whose result spills into the neighbouring cells.
+    - definition: Removes duplicates, keeps the rows that meet a condition, puts them in order.
+    - definition: Error when the cells the result must spill into are occupied.
+    maitrise:
+    - I redo the examples and the exercise of the lesson “FILTER, SORT and UNIQUE” on my own, and explain its common mistake.
+    references:
+    - titre: 'Excel path, Level 4 (Advanced functions), lesson 6: FILTER, SORT and UNIQUE'
+      detail: Level 4 full-course video, with its worked exercises and project
+    - titre: Microsoft, Excel help
+      detail: Microsoft's official documentation on Excel functions and commands
+etapes:
+- titre: The recap
+  blocs:
+  - p: <b>Definition.</b> These three functions return a whole list, not a single value. UNIQUE returns each value of a range only once. FILTER returns the rows where a condition is true. SORT orders a range, with one for ascending order and minus one for descending order. You type the formula in a single cell, and the result spills into the neighbouring cells. They exist in Microsoft 365 and Excel 2021.
+  - p: In plain words, it is a report that rebuilds itself. A single formula produces as many rows as needed. Add a policy to the table, and the list grows by itself.
+  - note: '<b>Common mistake · #SPILL!, the space is taken.</b> The formula is right, and yet Excel shows #SPILL! The result must spill from <code>D2</code> to <code>D4</code>, but cell <code>D3</code> is already taken by a text. Excel refuses to overwrite your content. The fix is simple. We clear cell <code>D3</code>, and the list spills at once.'
+  - sources:
+    - titre: Stand-alone sheet of lesson 6
+      detail: '“Sheet” button at the top of the session: the full lesson, the method, guided examples and worked exercises'
+    - titre: Microsoft, Excel help
+      detail: Official documentation of functions and commands
+- titre: Check
+  intro: Answer without rereading the recap. Every answer is explained.
+  questions:
+  - q: What does <code>=UNIQUE(Policies[Product])</code> return on this session's table?
+    options:
+    - Three products, each once
+    - Seven products
+    - The number 3
+    pourquoi:
+      rappel: UNIQUE returns each value of a range once, as a list.
+      formule: \text{UNIQUE(range)}
+      exemple: Auto, Health, Home.
+      piege: UNIQUE returns a list, not a number; COUNTA(UNIQUE(...)) would count 3.
+  - q: How do you write “the Auto policies” with FILTER?
+    options:
+    - <code>=FILTER(Policies[Policy],Policies[Product]="Auto")</code>
+    - <code>=FILTER("Auto")</code>
+    - <code>=SUMIFS(Policies[Policy],"Auto")</code>
+    pourquoi:
+      rappel: FILTER returns the rows where a condition is true.
+      formule: \text{FILTER(what, condition)}
+      exemple: 'TRUE, FALSE, TRUE, FALSE, TRUE, FALSE, TRUE: 4 policies.'
+  - q: In <code>=SORT(range,1,-1)</code>, what does −1 mean?
+    options:
+    - Descending order
+    - Ascending order
+    - The last column
+    pourquoi:
+      rappel: SORT orders with 1 for ascending and −1 for descending.
+      formule: -1 \to \text{descending}
+      exemple: 'Sorted Auto premiums: 1600, 1400, 1100, 800.'
+  - q: 'Excel shows #SPILL!. What do you do?'
+    options:
+    - Free the cells the result must spill into
+    - Add $ signs
+    - Replace with SUM
+    pourquoi:
+      rappel: 'A dynamic formula''s result spills into neighbouring cells: they must be empty.'
+      formule: \text{occupied cells} \to \text{\#SPILL!}
+      exemple: A note in D3 blocks a list going from D2 to D5.
+- titre: By hand
+  intro: 'Actu-Basics Insurance, a fictitious company, keeps its policies in the structured table Policies (7 rows). Give: (1) the number of values returned by <code>=UNIQUE(Policies[Product])</code>; (2) the number of rows returned by <code>=FILTER(Policies[Premium],Policies[Product]="Auto")</code>; (3) the first value of <code>=SORT(FILTER(Policies[Premium],Policies[Product]="Auto"),1,-1)</code>; (4) its last value.'
+  donnees:
+    entetes:
+    - Policy
+    - Product
+    - Premium
+    lignes:
+    - - P-201
+      - Auto
+      - '1400'
+    - - P-202
+      - Health
+      - '2300'
+    - - P-203
+      - Auto
+      - '800'
+    - - P-204
+      - Home
+      - '1700'
+    - - P-205
+      - Auto
+      - '1600'
+    - - P-206
+      - Health
+      - '1900'
+    - - P-207
+      - Auto
+      - '1100'
+  champs:
+  - libelle: (1) UNIQUE
+  - libelle: (2) FILTER
+  - libelle: (3) First value
+  - libelle: (4) Last value
+  solution: '(1) Auto, Health, Home: 3 values. $\quad$ (2) P-201, P-203, P-205 and P-207: 4 rows. $\quad$ (3) Auto premiums 1400, 800, 1600, 1100, sorted descending: 1600 first. $\quad$ (4) 800 last.'
+- titre: Vocabulary
+  intro: 'Tap a card: the French term and a job-interview sentence.'

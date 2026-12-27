@@ -1,0 +1,153 @@
+# Séance 06 du module E7.01 (Macros et VBA), Parcours Excel (25/12/2026).
+# Suit la leçon 6 du Niveau 7 du dépôt Actu-Basics-Excel (video-production/level-7/N7-macros/), avec des questions neuves sur le classeur des contrats du Niveau 7.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-7-01/s06
+module: xl-7-01
+titre: Bouton et sécurité
+en: Button and security
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> Pour lancer une macro d'un clic, on dessine une forme (Insertion, Formes), puis clic droit sur la forme, <b>Affecter une macro</b> <i>(Assign Macro)</i>. À l'ouverture d'un classeur .xlsm, une <b>barre jaune</b> indique que les macros sont désactivées, avec le bouton <b>Activer le contenu</b> <i>(Enable Content)</i>. Pour un fichier venu d'Internet, une <b>barre rouge</b> indique que les macros sont bloquées.
+  - p: 'En clair : on n''active le contenu que pour une source de confiance, car une macro peut tout faire sur l''ordinateur. Et <b>Ctrl + Z n''annule pas une macro</b> : on enregistre le classeur avant de la lancer.'
+  - p: <b>Exemple.</b> Le projet <code>RapportMensuel</code> met les en-têtes en gras, calcule chaque commission (12 % dès 1 500 €, sinon 10 %), puis affiche le total par MsgBox ; il est affecté à un bouton « Rapport ».
+  - note: 'Erreur fréquente : activer les macros d''une pièce jointe inconnue « pour voir ». C''est la porte d''entrée classique des virus ; sur ce site, le module des macros est fourni en texte (.bas), et tu l''importes toi-même après l''avoir lu.'
+  - sources:
+    - titre: Parcours Excel, Niveau 7, leçon 6. Bouton et sécurité
+      detail: Vidéo et fiche-résumé du Niveau 7, Les macros
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: Comment lances-tu une macro d'un clic depuis la feuille ?
+    options:
+    - Forme, clic droit, Affecter une macro
+    - Ctrl + Z
+    - Onglet Données, Actualiser
+    reponse: 0
+    pourquoi:
+      rappel: Une forme affectée à une macro devient un bouton.
+      formule: \text{forme} \to \text{macro}
+      exemple: Le bouton « Rapport » lance <code>RapportMensuel</code>.
+      piege: Ctrl + Z annule un geste ; Actualiser sert aux requêtes et aux tableaux croisés.
+  - q: Une pièce jointe inconnue affiche la barre jaune « Activer le contenu ». Que fais-tu ?
+    options:
+    - Je n'active pas
+    - J'active pour voir
+    - J'active puis je ferme vite
+    reponse: 0
+    pourquoi:
+      rappel: On n'active le contenu que pour une source de confiance.
+      formule: \text{inconnu} \Rightarrow \text{non}
+      exemple: Pour le classeur du service, envoyé par un collègue connu, tu peux activer.
+      piege: Une macro agit dès son lancement ; fermer vite ne protège de rien.
+  - q: Tu vas lancer <code>Effacer</code>, qui vide <code>D2:D7</code>. Que fais-tu d'abord ?
+    options:
+    - J'enregistre le classeur
+    - Rien, Ctrl + Z suffira
+    - Je ferme Excel
+    reponse: 0
+    pourquoi:
+      rappel: Ctrl + Z n'annule pas une macro.
+      formule: 6 \text{ cellules effacées}
+      exemple: Si le résultat ne convient pas, tu rouvres la version enregistrée.
+      piege: Après une macro, la pile d'annulation est vide.
+  - q: '<code>RapportMensuel</code> sur la feuille Février : P-406 (2 000 €), P-407 (900 €), P-408 (1 500 €). Total des commissions ?'
+    options:
+    - 510 €
+    - 440 €
+    - 528 €
+    reponse: 0
+    pourquoi:
+      rappel: 12 % dès 1 500 €, sinon 10 %.
+      formule: 240 + 90 + 180 = 510
+      exemple: 'P-406 : 240 € ; P-407 : 90 € ; P-408 : 180 €.'
+      piege: 440 € applique 10 % partout ; 528 € applique 12 % partout.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Projet du niveau. Actu-Basics Assurance, une entreprise fictive, lance <code>RapportMensuel</code> sur la feuille de 6 contrats ci-dessous : en-têtes <code>A1:D1</code> en gras, puis pour chaque ligne une commission de 12 % si la prime atteint 1 500 €, sinon 10 %, puis le total par MsgBox. Donne : (1) le nombre de cellules mises en gras ; (2) la commission de P-402 ; (3) la commission de P-406 ; (4) le total affiché ; (5) le nombre de cellules vidées ensuite par <code>Effacer</code> (<code>D2:D7</code>).'
+  donnees:
+    entetes:
+    - Ligne
+    - A · Contrat
+    - B · Région
+    - C · Prime (€)
+    - D · Commission (€)
+    lignes:
+    - - '2'
+      - P-401
+      - Nord
+      - 1 200
+      - ''
+    - - '3'
+      - P-402
+      - Sud
+      - 2 400
+      - ''
+    - - '4'
+      - P-403
+      - Est
+      - '800'
+      - ''
+    - - '5'
+      - P-404
+      - Nord
+      - 1 600
+      - ''
+    - - '6'
+      - P-405
+      - Sud
+      - 1 000
+      - ''
+    - - '7'
+      - P-406
+      - Est
+      - 2 000
+      - ''
+  champs:
+  - cle: gras
+    libelle: (1) Cellules en gras
+    valeur: 4
+    tolerance: 0.5
+  - cle: p402
+    libelle: (2) Commission de P-402
+    valeur: 288
+    tolerance: 0.5
+  - cle: p406
+    libelle: (3) Commission de P-406
+    valeur: 240
+    tolerance: 0.5
+  - cle: total
+    libelle: (4) Total affiché
+    valeur: 1020
+    tolerance: 0.5
+  - cle: effacees
+    libelle: (5) Cellules vidées
+    valeur: 6
+    tolerance: 0.5
+  solution: |-
+    Commissions, ligne par ligne : $120$, $288$, $80$, $192$, $100$ et $240$ €.
+
+    (1) A, B, C et D : $4$. $\quad$ (2) $2\,400 \times 0{,}12 = 288$ €. $\quad$ (3) $2\,000 \times 0{,}12 = 240$ €. $\quad$ (4) $120 + 288 + 80 + 192 + 100 + 240 = 1\,020$ €. $\quad$ (5) lignes 2 à 7 : $6$.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Affecter une macro
+    - Assign Macro
+    - I assigned the report macro to a button.
+  - - Activer le contenu
+    - Enable Content
+    - I only click Enable Content for trusted files.
+  - - Classeur de confiance
+    - trusted document
+    - The team's workbook is a trusted document.
+  - - Annuler
+    - Undo
+    - Undo does not work after a macro, so I save first.

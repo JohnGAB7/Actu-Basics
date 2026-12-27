@@ -1,0 +1,302 @@
+# Séance 1 du module E3.01 (Trier et filtrer), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon 1 du Niveau 3 du dépôt Actu-Basics-Excel (level-3/N3-analyse-donnees) : rappel et fiche autonome tirés de la leçon vidéo.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-3-01/s01
+module: xl-3-01
+titre: Trier et filtrer
+en: Sorting and filtering
+duree: 15
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment ranger un tableau et n'en montrer qu'une partie sans rien supprimer ?
+    pourquoi: En clair, trier, c'est ranger les fiches d'un classeur dans un autre ordre, sans en perdre aucune. Filtrer, c'est poser un cache sur les fiches dont tu n'as pas besoin. Quand tu enlèves le cache, toutes les fiches sont encore là.
+    objectifs:
+    - 'Définir : Trier, c''est réordonner les lignes.'
+    - Refaire seul l'exemple 1 · Classer les primes.
+    - Refaire seul l'exemple 2 · Un tri à deux niveaux.
+    - Refaire seul l'exemple 3 · Ne garder que l'assurance auto.
+    - 'Éviter l''erreur fréquente : Trier une colonne seule.'
+    prerequis:
+    - 'Niveau 2 : les fonctions SOMME, NB, SI et les références absolues.'
+    carte:
+    - Trier range les lignes, filtrer les masque
+    - Clique une seule cellule avant de trier
+    - 'Plusieurs niveaux de tri : bouton Trier de l''onglet Données'
+    - Sous un filtre, SOUS.TOTAL(109 ; …) et non SOMME
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · Trier, c'est réordonner les lignes
+      contenu: 'Trier, c''est réordonner les lignes d''une plage selon une colonne, en ordre croissant ou décroissant. Chaque ligne bouge en entier, et ses cellules restent ensemble. Filtrer, c''est masquer temporairement les lignes qui ne respectent pas un critère. Rien n''est jamais supprimé. Les deux commandes se trouvent dans l''onglet Données. À l''écran : Selon une colonne, en ordre croissant ou décroissant ; Chaque ligne bouge en entier : ses cellules restent ensemble ; Filtrer, c''est masquer les lignes qui ne respectent pas un critère ; Onglet Données · Trier · Filtrer.'
+    - titre: En clair · Trier range, filtrer cache
+      contenu: 'En clair, trier, c''est ranger les fiches d''un classeur dans un autre ordre, sans en perdre aucune. Filtrer, c''est poser un cache sur les fiches dont tu n''as pas besoin. Quand tu enlèves le cache, toutes les fiches sont encore là. À l''écran : Trier, c''est ranger les fiches d''un classeur dans un autre ordre ; Filtrer, c''est poser un cache sur les fiches inutiles.'
+    - titre: Erreur fréquente · Trier une colonne seule
+      contenu: 'On sélectionne seulement la colonne des primes, puis on trie. Excel propose d''étendre la sélection, mais on choisit de continuer avec la sélection actuelle. Les primes se trient, mais les noms restent sur place. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €. Awa n''a jamais vendu 4 500 € ! Les primes ont bougé, pas les noms. Chloé : 4 500 €, comme dans l''exemple 1. Une seule cellule sélectionnée, Excel trie toute la plage. Résultat : Ne jamais trier une colonne seule. Excel trie alors toute la plage, et chaque nom garde sa prime.'
+    - titre: Piège d'examen · SOMME ou SOUS.TOTAL ?
+      contenu: 'Le filtre ne garde que l''assurance auto. En D8, on a écrit =SOMME(D2:D7). Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 8 : Total. On écrit =SOMME(D2:D7). SOMME compte aussi les lignes masquées. On écrit =SOUS.TOTAL(109;D2:D7). SOMME compte aussi les lignes masquées. 3 600 + 1 800 + 2 700 = 8 100 €. Résultat : SOUS.TOTAL(109 ; …) = lignes visibles seulement. Avec le code 109, la fonction SOUS.TOTAL additionne seulement les lignes visibles.'
+    - titre: À retenir · Trier range les lignes, filtrer les masque
+      contenu: 'Trier range les lignes, et filtrer les masque sans les supprimer. Avant de trier, clique sur une seule cellule, pour que chaque ligne bouge en entier. Pour trier sur plusieurs colonnes, ajoute des niveaux dans le bouton Trier. Enfin, sous un filtre, utilise SOUS.TOTAL avec le code 109, et non SOMME. À l''écran : Clique une seule cellule avant de trier ; Plusieurs niveaux de tri : bouton Trier de l''onglet Données ; Sous un filtre, SOUS.TOTAL(109 ; …) et non SOMME.'
+  methodes:
+    methodes:
+    - titre: Méthode · Trier et filtrer
+      quand_utiliser: Trier, c'est réordonner les lignes.
+      etapes:
+      - Selon une colonne, en ordre croissant ou décroissant
+      - 'Chaque ligne bouge en entier : ses cellules restent ensemble'
+      - Filtrer, c'est masquer les lignes qui ne respectent pas un critère
+      - Onglet Données · Trier · Filtrer
+      controles:
+      - Clique une seule cellule avant de trier
+      - 'Plusieurs niveaux de tri : bouton Trier de l''onglet Données'
+      - Sous un filtre, SOUS.TOTAL(109 ; …) et non SOMME
+      erreurs:
+      - 'Trier une colonne seule : On sélectionne seulement la colonne des primes, puis on trie. Excel propose d''étendre la sélection, mais on choisit de continuer avec la sélection actuelle. Les primes se trient, mais les noms restent sur place.'
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Classer les primes
+      enonce: 'Ce tableau fictif présente les primes de six conseillers. On veut les classer de la meilleure vente à la plus faible. On clique sur une seule cellule de la colonne Primes, puis, dans l''onglet Données, sur Trier du plus grand au plus petit. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €.'
+      raisonnement:
+      - Données · Trier du plus grand au plus petit.
+      - 4 500 > 3 600 > 3 000 > 2 700 > 2 400 > 1 800.
+      resultat: 'En tête : Chloé, 4 500 €'
+      interpretation: Chloé arrive donc première, et son nom l'a suivie.
+      controles:
+      - Données · Trier du plus grand au plus petit
+    - titre: Exemple 2 · Un tri à deux niveaux
+      enonce: 'Dans l''onglet Données, le bouton Trier ouvre une boîte de dialogue. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €.'
+      raisonnement:
+      - 'Niveau 1 : Région, de A à Z  ·  Niveau 2 : Primes, décroissant.'
+      - Est, puis Nord, puis Sud.
+      - 'Est : 3 000 avant 1 800.'
+      resultat: Dans chaque région, la meilleure vente d'abord
+      interpretation: On lit ainsi, dans chaque région, la meilleure vente d'abord.
+      controles:
+      - 'Niveau 1 : Région, de A à Z  ·  Niveau 2 : Primes, décroissant'
+    - titre: Exemple 3 · Ne garder que l'assurance auto
+      enonce: 'On clique dans le tableau, puis sur Filtrer, dans l''onglet Données. Une petite flèche apparaît dans chaque titre de colonne. On ouvre celle de la colonne Produit, et on ne coche que Auto. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €.'
+      raisonnement:
+      - Données · Filtrer (Ctrl+Maj+L).
+      - On ne coche que Auto.
+      - 3 enregistrements sur 6 trouvés.
+      - Les lignes 3, 4 et 7 sont masquées, pas supprimées.
+      resultat: Numéros en bleu = un filtre est actif
+      interpretation: Les numéros de ligne passent en bleu, et un entonnoir remplace la flèche.
+      controles:
+      - Données · Filtrer (Ctrl+Maj+L)
+      - On ne coche que Auto
+      - Les lignes 3, 4 et 7 sont masquées, pas supprimées
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 1 · Trier les primes
+      niveau: fondamental
+      enonce: 'On trie ce tableau selon les primes, du plus grand au plus petit. Dans quel ordre apparaissent les conseillers, et qui arrive troisième ? Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Primes · Après le tri / 2 : Gaël · 3 300 € / 3 : Hana · 2 100 € / 4 : Ibrahim · 4 200 € / 5 : Jade · 3 000 € / 6 : Kofi · 2 400 € / 7 : Lou · 1 800 €.'
+      corrige:
+      - 4 200 > 3 300.
+      - 3 000 > 2 400 > 2 100 > 1 800.
+      - 'Résultat : Troisième : Jade, 3 000 €.'
+      feedback: La troisième place revient donc à Jade, avec trois mille euros.
+    - titre: Trouve l'erreur · Trier une colonne seule
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €. Que renvoie , et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - Awa n'a jamais vendu 4 500 € !
+      - Les primes ont bougé, pas les noms.
+      - 'Chloé : 4 500 €, comme dans l''exemple 1.'
+      - Une seule cellule sélectionnée, Excel trie toute la plage.
+      - 'Résultat : Ne jamais trier une colonne seule.'
+      feedback: Excel trie alors toute la plage, et chaque nom garde sa prime.
+    - titre: Type examen · SOMME ou SOUS.TOTAL ?
+      niveau: avance
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 8 : Total. Que renvoie =SOMME(D2:D7) ?'
+      corrige:
+      - On écrit =SOMME(D2:D7).
+      - SOMME compte aussi les lignes masquées.
+      - On écrit =SOUS.TOTAL(109;D2:D7).
+      - SOMME compte aussi les lignes masquées.
+      - 3 600 + 1 800 + 2 700 = 8 100 €.
+      - 'Résultat : SOUS.TOTAL(109 ; …) = lignes visibles seulement.'
+      feedback: Avec le code 109, la fonction SOUS.TOTAL additionne seulement les lignes visibles.
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 3 · Du tableau brut au graphique
+      contexte: À partir de ce tableau brut, il y a quatre étapes. Un, transformer la plage en tableau nommé Ventes. Deux, trier selon les primes, de la plus forte à la plus faible. Trois, colorer en vert les primes supérieures ou égales à trois mille. Quatre, calculer le total de chaque région, et choisir le graphique qui les compare.
+      objectif: Réunir toutes les leçons du Niveau 3 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Gaël · Nord · Auto · 3 300 € / 3 : Hana · Sud · Santé · 2 100 € / 4 : Ibrahim · Nord · Santé · 4 200 € / 5 : Jade · Est · Auto · 3 000 € / 6 : Kofi · Sud · Habitation · 2 400 € / 7 : Lou · Est · Santé · 1 800 €.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+      sorties:
+      - L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+      validation:
+      - 4 200 > 3 300 > 3 000 > 2 400 > 2 100 > 1 800.
+      - Jade est incluse, car 3 000 ≥ 3 000.
+      - Nord 3 300 + 4 200 = 7 500 · Est 3 000 + 1 800 = 4 800 · Sud 2 100 + 2 400 = 4 500.
+      limites:
+      - Le projet suppose les leçons du Niveau 3 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - Trier range les lignes, et filtrer les masque sans les supprimer.
+    - Avant de trier, clique sur une seule cellule, pour que chaque ligne bouge en entier.
+    - Pour trier sur plusieurs colonnes, ajoute des niveaux dans le bouton Trier.
+    - Enfin, sous un filtre, utilise SOUS.TOTAL avec le code 109, et non SOMME.
+    glossaire:
+    - terme_fr: Trier
+      terme_en: Sort
+      definition: Réordonner les lignes selon une colonne, chaque ligne bougeant en entier.
+    - terme_fr: Filtrer
+      terme_en: Filter
+      definition: Masquer temporairement les lignes qui ne respectent pas un critère.
+    - terme_fr: SOUS.TOTAL
+      terme_en: SUBTOTAL
+      definition: Avec le code 109, additionne seulement les lignes visibles.
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « Trier et filtrer », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 3 (Analyse de données), leçon 1 : Trier et filtrer'
+      detail: Vidéo du cours complet du Niveau 3, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> Trier, c'est réordonner les lignes d'une plage selon une colonne, en ordre croissant ou décroissant. Chaque ligne bouge en entier, et ses cellules restent ensemble. Filtrer, c'est masquer temporairement les lignes qui ne respectent pas un critère. Rien n'est jamais supprimé. Les deux commandes se trouvent dans l'onglet Données.
+  - p: En clair, trier, c'est ranger les fiches d'un classeur dans un autre ordre, sans en perdre aucune. Filtrer, c'est poser un cache sur les fiches dont tu n'as pas besoin. Quand tu enlèves le cache, toutes les fiches sont encore là.
+  - note: <b>Erreur fréquente · Trier une colonne seule.</b> On sélectionne seulement la colonne des primes, puis on trie. Excel propose d'étendre la sélection, mais on choisit de continuer avec la sélection actuelle. Les primes se trient, mais les noms restent sur place. Toutes les lignes sont maintenant fausses. On annule avec Ctrl+Z, puis on clique sur une seule cellule de la colonne. Excel trie alors toute la plage, et chaque nom garde sa prime.
+  - sources:
+    - titre: Fiche autonome de la leçon 1
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle des fonctions et des commandes
+      url: https://support.microsoft.com/excel
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Réponds sans relire le rappel. Chaque réponse est expliquée.
+  questions:
+  - q: Avant de trier la colonne Primes, que sélectionnes-tu ?
+    options:
+    - Toute la colonne D seule
+    - Une seule cellule du tableau
+    - Les en-têtes seulement
+    reponse: 1
+    pourquoi:
+      rappel: 'Une seule cellule suffit : Excel étend le tri à toute la plage, et chaque ligne bouge en entier.'
+      formule: \text{1 cellule} \to \text{toute la plage}
+      exemple: Les noms restent en face de leurs primes.
+      piege: 'Trier la colonne D seule déplace les primes sans les noms : les données sont faussées.'
+  - q: Un filtre masque 3 lignes sur 6. Que deviennent-elles ?
+    options:
+    - Elles sont supprimées
+    - Elles sont masquées, et réapparaissent quand on efface le filtre
+    - Elles passent en bas
+    reponse: 1
+    pourquoi:
+      rappel: Filtrer masque temporairement ; rien n'est supprimé.
+      formule: \text{filtre} = \text{masque}
+      exemple: Les numéros de ligne passent en bleu tant qu'un filtre est actif.
+  - q: Sous un filtre, quelle formule additionne seulement les lignes visibles ?
+    options:
+    - <code>=SOMME(D2:D7)</code>
+    - <code>=SOUS.TOTAL(109;D2:D7)</code>
+    - <code>=NB(D2:D7)</code>
+    reponse: 1
+    pourquoi:
+      rappel: SOUS.TOTAL avec le code 109 ignore les lignes masquées ; SOMME les compte toutes.
+      formule: \text{SOUS.TOTAL(109; plage)}
+      exemple: 'Filtre sur Auto : 3200 + 1500 + 2900 = 7600.'
+      piege: SOMME donnerait 17800, le total de toutes les lignes.
+  - q: Pour classer par région, puis par prime décroissante dans chaque région, que fais-tu ?
+    options:
+    - Deux tris successifs sur la même colonne
+    - 'Un tri avec deux niveaux : Région, puis Primes'
+    - Un filtre par région
+    reponse: 1
+    pourquoi:
+      rappel: Le bouton Trier de l'onglet Données accepte plusieurs niveaux, appliqués dans l'ordre.
+      formule: \text{niveau 1} \to \text{niveau 2}
+      exemple: 'Est : Farid 3500 avant Daniel 1500.'
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Actu-Basics Assurance, une entreprise fictive, suit les primes de six conseillers (lignes 2 à 7). Donne : (1) le rang de Farid après un tri des primes du plus grand au plus petit ; (2) le nombre de lignes visibles avec un filtre sur Auto ; (3) <code>=SOUS.TOTAL(109;D2:D7)</code> sous ce filtre ; (4) <code>=SOMME(D2:D7)</code> sous ce filtre.'
+  donnees:
+    entetes:
+    - Ligne
+    - Conseiller (A)
+    - Région (B)
+    - Produit (C)
+    - Primes (D)
+    lignes:
+    - - '2'
+      - Awa
+      - Nord
+      - Auto
+      - '3200'
+    - - '3'
+      - Bruno
+      - Sud
+      - Habitation
+      - '2600'
+    - - '4'
+      - Chloé
+      - Nord
+      - Santé
+      - '4100'
+    - - '5'
+      - Daniel
+      - Est
+      - Auto
+      - '1500'
+    - - '6'
+      - Emma
+      - Sud
+      - Auto
+      - '2900'
+    - - '7'
+      - Farid
+      - Est
+      - Santé
+      - '3500'
+  champs:
+  - cle: rang
+    libelle: (1) Rang de Farid
+    valeur: 2.0
+    tolerance: 0.005
+  - cle: visibles
+    libelle: (2) Lignes visibles
+    valeur: 3.0
+    tolerance: 0.005
+  - cle: sous_total
+    libelle: (3) SOUS.TOTAL
+    valeur: 7600.0
+    tolerance: 0.005
+  - cle: somme
+    libelle: (4) SOMME
+    valeur: 17800.0
+    tolerance: 0.005
+  solution: '(1) Ordre décroissant : 4100, 3500, 3200, 2900, 2600, 1500 ; Farid (3500) est 2e. $\quad$ (2) Auto : Awa, Daniel, Emma, soit 3 lignes. $\quad$ (3) $3200 + 1500 + 2900 = 7600$. $\quad$ (4) SOMME compte aussi les lignes masquées : $3200 + 2600 + 4100 + 1500 + 2900 + 3500 = 17800$.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Trier
+    - sort
+    - I sorted the table by premium, largest first.
+  - - Filtrer
+    - filter
+    - I filtered the list to show only motor policies.
+  - - Tri à plusieurs niveaux
+    - multi-level sort
+    - A multi-level sort orders by region, then by premium.
+  - - Lignes visibles
+    - visible rows
+    - SUBTOTAL with code 109 adds up only the visible rows.

@@ -1,0 +1,287 @@
+# Séance 1 du module E3.03 (La mise en forme conditionnelle), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon 3 du Niveau 3 du dépôt Actu-Basics-Excel (level-3/N3-analyse-donnees) : rappel et fiche autonome tirés de la leçon vidéo.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-3-03/s01
+module: xl-3-03
+titre: La mise en forme conditionnelle
+en: Conditional formatting
+duree: 15
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: Comment faire ressortir automatiquement les valeurs qui demandent de l'attention ?
+    pourquoi: En clair, c'est un surligneur qui travaille tout seul. Tu lui donnes la règle une seule fois. Ensuite, Excel surligne les bonnes cellules, et il met les couleurs à jour à chaque nouvelle saisie.
+    objectifs:
+    - 'Définir : La mise en forme conditionnelle colore une cellule quand une règle est vraie.'
+    - Refaire seul l'exemple 1 · Les primes au-dessus de 3 000 €.
+    - Refaire seul l'exemple 2 · Des couleurs qui se mettent à jour.
+    - Refaire seul l'exemple 3 · Colorer toute la ligne.
+    - 'Éviter l''erreur fréquente : La règle sans dollar.'
+    prerequis:
+    - 'Niveau 2 : les fonctions SOMME, NB, SI et les références absolues.'
+    - 'Leçon 2 du Niveau 3 : Les tableaux structurés.'
+    carte:
+    - La couleur suit la règle, à chaque saisie
+    - Supérieur à exclut la frontière, ≥ l'inclut
+    - Plusieurs règles peuvent s'appliquer à la même plage
+    - 'Ligne entière : formule =$D2>=… avec le dollar'
+    duree_minutes: 25
+  cours_complet:
+    sections:
+    - titre: Définition · La mise en forme conditionnelle colore une cellule quand une règle est vraie
+      contenu: 'La mise en forme conditionnelle applique une couleur à une cellule quand une règle est vraie. On la trouve dans l''onglet Accueil. La règle est testée sur chaque cellule de la plage choisie, et elle est recalculée dès qu''une valeur change. Enfin, une règle écrite sous forme de formule peut colorer toute une ligne. À l''écran : Accueil · Mise en forme conditionnelle ; La règle est testée sur chaque cellule de la plage ; Elle est recalculée dès qu''une valeur change ; Une règle par formule peut colorer toute une ligne.'
+    - titre: En clair · Un surligneur qui travaille tout seul
+      contenu: 'En clair, c''est un surligneur qui travaille tout seul. Tu lui donnes la règle une seule fois. Ensuite, Excel surligne les bonnes cellules, et il met les couleurs à jour à chaque nouvelle saisie. À l''écran : Tu donnes la règle une fois ; Excel surligne, et met à jour à chaque saisie.'
+    - titre: Erreur fréquente · La règle sans dollar
+      contenu: 'Sur la même plage, on écrit la règle =D2>=3000. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €. On écrit =D2>=3000. En B2, la règle devient =E2>=3000 : E2 est vide. On écrit =$D2>=3000. $D bloque la colonne, la ligne reste libre. Résultat : Ligne entière : $ devant la lettre. La colonne reste fixe, et les lignes entières se colorent.'
+    - titre: À retenir · La couleur suit la règle, à chaque saisie
+      contenu: 'La mise en forme conditionnelle colore selon une règle, recalculée à chaque saisie. Supérieur à exclut la frontière, alors que supérieur ou égal l''inclut. Plusieurs règles peuvent s''appliquer à la même plage. Et pour colorer une ligne entière, écris une formule avec le dollar devant la lettre de la colonne. À l''écran : Supérieur à exclut la frontière, ≥ l''inclut ; Plusieurs règles peuvent s''appliquer à la même plage ; Ligne entière : formule =$D2>=… avec le dollar.'
+  methodes:
+    methodes:
+    - titre: Méthode · La mise en forme conditionnelle
+      quand_utiliser: La mise en forme conditionnelle colore une cellule quand une règle est vraie.
+      etapes:
+      - Accueil · Mise en forme conditionnelle
+      - La règle est testée sur chaque cellule de la plage
+      - Elle est recalculée dès qu'une valeur change
+      - Une règle par formule peut colorer toute une ligne
+      controles:
+      - Supérieur à exclut la frontière, ≥ l'inclut
+      - Plusieurs règles peuvent s'appliquer à la même plage
+      - 'Ligne entière : formule =$D2>=… avec le dollar'
+      erreurs:
+      - 'La règle sans dollar : Sur la même plage, on écrit la règle =D2>=3000.'
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Les primes au-dessus de 3 000 €
+      enonce: 'On sélectionne la colonne des primes, de D2 à D7. Dans Mise en forme conditionnelle, on choisit Règles de mise en surbrillance, puis Supérieur à. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €.'
+      raisonnement:
+      - Règles de mise en surbrillance · Supérieur à · 3 000 · vert.
+      - '3 600 > 3 000 et 4 500 > 3 000 : VRAI.'
+      - '3 000 > 3 000 : FAUX, donc pas de couleur.'
+      resultat: 2 primes en vert
+      interpretation: Attention au cas de Farid.
+      controles:
+      - Règles de mise en surbrillance · Supérieur à · 3 000 · vert
+    - titre: Exemple 2 · Des couleurs qui se mettent à jour
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €.'
+      raisonnement:
+      - '3 200 > 3 000 : la cellule passe en vert.'
+      - Deuxième règle · Inférieur à · 2 000 · rouge.
+      - '1 800 < 2 000 : rouge.'
+      resultat: Deux règles sur la même plage
+      interpretation: Une plage peut donc porter plusieurs règles.
+      controles:
+      - Deuxième règle · Inférieur à · 2 000 · rouge
+    - titre: Exemple 3 · Colorer toute la ligne
+      enonce: 'Voici le troisième exemple, une règle par formule pour colorer des lignes entières. On sélectionne tout le tableau, de A2 à D7, puis on choisit Nouvelle règle, et Utiliser une formule. On écrit alors la règle =$D2>=3000. Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €.'
+      raisonnement:
+      - On écrit =$D2>=3000.
+      - 'Ligne 2 : 3 600 ≥ 3 000, toute la ligne en vert.'
+      - 'Ligne 7 : 3 000 ≥ 3 000 est VRAI.'
+      resultat: 3 lignes en vert · Awa, Chloé, Farid
+      interpretation: Cette fois, Farid est en vert aussi, car la règle dit supérieur ou égal.
+      controles:
+      - Cette fois, Farid est en vert aussi, car la règle dit supérieur ou égal.
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 3 · Mise en forme conditionnelle
+      niveau: fondamental
+      enonce: 'On applique à la plage B2:B7 la règle Supérieur à trois mille, en vert. Combien de cellules passent en vert, et lesquelles ? Cellules (colonnes A à B), ligne par ligne — 1 : Conseiller · Primes / 2 : Gaël · 3 300 € / 3 : Hana · 2 100 € / 4 : Ibrahim · 4 200 € / 5 : Jade · 3 000 € / 6 : Kofi · 2 400 € / 7 : Lou · 1 800 €.'
+      corrige:
+      - 3 300 > 3 000 et 4 200 > 3 000.
+      - 'Jade : 3 000 > 3 000 est FAUX.'
+      - 'Résultat : 2 cellules vertes · Gaël et Ibrahim.'
+      feedback: Il y a donc deux cellules vertes.
+    - titre: Trouve l'erreur · La règle sans dollar
+      niveau: intermediaire
+      enonce: 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Awa · Nord · Auto · 3 600 € / 3 : Bruno · Sud · Habitation · 2 400 € / 4 : Chloé · Nord · Santé · 4 500 € / 5 : Daniel · Est · Auto · 1 800 € / 6 : Emma · Sud · Auto · 2 700 € / 7 : Farid · Est · Santé · 3 000 €. Que renvoie =D2>=3000, et pourquoi est-ce faux ? Donne la formule juste.'
+      corrige:
+      - On écrit =D2>=3000.
+      - 'En B2, la règle devient =E2>=3000 : E2 est vide.'
+      - On écrit =$D2>=3000.
+      - $D bloque la colonne, la ligne reste libre.
+      - 'Résultat : Ligne entière : $ devant la lettre.'
+      feedback: La colonne reste fixe, et les lignes entières se colorent.
+  applications_labs:
+    applications:
+    - titre: Projet du Niveau 3 · Du tableau brut au graphique
+      contexte: À partir de ce tableau brut, il y a quatre étapes. Un, transformer la plage en tableau nommé Ventes. Deux, trier selon les primes, de la plus forte à la plus faible. Trois, colorer en vert les primes supérieures ou égales à trois mille. Quatre, calculer le total de chaque région, et choisir le graphique qui les compare.
+      objectif: Réunir toutes les leçons du Niveau 3 dans un seul tableau, avec des formules que l'on peut recopier.
+      outils:
+      - excel
+      entrees:
+      - 'Cellules (colonnes A à D), ligne par ligne — 1 : Conseiller · Région · Produit · Primes / 2 : Gaël · Nord · Auto · 3 300 € / 3 : Hana · Sud · Santé · 2 100 € / 4 : Ibrahim · Nord · Santé · 4 200 € / 5 : Jade · Est · Auto · 3 000 € / 6 : Kofi · Sud · Habitation · 2 400 € / 7 : Lou · Est · Santé · 1 800 €.'
+      hypotheses:
+      - Données fictives d'Actu-Basics Assurance, une entreprise fictive.
+      procedure:
+      - L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+      sorties:
+      - L'Est fait quatre mille huit cents, et le Sud quatre mille cinq cents.
+      validation:
+      - 4 200 > 3 300 > 3 000 > 2 400 > 2 100 > 1 800.
+      - Jade est incluse, car 3 000 ≥ 3 000.
+      - Nord 3 300 + 4 200 = 7 500 · Est 3 000 + 1 800 = 4 800 · Sud 2 100 + 2 400 = 4 500.
+      limites:
+      - Le projet suppose les leçons du Niveau 3 faites dans l'ordre.
+  synthese_references:
+    memo:
+    - La mise en forme conditionnelle colore selon une règle, recalculée à chaque saisie.
+    - Supérieur à exclut la frontière, alors que supérieur ou égal l'inclut.
+    - Plusieurs règles peuvent s'appliquer à la même plage.
+    - Et pour colorer une ligne entière, écris une formule avec le dollar devant la lettre de la colonne.
+    glossaire:
+    - terme_fr: Mise en forme conditionnelle
+      terme_en: Conditional formatting
+      definition: Couleur appliquée quand une règle est vraie, recalculée à chaque saisie.
+    - terme_fr: Règle
+      terme_en: Rule
+      definition: Test appliqué à chaque cellule de la plage choisie.
+    - terme_fr: Règle par formule
+      terme_en: Formula-based rule
+      definition: Formule avec un $ devant la colonne, pour colorer toute une ligne.
+    maitrise:
+    - Je refais seul les exemples et l'exercice de la leçon « La mise en forme conditionnelle », et j'explique son erreur fréquente.
+    references:
+    - titre: 'Parcours Excel, Niveau 3 (Analyse de données), leçon 3 : La mise en forme conditionnelle'
+      detail: Vidéo du cours complet du Niveau 3, avec ses exercices corrigés et son projet
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle de Microsoft sur les fonctions et les commandes d'Excel
+      url: https://support.microsoft.com/excel
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> La mise en forme conditionnelle applique une couleur à une cellule quand une règle est vraie. On la trouve dans l'onglet Accueil. La règle est testée sur chaque cellule de la plage choisie, et elle est recalculée dès qu'une valeur change. Enfin, une règle écrite sous forme de formule peut colorer toute une ligne.
+  - p: En clair, c'est un surligneur qui travaille tout seul. Tu lui donnes la règle une seule fois. Ensuite, Excel surligne les bonnes cellules, et il met les couleurs à jour à chaque nouvelle saisie.
+  - note: <b>Erreur fréquente · La règle sans dollar.</b> Sur la même plage, on écrit la règle <code>=D2>=3000</code>. Seule la colonne A se colore ! Excel écrit la règle pour la cellule <code>A2</code>, puis la décale comme une formule recopiée. En <code>B2</code>, elle devient <code>=E2>=3000</code>, et la cellule <code>E2</code> est vide. On remet le dollar devant la lettre D. La colonne reste fixe, et les lignes entières se colorent.
+  - sources:
+    - titre: Fiche autonome de la leçon 3
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, la méthode, les exemples guidés et les exercices corrigés'
+    - titre: Microsoft, aide d'Excel
+      detail: Documentation officielle des fonctions et des commandes
+      url: https://support.microsoft.com/excel
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Réponds sans relire le rappel. Chaque réponse est expliquée.
+  questions:
+  - q: Une règle « Supérieur à 3000 » est appliquée. La cellule qui contient 3000 est-elle colorée ?
+    options:
+    - Oui
+    - Non
+    - Seulement après un nouveau calcul
+    reponse: 1
+    pourquoi:
+      rappel: « Supérieur à » exclut la frontière ; « supérieur ou égal » l'inclut.
+      formule: 3000 > 3000 \ \text{FAUX}
+      exemple: Il faut une règle par formule ≥ pour inclure 3000.
+  - q: Une prime passe de 2600 à 3100 avec la règle « Supérieur à 3000 ». Que fait la couleur ?
+    options:
+    - Rien, il faut réappliquer la règle
+    - Elle apparaît aussitôt
+    - Elle apparaît à la fermeture du fichier
+    reponse: 1
+    pourquoi:
+      rappel: La règle est recalculée dès qu'une valeur change.
+      formule: 3100 > 3000
+      exemple: La cellule passe en vert dès la saisie.
+  - q: Pour colorer toute la ligne quand la prime en D vaut au moins 3000, quelle règle écris-tu sur A2:D7 ?
+    options:
+    - <code>=D2>=3000</code>
+    - <code>=$D2>=3000</code>
+    - <code>=$D$2>=3000</code>
+    reponse: 1
+    pourquoi:
+      rappel: Le $ devant la lettre fixe la colonne D pour toutes les cellules de la ligne ; la ligne reste libre.
+      formule: =\$D2 \geq 3000
+      exemple: En B2, la règle teste toujours D2, et en B3, D3.
+      piege: Sans $, en B2 la règle teste E2, vide ; avec $D$2, toutes les lignes testent la même cellule.
+  - q: Peut-on mettre deux règles sur la même plage, vert au-dessus de 3000 et rouge en dessous de 2000 ?
+    options:
+    - Oui
+    - Non, une seule règle par plage
+    - Seulement dans un tableau structuré
+    reponse: 0
+    pourquoi:
+      rappel: Plusieurs règles peuvent s'appliquer à la même plage ; chacune est testée sur chaque cellule.
+      formule: \text{règle 1} + \text{règle 2}
+      exemple: '1500 < 2000 : rouge ; 4100 > 3000 : vert.'
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Actu-Basics Assurance, une entreprise fictive, suit les primes de six conseillers (lignes 2 à 7). Combien de cellules ou de lignes sont colorées par : (1) la règle « Supérieur à 3000 » sur D2:D7 ; (2) la règle « Supérieur à 3500 » ; (3) la règle par formule <code>=$D2<2000</code> sur A2:D7 (en lignes) ; (4) la règle <code>=$D2>=2900</code> (en lignes) ?'
+  donnees:
+    entetes:
+    - Ligne
+    - Conseiller (A)
+    - Région (B)
+    - Produit (C)
+    - Primes (D)
+    lignes:
+    - - '2'
+      - Awa
+      - Nord
+      - Auto
+      - '3200'
+    - - '3'
+      - Bruno
+      - Sud
+      - Habitation
+      - '2600'
+    - - '4'
+      - Chloé
+      - Nord
+      - Santé
+      - '4100'
+    - - '5'
+      - Daniel
+      - Est
+      - Auto
+      - '1500'
+    - - '6'
+      - Emma
+      - Sud
+      - Auto
+      - '2900'
+    - - '7'
+      - Farid
+      - Est
+      - Santé
+      - '3500'
+  champs:
+  - cle: sup3000
+    libelle: (1) Supérieur à 3000
+    valeur: 3.0
+    tolerance: 0.005
+  - cle: sup3500
+    libelle: (2) Supérieur à 3500
+    valeur: 1.0
+    tolerance: 0.005
+  - cle: inf2000
+    libelle: (3) Lignes sous 2000
+    valeur: 1.0
+    tolerance: 0.005
+  - cle: sup2900
+    libelle: (4) Lignes à 2900 ou plus
+    valeur: 4.0
+    tolerance: 0.005
+  solution: '(1) 3200, 4100 et 3500 dépassent 3000 : 3 cellules. $\quad$ (2) Seule 4100 dépasse 3500 ; 3500 n''est pas supérieur à 3500 : 1 cellule. $\quad$ (3) Seule 1500 < 2000 : 1 ligne (Daniel). $\quad$ (4) 3200, 4100, 2900 et 3500 : 4 lignes ; la frontière 2900 est incluse.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Mise en forme conditionnelle
+    - conditional formatting
+    - Conditional formatting highlights premiums above target.
+  - - Règle
+    - rule
+    - I added a second rule for low premiums.
+  - - Supérieur ou égal
+    - greater than or equal to
+    - Greater than or equal to includes the boundary.
+  - - Colorer la ligne
+    - highlight the row
+    - A formula with $D2 highlights the whole row.

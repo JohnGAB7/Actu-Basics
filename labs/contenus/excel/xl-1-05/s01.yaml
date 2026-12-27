@@ -1,0 +1,310 @@
+# Séance 1 du module E1.05 (Organiser une feuille de calcul), Parcours Excel (JG, 25/12/2026 : le site Excel migré dans Actu-Basics).
+# Reprend la leçon F01-05 du dépôt Actu-Basics-Excel (courses/01-foundations), sa fiche mémo, son atelier et son quiz (data/assessments.json).
+# Fiche autonome au modèle du parcours actuariat. Exemple fictif ; les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-1-05/s01
+module: xl-1-05
+titre: Organiser une feuille de calcul
+en: Organise a worksheet
+duree: 17
+fiche:
+  statut: prete
+  vue_ensemble:
+    question: 'Comment rendre une feuille lisible et sûre quand les données grandissent : largeurs, volets figés, recopie, tableau ?'
+    pourquoi: 'Une feuille illisible pousse à l''erreur : une colonne trop étroite cache un chiffre, un en-tête qui disparaît au défilement fait lire la mauvaise colonne. Les gestes d''organisation sont simples et évitent la plupart des erreurs de lecture.'
+    objectifs:
+    - Sélectionner, insérer, masquer et ajuster lignes et colonnes.
+    - Utiliser la poignée de recopie et vérifier la série obtenue.
+    - Figer la ligne d'en-têtes et convertir une plage en tableau (Ctrl + T).
+    prerequis:
+    - 'Leçons 2 et 3 : les plages, une observation par ligne.'
+    carte:
+    - 'Double-clic sur la limite d''en-tête : largeur ajustée.'
+    - Masquer n'est pas supprimer.
+    - 'Poignée de recopie : le petit carré en bas à droite.'
+    - Figer les volets et Ctrl + T.
+    duree_minutes: 20
+  cours_complet:
+    sections:
+    - titre: 1. Définitions
+      contenu: 'La poignée de recopie est le petit carré en bas à droite de la sélection : en la tirant, on recopie une valeur ou une formule, ou on prolonge une série. Figer les volets garde des lignes ou des colonnes visibles pendant le défilement. Un tableau structuré (Insertion > Tableau, Ctrl + T sous Windows) donne à une plage des en-têtes filtrables et un style, et s''étend tout seul quand on ajoute une ligne.'
+    - titre: 2. Lignes et colonnes
+      contenu: 'Clique sur le numéro d''une ligne ou la lettre d''une colonne pour la sélectionner entière. Tu peux alors l''insérer, la supprimer, la masquer ou ajuster sa taille. Un double-clic sur la limite droite de l''en-tête de colonne ajuste la largeur au contenu. Masquer n''est pas supprimer : les données restent dans le classeur et dans les calculs.'
+    - titre: 3. Recopier et remplir, en clair
+      contenu: 'Une seule valeur, comme Stylo, est recopiée telle quelle. Deux nombres 1 et 2 sélectionnés donnent une série de pas 2 − 1 = 1 : 3, 4, 5… Une date se prolonge jour après jour. Vérifie toujours le résultat : Excel peut lire une série de plusieurs façons.'
+    - titre: 4. Démonstration
+      contenu: 'Ajuste la largeur d''une colonne par un double-clic sur la limite de son en-tête. Fige la ligne d''en-têtes avec Affichage > Figer les volets > Figer la ligne supérieure. Saisis 1 en A1 et 2 en A2, sélectionne A1:A2, puis tire la poignée jusqu''en A5 : A5 vaut 5. Annule si tu travailles sur le fichier de référence.'
+    - titre: 5. Bonnes pratiques et erreurs fréquentes
+      contenu: 'Évite les couleurs décoratives en excès, les cellules fusionnées dans un tableau de données et les colonnes trop étroites. Erreurs fréquentes : croire qu''une colonne masquée est supprimée ; tirer la poignée depuis une seule cellule en attendant une série ; fusionner des titres au-dessus des données, ce qui gêne le tri.'
+    - titre: 6. En bref
+      contenu: En-têtes clairs, largeurs ajustées, ligne d'en-têtes figée, poignée de recopie vérifiée, données en tableau structuré. Masquer une colonne ne supprime pas ses données.
+  methodes:
+    methodes:
+    - titre: Mettre une feuille en ordre
+      quand_utiliser: Dès qu'une feuille dépasse un écran ou sera lue par quelqu'un d'autre.
+      etapes:
+      - Ajuster les largeurs par un double-clic sur les limites d'en-têtes.
+      - Mettre la ligne d'en-têtes en gras et la figer.
+      - Convertir la plage en tableau avec Ctrl + T.
+      controles:
+      - 'En faisant défiler, les en-têtes restent visibles ; aucune valeur n''affiche ###.'
+      erreurs:
+      - 'Fusionner des cellules dans le tableau : le tri et le filtre se dérèglent.'
+  exemples_guides:
+    exemples:
+    - titre: Exemple 1 · Prolonger une série
+      enonce: A1 contient 1 et A2 contient 2. Tu sélectionnes A1:A2 et tires la poignée jusqu'en A5. Que valent A3, A4 et A5 ?
+      raisonnement:
+      - Le pas est 2 − 1 = 1.
+      - A3 = 2 + 1 = 3, A4 = 4, A5 = 5.
+      resultat: 3, 4 et 5.
+      interpretation: 'Avec 2 et 4, le pas serait 2 : 6, 8, 10.'
+      controles:
+      - Depuis la seule cellule A1, Excel aurait recopié 1 partout.
+    - titre: Exemple 2 · Masquer une colonne
+      enonce: La plage A1:G10 a 7 colonnes. Tu masques la colonne C. Combien de colonnes vois-tu, et combien en contient le classeur ?
+      raisonnement:
+      - 'Visibles : 7 − 1 = 6.'
+      - 'Masquer ne supprime rien : le classeur en contient toujours 7.'
+      resultat: 6 colonnes visibles, 7 colonnes de données.
+      interpretation: Une somme sur la colonne C compte toujours ses valeurs.
+      controles:
+      - 'Les lettres B puis D se suivent : signe d''une colonne masquée.'
+  exercices_corriges:
+    exercices:
+    - titre: Exercice 1 · Mise en ordre
+      niveau: fondamental
+      enonce: 'Sur une copie du classeur : ajuste les largeurs, mets les en-têtes en gras, fige la première ligne, convertis les données en tableau.'
+      corrige:
+      - Double-clic sur chaque limite d'en-tête.
+      - Affichage > Figer les volets > Figer la ligne supérieure.
+      - Sélection d'une cellule des données, puis Ctrl + T, case « Mon tableau comporte des en-têtes » cochée.
+      feedback: Le tableau ajoute aussitôt des flèches de filtre sur chaque en-tête.
+    - titre: Exercice 2 · Type examen
+      niveau: intermediaire
+      enonce: Tu sélectionnes 5 et 10 en B1:B2 et tires la poignée jusqu'en B6. Que vaut B6 ?
+      corrige:
+      - 'Pas : 10 − 5 = 5.'
+      - B3 = 15, B4 = 20, B5 = 25, B6 = 30.
+      feedback: B6 = 5 + (6 − 1) × 5 = 30.
+  applications_labs:
+    applications:
+    - titre: Rendre la feuille Ventes lisible
+      contexte: La feuille Ventes doit pouvoir être lue et filtrée par un responsable.
+      objectif: Une feuille claire, figée et en tableau.
+      entrees:
+      - La plage A1:G10 de la feuille Ventes.
+      hypotheses:
+      - Aucune cellule fusionnée dans les données.
+      procedure:
+      - Ajuster les largeurs.
+      - Figer la ligne 1.
+      - Ctrl + T pour créer le tableau.
+      sorties:
+      - Un tableau structuré avec filtres et en-têtes figés.
+      validation:
+      - Les 9 ventes et les 7 colonnes sont dans le tableau.
+      limites:
+      - La présentation ne doit jamais modifier les valeurs.
+      outils:
+      - excel
+  synthese_references:
+    memo:
+    - 'Double-clic sur la limite d''en-tête : largeur au contenu.'
+    - Masquer ≠ supprimer.
+    - 'Poignée de recopie : vérifier la série ; deux valeurs donnent le pas.'
+    - Figer les volets ; Ctrl + T crée un tableau.
+    glossaire:
+    - terme_fr: Poignée de recopie
+      terme_en: Fill handle
+      definition: Petit carré en bas à droite de la sélection.
+    - terme_fr: Figer les volets
+      terme_en: Freeze Panes
+      definition: Garde des lignes ou colonnes visibles.
+    - terme_fr: Tableau structuré
+      terme_en: Excel table
+      definition: Plage avec en-têtes, filtres et style, qui s'étend seule.
+    - terme_fr: Masquer
+      terme_en: Hide
+      definition: Cache sans supprimer.
+    maitrise:
+    - J'organise une feuille sans jamais changer ses valeurs et je prévois le résultat de la poignée de recopie.
+    references:
+    - titre: 'Parcours Excel, Niveau 1, leçon 5 : Organiser une feuille de calcul'
+      detail: Vidéo du cours complet du Niveau 1 et classeur d'exercices
+    - titre: 'Microsoft, aide d''Excel : prise en main'
+      detail: Documentation officielle de Microsoft sur l'interface, la saisie et les formules
+      url: https://support.microsoft.com/excel
+etapes:
+- type: quiz
+  titre: Test de positionnement
+  minutes: 2
+  intro: 'Trois questions sur la leçon précédente. Une erreur ? Lis l''explication : elle suffit pour continuer.'
+  questions:
+  - q: Si une cellule affiche deux décimales, que devient la précision réelle de la valeur stockée ?
+    options:
+    - Elle peut conserver davantage de décimales que celles affichées
+    - Elle est toujours supprimée
+    - Elle devient du texte
+    reponse: 0
+    pourquoi:
+      rappel: Le format peut arrondir l’affichage sans modifier la valeur numérique stockée.
+      formule: \text{affichage} \ne \text{valeur}
+      exemple: '2,3456 affiché 2,35 : un calcul utilise 2,3456.'
+  - q: Pourquoi les paramètres régionaux doivent-ils être connus avant de saisir des nombres ou des formules ?
+    options:
+    - Les séparateurs décimaux et les séparateurs de formule peuvent varier
+    - Ils déterminent le nombre de feuilles autorisées
+    - Ils changent le nom du classeur
+    reponse: 0
+    pourquoi:
+      rappel: La virgule ou le point décimal et le séparateur des arguments peuvent dépendre de la configuration régionale.
+      formule: \text{séparateurs}
+      exemple: Un classeur créé en anglais affiche un point décimal là où le français met une virgule.
+  - q: Quel est l’intérêt du format Texte pour un code postal commençant par zéro ?
+    options:
+    - Pour préserver le zéro initial
+    - Pour calculer une moyenne
+    - Pour afficher une devise
+    reponse: 0
+    pourquoi:
+      rappel: Un code postal est un identifiant, pas une quantité ; le format Texte peut préserver les zéros initiaux.
+      formule: \text{01000}
+      exemple: Le code postal 01000 au format Nombre perdrait son zéro et deviendrait 1000.
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: '<b>Définitions.</b> La <b>poignée de recopie</b> <i>(fill handle)</i> est le petit carré en bas à droite de la sélection : elle recopie une valeur ou prolonge une série. <b>Figer les volets</b> <i>(Freeze Panes)</i> garde des lignes ou des colonnes visibles pendant le défilement. Un <b>tableau structuré</b> <i>(Excel table)</i>, créé par Ctrl + T, ajoute filtres et style et s''étend tout seul.'
+  - p: 'En clair : double-clic sur la limite d''un en-tête pour ajuster la largeur ; masquer une colonne la cache sans la supprimer ; deux valeurs sélectionnées donnent le pas de la série.'
+  - p: '<b>Exemple.</b> 1 en A1, 2 en A2 : la poignée tirée jusqu''en A5 donne 3, 4, 5. Depuis A1 seule, elle aurait recopié 1.'
+  - note: 'Erreur fréquente : fusionner des cellules dans un tableau de données. Le tri et le filtre se dérèglent ; centre plutôt sur plusieurs colonnes, hors des données.'
+  - sources:
+    - titre: Fiche autonome de la leçon 5
+      detail: 'Bouton « Fiche » en haut de la séance : le cours complet, les méthodes, les exemples et les exercices corrigés'
+- type: quiz
+  titre: Vérifie
+  minutes: 4
+  intro: Sept questions, issues du quiz de la leçon. Réponds sans relire le rappel.
+  questions:
+  - q: Comment ajuster automatiquement la largeur d’une colonne ?
+    options:
+    - Double-cliquer sur la limite droite de son en-tête
+    - Supprimer la colonne
+    - Fusionner toutes les cellules
+    reponse: 0
+    pourquoi:
+      rappel: Le double-clic sur la limite ajuste la largeur au contenu.
+      formule: \text{double-clic} \to \text{largeur}
+      exemple: 'La colonne Commercial affiche ### : un double-clic sur sa limite l''élargit au contenu.'
+  - q: Masquer une colonne signifie-t-il supprimer ses données ?
+    options:
+    - Non
+    - Oui, toujours
+    - Uniquement après enregistrement
+    reponse: 0
+    pourquoi:
+      rappel: Masquer change la visibilité ; les données restent présentes.
+      formule: 7 - 1 = 6 \;\text{visibles}
+      exemple: 'Colonne C masquée : on voit 6 colonnes, le classeur en garde 7.'
+  - q: Où se trouve la poignée de recopie ?
+    options:
+    - En haut à gauche de la fenêtre
+    - En bas à droite de la sélection
+    - Dans la barre d’état
+    reponse: 1
+    pourquoi:
+      rappel: La poignée de recopie est le petit carré au coin inférieur droit de la sélection.
+      formule: \blacksquare \;\text{en bas à droite}
+      exemple: 'Sélectionne B2 : le petit carré au coin inférieur droit est la poignée.'
+  - q: À quoi sert Figer les volets ?
+    options:
+    - Garder certaines lignes ou colonnes visibles pendant le défilement
+    - Verrouiller le fichier par mot de passe
+    - Empêcher toute saisie
+    reponse: 0
+    pourquoi:
+      rappel: Figer les volets maintient les en-têtes visibles lors du défilement.
+      formule: \text{ligne 1 figée}
+      exemple: Avec la ligne 1 figée, Date, Agence, Produit restent visibles à la ligne 500.
+  - q: Quel raccourci crée généralement un tableau structuré sous Windows ?
+    options:
+    - Ctrl + T
+    - Ctrl + Z
+    - Ctrl + F
+    reponse: 0
+    pourquoi:
+      rappel: Ctrl + T ouvre la création d’un tableau à partir de la plage sélectionnée.
+      formule: \text{Ctrl} + \text{T}
+      exemple: Une cellule de A1:G10 sélectionnée, Ctrl + T crée le tableau des ventes.
+      piege: Ctrl + F cherche ; Ctrl + Z annule.
+  - q: Comment sélectionner toute la colonne B ?
+    options:
+    - Cliquer sur l’en-tête B
+    - Cliquer sur la cellule B1 uniquement
+    - Cliquer sur la barre d’état
+    reponse: 0
+    pourquoi:
+      rappel: Cliquer sur la lettre B sélectionne toute la colonne.
+      formule: \text{B} \to \text{B:B}
+      exemple: 'Clic sur la lettre B : toute la colonne B est sélectionnée, de B1 jusqu''en bas.'
+  - q: À quoi sert principalement la commande Figer les volets ?
+    options:
+    - Garder des lignes ou colonnes visibles pendant le défilement
+    - Empêcher la modification du classeur
+    - Supprimer les cellules vides
+    reponse: 0
+    pourquoi:
+      rappel: Figer les volets maintient les en-têtes ou repères visibles quand on fait défiler la feuille.
+      formule: \text{défilement} \to \text{en-têtes visibles}
+      exemple: Figer la ligne supérieure garde les en-têtes à l'écran quand tu descends.
+- type: calcul
+  titre: À la main
+  minutes: 4
+  intro: 'Prévois le résultat sans ouvrir Excel. Donne : (1) la valeur de A5 quand tu tires la poignée depuis A1:A2, qui contiennent 1 et 2 ; (2) la valeur de B6 depuis B1:B2, qui contiennent 5 et 10 ; (3) le nombre de colonnes visibles de A1:G10 après avoir masqué la colonne C ; (4) le nombre de colonnes de données qui restent dans le classeur.'
+  donnees:
+    entetes:
+    - Ligne
+    - Colonne A
+    - Colonne B
+    lignes:
+    - - '1'
+      - '1'
+      - '5'
+    - - '2'
+      - '2'
+      - '10'
+  champs:
+  - cle: a5
+    libelle: (1) A5
+    valeur: 5
+    tolerance: 0.1
+  - cle: b6
+    libelle: (2) B6
+    valeur: 30
+    tolerance: 0.1
+  - cle: visibles
+    libelle: (3) Colonnes visibles
+    valeur: 6
+    tolerance: 0.1
+  - cle: donnees
+    libelle: (4) Colonnes de données
+    valeur: 7
+    tolerance: 0.1
+  solution: '(1) Pas $2 - 1 = 1$ : A3 = 3, A4 = 4, A5 = 5. $\quad$ (2) Pas $10 - 5 = 5$ : $5 + (6 - 1) \times 5 = 30$. $\quad$ (3) $7 - 1 = 6$ colonnes visibles. $\quad$ (4) Masquer ne supprime rien : 7 colonnes de données.'
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Poignée de recopie
+    - fill handle
+    - I dragged the fill handle to extend the series.
+  - - Figer les volets
+    - Freeze Panes
+    - I froze the top row so the headers stay visible.
+  - - Tableau structuré
+    - Excel table
+    - I converted the range to an Excel table with Ctrl + T.
+  - - Masquer une colonne
+    - hide a column
+    - Hiding a column does not delete its data.

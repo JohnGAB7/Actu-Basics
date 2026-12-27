@@ -1,0 +1,170 @@
+# Séance 06 du module E6.01 (Power Query), Parcours Excel (25/12/2026).
+# Suit la leçon 6 du Niveau 6 du dépôt Actu-Basics-Excel (video-production/level-6/N6-power-query/), avec des questions neuves sur les fichiers d'exercice du Niveau 6.
+# Exemple fictif : Actu-Basics Assurance, une entreprise fictive. Les chiffres sont recalculés par tests/test_parcours_seances.py.
+id: xl-6-01/s06
+module: xl-6-01
+titre: Colonnes conditionnelles et paramètres
+en: Conditional columns and parameters
+duree: 15
+etapes:
+- type: rappel
+  titre: Le rappel
+  minutes: 6
+  blocs:
+  - p: <b>Définition.</b> Une <b>colonne conditionnelle</b> <i>(Conditional Column)</i> se crée dans l'onglet Ajouter une colonne, avec des règles de la forme si… alors… sinon. Power Query teste les règles de haut en bas, et la première règle vraie l'emporte. Un <b>paramètre</b> est une valeur nommée, créée avec <b>Gérer les paramètres</b> <i>(Manage Parameters)</i>, que les étapes peuvent utiliser. Une <b>colonne personnalisée</b> <i>(Custom Column)</i> fait un calcul sur chaque ligne, par exemple <code>[Prime] * Taux</code>.
+  - p: 'En clair : on écrit les règles de la plus stricte à la plus large. Pour une taille de contrat : si Prime ≥ 2 000 alors Gros, sinon si Prime ≥ 1 000 alors Moyen, sinon Petit. Le taux de commission, qui peut changer, devient un paramètre : on le modifie à un seul endroit, puis Actualiser tout.'
+  - p: '<b>Exemple.</b> P-302, prime 2 400 € : la première règle est vraie, c''est Gros. Avec le paramètre Taux = 0,08, sa commission vaut $2\,400 \times 0{,}08 = 192$ €.'
+  - note: 'Erreur fréquente : écrire la règle large en premier. Avec « si Prime ≥ 1 000 alors Moyen » en tête, P-302 (2 400 €) s''arrête à la première règle vraie et devient Moyen : il n''y a plus aucun Gros.'
+  - sources:
+    - titre: Parcours Excel, Niveau 6, leçon 6. Colonnes conditionnelles et paramètres
+      detail: Vidéo et fiche-résumé du Niveau 6, Power Query
+- type: quiz
+  titre: Vérifie
+  minutes: 3
+  intro: Quatre questions. Réponds sans relire le rappel.
+  questions:
+  - q: 'Règles : si Prime ≥ 2 000 alors Gros, sinon si Prime ≥ 1 000 alors Moyen, sinon Petit. Quelle taille pour P-312, prime 1 900 € ?'
+    options:
+    - Moyen
+    - Gros
+    - Petit
+    reponse: 0
+    pourquoi:
+      rappel: Power Query teste les règles de haut en bas ; la première vraie l'emporte.
+      formule: 1\,900 < 2\,000 \text{ et } 1\,900 \ge 1\,000
+      exemple: 'La première règle est fausse, la deuxième est vraie : Moyen.'
+      piege: Gros demande au moins 2 000 € ; Petit ne vient que si les deux règles sont fausses.
+  - q: 'Tu inverses l''ordre : la règle « ≥ 1 000 alors Moyen » passe en premier. Combien de contrats Gros reste-t-il parmi les douze ?'
+    options:
+    - '0'
+    - '2'
+    - '9'
+    reponse: 0
+    pourquoi:
+      rappel: 'Toute prime d''au moins 2 000 € est aussi d''au moins 1 000 € : elle s''arrête à la première règle.'
+      formule: 2\,400 \ge 1\,000 \Rightarrow \text{Moyen}
+      exemple: P-302 et P-307 deviennent Moyen.
+      piege: 2 est le bon nombre avec le bon ordre ; 9 compte les contrats Moyen avec l'ordre inversé.
+  - q: Le paramètre Taux passe de 0,08 à 0,10. Que fais-tu pour recalculer les commissions ?
+    options:
+    - Je change la valeur du paramètre, puis Actualiser tout
+    - Je réécris la colonne personnalisée
+    - Je refais toute la requête
+    reponse: 0
+    pourquoi:
+      rappel: Un paramètre se change à un seul endroit ; toutes les étapes qui l'utilisent suivent.
+      formule: 16\,400 \times 0{,}10 = 1\,640
+      exemple: Le total des commissions passe de 1 312 € à 1 640 €.
+      piege: Réécrire la formule, c'est justement ce que le paramètre évite.
+  - q: Colonne personnalisée <code>[Prime] * Taux</code> avec Taux = 0,08. Commission de P-306, prime 1 500 € ?
+    options:
+    - 120 €
+    - 12 €
+    - 1 200 €
+    reponse: 0
+    pourquoi:
+      rappel: La colonne personnalisée calcule ligne par ligne.
+      formule: 1\,500 \times 0{,}08 = 120
+      exemple: Chaque contrat reçoit sa propre commission.
+      piege: 12 € décale la virgule d'un rang ; 1 200 € multiplie par 0,8.
+- type: calcul
+  titre: À la main
+  minutes: 5
+  intro: 'Actu-Basics Assurance, une entreprise fictive, a les douze contrats combinés ci-dessous. Colonne conditionnelle Taille : si Prime ≥ 2 000 alors Gros, sinon si Prime ≥ 1 000 alors Moyen, sinon Petit. Paramètre Taux = 0,08 et colonne personnalisée Commission = Prime × Taux. Donne : (1) le nombre de contrats Moyen ; (2) le total des primes Gros ; (3) le total des primes Petit ; (4) le total des commissions ; (5) le total des commissions si Taux passe à 0,10.'
+  donnees:
+    entetes:
+    - Contrat
+    - Produit
+    - Région
+    - Prime (€)
+    lignes:
+    - - P-301
+      - Auto
+      - Nord
+      - 1 200
+    - - P-302
+      - Santé
+      - Sud
+      - 2 400
+    - - P-303
+      - Habitation
+      - Nord
+      - '800'
+    - - P-304
+      - Santé
+      - Nord
+      - 1 600
+    - - P-305
+      - Auto
+      - Sud
+      - 1 000
+    - - P-306
+      - Auto
+      - Est
+      - 1 500
+    - - P-307
+      - Santé
+      - Nord
+      - 2 000
+    - - P-308
+      - Habitation
+      - Est
+      - '700'
+    - - P-309
+      - Auto
+      - Nord
+      - 1 300
+    - - P-310
+      - Habitation
+      - Sud
+      - '900'
+    - - P-311
+      - Auto
+      - Nord
+      - 1 100
+    - - P-312
+      - Santé
+      - Est
+      - 1 900
+  champs:
+  - cle: nb_moyen
+    libelle: (1) Contrats Moyen
+    valeur: 7
+    tolerance: 0.5
+  - cle: gros
+    libelle: (2) Primes Gros
+    valeur: 4400
+    tolerance: 0.5
+  - cle: petit
+    libelle: (3) Primes Petit
+    valeur: 2400
+    tolerance: 0.5
+  - cle: commission
+    libelle: (4) Commissions
+    valeur: 1312
+    tolerance: 0.5
+  - cle: commission_10
+    libelle: (5) Commissions à 0,10
+    valeur: 1640
+    tolerance: 0.5
+  solution: |-
+    Gros : P-302 et P-307 ; Petit : P-303, P-308 et P-310 ; les sept autres sont Moyen.
+
+    (1) $12 - 2 - 3 = 7$. $\quad$ (2) $2\,400 + 2\,000 = 4\,400$ €. $\quad$ (3) $800 + 700 + 900 = 2\,400$ €. $\quad$ (4) $16\,400 \times 0{,}08 = 1\,312$ €. $\quad$ (5) $16\,400 \times 0{,}10 = 1\,640$ €.
+- type: vocabulaire
+  titre: Vocabulaire anglais
+  minutes: 1
+  intro: 'Clique sur une carte : le terme anglais et une phrase d''entretien d''embauche.'
+  cartes:
+  - - Colonne conditionnelle
+    - Conditional Column
+    - I add a conditional column to classify each policy by size.
+  - - Gérer les paramètres
+    - Manage Parameters
+    - The commission rate is a parameter, set in Manage Parameters.
+  - - Colonne personnalisée
+    - Custom Column
+    - A custom column multiplies the premium by the rate.
+  - - Ordre des règles
+    - rule order
+    - I write the strictest rule first, because the first true rule wins.
