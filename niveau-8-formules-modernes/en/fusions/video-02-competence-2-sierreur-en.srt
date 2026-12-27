@@ -1,0 +1,252 @@
+1
+00:00:01,203 --> 00:00:02,987
+You can choose between several cases.
+
+2
+00:00:03,777 --> 00:00:07,823
+Second chapter, IFERROR and IFNA, to replace expected errors.
+
+3
+00:00:09,360 --> 00:00:10,712
+Here is the definition first.
+
+4
+00:00:11,502 --> 00:00:15,782
+The IFERROR function calculates a value, and if that value is an error, whatever it
+
+5
+00:00:15,822 --> 00:00:18,124
+may be, it replaces it with what you give it.
+
+6
+00:00:18,914 --> 00:00:21,645
+The IFNA function is more precise.
+
+7
+00:00:22,435 --> 00:00:27,507
+It replaces only the #N/A error, which lookup functions return when the value you
+
+8
+00:00:27,547 --> 00:00:28,895
+look for is not found.
+
+9
+00:00:29,685 --> 00:00:33,647
+With IFNA, other errors stay visible, and a badly written formula shows straight
+
+10
+00:00:33,687 --> 00:00:33,897
+away.
+
+11
+00:00:35,237 --> 00:00:39,315
+In plain words, IFERROR is a big net that catches everything that falls, even what
+
+12
+00:00:39,355 --> 00:00:40,771
+you would have wanted to see.
+
+13
+00:00:41,561 --> 00:00:46,170
+IFNA is a targeted net, which only catches the expected case, the value that cannot
+
+14
+00:00:46,210 --> 00:00:46,674
+be found.
+
+15
+00:00:48,014 --> 00:00:49,218
+Here is a first example.
+
+16
+00:00:50,008 --> 00:00:52,681
+The claims ratio divides the claims by the premium.
+
+17
+00:00:53,471 --> 00:00:58,320
+For P-501, four hundred divided by one thousand gives forty percent, and for
+
+18
+00:00:58,360 --> 00:01:03,273
+P-502, nine hundred divided by one thousand five hundred gives sixty percent.
+
+19
+00:01:04,063 --> 00:01:08,860
+But P-503 is cancelled, its premium is zero, and the division by zero returns
+
+20
+00:01:08,900 --> 00:01:09,300
+#DIV/0!
+
+21
+00:01:09,940 --> 00:01:20,224
+You wrap the calculation in IFERROR, and you write =IFERROR(C2/B2,"No premium").
+
+22
+00:01:21,014 --> 00:01:24,354
+P-503 now shows No premium, instead of the error.
+
+23
+00:01:26,394 --> 00:01:27,869
+Let's move on to the second example.
+
+24
+00:01:28,659 --> 00:01:32,380
+In C2, XLOOKUP looks for the product code in the Products table.
+
+25
+00:01:33,170 --> 00:01:36,284
+It finds Car for P-501 and Health for P-502.
+
+26
+00:01:37,074 --> 00:01:42,529
+But the life insurance code of P-503 is not in the table, and XLOOKUP returns
+
+27
+00:01:42,569 --> 00:01:42,886
+#N/A.
+
+28
+00:01:43,676 --> 00:01:49,269
+You wrap the lookup in IFNA, and you write
+
+29
+00:01:49,309 --> 00:01:57,316
+=IFNA(XLOOKUP(B2,Products[Code],Products[Label]),"Unknown").
+
+30
+00:01:58,106 --> 00:01:59,949
+The missing code now shows Unknown.
+
+31
+00:02:01,989 --> 00:02:04,788
+Here is the third example, to choose between the two.
+
+32
+00:02:05,578 --> 00:02:09,776
+Here, there is a typo in the name of the function, XLOOKP without the U.
+
+33
+00:02:10,566 --> 00:02:14,741
+Excel returns the error #NAME?, but IFERROR hides it, and all three policies
+
+34
+00:02:14,781 --> 00:02:16,627
+show Unknown, even Car and Health.
+
+35
+00:02:17,417 --> 00:02:23,056
+With IFNA, the name error stays visible, because only the #N/A error is replaced.
+
+36
+00:02:23,846 --> 00:02:28,856
+So you see the typo, you fix the name of the function, and only the truly missing
+
+37
+00:02:28,896 --> 00:02:30,041
+code shows Unknown.
+
+38
+00:02:32,081 --> 00:02:33,494
+Watch out for a common mistake.
+
+39
+00:02:34,284 --> 00:02:39,894
+Here the error was replaced with zero, with IFERROR, C2 divided by B2, comma,
+
+40
+00:02:39,934 --> 00:02:40,261
+zero.
+
+41
+00:02:41,051 --> 00:02:44,942
+P-503 shows zero percent, as if this policy had no claims.
+
+42
+00:02:45,732 --> 00:02:49,880
+And the average of the ratios drops to thirty-three point three percent, instead
+
+43
+00:02:49,920 --> 00:02:50,351
+of fifty.
+
+44
+00:02:51,141 --> 00:02:55,207
+With the text No premium, AVERAGE ignores the cell, and the average of forty and
+
+45
+00:02:55,247 --> 00:02:56,747
+sixty does give fifty percent.
+
+46
+00:02:58,793 --> 00:03:00,220
+Here is the second exercise.
+
+47
+00:03:01,010 --> 00:03:03,977
+For each situation, which error does Excel show?
+
+48
+00:03:04,917 --> 00:03:10,181
+And what should you do, replace the error with IFERROR, replace it with IFNA, or fix
+
+49
+00:03:10,221 --> 00:03:10,939
+the formula?
+
+50
+00:03:11,879 --> 00:03:13,428
+Pause the video and work it out.
+
+51
+00:03:19,968 --> 00:03:20,949
+Here is the answer.
+
+52
+00:03:21,739 --> 00:03:24,544
+A division by zero gives the error #DIV/0!
+
+53
+00:03:25,184 --> 00:03:29,431
+It is expected, for a policy with no premium, and IFERROR replaces it with a
+
+54
+00:03:29,471 --> 00:03:29,713
+text.
+
+55
+00:03:30,503 --> 00:03:33,492
+A code missing from the table gives the error #N/A.
+
+56
+00:03:34,282 --> 00:03:37,042
+You choose IFNA, which only replaces that error.
+
+57
+00:03:37,832 --> 00:03:41,096
+Finally, a typo in the name of the function gives the error #NAME?
+
+58
+00:03:42,036 --> 00:03:44,476
+You must not hide it, you must fix the formula.
+
+59
+00:03:47,017 --> 00:03:48,222
+Here are the key points.
+
+60
+00:03:49,012 --> 00:03:53,661
+IFERROR replaces every error, and IFNA only the #N/A error.
+
+61
+00:03:54,451 --> 00:03:58,991
+For a lookup, you prefer IFNA, because a formula typo must stay visible.
+
+62
+00:03:59,781 --> 00:04:03,700
+And you replace an error with a clear text, never with a fake zero that skews
+
+63
+00:04:03,740 --> 00:04:04,574
+the calculations.
+

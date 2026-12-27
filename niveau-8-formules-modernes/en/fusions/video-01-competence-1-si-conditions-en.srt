@@ -1,0 +1,288 @@
+1
+00:00:01,200 --> 00:00:05,239
+Let's begin with the first chapter, IFS and SWITCH, to choose between several
+
+2
+00:00:05,279 --> 00:00:06,563
+cases without nested IFs.
+
+3
+00:00:08,100 --> 00:00:09,510
+Here is the definition first.
+
+4
+00:00:10,300 --> 00:00:14,928
+The IFS function takes pairs, a test and then the value to return if that test is
+
+5
+00:00:14,968 --> 00:00:15,216
+true.
+
+6
+00:00:16,006 --> 00:00:19,437
+Excel checks the pairs in order, and the first true test wins.
+
+7
+00:00:20,227 --> 00:00:24,093
+You often finish with the test TRUE, which is always true, to give a default value.
+
+8
+00:00:24,883 --> 00:00:28,978
+The SWITCH function takes an expression and compares it with a list of values,
+
+9
+00:00:29,018 --> 00:00:31,311
+each with its result, then a default result.
+
+10
+00:00:32,101 --> 00:00:36,787
+In both cases, there is only one set of brackets, instead of several nested IFs.
+
+11
+00:00:38,127 --> 00:00:40,869
+In plain words, IFS is a railway switch.
+
+12
+00:00:41,659 --> 00:00:44,639
+You go down the list of questions, and you stop at the first yes.
+
+13
+00:00:45,429 --> 00:00:46,797
+SWITCH is more like a cloakroom.
+
+14
+00:00:47,587 --> 00:00:51,166
+You look for the tag that matches, and you take what is stored behind it.
+
+15
+00:00:52,506 --> 00:00:53,710
+Here is a first example.
+
+16
+00:00:54,500 --> 00:00:58,850
+At Actu-Basics Insurance, a fictional company, the age of the insured gives a
+
+17
+00:00:58,890 --> 00:00:59,135
+band.
+
+18
+00:00:59,925 --> 00:01:04,512
+Under twenty-five, that's Young, under sixty, that's Adult, and otherwise it's
+
+19
+00:01:04,552 --> 00:01:04,927
+Senior.
+
+20
+00:01:05,717 --> 00:01:08,946
+In C2, you write
+
+21
+00:01:08,986 --> 00:01:18,754
+=IFS(B2<25,"Young",B2<60,"Adult",TRUE,"Senior").
+
+22
+00:01:19,544 --> 00:01:24,019
+For P-501, twenty-two is less than twenty-five, the first test is true, and
+
+23
+00:01:24,059 --> 00:01:25,223
+Excel returns Young.
+
+24
+00:01:26,013 --> 00:01:28,088
+You copy the formula down to C6.
+
+25
+00:01:28,878 --> 00:01:32,010
+Let's look at P-504, who is exactly twenty-five.
+
+26
+00:01:32,800 --> 00:01:35,423
+The test twenty-five less than twenty-five is false.
+
+27
+00:01:36,213 --> 00:01:38,811
+The next test is true, so P-504 is Adult.
+
+28
+00:01:40,851 --> 00:01:42,324
+Let's move on to the second example.
+
+29
+00:01:43,114 --> 00:01:47,078
+Each region has a factor, one point one for the North, zero point nine for the
+
+30
+00:01:47,118 --> 00:01:48,670
+South, and one everywhere else.
+
+31
+00:01:49,460 --> 00:01:59,173
+In C2, you write =SWITCH(B2,"North",1.1,"South",0.9,1).
+
+32
+00:01:59,963 --> 00:02:01,919
+Excel compares B2 with the list.
+
+33
+00:02:02,709 --> 00:02:05,029
+B2 is North, so the result is one point one.
+
+34
+00:02:05,819 --> 00:02:06,798
+You copy the formula.
+
+35
+00:02:07,588 --> 00:02:09,167
+The South gets zero point nine.
+
+36
+00:02:09,957 --> 00:02:13,683
+For the East, no value in the list matches, and Excel takes the last
+
+37
+00:02:13,723 --> 00:02:15,510
+argument, the default value, one.
+
+38
+00:02:17,550 --> 00:02:18,918
+Here is the third example.
+
+39
+00:02:19,708 --> 00:02:21,912
+Before, you wrote the band with two nested IFs.
+
+40
+00:02:22,702 --> 00:02:26,582
+The second IF hides in the third argument of the first one, and you have to close
+
+41
+00:02:26,622 --> 00:02:27,744
+two brackets at the end.
+
+42
+00:02:28,534 --> 00:02:31,389
+With more cases, the formula becomes unreadable.
+
+43
+00:02:32,179 --> 00:02:34,568
+So you replace the nested IFs with IFS.
+
+44
+00:02:35,358 --> 00:02:39,663
+The five bands stay the same, and each case reads as a pair, a test and then its
+
+45
+00:02:39,703 --> 00:02:39,989
+value.
+
+46
+00:02:42,029 --> 00:02:43,442
+Watch out for a common mistake.
+
+47
+00:02:44,232 --> 00:02:47,773
+Here, the test under sixty was written before the test under twenty-five.
+
+48
+00:02:48,563 --> 00:02:53,379
+For P-501, twenty-two is less than sixty, this first test is true, and Excel returns
+
+49
+00:02:53,419 --> 00:02:53,726
+Adult.
+
+50
+00:02:54,516 --> 00:02:56,456
+The test for under twenty-five is never reached.
+
+51
+00:02:57,246 --> 00:03:00,172
+You must write the tests from the strictest to the widest, first under
+
+52
+00:03:00,212 --> 00:03:01,443
+twenty-five, then under sixty.
+
+53
+00:03:03,482 --> 00:03:05,020
+Let's start with the first exercise.
+
+54
+00:03:05,810 --> 00:03:10,398
+You reuse the age band formula, and the regional factor from the lesson, one point
+
+55
+00:03:10,438 --> 00:03:14,236
+one for the North, zero point nine for the South, and one elsewhere.
+
+56
+00:03:15,026 --> 00:03:18,476
+Find the band and the factor of these four insured people.
+
+57
+00:03:19,266 --> 00:03:21,789
+Watch out for the insured who is exactly sixty.
+
+58
+00:03:22,579 --> 00:03:24,128
+Pause the video and work it out.
+
+59
+00:03:30,668 --> 00:03:31,649
+Here is the answer.
+
+60
+00:03:32,439 --> 00:03:34,610
+Nineteen is under twenty-five, so Young.
+
+61
+00:03:35,400 --> 00:03:37,308
+Thirty is under sixty, so Adult.
+
+62
+00:03:38,098 --> 00:03:43,348
+Exactly sixty is not less than sixty, this test is false, and the insured is Senior,
+
+63
+00:03:43,388 --> 00:03:45,300
+like the one aged seventy-five.
+
+64
+00:03:46,090 --> 00:03:47,309
+Now let's look at the factors.
+
+65
+00:03:48,099 --> 00:03:52,230
+The East and the West are not in the list, they get the default value, one.
+
+66
+00:03:53,020 --> 00:03:56,683
+The North gives one point one, and the South zero point nine.
+
+67
+00:03:59,223 --> 00:04:00,420
+Here are the key points.
+
+68
+00:04:01,210 --> 00:04:05,291
+IFS takes pairs, a test and then a value, and the first true test wins.
+
+69
+00:04:06,081 --> 00:04:09,741
+You write the tests from the strictest to the widest, and you finish with TRUE for
+
+70
+00:04:09,781 --> 00:04:10,553
+the default value.
+
+71
+00:04:11,343 --> 00:04:14,229
+SWITCH compares an expression with a list, with a default result.
+
+72
+00:04:15,019 --> 00:04:16,619
+And you no longer need nested IFs.
+

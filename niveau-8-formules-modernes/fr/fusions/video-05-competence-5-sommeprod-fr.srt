@@ -1,0 +1,236 @@
+1
+00:00:01,198 --> 00:00:02,735
+Tu sais renvoyer des tableaux.
+
+2
+00:00:03,525 --> 00:00:08,563
+Cinquième chapitre, SOMMEPROD, pour multiplier puis additionner, avec des
+
+3
+00:00:08,603 --> 00:00:09,328
+conditions.
+
+4
+00:00:10,870 --> 00:00:12,782
+Voici d'abord la définition.
+
+5
+00:00:13,572 --> 00:00:16,195
+SOMMEPROD reçoit plusieurs plages de même taille.
+
+6
+00:00:16,985 --> 00:00:21,285
+Elle multiplie les valeurs ligne par ligne, puis additionne tous les produits.
+
+7
+00:00:22,075 --> 00:00:27,423
+Un test sur une plage, par exemple les régions égales à Nord, donne vrai ou faux
+
+8
+00:00:27,463 --> 00:00:31,262
+pour chaque ligne, que le calcul traite comme un ou zéro.
+
+9
+00:00:32,052 --> 00:00:36,095
+En multipliant des tests, on applique plusieurs conditions à la fois.
+
+10
+00:00:37,435 --> 00:00:40,471
+En clair, SOMMEPROD fait un ticket de caisse.
+
+11
+00:00:41,261 --> 00:00:45,474
+Sur chaque ligne, la quantité fois le prix, puis le total en bas.
+
+12
+00:00:46,264 --> 00:00:49,856
+Et un test qui vaut zéro efface simplement la ligne du total.
+
+13
+00:00:51,196 --> 00:00:52,911
+Voici un premier exemple.
+
+14
+00:00:53,701 --> 00:00:58,008
+Pour chaque produit, on connaît le nombre de contrats et la prime moyenne.
+
+15
+00:00:58,798 --> 00:01:09,239
+En C5, on écrit =SOMMEPROD(B2:B4;C2:C4).
+
+16
+00:01:10,029 --> 00:01:12,201
+Excel multiplie ligne par ligne.
+
+17
+00:01:12,991 --> 00:01:17,593
+Cent vingt fois mille, quatre-vingts fois mille quatre cents, et cinquante fois neuf
+
+18
+00:01:17,633 --> 00:01:17,925
+cents.
+
+19
+00:01:18,715 --> 00:01:23,395
+Puis il additionne, cent vingt mille plus cent douze mille plus quarante-cinq mille,
+
+20
+00:01:23,435 --> 00:01:26,486
+soit deux cent soixante-dix-sept mille euros de primes.
+
+21
+00:01:28,526 --> 00:01:30,240
+Passons au deuxième exemple.
+
+22
+00:01:31,030 --> 00:01:33,009
+On veut le total des primes du Nord.
+
+23
+00:01:33,799 --> 00:01:47,790
+En C7, on écrit =SOMMEPROD((B2:B6="Nord")*C2:C6).
+
+24
+00:01:48,580 --> 00:01:53,593
+Excel teste chaque région, et obtient un, zéro, zéro, un, zéro.
+
+25
+00:01:54,383 --> 00:01:58,645
+Il multiplie ces chiffres par les primes, et il ne reste que mille quatre cent
+
+26
+00:01:58,685 --> 00:02:00,465
+trente et mille trois cent vingt.
+
+27
+00:02:01,255 --> 00:02:04,463
+Le total du Nord vaut deux mille sept cent cinquante euros.
+
+28
+00:02:06,503 --> 00:02:09,918
+Voici le troisième exemple, avec deux conditions.
+
+29
+00:02:10,708 --> 00:02:12,521
+On veut les primes Auto du Sud.
+
+30
+00:02:13,311 --> 00:02:18,166
+En C7, on écrit
+
+31
+00:02:18,206 --> 00:02:33,505
+=SOMMEPROD((B2:B6="Sud")*(D2:D6="Auto")*C2:C6).
+
+32
+00:02:34,295 --> 00:02:39,088
+Le premier test vaut un pour les contrats du Sud, et le second pour les contrats
+
+33
+00:02:39,128 --> 00:02:39,390
+Auto.
+
+34
+00:02:40,180 --> 00:02:45,841
+Leur produit vaut un seulement quand les deux sont vrais, ici pour le seul contrat
+
+35
+00:02:45,881 --> 00:02:46,258
+P-505.
+
+36
+00:02:47,048 --> 00:02:49,045
+Le total vaut neuf cents euros.
+
+37
+00:02:51,085 --> 00:02:53,598
+Attention à une erreur fréquente.
+
+38
+00:02:54,388 --> 00:03:00,440
+On a écrit SOMMEPROD avec la plage B2 à B4, de trois lignes, et la plage C2 à C5,
+
+39
+00:03:00,480 --> 00:03:01,718
+de quatre lignes.
+
+40
+00:03:02,508 --> 00:03:06,724
+Excel ne peut pas associer les lignes, et il renvoie l'erreur #VALEUR!.
+
+41
+00:03:07,514 --> 00:03:12,707
+Les plages doivent avoir la même taille, ici B2 à B4 et C2 à C4.
+
+42
+00:03:14,750 --> 00:03:16,908
+Voici le cinquième exercice.
+
+43
+00:03:17,698 --> 00:03:23,002
+Avec SOMMEPROD, calcule en C7 le total des primes du produit Santé, puis en C8 le
+
+44
+00:03:23,042 --> 00:03:26,631
+total des primes à la fois du Nord et du produit Santé.
+
+45
+00:03:27,421 --> 00:03:29,595
+Écris les formules et les résultats.
+
+46
+00:03:30,385 --> 00:03:32,633
+Mets la vidéo en pause et cherche.
+
+47
+00:03:39,173 --> 00:03:41,080
+Voici maintenant la correction.
+
+48
+00:03:41,870 --> 00:03:55,594
+En C7, on écrit =SOMMEPROD((D2:D6="Santé")*C2:C6).
+
+49
+00:03:56,384 --> 00:04:01,581
+Le test vaut un pour P-502 et P-504, les deux contrats Santé.
+
+50
+00:04:02,371 --> 00:04:06,655
+Le total vaut mille trois cent cinquante plus mille trois cent vingt, soit deux
+
+51
+00:04:06,695 --> 00:04:08,188
+mille six cent soixante-dix.
+
+52
+00:04:08,978 --> 00:04:20,293
+En C8, on multiplie les deux tests, et on écrit
+
+53
+00:04:20,333 --> 00:04:32,131
+=SOMMEPROD((B2:B6="Nord")*(D2:D6="Santé")*C2:C6).
+
+54
+00:04:32,921 --> 00:04:37,562
+Seul P-504 passe les deux tests, et le total vaut mille trois cent vingt.
+
+55
+00:04:40,097 --> 00:04:41,292
+Ce qu'il faut retenir.
+
+56
+00:04:42,082 --> 00:04:45,230
+SOMMEPROD multiplie ligne par ligne, puis additionne.
+
+57
+00:04:46,020 --> 00:04:50,237
+Un test sur une plage vaut un ou zéro, et sert de condition.
+
+58
+00:04:51,027 --> 00:04:53,742
+On multiplie les tests pour cumuler les conditions.
+
+59
+00:04:54,532 --> 00:04:56,531
+Et toutes les plages ont la même taille.
+

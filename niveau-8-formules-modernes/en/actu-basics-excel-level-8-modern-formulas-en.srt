@@ -1,0 +1,1988 @@
+1
+00:00:10,667 --> 00:00:12,973
+Hello and welcome to Actu-Basics!
+
+2
+00:00:13,613 --> 00:00:17,117
+In this video, you follow all of
+Excel Level 8, modern formulas.
+
+3
+00:00:17,907 --> 00:00:22,367
+There are six lessons, then six fully
+worked exercises, and finally a project,
+
+4
+00:00:22,407 --> 00:00:24,963
+an insurer's rate table
+in a single function.
+
+5
+00:00:26,303 --> 00:00:27,692
+Let's start with an exam question.
+
+6
+00:00:28,482 --> 00:00:32,838
+At Actu-Basics Insurance, a fictional
+company, the premium of a policy is the
+
+7
+00:00:32,878 --> 00:00:36,206
+base, multiplied by an age
+factor and by a regional factor.
+
+8
+00:00:36,996 --> 00:00:40,907
+How can you write this rule only once,
+without nested IFs, so that the whole
+
+9
+00:00:40,947 --> 00:00:44,858
+workbook uses it, and you only need to
+edit one place when a factor changes?
+
+10
+00:00:45,798 --> 00:00:46,704
+Keep your method in mind.
+
+11
+00:00:47,494 --> 00:00:50,131
+By the end of the video, you will
+be able to write this function.
+
+12
+00:00:52,475 --> 00:00:56,514
+Let's begin with the first chapter, IFS
+and SWITCH, to choose between several
+
+13
+00:00:56,554 --> 00:00:57,838
+cases without nested IFs.
+
+14
+00:00:59,375 --> 00:01:00,785
+Here is the definition first.
+
+15
+00:01:01,575 --> 00:01:06,203
+The IFS function takes pairs, a test and
+then the value to return if that test is
+
+16
+00:01:06,243 --> 00:01:06,491
+true.
+
+17
+00:01:07,281 --> 00:01:10,712
+Excel checks the pairs in order,
+and the first true test wins.
+
+18
+00:01:11,502 --> 00:01:15,368
+You often finish with the test TRUE, which
+is always true, to give a default value.
+
+19
+00:01:16,158 --> 00:01:20,253
+The SWITCH function takes an expression
+and compares it with a list of values,
+
+20
+00:01:20,293 --> 00:01:22,586
+each with its result,
+then a default result.
+
+21
+00:01:23,376 --> 00:01:28,062
+In both cases, there is only one set of
+brackets, instead of several nested IFs.
+
+22
+00:01:29,402 --> 00:01:32,144
+In plain words, IFS is a railway switch.
+
+23
+00:01:32,934 --> 00:01:35,914
+You go down the list of questions,
+and you stop at the first yes.
+
+24
+00:01:36,704 --> 00:01:38,072
+SWITCH is more like a cloakroom.
+
+25
+00:01:38,862 --> 00:01:42,441
+You look for the tag that matches,
+and you take what is stored behind it.
+
+26
+00:01:43,781 --> 00:01:44,985
+Here is a first example.
+
+27
+00:01:45,775 --> 00:01:50,125
+At Actu-Basics Insurance, a fictional
+company, the age of the insured gives a
+
+28
+00:01:50,165 --> 00:01:50,410
+band.
+
+29
+00:01:51,200 --> 00:01:55,787
+Under twenty-five, that's Young, under
+sixty, that's Adult, and otherwise it's
+
+30
+00:01:55,827 --> 00:01:56,202
+Senior.
+
+31
+00:01:56,992 --> 00:02:00,221
+In C2, you write
+
+32
+00:02:00,261 --> 00:02:10,029
+=IFS(B2<25,"Young",B2<60,"Adult",TRUE,"Senior").
+
+33
+00:02:10,819 --> 00:02:15,294
+For P-501, twenty-two is less than
+twenty-five, the first test is true, and
+
+34
+00:02:15,334 --> 00:02:16,498
+Excel returns Young.
+
+35
+00:02:17,288 --> 00:02:19,363
+You copy the formula down to C6.
+
+36
+00:02:20,153 --> 00:02:23,285
+Let's look at P-504, who
+is exactly twenty-five.
+
+37
+00:02:24,075 --> 00:02:26,698
+The test twenty-five less
+than twenty-five is false.
+
+38
+00:02:27,488 --> 00:02:30,086
+The next test is true, so P-504 is Adult.
+
+39
+00:02:32,126 --> 00:02:33,599
+Let's move on to the second example.
+
+40
+00:02:34,389 --> 00:02:38,353
+Each region has a factor, one point one
+for the North, zero point nine for the
+
+41
+00:02:38,393 --> 00:02:39,945
+South, and one everywhere else.
+
+42
+00:02:40,735 --> 00:02:50,448
+In C2, you write
+=SWITCH(B2,"North",1.1,"South",0.9,1).
+
+43
+00:02:51,238 --> 00:02:53,194
+Excel compares B2 with the list.
+
+44
+00:02:53,984 --> 00:02:56,304
+B2 is North, so the
+result is one point one.
+
+45
+00:02:57,094 --> 00:02:58,073
+You copy the formula.
+
+46
+00:02:58,863 --> 00:03:00,442
+The South gets zero point nine.
+
+47
+00:03:01,232 --> 00:03:04,958
+For the East, no value in the list
+matches, and Excel takes the last
+
+48
+00:03:04,998 --> 00:03:06,785
+argument, the default value, one.
+
+49
+00:03:08,825 --> 00:03:10,193
+Here is the third example.
+
+50
+00:03:10,983 --> 00:03:13,187
+Before, you wrote the
+band with two nested IFs.
+
+51
+00:03:13,977 --> 00:03:17,857
+The second IF hides in the third argument
+of the first one, and you have to close
+
+52
+00:03:17,897 --> 00:03:19,019
+two brackets at the end.
+
+53
+00:03:19,809 --> 00:03:22,664
+With more cases, the
+formula becomes unreadable.
+
+54
+00:03:23,454 --> 00:03:25,843
+So you replace the nested IFs with IFS.
+
+55
+00:03:26,633 --> 00:03:30,938
+The five bands stay the same, and each
+case reads as a pair, a test and then its
+
+56
+00:03:30,978 --> 00:03:31,264
+value.
+
+57
+00:03:33,304 --> 00:03:34,717
+Watch out for a common mistake.
+
+58
+00:03:35,507 --> 00:03:39,048
+Here, the test under sixty was written
+before the test under twenty-five.
+
+59
+00:03:39,838 --> 00:03:44,654
+For P-501, twenty-two is less than sixty,
+this first test is true, and Excel returns
+
+60
+00:03:44,694 --> 00:03:45,001
+Adult.
+
+61
+00:03:45,791 --> 00:03:47,731
+The test for under
+twenty-five is never reached.
+
+62
+00:03:48,521 --> 00:03:51,447
+You must write the tests from the
+strictest to the widest, first under
+
+63
+00:03:51,487 --> 00:03:52,718
+twenty-five, then under sixty.
+
+64
+00:03:54,758 --> 00:03:55,955
+Here are the key points.
+
+65
+00:03:56,745 --> 00:04:00,826
+IFS takes pairs, a test and then a
+value, and the first true test wins.
+
+66
+00:04:01,616 --> 00:04:05,276
+You write the tests from the strictest to
+the widest, and you finish with TRUE for
+
+67
+00:04:05,316 --> 00:04:06,088
+the default value.
+
+68
+00:04:06,878 --> 00:04:09,764
+SWITCH compares an expression with
+a list, with a default result.
+
+69
+00:04:10,554 --> 00:04:12,154
+And you no longer need nested IFs.
+
+70
+00:04:14,116 --> 00:04:15,900
+You can choose between several cases.
+
+71
+00:04:16,690 --> 00:04:20,736
+Second chapter, IFERROR and
+IFNA, to replace expected errors.
+
+72
+00:04:22,273 --> 00:04:23,625
+Here is the definition first.
+
+73
+00:04:24,415 --> 00:04:28,695
+The IFERROR function calculates a value,
+and if that value is an error, whatever it
+
+74
+00:04:28,735 --> 00:04:31,037
+may be, it replaces it
+with what you give it.
+
+75
+00:04:31,827 --> 00:04:34,558
+The IFNA function is more precise.
+
+76
+00:04:35,348 --> 00:04:40,420
+It replaces only the #N/A error, which
+lookup functions return when the value you
+
+77
+00:04:40,460 --> 00:04:41,808
+look for is not found.
+
+78
+00:04:42,598 --> 00:04:46,560
+With IFNA, other errors stay visible, and
+a badly written formula shows straight
+
+79
+00:04:46,600 --> 00:04:46,810
+away.
+
+80
+00:04:48,150 --> 00:04:52,228
+In plain words, IFERROR is a big net that
+catches everything that falls, even what
+
+81
+00:04:52,268 --> 00:04:53,684
+you would have wanted to see.
+
+82
+00:04:54,474 --> 00:04:59,083
+IFNA is a targeted net, which only catches
+the expected case, the value that cannot
+
+83
+00:04:59,123 --> 00:04:59,587
+be found.
+
+84
+00:05:00,927 --> 00:05:02,131
+Here is a first example.
+
+85
+00:05:02,921 --> 00:05:05,594
+The claims ratio divides
+the claims by the premium.
+
+86
+00:05:06,384 --> 00:05:11,233
+For P-501, four hundred divided by one
+thousand gives forty percent, and for
+
+87
+00:05:11,273 --> 00:05:16,186
+P-502, nine hundred divided by one
+thousand five hundred gives sixty percent.
+
+88
+00:05:16,976 --> 00:05:21,773
+But P-503 is cancelled, its premium is
+zero, and the division by zero returns
+
+89
+00:05:21,813 --> 00:05:22,213
+#DIV/0!
+
+90
+00:05:22,853 --> 00:05:33,137
+You wrap the calculation in IFERROR, and
+you write =IFERROR(C2/B2,"No premium").
+
+91
+00:05:33,927 --> 00:05:37,267
+P-503 now shows No premium,
+instead of the error.
+
+92
+00:05:39,307 --> 00:05:40,782
+Let's move on to the second example.
+
+93
+00:05:41,572 --> 00:05:45,293
+In C2, XLOOKUP looks for the
+product code in the Products table.
+
+94
+00:05:46,083 --> 00:05:49,197
+It finds Car for P-501
+and Health for P-502.
+
+95
+00:05:49,987 --> 00:05:55,442
+But the life insurance code of P-503 is
+not in the table, and XLOOKUP returns
+
+96
+00:05:55,482 --> 00:05:55,799
+#N/A.
+
+97
+00:05:56,589 --> 00:06:02,182
+You wrap the lookup in IFNA, and you write
+
+98
+00:06:02,222 --> 00:06:10,229
+=IFNA(XLOOKUP(B2,Products[Code],Products[Label]),"Unknown").
+
+99
+00:06:11,019 --> 00:06:12,862
+The missing code now shows Unknown.
+
+100
+00:06:14,902 --> 00:06:17,701
+Here is the third example,
+to choose between the two.
+
+101
+00:06:18,491 --> 00:06:22,689
+Here, there is a typo in the name of
+the function, XLOOKP without the U.
+
+102
+00:06:23,479 --> 00:06:27,654
+Excel returns the error #NAME?, but
+IFERROR hides it, and all three policies
+
+103
+00:06:27,694 --> 00:06:29,540
+show Unknown, even Car and Health.
+
+104
+00:06:30,330 --> 00:06:35,969
+With IFNA, the name error stays visible,
+because only the #N/A error is replaced.
+
+105
+00:06:36,759 --> 00:06:41,769
+So you see the typo, you fix the name of
+the function, and only the truly missing
+
+106
+00:06:41,809 --> 00:06:42,954
+code shows Unknown.
+
+107
+00:06:44,994 --> 00:06:46,407
+Watch out for a common mistake.
+
+108
+00:06:47,197 --> 00:06:52,807
+Here the error was replaced with zero,
+with IFERROR, C2 divided by B2, comma,
+
+109
+00:06:52,847 --> 00:06:53,174
+zero.
+
+110
+00:06:53,964 --> 00:06:57,855
+P-503 shows zero percent, as
+if this policy had no claims.
+
+111
+00:06:58,645 --> 00:07:02,793
+And the average of the ratios drops to
+thirty-three point three percent, instead
+
+112
+00:07:02,833 --> 00:07:03,264
+of fifty.
+
+113
+00:07:04,054 --> 00:07:08,120
+With the text No premium, AVERAGE ignores
+the cell, and the average of forty and
+
+114
+00:07:08,160 --> 00:07:09,660
+sixty does give fifty percent.
+
+115
+00:07:11,700 --> 00:07:12,905
+Here are the key points.
+
+116
+00:07:13,695 --> 00:07:18,344
+IFERROR replaces every error,
+and IFNA only the #N/A error.
+
+117
+00:07:19,134 --> 00:07:23,674
+For a lookup, you prefer IFNA, because
+a formula typo must stay visible.
+
+118
+00:07:24,464 --> 00:07:28,383
+And you replace an error with a clear
+text, never with a fake zero that skews
+
+119
+00:07:28,423 --> 00:07:29,257
+the calculations.
+
+120
+00:07:31,224 --> 00:07:32,602
+The errors are under control.
+
+121
+00:07:33,392 --> 00:07:37,585
+Third chapter, the LET function, to give
+a name to the steps of a calculation.
+
+122
+00:07:39,121 --> 00:07:40,531
+Here is the definition first.
+
+123
+00:07:41,321 --> 00:07:46,074
+The LET function takes pairs, a name and
+then its value, and finally a calculation
+
+124
+00:07:46,114 --> 00:07:47,360
+that uses these names.
+
+125
+00:07:48,150 --> 00:07:52,381
+Each value is calculated only once, even
+if its name comes back several times.
+
+126
+00:07:53,171 --> 00:07:55,157
+A name can be used in
+the following values.
+
+127
+00:07:55,947 --> 00:07:59,427
+And the last argument is always the
+calculation that the formula returns.
+
+128
+00:08:00,767 --> 00:08:04,081
+In plain words, LET does
+what you do on a maths paper.
+
+129
+00:08:04,871 --> 00:08:08,654
+Let p equal the base times the
+factor, then calculate with p.
+
+130
+00:08:09,444 --> 00:08:12,579
+The formula then reads like a
+line of reasoning, step by step.
+
+131
+00:08:13,919 --> 00:08:15,123
+Here is a first example.
+
+132
+00:08:15,913 --> 00:08:20,168
+The premium is the base times the factor,
+with a five percent discount when it goes
+
+133
+00:08:20,208 --> 00:08:22,083
+over one thousand five hundred euros.
+
+134
+00:08:22,873 --> 00:08:33,598
+Without LET, you write
+=IF(B2*C2>1500,B2*C2*0.95,B2*C2).
+
+135
+00:08:34,388 --> 00:08:37,133
+The product B2 times
+C2 appears three times.
+
+136
+00:08:37,923 --> 00:08:42,545
+For P-501, one thousand times one point
+three gives one thousand three hundred,
+
+137
+00:08:42,585 --> 00:08:43,548
+with no discount.
+
+138
+00:08:44,338 --> 00:08:59,042
+You name this product p, and you write
+=LET(p,B2*C2,IF(p>1500,p*0.95,p)).
+
+139
+00:08:59,832 --> 00:09:00,811
+You copy the formula.
+
+140
+00:09:01,601 --> 00:09:05,762
+For P-502, one thousand five hundred times
+one point two gives one thousand eight
+
+141
+00:09:05,802 --> 00:09:09,860
+hundred, which is over the threshold,
+and the discount gives one thousand seven
+
+142
+00:09:09,900 --> 00:09:10,690
+hundred and ten.
+
+143
+00:09:11,480 --> 00:09:14,585
+The result is the same,
+but p is written only once.
+
+144
+00:09:16,625 --> 00:09:18,098
+Let's move on to the second example.
+
+145
+00:09:18,888 --> 00:09:20,776
+You can set several names in the same LET.
+
+146
+00:09:21,566 --> 00:09:26,014
+In D2, you now write
+
+147
+00:09:26,054 --> 00:09:39,028
+=LET(base,B2,factor,C2,p,base*factor,IF(p>1500,p*0.95,p)).
+
+148
+00:09:39,818 --> 00:09:45,770
+The base is in B2, the factor in C2, and p
+is calculated with the two previous names,
+
+149
+00:09:45,810 --> 00:09:47,039
+base times factor.
+
+150
+00:09:47,829 --> 00:09:51,938
+The premiums don't change, but the formula
+reads like a sentence, without looking up
+
+151
+00:09:51,978 --> 00:09:53,124
+what each cell contains.
+
+152
+00:09:55,164 --> 00:09:57,712
+Here is the third example,
+a trick to check a formula.
+
+153
+00:09:58,502 --> 00:10:02,470
+On the row of P-502, you replace the
+final calculation with the name p.
+
+154
+00:10:03,260 --> 00:10:06,334
+The cell shows one thousand eight
+hundred, the value of this step.
+
+155
+00:10:07,124 --> 00:10:11,021
+You can see that it is indeed over one
+thousand five hundred, so the discount
+
+156
+00:10:11,061 --> 00:10:11,583
+must apply.
+
+157
+00:10:12,373 --> 00:10:15,795
+Then you put the final calculation back,
+and the cell returns to one thousand seven
+
+158
+00:10:15,835 --> 00:10:16,462
+hundred and ten.
+
+159
+00:10:18,502 --> 00:10:19,915
+Watch out for a common mistake.
+
+160
+00:10:20,705 --> 00:10:25,371
+Here LET was written with the name p and
+its value, then the bracket was closed.
+
+161
+00:10:26,161 --> 00:10:30,152
+You confirm, and Excel refuses the
+formula, with the message too few
+
+162
+00:10:30,192 --> 00:10:30,745
+arguments.
+
+163
+00:10:31,535 --> 00:10:34,796
+The final calculation is
+missing, the last argument.
+
+164
+00:10:35,586 --> 00:10:39,564
+You add the calculation after the pairs,
+and the formula returns one thousand three
+
+165
+00:10:39,604 --> 00:10:39,951
+hundred.
+
+166
+00:10:41,991 --> 00:10:43,188
+Here are the key points.
+
+167
+00:10:43,978 --> 00:10:48,085
+LET takes pairs, a name and its
+value, then the final calculation.
+
+168
+00:10:48,875 --> 00:10:52,189
+Each name is calculated
+once and reused everywhere.
+
+169
+00:10:52,979 --> 00:10:56,069
+To check a step, you briefly replace
+the final calculation with a name.
+
+170
+00:10:56,859 --> 00:10:58,513
+And you never forget the last argument.
+
+171
+00:11:00,489 --> 00:11:02,122
+Your formulas are easier to read.
+
+172
+00:11:02,912 --> 00:11:06,148
+Fourth chapter, dynamic arrays,
+which return whole tables.
+
+173
+00:11:07,685 --> 00:11:09,095
+Here is the definition first.
+
+174
+00:11:09,885 --> 00:11:13,763
+These functions return a whole table,
+which spills over several cells, like
+
+175
+00:11:13,803 --> 00:11:15,173
+FILTER and SORT in Level 4.
+
+176
+00:11:15,963 --> 00:11:20,877
+SEQUENCE creates a series of numbers, with
+a number of rows, of columns, a start and
+
+177
+00:11:20,917 --> 00:11:21,290
+a step.
+
+178
+00:11:22,080 --> 00:11:24,973
+CHOOSECOLS keeps only
+some columns of a table.
+
+179
+00:11:25,763 --> 00:11:27,201
+TAKE keeps the first rows.
+
+180
+00:11:27,991 --> 00:11:30,591
+And VSTACK stacks several
+tables one under the other.
+
+181
+00:11:31,931 --> 00:11:34,521
+In plain words, these
+functions are bricks.
+
+182
+00:11:35,311 --> 00:11:37,594
+Each one takes a table
+and returns another one.
+
+183
+00:11:38,384 --> 00:11:41,557
+You nest them, and you read the
+formula from the inside out.
+
+184
+00:11:42,897 --> 00:11:44,101
+Here is a first example.
+
+185
+00:11:44,891 --> 00:11:47,150
+You prepare a forecast
+table over five years.
+
+186
+00:11:47,940 --> 00:11:54,007
+In A2, you write =SEQUENCE(5,1,2026).
+
+187
+00:11:54,797 --> 00:11:57,789
+Five rows, one column,
+starting at twenty twenty-six.
+
+188
+00:11:58,579 --> 00:12:03,089
+Excel spills the years from twenty
+twenty-six to twenty thirty, from A2 to
+
+189
+00:12:03,129 --> 00:12:03,273
+A6.
+
+190
+00:12:04,063 --> 00:12:08,201
+A fourth argument would give the step, for
+example five, to move forward five years
+
+191
+00:12:08,241 --> 00:12:08,704
+at a time.
+
+192
+00:12:10,744 --> 00:12:12,217
+Let's move on to the second example.
+
+193
+00:12:13,007 --> 00:12:14,573
+You want the three largest premiums.
+
+194
+00:12:15,363 --> 00:12:19,194
+In E2, you write
+
+195
+00:12:19,234 --> 00:12:30,081
+=TAKE(SORT(CHOOSECOLS(Policies,1,3),2,-1),3).
+
+196
+00:12:30,871 --> 00:12:31,862
+You read from the inside.
+
+197
+00:12:32,652 --> 00:12:36,695
+CHOOSECOLS keeps columns one and
+three, the policy and the premium.
+
+198
+00:12:37,485 --> 00:12:41,388
+SORT orders this table by its second
+column, with minus one for descending
+
+199
+00:12:41,428 --> 00:12:41,708
+order.
+
+200
+00:12:42,498 --> 00:12:44,727
+Finally, TAKE keeps the first three rows.
+
+201
+00:12:45,517 --> 00:12:49,875
+The podium appears,
+P-501, P-502 and P-504.
+
+202
+00:12:51,915 --> 00:12:53,283
+Here is the third example.
+
+203
+00:12:54,073 --> 00:12:57,863
+The January policies and the February
+ones are in two structured tables.
+
+204
+00:12:58,653 --> 00:13:04,519
+In D2, you write
+=VSTACK(January,February).
+
+205
+00:13:05,309 --> 00:13:09,509
+Excel puts the February rows just below
+the January ones, and you get four
+
+206
+00:13:09,549 --> 00:13:11,056
+policies in a single table.
+
+207
+00:13:11,846 --> 00:13:15,333
+If you add a row to one of the two
+tables, it also appears in the result.
+
+208
+00:13:17,373 --> 00:13:18,786
+Watch out for a common mistake.
+
+209
+00:13:19,576 --> 00:13:21,608
+Cell A4 holds a note, to check.
+
+210
+00:13:22,398 --> 00:13:26,335
+You write the same SEQUENCE formula
+in A2, and Excel shows #SPILL!
+
+211
+00:13:26,975 --> 00:13:31,290
+The result needs cells A2
+to A6, but A4 is not empty.
+
+212
+00:13:32,080 --> 00:13:35,712
+You clear A4, and Excel
+spills the five years at once.
+
+213
+00:13:37,752 --> 00:13:38,949
+Here are the key points.
+
+214
+00:13:39,739 --> 00:13:41,503
+SEQUENCE creates a series of numbers.
+
+215
+00:13:42,293 --> 00:13:45,349
+CHOOSECOLS keeps columns, and
+TAKE keeps the first rows.
+
+216
+00:13:46,139 --> 00:13:47,955
+VSTACK stacks several tables.
+
+217
+00:13:48,745 --> 00:13:52,766
+You read nested formulas from the inside,
+and you keep the spill range empty.
+
+218
+00:13:54,730 --> 00:13:55,972
+You can return tables.
+
+219
+00:13:56,762 --> 00:14:00,903
+Fifth chapter, SUMPRODUCT, to multiply
+and then add, with conditions.
+
+220
+00:14:02,447 --> 00:14:03,857
+Here is the definition first.
+
+221
+00:14:04,647 --> 00:14:07,574
+SUMPRODUCT takes several
+ranges of the same size.
+
+222
+00:14:08,364 --> 00:14:12,132
+It multiplies the values row by
+row, then adds up all the products.
+
+223
+00:14:12,922 --> 00:14:17,254
+A test on a range, for example regions
+equal to North, gives true or false for
+
+224
+00:14:17,294 --> 00:14:20,281
+each row, which the calculation
+treats as one or zero.
+
+225
+00:14:21,071 --> 00:14:24,118
+By multiplying tests, you apply
+several conditions at once.
+
+226
+00:14:25,458 --> 00:14:28,358
+In plain words, SUMPRODUCT
+makes a till receipt.
+
+227
+00:14:29,148 --> 00:14:33,145
+On each line, the quantity times the
+price, then the total at the bottom.
+
+228
+00:14:33,935 --> 00:14:37,039
+And a test that equals zero simply
+removes the line from the total.
+
+229
+00:14:38,379 --> 00:14:39,583
+Here is a first example.
+
+230
+00:14:40,373 --> 00:14:43,508
+For each product, you know the number
+of policies and the average premium.
+
+231
+00:14:44,298 --> 00:14:50,442
+In C5, you write =SUMPRODUCT(B2:B4,C2:C4).
+
+232
+00:14:51,232 --> 00:14:53,077
+Excel multiplies row by row.
+
+233
+00:14:53,867 --> 00:14:58,681
+One hundred and twenty times one thousand,
+eighty times one thousand four hundred,
+
+234
+00:14:58,721 --> 00:15:00,397
+and fifty times nine hundred.
+
+235
+00:15:01,187 --> 00:15:04,964
+Then it adds them up, one hundred and
+twenty thousand plus one hundred and
+
+236
+00:15:05,004 --> 00:15:09,038
+twelve thousand plus forty-five thousand,
+that is two hundred and seventy-seven
+
+237
+00:15:09,078 --> 00:15:10,431
+thousand euros of premiums.
+
+238
+00:15:12,471 --> 00:15:13,944
+Let's move on to the second example.
+
+239
+00:15:14,734 --> 00:15:16,688
+You want the total of the North premiums.
+
+240
+00:15:17,478 --> 00:15:27,555
+In C7, you write
+=SUMPRODUCT((B2:B6="North")*C2:C6).
+
+241
+00:15:28,345 --> 00:15:32,198
+Excel tests each region, and
+gets one, zero, zero, one, zero.
+
+242
+00:15:32,988 --> 00:15:36,181
+It multiplies these figures by the
+premiums, and only one thousand four
+
+243
+00:15:36,221 --> 00:15:39,369
+hundred and thirty and one thousand
+three hundred and twenty are left.
+
+244
+00:15:40,159 --> 00:15:43,044
+The North total is two thousand
+seven hundred and fifty euros.
+
+245
+00:15:45,084 --> 00:15:47,708
+Here is the third example,
+with two conditions.
+
+246
+00:15:48,498 --> 00:15:50,089
+You want the Car premiums of the South.
+
+247
+00:15:50,879 --> 00:15:54,455
+In C7, you write
+
+248
+00:15:54,495 --> 00:16:05,528
+=SUMPRODUCT((B2:B6="South")*(D2:D6="Car")*C2:C6).
+
+249
+00:16:06,318 --> 00:16:09,974
+The first test equals one for the South
+policies, and the second for the Car
+
+250
+00:16:10,014 --> 00:16:10,412
+policies.
+
+251
+00:16:11,202 --> 00:16:16,004
+Their product equals one only when both
+are true, here for the single policy
+
+252
+00:16:16,044 --> 00:16:16,386
+P-505.
+
+253
+00:16:17,176 --> 00:16:18,817
+The total is nine hundred euros.
+
+254
+00:16:20,857 --> 00:16:22,270
+Watch out for a common mistake.
+
+255
+00:16:23,060 --> 00:16:29,120
+Here SUMPRODUCT was written with the range
+B2 to B4, three rows, and the range C2 to
+
+256
+00:16:29,160 --> 00:16:30,137
+C5, four rows.
+
+257
+00:16:30,927 --> 00:16:34,681
+Excel cannot match the rows,
+and it returns the error #VALUE!
+
+258
+00:16:35,321 --> 00:16:40,251
+The ranges must have the same
+size, here B2 to B4 and C2 to C4.
+
+259
+00:16:42,291 --> 00:16:43,488
+Here are the key points.
+
+260
+00:16:44,278 --> 00:16:47,302
+SUMPRODUCT multiplies
+row by row, then adds up.
+
+261
+00:16:48,092 --> 00:16:51,378
+A test on a range equals one or
+zero, and works as a condition.
+
+262
+00:16:52,168 --> 00:16:54,641
+You multiply the tests to
+combine the conditions.
+
+263
+00:16:55,431 --> 00:16:57,172
+And all the ranges have the same size.
+
+264
+00:16:59,173 --> 00:17:00,015
+One step is left.
+
+265
+00:17:00,805 --> 00:17:05,621
+Sixth chapter, LAMBDA, to create your
+own function and use it across the whole
+
+266
+00:17:05,661 --> 00:17:06,181
+workbook.
+
+267
+00:17:07,717 --> 00:17:09,127
+Here is the definition first.
+
+268
+00:17:09,917 --> 00:17:12,224
+The LAMBDA function
+creates a custom function.
+
+269
+00:17:13,014 --> 00:17:15,818
+It takes parameter names, then
+a calculation that uses them.
+
+270
+00:17:16,608 --> 00:17:20,617
+To test it, you write the values of the
+parameters in brackets, at the very end.
+
+271
+00:17:21,407 --> 00:17:24,437
+Then you give it a name in the
+Formulas tab, with the Name Manager.
+
+272
+00:17:25,227 --> 00:17:29,116
+After that, you use it across the
+whole workbook, like an Excel function.
+
+273
+00:17:30,456 --> 00:17:34,168
+In plain words, a LAMBDA function
+is a recipe in your name.
+
+274
+00:17:34,958 --> 00:17:38,774
+The parameters are the ingredients,
+the calculation is the recipe.
+
+275
+00:17:39,564 --> 00:17:43,372
+You write it only once, and everyone
+can cook it with their own ingredients.
+
+276
+00:17:44,712 --> 00:17:45,916
+Here is a first example.
+
+277
+00:17:46,706 --> 00:17:51,196
+At Actu-Basics Insurance, a fictional tax
+of nine percent is added to the premium.
+
+278
+00:17:51,986 --> 00:17:59,050
+You write the function and
+test it straight away, with
+
+279
+00:17:59,090 --> 00:18:02,207
+=LAMBDA(p,p*1.09)(1000).
+
+280
+00:18:02,997 --> 00:18:06,663
+The parameter p receives the value one
+thousand, written in the last brackets.
+
+281
+00:18:07,453 --> 00:18:12,508
+The calculation gives one thousand times
+one point zero nine, that is one thousand
+
+282
+00:18:12,548 --> 00:18:13,192
+and ninety.
+
+283
+00:18:15,232 --> 00:18:16,705
+Let's move on to the second example.
+
+284
+00:18:17,495 --> 00:18:20,527
+In the Formulas tab, you open
+the Name Manager, then New.
+
+285
+00:18:21,317 --> 00:18:25,612
+You type the name ADDTAX, and in Refers
+to, you write the LAMBDA function, without
+
+286
+00:18:25,652 --> 00:18:26,458
+the test values.
+
+287
+00:18:27,248 --> 00:18:28,242
+Then you click OK.
+
+288
+00:18:29,032 --> 00:18:35,091
+In C2, you write =ADDTAX(B2),
+and you copy the formula.
+
+289
+00:18:35,881 --> 00:18:41,153
+For P-502, one thousand five hundred times
+one point zero nine gives one thousand six
+
+290
+00:18:41,193 --> 00:18:42,653
+hundred and thirty-five.
+
+291
+00:18:43,443 --> 00:18:45,892
+If the tax changes, you
+edit the name only once.
+
+292
+00:18:47,932 --> 00:18:50,355
+Here is the third example,
+with two parameters.
+
+293
+00:18:51,145 --> 00:18:56,488
+You name PRICING the function
+
+294
+00:18:56,528 --> 00:19:07,068
+=LAMBDA(age,base,base*IFS(age<25,1.3,age<60,1,TRUE,1.2)).
+
+295
+00:19:07,858 --> 00:19:09,865
+It multiplies the base by an age factor.
+
+296
+00:19:10,655 --> 00:19:17,208
+In D2, you write =PRICING(B2,C2).
+
+297
+00:19:17,998 --> 00:19:22,692
+P-501 is twenty-two, a young driver, and
+the base of one thousand euros becomes one
+
+298
+00:19:22,732 --> 00:19:24,004
+thousand three hundred.
+
+299
+00:19:24,794 --> 00:19:25,773
+You copy the formula.
+
+300
+00:19:26,563 --> 00:19:31,187
+P-503, at sixty-seven, goes from eight
+hundred to nine hundred and sixty.
+
+301
+00:19:33,227 --> 00:19:34,640
+Watch out for a common mistake.
+
+302
+00:19:35,430 --> 00:19:38,531
+You write the LAMBDA function in a
+cell, with no value for the parameter.
+
+303
+00:19:39,321 --> 00:19:43,102
+Excel shows the error #CALC!, because
+it doesn't know what value to give to p.
+
+304
+00:19:43,892 --> 00:19:46,055
+A LAMBDA on its own calculates nothing.
+
+305
+00:19:46,845 --> 00:19:51,373
+You call it with a value in brackets, here
+A2, or you name it in the Name Manager.
+
+306
+00:19:53,413 --> 00:19:54,610
+Here are the key points.
+
+307
+00:19:55,400 --> 00:19:59,107
+LAMBDA creates your own function,
+with parameters then a calculation.
+
+308
+00:19:59,897 --> 00:20:03,498
+You test it with values in brackets,
+then you name it in the Name Manager.
+
+309
+00:20:04,288 --> 00:20:07,776
+On its own in a cell, without
+a value, it returns #CALC!
+
+310
+00:20:13,115 --> 00:20:14,749
+Now it's time for the exercises.
+
+311
+00:20:15,539 --> 00:20:20,122
+There are six, from simple to exam style,
+then a project that answers the question
+
+312
+00:20:20,162 --> 00:20:20,968
+from the start.
+
+313
+00:20:21,758 --> 00:20:25,656
+For each one, read the task, pause the
+video and work it out, before you look at
+
+314
+00:20:25,696 --> 00:20:26,197
+the answer.
+
+315
+00:20:27,537 --> 00:20:29,075
+Let's start with the first exercise.
+
+316
+00:20:29,865 --> 00:20:34,453
+You reuse the age band formula, and the
+regional factor from the lesson, one point
+
+317
+00:20:34,493 --> 00:20:38,291
+one for the North, zero point nine
+for the South, and one elsewhere.
+
+318
+00:20:39,081 --> 00:20:42,531
+Find the band and the factor
+of these four insured people.
+
+319
+00:20:43,321 --> 00:20:45,844
+Watch out for the insured
+who is exactly sixty.
+
+320
+00:20:46,634 --> 00:20:48,183
+Pause the video and work it out.
+
+321
+00:20:54,723 --> 00:20:55,704
+Here is the answer.
+
+322
+00:20:56,494 --> 00:20:58,665
+Nineteen is under twenty-five, so Young.
+
+323
+00:20:59,455 --> 00:21:01,363
+Thirty is under sixty, so Adult.
+
+324
+00:21:02,153 --> 00:21:07,403
+Exactly sixty is not less than sixty, this
+test is false, and the insured is Senior,
+
+325
+00:21:07,443 --> 00:21:09,355
+like the one aged seventy-five.
+
+326
+00:21:10,145 --> 00:21:11,364
+Now let's look at the factors.
+
+327
+00:21:12,154 --> 00:21:16,285
+The East and the West are not in the
+list, they get the default value, one.
+
+328
+00:21:17,075 --> 00:21:20,738
+The North gives one point one,
+and the South zero point nine.
+
+329
+00:21:23,278 --> 00:21:24,705
+Here is the second exercise.
+
+330
+00:21:25,495 --> 00:21:28,462
+For each situation, which
+error does Excel show?
+
+331
+00:21:29,402 --> 00:21:34,666
+And what should you do, replace the error
+with IFERROR, replace it with IFNA, or fix
+
+332
+00:21:34,706 --> 00:21:35,424
+the formula?
+
+333
+00:21:36,364 --> 00:21:37,913
+Pause the video and work it out.
+
+334
+00:21:44,453 --> 00:21:45,434
+Here is the answer.
+
+335
+00:21:46,224 --> 00:21:49,029
+A division by zero gives the error #DIV/0!
+
+336
+00:21:49,669 --> 00:21:53,916
+It is expected, for a policy with no
+premium, and IFERROR replaces it with a
+
+337
+00:21:53,956 --> 00:21:54,198
+text.
+
+338
+00:21:54,988 --> 00:21:57,977
+A code missing from the
+table gives the error #N/A.
+
+339
+00:21:58,767 --> 00:22:01,527
+You choose IFNA, which
+only replaces that error.
+
+340
+00:22:02,317 --> 00:22:05,581
+Finally, a typo in the name of the
+function gives the error #NAME?
+
+341
+00:22:06,521 --> 00:22:08,961
+You must not hide it,
+you must fix the formula.
+
+342
+00:22:11,501 --> 00:22:12,961
+Here is the third exercise.
+
+343
+00:22:13,751 --> 00:22:16,824
+The base is one thousand
+two hundred euros, in C2.
+
+344
+00:22:17,614 --> 00:22:27,801
+You write the formula
+=LET(t,C2*1.5,f,t*0.1,t+f).
+
+345
+00:22:28,591 --> 00:22:32,294
+What are the names t and f worth, and
+what result does the formula return?
+
+346
+00:22:33,234 --> 00:22:34,783
+Pause the video and work it out.
+
+347
+00:22:41,323 --> 00:22:42,304
+Here is the answer.
+
+348
+00:22:43,094 --> 00:22:47,253
+The name t receives the base multiplied by
+one point five, that is one thousand eight
+
+349
+00:22:47,293 --> 00:22:47,648
+hundred.
+
+350
+00:22:48,438 --> 00:22:51,771
+The name f receives a tenth of t,
+that is one hundred and eighty.
+
+351
+00:22:52,561 --> 00:22:55,939
+The last argument is the
+final calculation, t plus f.
+
+352
+00:22:56,729 --> 00:23:01,363
+So the formula gives one thousand eight
+hundred plus one hundred and eighty, that
+
+353
+00:23:01,403 --> 00:23:04,018
+is one thousand nine
+hundred and eighty euros.
+
+354
+00:23:06,558 --> 00:23:08,133
+Here is the fourth exercise.
+
+355
+00:23:08,923 --> 00:23:12,113
+The Policies table holds the rated
+premiums of the five policies.
+
+356
+00:23:12,903 --> 00:23:16,938
+In E2, write a single formula that shows
+the policy and the premium of the two
+
+357
+00:23:16,978 --> 00:23:19,655
+smallest premiums, from the
+smallest to the largest.
+
+358
+00:23:20,445 --> 00:23:21,994
+Pause the video and work it out.
+
+359
+00:23:28,534 --> 00:23:29,515
+Here is the answer.
+
+360
+00:23:30,305 --> 00:23:34,062
+In E2, you write
+
+361
+00:23:34,102 --> 00:23:44,504
+=TAKE(SORT(CHOOSECOLS(Policies,1,3),2,1),2).
+
+362
+00:23:45,294 --> 00:23:47,750
+CHOOSECOLS keeps the
+policy and the premium.
+
+363
+00:23:48,540 --> 00:23:52,422
+SORT orders the rows by the second column,
+and the one asks for ascending order.
+
+364
+00:23:53,212 --> 00:23:55,280
+Finally, TAKE keeps the first two rows.
+
+365
+00:23:56,070 --> 00:23:57,574
+The result then spills.
+
+366
+00:23:58,364 --> 00:24:02,973
+P-505, nine hundred euros, then
+P-503, nine hundred and sixty euros.
+
+367
+00:24:05,513 --> 00:24:06,864
+Here is the fifth exercise.
+
+368
+00:24:07,654 --> 00:24:12,390
+With SUMPRODUCT, work out in C7 the total
+of the Health premiums, then in C8 the
+
+369
+00:24:12,430 --> 00:24:15,554
+total of the premiums that
+are both North and Health.
+
+370
+00:24:16,344 --> 00:24:18,062
+Write the formulas and the results.
+
+371
+00:24:18,852 --> 00:24:20,401
+Pause the video and work it out.
+
+372
+00:24:26,941 --> 00:24:27,922
+Here is the answer.
+
+373
+00:24:28,712 --> 00:24:38,876
+In C7, you write
+=SUMPRODUCT((D2:D6="Health")*C2:C6).
+
+374
+00:24:39,666 --> 00:24:43,483
+The test equals one for P-502 and
+P-504, the two Health policies.
+
+375
+00:24:44,273 --> 00:24:48,422
+The total is one thousand three hundred
+and fifty plus one thousand three hundred
+
+376
+00:24:48,462 --> 00:24:51,370
+and twenty, that is two thousand
+six hundred and seventy.
+
+377
+00:24:52,160 --> 00:24:59,547
+In C8, you multiply the
+two tests, and you write
+
+378
+00:24:59,587 --> 00:25:07,593
+=SUMPRODUCT((B2:B6="North")*(D2:D6="Health")*C2:C6).
+
+379
+00:25:08,383 --> 00:25:12,720
+Only P-504 passes both tests, and the
+total is one thousand three hundred and
+
+380
+00:25:12,760 --> 00:25:13,118
+twenty.
+
+381
+00:25:15,658 --> 00:25:18,142
+Here is the sixth exercise, exam style.
+
+382
+00:25:18,932 --> 00:25:23,409
+The LAMBDA function was named MARGIN,
+with two parameters, the premium and the
+
+383
+00:25:23,449 --> 00:25:26,247
+claims, and the calculation
+premium minus claims.
+
+384
+00:25:27,037 --> 00:25:33,247
+What does =MARGIN(B2,C2)
+return for each policy?
+
+385
+00:25:34,187 --> 00:25:38,088
+And what does the LAMBDA function return
+on its own, written in a cell without a
+
+386
+00:25:38,128 --> 00:25:38,384
+value?
+
+387
+00:25:39,324 --> 00:25:40,873
+Pause the video and work it out.
+
+388
+00:25:47,413 --> 00:25:48,394
+Here is the answer.
+
+389
+00:25:49,184 --> 00:25:53,189
+For P-501, one thousand minus
+four hundred gives six hundred.
+
+390
+00:25:53,979 --> 00:25:58,709
+For P-502, one thousand five hundred
+minus nine hundred also gives six hundred.
+
+391
+00:25:59,499 --> 00:26:03,624
+For P-503, eight hundred minus one
+thousand gives minus two hundred.
+
+392
+00:26:04,414 --> 00:26:07,735
+The margin is negative, because the
+claims are higher than the premium.
+
+393
+00:26:08,525 --> 00:26:12,823
+Finally, the LAMBDA function on its own,
+without values, returns the error #CALC!
+
+394
+00:26:15,363 --> 00:26:18,857
+Here, finally, is the Level 8
+project, the question from the start.
+
+395
+00:26:19,647 --> 00:26:23,815
+The premium of a policy is the base,
+multiplied by an age factor and by a
+
+396
+00:26:23,855 --> 00:26:24,737
+regional factor.
+
+397
+00:26:25,527 --> 00:26:29,432
+The age factor is one point three
+under twenty-five, one under sixty, and
+
+398
+00:26:29,472 --> 00:26:30,729
+otherwise one point two.
+
+399
+00:26:31,519 --> 00:26:36,101
+The regional factor is one point one for
+the North, zero point nine for the South,
+
+400
+00:26:36,141 --> 00:26:37,116
+and one elsewhere.
+
+401
+00:26:37,906 --> 00:26:40,955
+Create a PREMIUM function,
+with LET and LAMBDA.
+
+402
+00:26:41,745 --> 00:26:45,804
+Then work out the five premiums, the
+North total with SUMPRODUCT, and the grand
+
+403
+00:26:45,844 --> 00:26:46,115
+total.
+
+404
+00:26:46,905 --> 00:26:48,640
+Pause the video, and write it all.
+
+405
+00:26:59,180 --> 00:27:00,161
+Here is the answer.
+
+406
+00:27:00,951 --> 00:27:03,943
+In the Name Manager, you
+create the name PREMIUM.
+
+407
+00:27:04,733 --> 00:27:08,594
+The LAMBDA function takes three
+parameters, the age, the region and the
+
+408
+00:27:08,634 --> 00:27:08,869
+base.
+
+409
+00:27:09,659 --> 00:27:14,444
+Inside a LET, the name af receives
+the age factor, calculated with IFS.
+
+410
+00:27:15,234 --> 00:27:18,932
+The name rf receives the regional
+factor, calculated with SWITCH.
+
+411
+00:27:19,722 --> 00:27:23,644
+The final calculation is the
+product of the base by af and by rf.
+
+412
+00:27:25,684 --> 00:27:32,841
+In E2, you write =PREMIUM(B2,C2,D2).
+
+413
+00:27:33,631 --> 00:27:38,045
+For P-501, twenty-two years old in the
+North, one thousand times one point three
+
+414
+00:27:38,085 --> 00:27:41,552
+times one point one gives one
+thousand four hundred and thirty.
+
+415
+00:27:42,342 --> 00:27:43,321
+You copy the formula.
+
+416
+00:27:44,111 --> 00:27:50,179
+P-502 gives one thousand three hundred and
+fifty, P-503 nine hundred and sixty, P-504
+
+417
+00:27:50,219 --> 00:27:54,635
+one thousand three hundred and
+twenty, and P-505 nine hundred.
+
+418
+00:27:55,425 --> 00:27:59,400
+In E7, the sum of the North premiums is
+two thousand seven hundred and fifty.
+
+419
+00:28:00,190 --> 00:28:04,215
+In E8, the grand total is five
+thousand nine hundred and sixty euros.
+
+420
+00:28:05,005 --> 00:28:07,930
+If a factor changes, you edit
+the PREMIUM function only once.
+
+421
+00:28:10,970 --> 00:28:12,182
+Let's sum up Level 8.
+
+422
+00:28:12,972 --> 00:28:15,118
+IFS and SWITCH replace nested IFs.
+
+423
+00:28:15,908 --> 00:28:20,986
+IFERROR replaces an expected error,
+and IFNA only replaces the #N/A error.
+
+424
+00:28:21,776 --> 00:28:24,180
+LET gives a name to the
+steps of a calculation.
+
+425
+00:28:24,970 --> 00:28:29,725
+SEQUENCE, CHOOSECOLS, TAKE and VSTACK
+return whole tables, as long as the spill
+
+426
+00:28:29,765 --> 00:28:30,636
+range is empty.
+
+427
+00:28:31,426 --> 00:28:35,623
+SUMPRODUCT makes totals with conditions,
+and LAMBDA creates your own function.
+
+428
+00:28:37,663 --> 00:28:40,810
+If this video helped you, like
+it, share it and subscribe.
+
+429
+00:28:41,600 --> 00:28:45,531
+And tell me in the comments how many
+exercises you got right out of six, and
+
+430
+00:28:45,571 --> 00:28:48,300
+which old formula you will
+replace with a modern one!
+
+431
+00:28:49,640 --> 00:28:53,851
+Coming next is Level 9, simulation
+and financial calculations.
+
+432
+00:28:54,641 --> 00:28:58,610
+You will build scenario tables, goal
+seeks, loans and investments, with the
+
+433
+00:28:58,650 --> 00:28:59,946
+formulas from this level.
+
+434
+00:29:01,286 --> 00:29:03,016
+Thank you for following all of Level 8.
+
+435
+00:29:03,806 --> 00:29:07,191
+Well done for your work, and see
+you very soon on Actu-Basics!
+

@@ -1,0 +1,240 @@
+1
+00:00:01,203 --> 00:00:02,445
+You can return tables.
+
+2
+00:00:03,235 --> 00:00:07,376
+Fifth chapter, SUMPRODUCT, to multiply and then add, with conditions.
+
+3
+00:00:08,920 --> 00:00:10,330
+Here is the definition first.
+
+4
+00:00:11,120 --> 00:00:14,047
+SUMPRODUCT takes several ranges of the same size.
+
+5
+00:00:14,837 --> 00:00:18,605
+It multiplies the values row by row, then adds up all the products.
+
+6
+00:00:19,395 --> 00:00:23,727
+A test on a range, for example regions equal to North, gives true or false for
+
+7
+00:00:23,767 --> 00:00:26,754
+each row, which the calculation treats as one or zero.
+
+8
+00:00:27,544 --> 00:00:30,591
+By multiplying tests, you apply several conditions at once.
+
+9
+00:00:31,931 --> 00:00:34,831
+In plain words, SUMPRODUCT makes a till receipt.
+
+10
+00:00:35,621 --> 00:00:39,618
+On each line, the quantity times the price, then the total at the bottom.
+
+11
+00:00:40,408 --> 00:00:43,512
+And a test that equals zero simply removes the line from the total.
+
+12
+00:00:44,852 --> 00:00:46,056
+Here is a first example.
+
+13
+00:00:46,846 --> 00:00:49,981
+For each product, you know the number of policies and the average premium.
+
+14
+00:00:50,771 --> 00:00:56,915
+In C5, you write =SUMPRODUCT(B2:B4,C2:C4).
+
+15
+00:00:57,705 --> 00:00:59,550
+Excel multiplies row by row.
+
+16
+00:01:00,340 --> 00:01:05,154
+One hundred and twenty times one thousand, eighty times one thousand four hundred,
+
+17
+00:01:05,194 --> 00:01:06,870
+and fifty times nine hundred.
+
+18
+00:01:07,660 --> 00:01:11,437
+Then it adds them up, one hundred and twenty thousand plus one hundred and
+
+19
+00:01:11,477 --> 00:01:15,511
+twelve thousand plus forty-five thousand, that is two hundred and seventy-seven
+
+20
+00:01:15,551 --> 00:01:16,904
+thousand euros of premiums.
+
+21
+00:01:18,944 --> 00:01:20,417
+Let's move on to the second example.
+
+22
+00:01:21,207 --> 00:01:23,161
+You want the total of the North premiums.
+
+23
+00:01:23,951 --> 00:01:34,028
+In C7, you write =SUMPRODUCT((B2:B6="North")*C2:C6).
+
+24
+00:01:34,818 --> 00:01:38,671
+Excel tests each region, and gets one, zero, zero, one, zero.
+
+25
+00:01:39,461 --> 00:01:42,654
+It multiplies these figures by the premiums, and only one thousand four
+
+26
+00:01:42,694 --> 00:01:45,842
+hundred and thirty and one thousand three hundred and twenty are left.
+
+27
+00:01:46,632 --> 00:01:49,517
+The North total is two thousand seven hundred and fifty euros.
+
+28
+00:01:51,557 --> 00:01:54,181
+Here is the third example, with two conditions.
+
+29
+00:01:54,971 --> 00:01:56,562
+You want the Car premiums of the South.
+
+30
+00:01:57,352 --> 00:02:00,928
+In C7, you write
+
+31
+00:02:00,968 --> 00:02:12,001
+=SUMPRODUCT((B2:B6="South")*(D2:D6="Car")*C2:C6).
+
+32
+00:02:12,791 --> 00:02:16,447
+The first test equals one for the South policies, and the second for the Car
+
+33
+00:02:16,487 --> 00:02:16,885
+policies.
+
+34
+00:02:17,675 --> 00:02:22,477
+Their product equals one only when both are true, here for the single policy
+
+35
+00:02:22,517 --> 00:02:22,859
+P-505.
+
+36
+00:02:23,649 --> 00:02:25,290
+The total is nine hundred euros.
+
+37
+00:02:27,330 --> 00:02:28,743
+Watch out for a common mistake.
+
+38
+00:02:29,533 --> 00:02:35,593
+Here SUMPRODUCT was written with the range B2 to B4, three rows, and the range C2 to
+
+39
+00:02:35,633 --> 00:02:36,610
+C5, four rows.
+
+40
+00:02:37,400 --> 00:02:41,154
+Excel cannot match the rows, and it returns the error #VALUE!
+
+41
+00:02:41,794 --> 00:02:46,724
+The ranges must have the same size, here B2 to B4 and C2 to C4.
+
+42
+00:02:48,758 --> 00:02:50,109
+Here is the fifth exercise.
+
+43
+00:02:50,899 --> 00:02:55,635
+With SUMPRODUCT, work out in C7 the total of the Health premiums, then in C8 the
+
+44
+00:02:55,675 --> 00:02:58,799
+total of the premiums that are both North and Health.
+
+45
+00:02:59,589 --> 00:03:01,307
+Write the formulas and the results.
+
+46
+00:03:02,097 --> 00:03:03,646
+Pause the video and work it out.
+
+47
+00:03:10,186 --> 00:03:11,167
+Here is the answer.
+
+48
+00:03:11,957 --> 00:03:22,121
+In C7, you write =SUMPRODUCT((D2:D6="Health")*C2:C6).
+
+49
+00:03:22,911 --> 00:03:26,728
+The test equals one for P-502 and P-504, the two Health policies.
+
+50
+00:03:27,518 --> 00:03:31,667
+The total is one thousand three hundred and fifty plus one thousand three hundred
+
+51
+00:03:31,707 --> 00:03:34,615
+and twenty, that is two thousand six hundred and seventy.
+
+52
+00:03:35,405 --> 00:03:42,792
+In C8, you multiply the two tests, and you write
+
+53
+00:03:42,832 --> 00:03:50,838
+=SUMPRODUCT((B2:B6="North")*(D2:D6="Health")*C2:C6).
+
+54
+00:03:51,628 --> 00:03:55,965
+Only P-504 passes both tests, and the total is one thousand three hundred and
+
+55
+00:03:56,005 --> 00:03:56,363
+twenty.
+
+56
+00:03:58,904 --> 00:04:00,101
+Here are the key points.
+
+57
+00:04:00,891 --> 00:04:03,915
+SUMPRODUCT multiplies row by row, then adds up.
+
+58
+00:04:04,705 --> 00:04:07,991
+A test on a range equals one or zero, and works as a condition.
+
+59
+00:04:08,781 --> 00:04:11,254
+You multiply the tests to combine the conditions.
+
+60
+00:04:12,044 --> 00:04:13,785
+And all the ranges have the same size.
+

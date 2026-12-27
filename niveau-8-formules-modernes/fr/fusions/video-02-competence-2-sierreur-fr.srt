@@ -1,0 +1,260 @@
+1
+00:00:01,201 --> 00:00:03,372
+Tu sais choisir entre plusieurs cas.
+
+2
+00:00:04,162 --> 00:00:08,977
+Deuxième chapitre, SIERREUR et SI.NON.DISP, pour remplacer les erreurs
+
+3
+00:00:09,017 --> 00:00:09,532
+prévues.
+
+4
+00:00:11,070 --> 00:00:12,982
+Voici d'abord la définition.
+
+5
+00:00:13,772 --> 00:00:18,487
+La fonction SIERREUR calcule une valeur, et si cette valeur est une erreur, quelle
+
+6
+00:00:18,527 --> 00:00:21,618
+qu'elle soit, elle la remplace par ce qu'on lui donne.
+
+7
+00:00:22,408 --> 00:00:25,371
+La fonction SI.NON.DISP est plus précise.
+
+8
+00:00:26,161 --> 00:00:30,822
+Elle remplace seulement l'erreur #N/A, que les fonctions de recherche renvoient quand
+
+9
+00:00:30,862 --> 00:00:32,869
+la valeur cherchée n'est pas trouvée.
+
+10
+00:00:33,659 --> 00:00:38,189
+Avec SI.NON.DISP, les autres erreurs restent visibles, et une formule mal
+
+11
+00:00:38,229 --> 00:00:40,005
+écrite se voit tout de suite.
+
+12
+00:00:41,345 --> 00:00:46,112
+En clair, SIERREUR est un grand filet qui attrape tout ce qui tombe, même ce qu'on
+
+13
+00:00:46,152 --> 00:00:47,167
+aurait voulu voir.
+
+14
+00:00:47,957 --> 00:00:52,739
+SI.NON.DISP est un filet ciblé, qui ne rattrape que le cas prévu, la valeur
+
+15
+00:00:52,779 --> 00:00:53,510
+introuvable.
+
+16
+00:00:54,850 --> 00:00:56,565
+Voici un premier exemple.
+
+17
+00:00:57,355 --> 00:01:01,398
+Le ratio sinistres sur prime divise les sinistres par la prime.
+
+18
+00:01:02,188 --> 00:01:08,033
+Pour P-501, quatre cents divisé par mille donne quarante pour cent, et pour P-502,
+
+19
+00:01:08,073 --> 00:01:12,627
+neuf cents divisé par mille cinq cents donne soixante pour cent.
+
+20
+00:01:13,417 --> 00:01:20,116
+Mais P-503 est résilié, sa prime vaut zéro, et la division par zéro renvoie
+
+21
+00:01:20,156 --> 00:01:20,835
+#DIV/0!.
+
+22
+00:01:21,625 --> 00:01:33,479
+On entoure le calcul avec SIERREUR, et on écrit =SIERREUR(C2/B2;"Sans prime").
+
+23
+00:01:34,269 --> 00:01:38,481
+P-503 affiche maintenant Sans prime, à la place de l'erreur.
+
+24
+00:01:40,521 --> 00:01:42,235
+Passons au deuxième exemple.
+
+25
+00:01:43,025 --> 00:01:47,775
+En C2, RECHERCHEX cherche le code du produit dans la table Produits.
+
+26
+00:01:48,565 --> 00:01:52,956
+Elle trouve Auto pour P-501 et Santé pour P-502.
+
+27
+00:01:53,746 --> 00:02:00,271
+Mais le code VIE de P-503 n'existe pas dans la table, et RECHERCHEX renvoie #N/A.
+
+28
+00:02:01,061 --> 00:02:10,209
+On entoure la recherche avec SI.NON.DISP, et on écrit
+
+29
+00:02:10,249 --> 00:02:22,691
+=SI.NON.DISP(RECHERCHEX(B2;Produits[Code];Produits[Libellé]);"Inconnu").
+
+30
+00:02:23,481 --> 00:02:26,070
+Le code absent affiche maintenant Inconnu.
+
+31
+00:02:28,110 --> 00:02:31,622
+Voici le troisième exemple, pour choisir entre les deux.
+
+32
+00:02:32,412 --> 00:02:37,610
+Ici, on a fait une faute de frappe dans le nom de la fonction, RECHERCHX sans le E.
+
+33
+00:02:38,400 --> 00:02:43,175
+Excel renvoie l'erreur #NOM?, mais SIERREUR la cache, et les trois contrats
+
+34
+00:02:43,215 --> 00:02:45,615
+affichent Inconnu, même Auto et Santé.
+
+35
+00:02:46,405 --> 00:02:52,298
+Avec SI.NON.DISP, l'erreur de nom reste visible, car seule l'erreur #N/A est
+
+36
+00:02:52,338 --> 00:02:53,079
+remplacée.
+
+37
+00:02:53,869 --> 00:02:58,617
+On voit donc la faute, on corrige le nom de la fonction, et seul le vrai code
+
+38
+00:02:58,657 --> 00:03:00,047
+absent affiche Inconnu.
+
+39
+00:03:02,087 --> 00:03:04,600
+Attention à une erreur fréquente.
+
+40
+00:03:05,390 --> 00:03:11,944
+On a remplacé l'erreur par zéro, avec SIERREUR, C2 divisé par B2, point-virgule,
+
+41
+00:03:11,984 --> 00:03:12,356
+zéro.
+
+42
+00:03:13,146 --> 00:03:18,695
+P-503 affiche zéro pour cent, comme si ce contrat n'avait aucun sinistre.
+
+43
+00:03:19,485 --> 00:03:23,422
+Et la moyenne des ratios tombe à trente-trois virgule trois pour cent, au
+
+44
+00:03:23,462 --> 00:03:24,403
+lieu de cinquante.
+
+45
+00:03:25,193 --> 00:03:30,145
+Avec le texte Sans prime, MOYENNE ignore la cellule, et la moyenne de quarante et
+
+46
+00:03:30,185 --> 00:03:32,610
+soixante donne bien cinquante pour cent.
+
+47
+00:03:34,651 --> 00:03:36,642
+Voici le deuxième exercice.
+
+48
+00:03:37,432 --> 00:03:40,853
+Pour chaque situation, quelle erreur Excel affiche-t-il ?
+
+49
+00:03:41,793 --> 00:03:46,810
+Et que faut-il faire, remplacer l'erreur avec SIERREUR, la remplacer avec
+
+50
+00:03:46,850 --> 00:03:49,373
+SI.NON.DISP, ou corriger la formule ?
+
+51
+00:03:50,313 --> 00:03:52,561
+Mets la vidéo en pause et cherche.
+
+52
+00:03:59,101 --> 00:04:01,008
+Voici maintenant la correction.
+
+53
+00:04:01,798 --> 00:04:04,860
+Une division par zéro donne l'erreur #DIV/0!.
+
+54
+00:04:05,650 --> 00:04:10,535
+Elle est prévue, pour un contrat sans prime, et SIERREUR la remplace par un
+
+55
+00:04:10,575 --> 00:04:10,929
+texte.
+
+56
+00:04:11,719 --> 00:04:15,759
+Un code absent de la table donne l'erreur #N/A.
+
+57
+00:04:16,549 --> 00:04:20,230
+On choisit SI.NON.DISP, qui ne remplace que cette erreur-là.
+
+58
+00:04:21,020 --> 00:04:25,058
+Enfin, une faute dans le nom de la fonction donne l'erreur #NOM?.
+
+59
+00:04:25,848 --> 00:04:29,445
+Il ne faut surtout pas la cacher, il faut corriger la formule.
+
+60
+00:04:31,980 --> 00:04:33,175
+Ce qu'il faut retenir.
+
+61
+00:04:33,965 --> 00:04:39,680
+SIERREUR remplace toutes les erreurs, et SI.NON.DISP seulement l'erreur #N/A.
+
+62
+00:04:40,470 --> 00:04:45,424
+Pour une recherche, on préfère SI.NON.DISP, car une faute de formule doit
+
+63
+00:04:45,464 --> 00:04:46,450
+rester visible.
+
+64
+00:04:47,240 --> 00:04:51,983
+Et on remplace une erreur par un texte clair, jamais par un faux zéro qui fausse
+
+65
+00:04:52,023 --> 00:04:52,701
+les calculs.
+

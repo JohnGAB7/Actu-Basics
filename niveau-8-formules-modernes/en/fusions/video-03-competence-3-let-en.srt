@@ -1,0 +1,252 @@
+1
+00:00:01,203 --> 00:00:02,581
+The errors are under control.
+
+2
+00:00:03,371 --> 00:00:07,564
+Third chapter, the LET function, to give a name to the steps of a calculation.
+
+3
+00:00:09,100 --> 00:00:10,510
+Here is the definition first.
+
+4
+00:00:11,300 --> 00:00:16,053
+The LET function takes pairs, a name and then its value, and finally a calculation
+
+5
+00:00:16,093 --> 00:00:17,339
+that uses these names.
+
+6
+00:00:18,129 --> 00:00:22,360
+Each value is calculated only once, even if its name comes back several times.
+
+7
+00:00:23,150 --> 00:00:25,136
+A name can be used in the following values.
+
+8
+00:00:25,926 --> 00:00:29,406
+And the last argument is always the calculation that the formula returns.
+
+9
+00:00:30,746 --> 00:00:34,060
+In plain words, LET does what you do on a maths paper.
+
+10
+00:00:34,850 --> 00:00:38,633
+Let p equal the base times the factor, then calculate with p.
+
+11
+00:00:39,423 --> 00:00:42,558
+The formula then reads like a line of reasoning, step by step.
+
+12
+00:00:43,898 --> 00:00:45,102
+Here is a first example.
+
+13
+00:00:45,892 --> 00:00:50,147
+The premium is the base times the factor, with a five percent discount when it goes
+
+14
+00:00:50,187 --> 00:00:52,062
+over one thousand five hundred euros.
+
+15
+00:00:52,852 --> 00:01:03,577
+Without LET, you write =IF(B2*C2>1500,B2*C2*0.95,B2*C2).
+
+16
+00:01:04,367 --> 00:01:07,112
+The product B2 times C2 appears three times.
+
+17
+00:01:07,902 --> 00:01:12,524
+For P-501, one thousand times one point three gives one thousand three hundred,
+
+18
+00:01:12,564 --> 00:01:13,527
+with no discount.
+
+19
+00:01:14,317 --> 00:01:29,021
+You name this product p, and you write =LET(p,B2*C2,IF(p>1500,p*0.95,p)).
+
+20
+00:01:29,811 --> 00:01:30,790
+You copy the formula.
+
+21
+00:01:31,580 --> 00:01:35,741
+For P-502, one thousand five hundred times one point two gives one thousand eight
+
+22
+00:01:35,781 --> 00:01:39,839
+hundred, which is over the threshold, and the discount gives one thousand seven
+
+23
+00:01:39,879 --> 00:01:40,669
+hundred and ten.
+
+24
+00:01:41,459 --> 00:01:44,564
+The result is the same, but p is written only once.
+
+25
+00:01:46,604 --> 00:01:48,077
+Let's move on to the second example.
+
+26
+00:01:48,867 --> 00:01:50,755
+You can set several names in the same LET.
+
+27
+00:01:51,545 --> 00:01:55,993
+In D2, you now write
+
+28
+00:01:56,033 --> 00:02:09,007
+=LET(base,B2,factor,C2,p,base*factor,IF(p>1500,p*0.95,p)).
+
+29
+00:02:09,797 --> 00:02:15,749
+The base is in B2, the factor in C2, and p is calculated with the two previous names,
+
+30
+00:02:15,789 --> 00:02:17,018
+base times factor.
+
+31
+00:02:17,808 --> 00:02:21,917
+The premiums don't change, but the formula reads like a sentence, without looking up
+
+32
+00:02:21,957 --> 00:02:23,103
+what each cell contains.
+
+33
+00:02:25,143 --> 00:02:27,691
+Here is the third example, a trick to check a formula.
+
+34
+00:02:28,481 --> 00:02:32,449
+On the row of P-502, you replace the final calculation with the name p.
+
+35
+00:02:33,239 --> 00:02:36,313
+The cell shows one thousand eight hundred, the value of this step.
+
+36
+00:02:37,103 --> 00:02:41,000
+You can see that it is indeed over one thousand five hundred, so the discount
+
+37
+00:02:41,040 --> 00:02:41,562
+must apply.
+
+38
+00:02:42,352 --> 00:02:45,774
+Then you put the final calculation back, and the cell returns to one thousand seven
+
+39
+00:02:45,814 --> 00:02:46,441
+hundred and ten.
+
+40
+00:02:48,481 --> 00:02:49,894
+Watch out for a common mistake.
+
+41
+00:02:50,684 --> 00:02:55,350
+Here LET was written with the name p and its value, then the bracket was closed.
+
+42
+00:02:56,140 --> 00:03:00,131
+You confirm, and Excel refuses the formula, with the message too few
+
+43
+00:03:00,171 --> 00:03:00,724
+arguments.
+
+44
+00:03:01,514 --> 00:03:04,775
+The final calculation is missing, the last argument.
+
+45
+00:03:05,565 --> 00:03:09,543
+You add the calculation after the pairs, and the formula returns one thousand three
+
+46
+00:03:09,583 --> 00:03:09,930
+hundred.
+
+47
+00:03:11,966 --> 00:03:13,426
+Here is the third exercise.
+
+48
+00:03:14,216 --> 00:03:17,289
+The base is one thousand two hundred euros, in C2.
+
+49
+00:03:18,079 --> 00:03:28,266
+You write the formula =LET(t,C2*1.5,f,t*0.1,t+f).
+
+50
+00:03:29,056 --> 00:03:32,759
+What are the names t and f worth, and what result does the formula return?
+
+51
+00:03:33,699 --> 00:03:35,248
+Pause the video and work it out.
+
+52
+00:03:41,788 --> 00:03:42,769
+Here is the answer.
+
+53
+00:03:43,559 --> 00:03:47,718
+The name t receives the base multiplied by one point five, that is one thousand eight
+
+54
+00:03:47,758 --> 00:03:48,113
+hundred.
+
+55
+00:03:48,903 --> 00:03:52,236
+The name f receives a tenth of t, that is one hundred and eighty.
+
+56
+00:03:53,026 --> 00:03:56,404
+The last argument is the final calculation, t plus f.
+
+57
+00:03:57,194 --> 00:04:01,828
+So the formula gives one thousand eight hundred plus one hundred and eighty, that
+
+58
+00:04:01,868 --> 00:04:04,483
+is one thousand nine hundred and eighty euros.
+
+59
+00:04:07,020 --> 00:04:08,217
+Here are the key points.
+
+60
+00:04:09,007 --> 00:04:13,114
+LET takes pairs, a name and its value, then the final calculation.
+
+61
+00:04:13,904 --> 00:04:17,218
+Each name is calculated once and reused everywhere.
+
+62
+00:04:18,008 --> 00:04:21,098
+To check a step, you briefly replace the final calculation with a name.
+
+63
+00:04:21,888 --> 00:04:23,542
+And you never forget the last argument.
+

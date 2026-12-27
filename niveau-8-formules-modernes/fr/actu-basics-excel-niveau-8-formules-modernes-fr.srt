@@ -1,0 +1,2000 @@
+1
+00:00:10,667 --> 00:00:13,364
+Bonjour et bienvenue sur Actu-Basics !
+
+2
+00:00:14,004 --> 00:00:18,930
+Dans cette vidéo, tu suis tout le
+Niveau 8 d'Excel, les formules modernes.
+
+3
+00:00:19,720 --> 00:00:24,608
+Il y a six leçons, puis six exercices
+entièrement corrigés, et enfin un projet,
+
+4
+00:00:24,648 --> 00:00:28,101
+la grille tarifaire d'un
+assureur en une seule fonction.
+
+5
+00:00:29,441 --> 00:00:31,611
+Commençons par une question d'examen.
+
+6
+00:00:32,401 --> 00:00:37,513
+Chez Actu-Basics Assurance, entreprise
+fictive, la prime d'un contrat vaut la
+
+7
+00:00:37,553 --> 00:00:42,398
+base, multipliée par un coefficient
+d'âge et par un coefficient régional.
+
+8
+00:00:43,188 --> 00:00:47,594
+Comment écrire cette règle une seule
+fois, sans SI imbriqués, pour que tout le
+
+9
+00:00:47,634 --> 00:00:52,040
+classeur l'utilise, et qu'il suffise de
+la modifier à un seul endroit quand un
+
+10
+00:00:52,080 --> 00:00:53,180
+coefficient change ?
+
+11
+00:00:54,120 --> 00:00:55,839
+Garde ta méthode en tête.
+
+12
+00:00:56,629 --> 00:00:59,870
+À la fin de la vidéo, tu
+sauras écrire cette fonction.
+
+13
+00:01:02,253 --> 00:01:07,048
+Commençons par le premier chapitre,
+SI.CONDITIONS et SI.MULTIPLE, pour choisir
+
+14
+00:01:07,088 --> 00:01:09,404
+parmi plusieurs cas sans SI imbriqués.
+
+15
+00:01:10,943 --> 00:01:12,855
+Voici d'abord la définition.
+
+16
+00:01:13,645 --> 00:01:18,673
+La fonction SI.CONDITIONS reçoit des
+paires, un test puis la valeur à renvoyer
+
+17
+00:01:18,713 --> 00:01:19,973
+si ce test est vrai.
+
+18
+00:01:20,763 --> 00:01:24,971
+Excel teste les paires dans l'ordre,
+et le premier test vrai l'emporte.
+
+19
+00:01:25,761 --> 00:01:30,569
+On termine souvent par le test VRAI, qui
+est toujours vrai, pour donner une valeur
+
+20
+00:01:30,609 --> 00:01:31,219
+par défaut.
+
+21
+00:01:32,009 --> 00:01:37,197
+La fonction SI.MULTIPLE, elle, prend une
+expression et la compare à une liste de
+
+22
+00:01:37,237 --> 00:01:41,380
+valeurs, chacune avec son résultat,
+puis un résultat par défaut.
+
+23
+00:01:42,170 --> 00:01:46,863
+Dans les deux cas, il n'y a qu'un seul jeu
+de parenthèses, au lieu de plusieurs SI
+
+24
+00:01:46,903 --> 00:01:47,440
+imbriqués.
+
+25
+00:01:48,780 --> 00:01:51,742
+En clair, SI.CONDITIONS est un aiguillage.
+
+26
+00:01:52,532 --> 00:01:56,122
+On descend la liste des questions,
+et on s'arrête au premier oui.
+
+27
+00:01:56,912 --> 00:01:59,513
+SI.MULTIPLE ressemble
+plutôt à un vestiaire.
+
+28
+00:02:00,303 --> 00:02:04,517
+On cherche l'étiquette qui correspond,
+et on prend ce qui est rangé derrière.
+
+29
+00:02:05,857 --> 00:02:07,572
+Voici un premier exemple.
+
+30
+00:02:08,362 --> 00:02:13,370
+Chez Actu-Basics Assurance, entreprise
+fictive, l'âge de l'assuré donne une
+
+31
+00:02:13,410 --> 00:02:13,909
+tranche.
+
+32
+00:02:14,699 --> 00:02:19,429
+Moins de vingt-cinq ans, c'est Jeune,
+moins de soixante ans, c'est Adulte, et
+
+33
+00:02:19,469 --> 00:02:20,606
+sinon c'est Senior.
+
+34
+00:02:21,396 --> 00:02:25,838
+En C2, on écrit
+
+35
+00:02:25,878 --> 00:02:43,465
+=SI.CONDITIONS(B2<25;"Jeune";B2<60;"Adulte";VRAI;"Senior").
+
+36
+00:02:44,255 --> 00:02:50,056
+Pour P-501, vingt-deux est plus petit que
+vingt-cinq, le premier test est vrai, et
+
+37
+00:02:50,096 --> 00:02:51,481
+Excel renvoie Jeune.
+
+38
+00:02:52,271 --> 00:02:54,963
+On recopie la formule jusqu'en C6.
+
+39
+00:02:55,753 --> 00:02:59,162
+Regardons P-504, qui
+a vingt-cinq ans pile.
+
+40
+00:02:59,952 --> 00:03:03,105
+Le test vingt-cinq plus petit
+que vingt-cinq est faux.
+
+41
+00:03:03,895 --> 00:03:08,198
+Le test suivant est vrai,
+donc P-504 est Adulte.
+
+42
+00:03:10,238 --> 00:03:11,952
+Passons au deuxième exemple.
+
+43
+00:03:12,742 --> 00:03:17,976
+Chaque région a un coefficient, un virgule
+un pour le Nord, zéro virgule neuf pour le
+
+44
+00:03:18,016 --> 00:03:19,713
+Sud, et un partout ailleurs.
+
+45
+00:03:20,503 --> 00:03:38,838
+En C2, on écrit
+=SI.MULTIPLE(B2;"Nord";1,1;"Sud";0,9;1).
+
+46
+00:03:39,628 --> 00:03:41,709
+Excel compare B2 à la liste.
+
+47
+00:03:42,499 --> 00:03:45,924
+B2 vaut Nord, donc le
+résultat est un virgule un.
+
+48
+00:03:46,714 --> 00:03:48,181
+On recopie la formule.
+
+49
+00:03:48,971 --> 00:03:51,307
+Le Sud reçoit zéro virgule neuf.
+
+50
+00:03:52,097 --> 00:03:57,451
+Pour l'Est, aucune valeur de la liste
+ne correspond, et Excel prend le dernier
+
+51
+00:03:57,491 --> 00:03:59,871
+argument, la valeur par défaut, un.
+
+52
+00:04:01,911 --> 00:04:03,713
+Voici le troisième exemple.
+
+53
+00:04:04,503 --> 00:04:07,905
+Avant, on écrivait la tranche
+avec deux SI imbriqués.
+
+54
+00:04:08,695 --> 00:04:13,187
+Le second SI se cache dans le troisième
+argument du premier, et il faut fermer
+
+55
+00:04:13,227 --> 00:04:14,698
+deux parenthèses à la fin.
+
+56
+00:04:15,488 --> 00:04:18,820
+Avec plus de cas, la
+formule devient illisible.
+
+57
+00:04:19,610 --> 00:04:22,656
+On remplace donc les SI
+imbriqués par SI.CONDITIONS.
+
+58
+00:04:23,446 --> 00:04:28,580
+Les cinq tranches restent les mêmes, et
+chaque cas se lit comme une paire, un test
+
+59
+00:04:28,620 --> 00:04:29,526
+puis sa valeur.
+
+60
+00:04:31,566 --> 00:04:34,079
+Attention à une erreur fréquente.
+
+61
+00:04:34,869 --> 00:04:40,422
+Ici, on a écrit le test moins de soixante
+ans avant le test moins de vingt-cinq ans.
+
+62
+00:04:41,212 --> 00:04:47,067
+Pour P-501, vingt-deux est plus petit que
+soixante, ce premier test est vrai, et
+
+63
+00:04:47,107 --> 00:04:48,615
+Excel renvoie Adulte.
+
+64
+00:04:49,405 --> 00:04:52,542
+Le test des moins de vingt-cinq
+ans n'est jamais atteint.
+
+65
+00:04:53,332 --> 00:04:58,429
+Il faut écrire les tests du plus strict au
+plus large, d'abord moins de vingt-cinq,
+
+66
+00:04:58,469 --> 00:04:59,852
+puis moins de soixante.
+
+67
+00:05:01,892 --> 00:05:03,087
+Ce qu'il faut retenir.
+
+68
+00:05:03,877 --> 00:05:09,122
+SI.CONDITIONS reçoit des paires, un test
+puis une valeur, et le premier test vrai
+
+69
+00:05:09,162 --> 00:05:09,775
+l'emporte.
+
+70
+00:05:10,565 --> 00:05:15,541
+On écrit les tests du plus strict au plus
+large, et on finit par VRAI pour la valeur
+
+71
+00:05:15,581 --> 00:05:16,198
+par défaut.
+
+72
+00:05:16,988 --> 00:05:21,468
+SI.MULTIPLE compare une expression à
+une liste, avec un résultat par défaut.
+
+73
+00:05:22,258 --> 00:05:24,169
+Et on n'a plus besoin de SI imbriqués.
+
+74
+00:05:26,176 --> 00:05:28,347
+Tu sais choisir entre plusieurs cas.
+
+75
+00:05:29,137 --> 00:05:33,952
+Deuxième chapitre, SIERREUR et
+SI.NON.DISP, pour remplacer les erreurs
+
+76
+00:05:33,992 --> 00:05:34,507
+prévues.
+
+77
+00:05:36,045 --> 00:05:37,957
+Voici d'abord la définition.
+
+78
+00:05:38,747 --> 00:05:43,462
+La fonction SIERREUR calcule une valeur,
+et si cette valeur est une erreur, quelle
+
+79
+00:05:43,502 --> 00:05:46,593
+qu'elle soit, elle la remplace
+par ce qu'on lui donne.
+
+80
+00:05:47,383 --> 00:05:50,346
+La fonction SI.NON.DISP est plus précise.
+
+81
+00:05:51,136 --> 00:05:55,797
+Elle remplace seulement l'erreur #N/A, que
+les fonctions de recherche renvoient quand
+
+82
+00:05:55,837 --> 00:05:57,844
+la valeur cherchée n'est pas trouvée.
+
+83
+00:05:58,634 --> 00:06:03,164
+Avec SI.NON.DISP, les autres erreurs
+restent visibles, et une formule mal
+
+84
+00:06:03,204 --> 00:06:04,980
+écrite se voit tout de suite.
+
+85
+00:06:06,320 --> 00:06:11,087
+En clair, SIERREUR est un grand filet qui
+attrape tout ce qui tombe, même ce qu'on
+
+86
+00:06:11,127 --> 00:06:12,142
+aurait voulu voir.
+
+87
+00:06:12,932 --> 00:06:17,714
+SI.NON.DISP est un filet ciblé, qui ne
+rattrape que le cas prévu, la valeur
+
+88
+00:06:17,754 --> 00:06:18,485
+introuvable.
+
+89
+00:06:19,825 --> 00:06:21,540
+Voici un premier exemple.
+
+90
+00:06:22,330 --> 00:06:26,373
+Le ratio sinistres sur prime
+divise les sinistres par la prime.
+
+91
+00:06:27,163 --> 00:06:33,008
+Pour P-501, quatre cents divisé par mille
+donne quarante pour cent, et pour P-502,
+
+92
+00:06:33,048 --> 00:06:37,602
+neuf cents divisé par mille cinq
+cents donne soixante pour cent.
+
+93
+00:06:38,392 --> 00:06:45,091
+Mais P-503 est résilié, sa prime vaut
+zéro, et la division par zéro renvoie
+
+94
+00:06:45,131 --> 00:06:45,810
+#DIV/0!.
+
+95
+00:06:46,600 --> 00:06:58,454
+On entoure le calcul avec SIERREUR, et
+on écrit =SIERREUR(C2/B2;"Sans prime").
+
+96
+00:06:59,244 --> 00:07:03,456
+P-503 affiche maintenant Sans
+prime, à la place de l'erreur.
+
+97
+00:07:05,496 --> 00:07:07,210
+Passons au deuxième exemple.
+
+98
+00:07:08,000 --> 00:07:12,750
+En C2, RECHERCHEX cherche le code
+du produit dans la table Produits.
+
+99
+00:07:13,540 --> 00:07:17,931
+Elle trouve Auto pour
+P-501 et Santé pour P-502.
+
+100
+00:07:18,721 --> 00:07:25,246
+Mais le code VIE de P-503 n'existe pas
+dans la table, et RECHERCHEX renvoie #N/A.
+
+101
+00:07:26,036 --> 00:07:35,184
+On entoure la recherche avec
+SI.NON.DISP, et on écrit
+
+102
+00:07:35,224 --> 00:07:47,666
+=SI.NON.DISP(RECHERCHEX(B2;Produits[Code];Produits[Libellé]);"Inconnu").
+
+103
+00:07:48,456 --> 00:07:51,045
+Le code absent affiche maintenant Inconnu.
+
+104
+00:07:53,085 --> 00:07:56,597
+Voici le troisième exemple,
+pour choisir entre les deux.
+
+105
+00:07:57,387 --> 00:08:02,585
+Ici, on a fait une faute de frappe dans le
+nom de la fonction, RECHERCHX sans le E.
+
+106
+00:08:03,375 --> 00:08:08,150
+Excel renvoie l'erreur #NOM?, mais
+SIERREUR la cache, et les trois contrats
+
+107
+00:08:08,190 --> 00:08:10,590
+affichent Inconnu, même Auto et Santé.
+
+108
+00:08:11,380 --> 00:08:17,273
+Avec SI.NON.DISP, l'erreur de nom reste
+visible, car seule l'erreur #N/A est
+
+109
+00:08:17,313 --> 00:08:18,054
+remplacée.
+
+110
+00:08:18,844 --> 00:08:23,592
+On voit donc la faute, on corrige le
+nom de la fonction, et seul le vrai code
+
+111
+00:08:23,632 --> 00:08:25,022
+absent affiche Inconnu.
+
+112
+00:08:27,062 --> 00:08:29,575
+Attention à une erreur fréquente.
+
+113
+00:08:30,365 --> 00:08:36,919
+On a remplacé l'erreur par zéro, avec
+SIERREUR, C2 divisé par B2, point-virgule,
+
+114
+00:08:36,959 --> 00:08:37,331
+zéro.
+
+115
+00:08:38,121 --> 00:08:43,670
+P-503 affiche zéro pour cent, comme
+si ce contrat n'avait aucun sinistre.
+
+116
+00:08:44,460 --> 00:08:48,397
+Et la moyenne des ratios tombe à
+trente-trois virgule trois pour cent, au
+
+117
+00:08:48,437 --> 00:08:49,378
+lieu de cinquante.
+
+118
+00:08:50,168 --> 00:08:55,120
+Avec le texte Sans prime, MOYENNE ignore
+la cellule, et la moyenne de quarante et
+
+119
+00:08:55,160 --> 00:08:57,585
+soixante donne bien cinquante pour cent.
+
+120
+00:08:59,625 --> 00:09:00,820
+Ce qu'il faut retenir.
+
+121
+00:09:01,610 --> 00:09:07,325
+SIERREUR remplace toutes les erreurs,
+et SI.NON.DISP seulement l'erreur #N/A.
+
+122
+00:09:08,115 --> 00:09:13,069
+Pour une recherche, on préfère
+SI.NON.DISP, car une faute de formule doit
+
+123
+00:09:13,109 --> 00:09:14,095
+rester visible.
+
+124
+00:09:14,885 --> 00:09:19,628
+Et on remplace une erreur par un texte
+clair, jamais par un faux zéro qui fausse
+
+125
+00:09:19,668 --> 00:09:20,346
+les calculs.
+
+126
+00:09:22,329 --> 00:09:23,966
+Les erreurs sont maîtrisées.
+
+127
+00:09:24,756 --> 00:09:29,672
+Troisième chapitre, la fonction LET, pour
+donner un nom aux étapes d'un calcul.
+
+128
+00:09:31,217 --> 00:09:33,129
+Voici d'abord la définition.
+
+129
+00:09:33,919 --> 00:09:39,007
+La fonction LET reçoit des paires, un nom
+puis sa valeur, et enfin un calcul qui
+
+130
+00:09:39,047 --> 00:09:40,097
+utilise ces noms.
+
+131
+00:09:40,887 --> 00:09:45,197
+Chaque valeur est calculée une seule fois,
+même si son nom revient plusieurs fois.
+
+132
+00:09:45,987 --> 00:09:48,684
+Un nom peut servir dans
+les valeurs suivantes.
+
+133
+00:09:49,474 --> 00:09:53,066
+Et le dernier argument est toujours
+le calcul que la formule renvoie.
+
+134
+00:09:54,406 --> 00:09:58,259
+En clair, LET fait ce qu'on fait
+sur une copie de mathématiques.
+
+135
+00:09:59,049 --> 00:10:03,539
+Posons p égal à la base fois le
+coefficient, puis calculons avec p.
+
+136
+00:10:04,329 --> 00:10:08,190
+La formule se lit alors comme un
+raisonnement, étape par étape.
+
+137
+00:10:09,530 --> 00:10:11,245
+Voici un premier exemple.
+
+138
+00:10:12,035 --> 00:10:16,563
+La prime vaut la base fois le coefficient,
+avec une remise de cinq pour cent quand
+
+139
+00:10:16,603 --> 00:10:18,569
+elle dépasse mille cinq cents euros.
+
+140
+00:10:19,359 --> 00:10:32,273
+Sans LET, on écrit
+=SI(B2*C2>1500;B2*C2*0,95;B2*C2).
+
+141
+00:10:33,063 --> 00:10:36,118
+Le produit B2 fois C2 apparaît trois fois.
+
+142
+00:10:36,908 --> 00:10:42,183
+Pour P-501, mille fois un virgule trois
+donne mille trois cents, sans remise.
+
+143
+00:10:42,973 --> 00:11:02,295
+On nomme ce produit p, et on écrit
+=LET(p;B2*C2;SI(p>1500;p*0,95;p)).
+
+144
+00:11:03,085 --> 00:11:04,552
+On recopie la formule.
+
+145
+00:11:05,342 --> 00:11:10,390
+Pour P-502, mille cinq cents fois un
+virgule deux donne mille huit cents, qui
+
+146
+00:11:10,430 --> 00:11:14,156
+dépasse le seuil, et la remise
+donne mille sept cent dix.
+
+147
+00:11:14,946 --> 00:11:18,367
+Le résultat est le même, mais
+p n'est écrit qu'une fois.
+
+148
+00:11:20,407 --> 00:11:22,121
+Passons au deuxième exemple.
+
+149
+00:11:22,911 --> 00:11:25,259
+On peut poser plusieurs
+noms dans le même LET.
+
+150
+00:11:26,049 --> 00:11:34,384
+En D2, on écrit maintenant
+
+151
+00:11:34,424 --> 00:11:51,777
+=LET(base;B2;coef;C2;p;base*coef;SI(p>1500;p*0,95;p)).
+
+152
+00:11:52,567 --> 00:11:57,945
+La base est en B2, le coefficient en
+C2, et p se calcule avec les deux noms
+
+153
+00:11:57,985 --> 00:11:59,895
+précédents, base fois coef.
+
+154
+00:12:00,685 --> 00:12:04,648
+Les primes ne changent pas, mais la
+formule se lit comme une phrase, sans
+
+155
+00:12:04,688 --> 00:12:06,842
+chercher ce que contient chaque cellule.
+
+156
+00:12:08,882 --> 00:12:13,181
+Voici le troisième exemple, une
+astuce pour vérifier une formule.
+
+157
+00:12:13,971 --> 00:12:18,456
+Sur la ligne de P-502, on remplace
+le calcul final par le nom p.
+
+158
+00:12:19,246 --> 00:12:23,017
+La cellule affiche mille huit
+cents, la valeur de cette étape.
+
+159
+00:12:23,807 --> 00:12:28,113
+On voit qu'elle dépasse bien mille cinq
+cents, donc la remise doit s'appliquer.
+
+160
+00:12:28,903 --> 00:12:34,350
+Puis on remet le calcul final, et la
+cellule revient à mille sept cent dix.
+
+161
+00:12:36,390 --> 00:12:38,903
+Attention à une erreur fréquente.
+
+162
+00:12:39,693 --> 00:12:44,345
+On a écrit LET avec le nom p et sa
+valeur, puis on a fermé la parenthèse.
+
+163
+00:12:45,135 --> 00:12:50,153
+On valide, et Excel refuse la formule,
+avec le message trop peu d'arguments.
+
+164
+00:12:50,943 --> 00:12:54,006
+Il manque le calcul final,
+le dernier argument.
+
+165
+00:12:54,796 --> 00:12:59,103
+On ajoute le calcul après les paires,
+et la formule renvoie mille trois cents.
+
+166
+00:13:01,143 --> 00:13:02,338
+Ce qu'il faut retenir.
+
+167
+00:13:03,128 --> 00:13:07,961
+LET reçoit des paires, un nom et
+sa valeur, puis le calcul final.
+
+168
+00:13:08,751 --> 00:13:11,888
+Chaque nom est calculé une
+fois et réutilisé partout.
+
+169
+00:13:12,678 --> 00:13:17,343
+Pour vérifier une étape, on remplace
+un moment le calcul final par un nom.
+
+170
+00:13:18,133 --> 00:13:20,291
+Et on n'oublie jamais le dernier argument.
+
+171
+00:13:22,240 --> 00:13:23,954
+Tes formules sont plus lisibles.
+
+172
+00:13:24,744 --> 00:13:29,323
+Quatrième chapitre, les matrices
+dynamiques, qui renvoient des tableaux
+
+173
+00:13:29,363 --> 00:13:29,843
+entiers.
+
+174
+00:13:31,385 --> 00:13:33,297
+Voici d'abord la définition.
+
+175
+00:13:34,087 --> 00:13:38,794
+Ces fonctions renvoient un tableau entier,
+qui se déverse sur plusieurs cellules,
+
+176
+00:13:38,834 --> 00:13:40,787
+comme FILTRE et TRIER au Niveau 4.
+
+177
+00:13:41,577 --> 00:13:46,764
+SEQUENCE crée une suite de nombres, avec
+un nombre de lignes, de colonnes, un début
+
+178
+00:13:46,804 --> 00:13:47,394
+et un pas.
+
+179
+00:13:48,184 --> 00:13:51,422
+CHOISIRCOLS garde seulement
+certaines colonnes d'un tableau.
+
+180
+00:13:52,212 --> 00:13:54,030
+PRENDRE garde les premières lignes.
+
+181
+00:13:54,820 --> 00:13:58,680
+Et ASSEMB.V empile plusieurs
+tableaux les uns sous les autres.
+
+182
+00:14:00,020 --> 00:14:02,638
+En clair, ces fonctions sont des briques.
+
+183
+00:14:03,428 --> 00:14:06,303
+Chacune reçoit un tableau
+et en renvoie un autre.
+
+184
+00:14:07,093 --> 00:14:10,956
+On les emboîte, et on lit la formule
+de l'intérieur vers l'extérieur.
+
+185
+00:14:12,296 --> 00:14:14,011
+Voici un premier exemple.
+
+186
+00:14:14,801 --> 00:14:17,424
+On prépare un tableau de
+prévisions sur cinq ans.
+
+187
+00:14:18,214 --> 00:14:27,497
+En A2, on écrit =SEQUENCE(5;1;2026).
+
+188
+00:14:28,287 --> 00:14:32,063
+Cinq lignes, une colonne, en
+commençant à deux mille vingt-six.
+
+189
+00:14:32,853 --> 00:14:37,864
+Excel déverse les années de deux mille
+vingt-six à deux mille trente, de A2 à A6.
+
+190
+00:14:38,654 --> 00:14:43,722
+Un quatrième argument donnerait le pas,
+par exemple cinq, pour avancer de cinq ans
+
+191
+00:14:43,762 --> 00:14:44,469
+en cinq ans.
+
+192
+00:14:46,509 --> 00:14:48,223
+Passons au deuxième exemple.
+
+193
+00:14:49,013 --> 00:14:50,826
+On veut les trois plus grosses primes.
+
+194
+00:14:51,616 --> 00:14:56,514
+En E2, on écrit
+
+195
+00:14:56,554 --> 00:15:12,974
+=PRENDRE(TRIER(CHOISIRCOLS(Contrats;1;3);2;-1);3).
+
+196
+00:15:13,764 --> 00:15:15,046
+On lit de l'intérieur.
+
+197
+00:15:15,836 --> 00:15:19,872
+CHOISIRCOLS garde les colonnes un
+et trois, le contrat et la prime.
+
+198
+00:15:20,662 --> 00:15:25,149
+TRIER classe ce tableau selon sa deuxième
+colonne, avec moins un pour l'ordre
+
+199
+00:15:25,189 --> 00:15:25,855
+décroissant.
+
+200
+00:15:26,645 --> 00:15:29,707
+Enfin, PRENDRE garde les
+trois premières lignes.
+
+201
+00:15:30,497 --> 00:15:35,951
+Le podium s'affiche,
+P-501, P-502 et P-504.
+
+202
+00:15:37,991 --> 00:15:39,793
+Voici le troisième exemple.
+
+203
+00:15:40,583 --> 00:15:44,980
+Les contrats de janvier et ceux de février
+sont dans deux tableaux structurés.
+
+204
+00:15:45,770 --> 00:15:54,694
+En D2, on écrit
+=ASSEMB.V(Janvier;Février).
+
+205
+00:15:55,484 --> 00:15:59,553
+Excel place les lignes de février juste
+en dessous de celles de janvier, et on
+
+206
+00:15:59,593 --> 00:16:01,923
+obtient quatre contrats
+dans un seul tableau.
+
+207
+00:16:02,713 --> 00:16:06,556
+Si on ajoute une ligne à l'un des deux
+tableaux, elle apparaît aussi dans le
+
+208
+00:16:06,596 --> 00:16:07,016
+résultat.
+
+209
+00:16:09,056 --> 00:16:11,569
+Attention à une erreur fréquente.
+
+210
+00:16:12,359 --> 00:16:15,684
+La cellule A4 contient
+une note, à vérifier.
+
+211
+00:16:16,474 --> 00:16:21,409
+On écrit la même formule SEQUENCE en
+A2, et Excel affiche #PROPAGATION!.
+
+212
+00:16:22,199 --> 00:16:27,221
+Le résultat a besoin des cellules
+A2 à A6, mais A4 n'est pas vide.
+
+213
+00:16:28,011 --> 00:16:31,315
+On vide A4, et Excel déverse
+aussitôt les cinq années.
+
+214
+00:16:33,355 --> 00:16:34,550
+Ce qu'il faut retenir.
+
+215
+00:16:35,340 --> 00:16:37,238
+SEQUENCE crée une suite de nombres.
+
+216
+00:16:38,028 --> 00:16:42,247
+CHOISIRCOLS garde des colonnes, et
+PRENDRE garde les premières lignes.
+
+217
+00:16:43,037 --> 00:16:45,547
+ASSEMB.V empile des tableaux.
+
+218
+00:16:46,337 --> 00:16:50,585
+On lit les formules emboîtées de
+l'intérieur, et on laisse libre la zone de
+
+219
+00:16:50,625 --> 00:16:51,271
+déversement.
+
+220
+00:16:53,235 --> 00:16:54,772
+Tu sais renvoyer des tableaux.
+
+221
+00:16:55,562 --> 00:17:00,600
+Cinquième chapitre, SOMMEPROD, pour
+multiplier puis additionner, avec des
+
+222
+00:17:00,640 --> 00:17:01,365
+conditions.
+
+223
+00:17:02,907 --> 00:17:04,819
+Voici d'abord la définition.
+
+224
+00:17:05,609 --> 00:17:08,232
+SOMMEPROD reçoit plusieurs
+plages de même taille.
+
+225
+00:17:09,022 --> 00:17:13,322
+Elle multiplie les valeurs ligne par
+ligne, puis additionne tous les produits.
+
+226
+00:17:14,112 --> 00:17:19,460
+Un test sur une plage, par exemple les
+régions égales à Nord, donne vrai ou faux
+
+227
+00:17:19,500 --> 00:17:23,299
+pour chaque ligne, que le
+calcul traite comme un ou zéro.
+
+228
+00:17:24,089 --> 00:17:28,132
+En multipliant des tests, on applique
+plusieurs conditions à la fois.
+
+229
+00:17:29,472 --> 00:17:32,508
+En clair, SOMMEPROD fait
+un ticket de caisse.
+
+230
+00:17:33,298 --> 00:17:37,511
+Sur chaque ligne, la quantité fois
+le prix, puis le total en bas.
+
+231
+00:17:38,301 --> 00:17:41,893
+Et un test qui vaut zéro efface
+simplement la ligne du total.
+
+232
+00:17:43,233 --> 00:17:44,948
+Voici un premier exemple.
+
+233
+00:17:45,738 --> 00:17:50,045
+Pour chaque produit, on connaît le
+nombre de contrats et la prime moyenne.
+
+234
+00:17:50,835 --> 00:18:01,276
+En C5, on écrit =SOMMEPROD(B2:B4;C2:C4).
+
+235
+00:18:02,066 --> 00:18:04,238
+Excel multiplie ligne par ligne.
+
+236
+00:18:05,028 --> 00:18:09,630
+Cent vingt fois mille, quatre-vingts fois
+mille quatre cents, et cinquante fois neuf
+
+237
+00:18:09,670 --> 00:18:09,962
+cents.
+
+238
+00:18:10,752 --> 00:18:15,432
+Puis il additionne, cent vingt mille plus
+cent douze mille plus quarante-cinq mille,
+
+239
+00:18:15,472 --> 00:18:18,523
+soit deux cent soixante-dix-sept
+mille euros de primes.
+
+240
+00:18:20,563 --> 00:18:22,277
+Passons au deuxième exemple.
+
+241
+00:18:23,067 --> 00:18:25,046
+On veut le total des primes du Nord.
+
+242
+00:18:25,836 --> 00:18:39,827
+En C7, on écrit
+=SOMMEPROD((B2:B6="Nord")*C2:C6).
+
+243
+00:18:40,617 --> 00:18:45,630
+Excel teste chaque région, et
+obtient un, zéro, zéro, un, zéro.
+
+244
+00:18:46,420 --> 00:18:50,682
+Il multiplie ces chiffres par les primes,
+et il ne reste que mille quatre cent
+
+245
+00:18:50,722 --> 00:18:52,502
+trente et mille trois cent vingt.
+
+246
+00:18:53,292 --> 00:18:56,500
+Le total du Nord vaut deux
+mille sept cent cinquante euros.
+
+247
+00:18:58,540 --> 00:19:01,955
+Voici le troisième exemple,
+avec deux conditions.
+
+248
+00:19:02,745 --> 00:19:04,558
+On veut les primes Auto du Sud.
+
+249
+00:19:05,348 --> 00:19:10,203
+En C7, on écrit
+
+250
+00:19:10,243 --> 00:19:25,542
+=SOMMEPROD((B2:B6="Sud")*(D2:D6="Auto")*C2:C6).
+
+251
+00:19:26,332 --> 00:19:31,125
+Le premier test vaut un pour les contrats
+du Sud, et le second pour les contrats
+
+252
+00:19:31,165 --> 00:19:31,427
+Auto.
+
+253
+00:19:32,217 --> 00:19:37,878
+Leur produit vaut un seulement quand les
+deux sont vrais, ici pour le seul contrat
+
+254
+00:19:37,918 --> 00:19:38,295
+P-505.
+
+255
+00:19:39,085 --> 00:19:41,082
+Le total vaut neuf cents euros.
+
+256
+00:19:43,122 --> 00:19:45,635
+Attention à une erreur fréquente.
+
+257
+00:19:46,425 --> 00:19:52,477
+On a écrit SOMMEPROD avec la plage B2 à
+B4, de trois lignes, et la plage C2 à C5,
+
+258
+00:19:52,517 --> 00:19:53,755
+de quatre lignes.
+
+259
+00:19:54,545 --> 00:19:58,761
+Excel ne peut pas associer les lignes,
+et il renvoie l'erreur #VALEUR!.
+
+260
+00:19:59,551 --> 00:20:04,744
+Les plages doivent avoir la même
+taille, ici B2 à B4 et C2 à C4.
+
+261
+00:20:06,784 --> 00:20:07,979
+Ce qu'il faut retenir.
+
+262
+00:20:08,769 --> 00:20:11,917
+SOMMEPROD multiplie ligne
+par ligne, puis additionne.
+
+263
+00:20:12,707 --> 00:20:16,924
+Un test sur une plage vaut un
+ou zéro, et sert de condition.
+
+264
+00:20:17,714 --> 00:20:20,429
+On multiplie les tests pour
+cumuler les conditions.
+
+265
+00:20:21,219 --> 00:20:23,218
+Et toutes les plages ont la même taille.
+
+266
+00:20:25,207 --> 00:20:26,490
+Il reste une étape.
+
+267
+00:20:27,280 --> 00:20:32,520
+Sixième chapitre, LAMBDA, pour créer ta
+propre fonction et l'utiliser dans tout le
+
+268
+00:20:32,560 --> 00:20:33,099
+classeur.
+
+269
+00:20:34,639 --> 00:20:36,551
+Voici d'abord la définition.
+
+270
+00:20:37,341 --> 00:20:40,404
+La fonction LAMBDA crée
+une fonction personnalisée.
+
+271
+00:20:41,194 --> 00:20:45,047
+Elle reçoit des noms de paramètres,
+puis un calcul qui les utilise.
+
+272
+00:20:45,837 --> 00:20:51,208
+Pour la tester, on écrit les valeurs des
+paramètres entre parenthèses, juste après.
+
+273
+00:20:51,998 --> 00:20:56,751
+Puis on lui donne un nom dans l'onglet
+Formules, avec le Gestionnaire de noms.
+
+274
+00:20:57,541 --> 00:21:02,117
+Ensuite, on l'utilise dans tout le
+classeur, comme une fonction d'Excel.
+
+275
+00:21:03,457 --> 00:21:07,054
+En clair, une fonction LAMBDA
+est une recette à ton nom.
+
+276
+00:21:07,844 --> 00:21:11,698
+Les paramètres sont les ingrédients,
+le calcul est la recette.
+
+277
+00:21:12,488 --> 00:21:17,240
+On l'écrit une seule fois, et chacun peut
+la cuisiner avec ses propres ingrédients.
+
+278
+00:21:18,580 --> 00:21:20,295
+Voici un premier exemple.
+
+279
+00:21:21,085 --> 00:21:25,731
+Chez Actu-Basics Assurance, une taxe
+fictive de neuf pour cent s'ajoute à la
+
+280
+00:21:25,771 --> 00:21:26,101
+prime.
+
+281
+00:21:26,891 --> 00:21:40,426
+On écrit la fonction et on la teste tout
+de suite, avec =LAMBDA(p;p*1,09)(1000).
+
+282
+00:21:41,216 --> 00:21:46,218
+Le paramètre p reçoit la valeur mille,
+écrite entre les dernières parenthèses.
+
+283
+00:21:47,008 --> 00:21:51,742
+Le calcul donne mille fois un virgule
+zéro neuf, soit mille quatre-vingt-dix.
+
+284
+00:21:53,782 --> 00:21:55,496
+Passons au deuxième exemple.
+
+285
+00:21:56,286 --> 00:22:00,594
+Dans l'onglet Formules, on ouvre le
+Gestionnaire de noms, puis Nouveau.
+
+286
+00:22:01,384 --> 00:22:06,366
+On donne le nom TAXER, et dans Fait
+référence à, on écrit la fonction LAMBDA,
+
+287
+00:22:06,406 --> 00:22:07,996
+sans les valeurs de test.
+
+288
+00:22:08,786 --> 00:22:09,890
+On clique sur OK.
+
+289
+00:22:10,680 --> 00:22:18,719
+En C2, on écrit =TAXER(B2),
+et on recopie la formule.
+
+290
+00:22:19,509 --> 00:22:24,666
+Pour P-502, mille cinq cents fois un
+virgule zéro neuf donne mille six cent
+
+291
+00:22:24,706 --> 00:22:25,498
+trente-cinq.
+
+292
+00:22:26,288 --> 00:22:29,698
+Si la taxe change, on modifie
+le nom une seule fois.
+
+293
+00:22:31,738 --> 00:22:34,975
+Voici le troisième exemple,
+avec deux paramètres.
+
+294
+00:22:35,765 --> 00:22:42,779
+On nomme TARIF la fonction
+
+295
+00:22:42,819 --> 00:23:00,956
+=LAMBDA(age;base;base*SI.CONDITIONS(age<25;1,3;age<60;1;VRAI;1,2)).
+
+296
+00:23:01,746 --> 00:23:04,526
+Elle multiplie la base
+par un coefficient d'âge.
+
+297
+00:23:05,316 --> 00:23:13,349
+En D2, on écrit =TARIF(B2;C2).
+
+298
+00:23:14,139 --> 00:23:19,399
+P-501 a vingt-deux ans, il est jeune, et
+sa base de mille euros devient mille trois
+
+299
+00:23:19,439 --> 00:23:19,782
+cents.
+
+300
+00:23:20,572 --> 00:23:22,039
+On recopie la formule.
+
+301
+00:23:22,829 --> 00:23:27,925
+P-503, à soixante-sept ans, passe
+de huit cents à neuf cent soixante.
+
+302
+00:23:29,965 --> 00:23:32,478
+Attention à une erreur fréquente.
+
+303
+00:23:33,268 --> 00:23:37,662
+On écrit la fonction LAMBDA dans une
+cellule, sans valeur pour le paramètre.
+
+304
+00:23:38,452 --> 00:23:43,025
+Excel affiche l'erreur #CALC!, car il
+ne sait pas quelle valeur donner à p.
+
+305
+00:23:43,815 --> 00:23:45,988
+Une LAMBDA seule ne calcule rien.
+
+306
+00:23:46,778 --> 00:23:51,045
+On l'appelle avec une valeur entre
+parenthèses, ici A2, ou on la nomme dans
+
+307
+00:23:51,085 --> 00:23:52,423
+le Gestionnaire de noms.
+
+308
+00:23:54,463 --> 00:23:55,658
+Ce qu'il faut retenir.
+
+309
+00:23:56,448 --> 00:24:01,077
+LAMBDA crée ta propre fonction,
+avec des paramètres puis un calcul.
+
+310
+00:24:01,867 --> 00:24:05,931
+On la teste avec des valeurs entre
+parenthèses, puis on va la nommer dans le
+
+311
+00:24:05,971 --> 00:24:07,065
+Gestionnaire de noms.
+
+312
+00:24:07,855 --> 00:24:11,977
+Seule dans une cellule, sans
+valeur, elle renvoie #CALC!.
+
+313
+00:24:17,295 --> 00:24:19,195
+Place maintenant aux exercices.
+
+314
+00:24:19,985 --> 00:24:24,669
+Il y en a six, du plus simple au type
+examen, puis un projet qui répond à la
+
+315
+00:24:24,709 --> 00:24:25,788
+question du début.
+
+316
+00:24:26,578 --> 00:24:31,944
+Pour chacun, lis l'énoncé, mets la vidéo
+en pause et cherche, avant de regarder la
+
+317
+00:24:31,984 --> 00:24:32,669
+correction.
+
+318
+00:24:34,009 --> 00:24:36,345
+Commençons par le premier exercice.
+
+319
+00:24:37,135 --> 00:24:42,724
+On reprend la formule des tranches d'âge,
+et le coefficient régional de la leçon, un
+
+320
+00:24:42,764 --> 00:24:47,481
+virgule un pour le Nord, zéro virgule
+neuf pour le Sud, et un ailleurs.
+
+321
+00:24:48,271 --> 00:24:51,228
+Trouve la tranche et le
+coefficient de ces quatre assurés.
+
+322
+00:24:52,018 --> 00:24:55,172
+Attention à l'assuré
+qui a soixante ans pile.
+
+323
+00:24:55,962 --> 00:24:58,210
+Mets la vidéo en pause et cherche.
+
+324
+00:25:04,750 --> 00:25:06,657
+Voici maintenant la correction.
+
+325
+00:25:07,447 --> 00:25:11,131
+Dix-neuf ans, c'est moins
+de vingt-cinq, donc Jeune.
+
+326
+00:25:11,921 --> 00:25:15,048
+Trente ans, c'est moins
+de soixante, donc Adulte.
+
+327
+00:25:15,838 --> 00:25:20,598
+Soixante ans pile n'est pas plus petit que
+soixante, ce test est faux, et l'assuré
+
+328
+00:25:20,638 --> 00:25:23,349
+est Senior, comme celui
+de soixante-quinze ans.
+
+329
+00:25:24,139 --> 00:25:26,584
+Passons maintenant aux coefficients.
+
+330
+00:25:27,374 --> 00:25:32,118
+L'Est et l'Ouest ne sont pas dans la
+liste, ils prennent la valeur par défaut,
+
+331
+00:25:32,158 --> 00:25:32,302
+un.
+
+332
+00:25:33,092 --> 00:25:37,116
+Le Nord donne un virgule un,
+et le Sud zéro virgule neuf.
+
+333
+00:25:39,656 --> 00:25:41,647
+Voici le deuxième exercice.
+
+334
+00:25:42,437 --> 00:25:45,858
+Pour chaque situation, quelle
+erreur Excel affiche-t-il ?
+
+335
+00:25:46,798 --> 00:25:51,815
+Et que faut-il faire, remplacer l'erreur
+avec SIERREUR, la remplacer avec
+
+336
+00:25:51,855 --> 00:25:54,378
+SI.NON.DISP, ou corriger la formule ?
+
+337
+00:25:55,318 --> 00:25:57,566
+Mets la vidéo en pause et cherche.
+
+338
+00:26:04,106 --> 00:26:06,013
+Voici maintenant la correction.
+
+339
+00:26:06,803 --> 00:26:09,865
+Une division par zéro
+donne l'erreur #DIV/0!.
+
+340
+00:26:10,655 --> 00:26:15,540
+Elle est prévue, pour un contrat sans
+prime, et SIERREUR la remplace par un
+
+341
+00:26:15,580 --> 00:26:15,934
+texte.
+
+342
+00:26:16,724 --> 00:26:20,764
+Un code absent de la
+table donne l'erreur #N/A.
+
+343
+00:26:21,554 --> 00:26:25,235
+On choisit SI.NON.DISP, qui ne
+remplace que cette erreur-là.
+
+344
+00:26:26,025 --> 00:26:30,063
+Enfin, une faute dans le nom de
+la fonction donne l'erreur #NOM?.
+
+345
+00:26:30,853 --> 00:26:34,450
+Il ne faut surtout pas la cacher,
+il faut corriger la formule.
+
+346
+00:26:36,990 --> 00:26:38,978
+Voici le troisième exercice.
+
+347
+00:26:39,768 --> 00:26:42,735
+La base vaut mille deux
+cents euros, en C2.
+
+348
+00:26:43,525 --> 00:26:58,497
+On écrit la formule
+=LET(t;C2*1,5;f;t*0,1;t+f).
+
+349
+00:26:59,287 --> 00:27:03,942
+Que valent les noms t et f, et quel
+résultat la formule renvoie-t-elle ?
+
+350
+00:27:04,882 --> 00:27:07,130
+Mets la vidéo en pause et cherche.
+
+351
+00:27:13,670 --> 00:27:15,577
+Voici maintenant la correction.
+
+352
+00:27:16,367 --> 00:27:21,300
+Le nom t reçoit la base multipliée par
+un virgule cinq, soit mille huit cents.
+
+353
+00:27:22,090 --> 00:27:25,948
+Le nom f reçoit un dixième de
+t, soit cent quatre-vingts.
+
+354
+00:27:26,738 --> 00:27:30,594
+Le dernier argument est
+le calcul final, t plus f.
+
+355
+00:27:31,384 --> 00:27:35,483
+La formule renvoie donc mille huit cents
+plus cent quatre-vingts, soit mille neuf
+
+356
+00:27:35,523 --> 00:27:36,760
+cent quatre-vingts euros.
+
+357
+00:27:39,300 --> 00:27:41,448
+Voici le quatrième exercice.
+
+358
+00:27:42,238 --> 00:27:46,008
+Le tableau Contrats contient les
+primes tarifées des cinq contrats.
+
+359
+00:27:46,798 --> 00:27:51,342
+En E2, écris une seule formule qui affiche
+le contrat et la prime des deux plus
+
+360
+00:27:51,382 --> 00:27:54,301
+petites primes, de la plus
+petite à la plus grande.
+
+361
+00:27:55,091 --> 00:27:57,339
+Mets la vidéo en pause et cherche.
+
+362
+00:28:03,879 --> 00:28:05,786
+Voici maintenant la correction.
+
+363
+00:28:06,576 --> 00:28:10,866
+En E2, on écrit
+
+364
+00:28:10,906 --> 00:28:25,010
+=PRENDRE(TRIER(CHOISIRCOLS(Contrats;1;3);2;1);2).
+
+365
+00:28:25,800 --> 00:28:28,492
+CHOISIRCOLS garde le contrat et la prime.
+
+366
+00:28:29,282 --> 00:28:33,541
+TRIER range les lignes selon la deuxième
+colonne, et le un demande l'ordre
+
+367
+00:28:33,581 --> 00:28:34,122
+croissant.
+
+368
+00:28:34,912 --> 00:28:37,704
+Enfin, PRENDRE garde les
+deux premières lignes.
+
+369
+00:28:38,494 --> 00:28:40,296
+Le résultat se déverse.
+
+370
+00:28:41,086 --> 00:28:47,615
+P-505, neuf cents euros, puis
+P-503, neuf cent soixante euros.
+
+371
+00:28:50,155 --> 00:28:52,313
+Voici le cinquième exercice.
+
+372
+00:28:53,103 --> 00:28:58,407
+Avec SOMMEPROD, calcule en C7 le total
+des primes du produit Santé, puis en C8 le
+
+373
+00:28:58,447 --> 00:29:02,036
+total des primes à la fois
+du Nord et du produit Santé.
+
+374
+00:29:02,826 --> 00:29:05,000
+Écris les formules et les résultats.
+
+375
+00:29:05,790 --> 00:29:08,038
+Mets la vidéo en pause et cherche.
+
+376
+00:29:14,578 --> 00:29:16,485
+Voici maintenant la correction.
+
+377
+00:29:17,275 --> 00:29:30,999
+En C7, on écrit
+=SOMMEPROD((D2:D6="Santé")*C2:C6).
+
+378
+00:29:31,789 --> 00:29:36,986
+Le test vaut un pour P-502 et
+P-504, les deux contrats Santé.
+
+379
+00:29:37,776 --> 00:29:42,060
+Le total vaut mille trois cent cinquante
+plus mille trois cent vingt, soit deux
+
+380
+00:29:42,100 --> 00:29:43,593
+mille six cent soixante-dix.
+
+381
+00:29:44,383 --> 00:29:55,698
+En C8, on multiplie les
+deux tests, et on écrit
+
+382
+00:29:55,738 --> 00:30:07,536
+=SOMMEPROD((B2:B6="Nord")*(D2:D6="Santé")*C2:C6).
+
+383
+00:30:08,326 --> 00:30:12,967
+Seul P-504 passe les deux tests, et
+le total vaut mille trois cent vingt.
+
+384
+00:30:15,507 --> 00:30:18,713
+Voici le sixième exercice, de type examen.
+
+385
+00:30:19,503 --> 00:30:23,999
+On a nommé MARGE la fonction LAMBDA,
+avec deux paramètres, la prime et les
+
+386
+00:30:24,039 --> 00:30:26,818
+sinistres, et le calcul
+prime moins sinistres.
+
+387
+00:30:27,608 --> 00:30:35,437
+Que renvoie =MARGE(B2;C2)
+pour chaque contrat ?
+
+388
+00:30:36,377 --> 00:30:41,103
+Et que renvoie la fonction LAMBDA seule,
+écrite dans une cellule sans valeur ?
+
+389
+00:30:42,043 --> 00:30:44,291
+Mets la vidéo en pause et cherche.
+
+390
+00:30:50,831 --> 00:30:52,738
+Voici maintenant la correction.
+
+391
+00:30:53,528 --> 00:30:57,537
+Pour P-501, mille moins
+quatre cents donne six cents.
+
+392
+00:30:58,327 --> 00:31:02,805
+Pour P-502, mille cinq cents moins
+neuf cents donne aussi six cents.
+
+393
+00:31:03,595 --> 00:31:07,545
+Pour P-503, huit cents moins
+mille donne moins deux cents.
+
+394
+00:31:08,335 --> 00:31:12,203
+La marge est négative, car les
+sinistres dépassent la prime.
+
+395
+00:31:12,993 --> 00:31:18,440
+Enfin, la fonction LAMBDA seule, sans
+valeurs, renvoie l'erreur #CALC!.
+
+396
+00:31:20,980 --> 00:31:24,827
+Voici enfin le projet du
+Niveau 8, la question du début.
+
+397
+00:31:25,617 --> 00:31:30,532
+La prime d'un contrat vaut la base,
+multipliée par un coefficient d'âge et par
+
+398
+00:31:30,572 --> 00:31:32,056
+un coefficient régional.
+
+399
+00:31:32,846 --> 00:31:37,615
+Le coefficient d'âge vaut un virgule trois
+avant vingt-cinq ans, un avant soixante
+
+400
+00:31:37,655 --> 00:31:39,374
+ans, et sinon un virgule deux.
+
+401
+00:31:40,164 --> 00:31:45,829
+Le coefficient régional vaut un virgule
+un pour le Nord, zéro virgule neuf pour le
+
+402
+00:31:45,869 --> 00:31:47,220
+Sud, et un ailleurs.
+
+403
+00:31:48,010 --> 00:31:51,064
+Crée une fonction PRIME,
+avec LET et LAMBDA.
+
+404
+00:31:51,854 --> 00:31:57,495
+Puis calcule les cinq primes, le total du
+Nord avec SOMMEPROD, et le total général.
+
+405
+00:31:58,285 --> 00:32:00,800
+Mets la vidéo en pause, et écris tout.
+
+406
+00:32:11,340 --> 00:32:13,247
+Voici maintenant la correction.
+
+407
+00:32:14,037 --> 00:32:17,094
+Dans le Gestionnaire de
+noms, on crée le nom PRIME.
+
+408
+00:32:17,884 --> 00:32:22,723
+La fonction LAMBDA reçoit trois
+paramètres, l'âge, la région et la base.
+
+409
+00:32:23,513 --> 00:32:27,987
+Dans un LET, le nom ca reçoit le
+coefficient d'âge, calculé avec
+
+410
+00:32:28,027 --> 00:32:28,974
+SI.CONDITIONS.
+
+411
+00:32:29,764 --> 00:32:34,515
+Le nom cr reçoit le coefficient
+régional, calculé avec SI.MULTIPLE.
+
+412
+00:32:35,305 --> 00:32:39,519
+Le calcul final est le produit
+de la base par ca et par cr.
+
+413
+00:32:41,559 --> 00:32:51,544
+En E2, on écrit =PRIME(B2;C2;D2).
+
+414
+00:32:52,334 --> 00:32:57,088
+Pour P-501, vingt-deux ans dans le Nord,
+mille fois un virgule trois fois un
+
+415
+00:32:57,128 --> 00:32:59,737
+virgule un donne mille quatre cent trente.
+
+416
+00:33:00,527 --> 00:33:01,988
+On recopie la formule.
+
+417
+00:33:02,778 --> 00:33:09,754
+P-502 donne mille trois cent cinquante,
+P-503 neuf cent soixante, P-504 mille
+
+418
+00:33:09,794 --> 00:33:13,216
+trois cent vingt, et P-505 neuf cents.
+
+419
+00:33:14,006 --> 00:33:18,563
+En E7, la somme des primes du Nord
+vaut deux mille sept cent cinquante.
+
+420
+00:33:19,353 --> 00:33:24,016
+En E8, le total général vaut cinq
+mille neuf cent soixante euros.
+
+421
+00:33:24,806 --> 00:33:28,934
+Si un coefficient change, on modifie
+la fonction PRIME une seule fois.
+
+422
+00:33:31,974 --> 00:33:33,433
+Résumons le Niveau 8.
+
+423
+00:33:34,223 --> 00:33:37,448
+SI.CONDITIONS et SI.MULTIPLE
+remplacent les SI imbriqués.
+
+424
+00:33:38,238 --> 00:33:44,326
+SIERREUR remplace une erreur prévue, et
+SI.NON.DISP ne remplace que l'erreur #N/A.
+
+425
+00:33:45,116 --> 00:33:47,737
+LET donne un nom aux étapes d'un calcul.
+
+426
+00:33:48,527 --> 00:33:53,491
+SEQUENCE, CHOISIRCOLS, PRENDRE et
+ASSEMB.V renvoient des tableaux entiers, à
+
+427
+00:33:53,531 --> 00:33:56,651
+condition que la zone de
+déversement soit libre.
+
+428
+00:33:57,441 --> 00:34:01,931
+SOMMEPROD fait des totaux avec conditions,
+et LAMBDA crée ta propre fonction.
+
+429
+00:34:03,971 --> 00:34:08,544
+Si cette vidéo t'a aidé, clique sur
+j'aime, partage-la et abonne-toi.
+
+430
+00:34:09,334 --> 00:34:13,319
+Et dis-moi en commentaire combien
+d'exercices tu as réussis sur six, et
+
+431
+00:34:13,359 --> 00:34:17,003
+quelle vieille formule tu vas
+remplacer par une formule moderne !
+
+432
+00:34:18,343 --> 00:34:23,275
+La suite, ce sera le Niveau 9, la
+simulation et les calculs financiers.
+
+433
+00:34:24,065 --> 00:34:28,535
+Tu y feras des tables de scénarios,
+des valeurs cibles, des emprunts et des
+
+434
+00:34:28,575 --> 00:34:31,120
+placements, avec les
+formules de ce niveau.
+
+435
+00:34:32,460 --> 00:34:34,806
+Merci d'avoir suivi tout le Niveau 8.
+
+436
+00:34:35,596 --> 00:34:39,702
+Bravo pour ton travail, et à
+très bientôt sur Actu-Basics !
+

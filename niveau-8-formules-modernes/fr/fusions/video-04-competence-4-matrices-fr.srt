@@ -1,0 +1,252 @@
+1
+00:00:01,195 --> 00:00:02,909
+Tes formules sont plus lisibles.
+
+2
+00:00:03,699 --> 00:00:08,278
+Quatrième chapitre, les matrices dynamiques, qui renvoient des tableaux
+
+3
+00:00:08,318 --> 00:00:08,798
+entiers.
+
+4
+00:00:10,340 --> 00:00:12,252
+Voici d'abord la définition.
+
+5
+00:00:13,042 --> 00:00:17,749
+Ces fonctions renvoient un tableau entier, qui se déverse sur plusieurs cellules,
+
+6
+00:00:17,789 --> 00:00:19,742
+comme FILTRE et TRIER au Niveau 4.
+
+7
+00:00:20,532 --> 00:00:25,719
+SEQUENCE crée une suite de nombres, avec un nombre de lignes, de colonnes, un début
+
+8
+00:00:25,759 --> 00:00:26,349
+et un pas.
+
+9
+00:00:27,139 --> 00:00:30,377
+CHOISIRCOLS garde seulement certaines colonnes d'un tableau.
+
+10
+00:00:31,167 --> 00:00:32,985
+PRENDRE garde les premières lignes.
+
+11
+00:00:33,775 --> 00:00:37,635
+Et ASSEMB.V empile plusieurs tableaux les uns sous les autres.
+
+12
+00:00:38,975 --> 00:00:41,593
+En clair, ces fonctions sont des briques.
+
+13
+00:00:42,383 --> 00:00:45,258
+Chacune reçoit un tableau et en renvoie un autre.
+
+14
+00:00:46,048 --> 00:00:49,911
+On les emboîte, et on lit la formule de l'intérieur vers l'extérieur.
+
+15
+00:00:51,251 --> 00:00:52,966
+Voici un premier exemple.
+
+16
+00:00:53,756 --> 00:00:56,379
+On prépare un tableau de prévisions sur cinq ans.
+
+17
+00:00:57,169 --> 00:01:06,452
+En A2, on écrit =SEQUENCE(5;1;2026).
+
+18
+00:01:07,242 --> 00:01:11,018
+Cinq lignes, une colonne, en commençant à deux mille vingt-six.
+
+19
+00:01:11,808 --> 00:01:16,819
+Excel déverse les années de deux mille vingt-six à deux mille trente, de A2 à A6.
+
+20
+00:01:17,609 --> 00:01:22,677
+Un quatrième argument donnerait le pas, par exemple cinq, pour avancer de cinq ans
+
+21
+00:01:22,717 --> 00:01:23,424
+en cinq ans.
+
+22
+00:01:25,464 --> 00:01:27,178
+Passons au deuxième exemple.
+
+23
+00:01:27,968 --> 00:01:29,781
+On veut les trois plus grosses primes.
+
+24
+00:01:30,571 --> 00:01:35,469
+En E2, on écrit
+
+25
+00:01:35,509 --> 00:01:51,929
+=PRENDRE(TRIER(CHOISIRCOLS(Contrats;1;3);2;-1);3).
+
+26
+00:01:52,719 --> 00:01:54,001
+On lit de l'intérieur.
+
+27
+00:01:54,791 --> 00:01:58,827
+CHOISIRCOLS garde les colonnes un et trois, le contrat et la prime.
+
+28
+00:01:59,617 --> 00:02:04,104
+TRIER classe ce tableau selon sa deuxième colonne, avec moins un pour l'ordre
+
+29
+00:02:04,144 --> 00:02:04,810
+décroissant.
+
+30
+00:02:05,600 --> 00:02:08,662
+Enfin, PRENDRE garde les trois premières lignes.
+
+31
+00:02:09,452 --> 00:02:14,906
+Le podium s'affiche, P-501, P-502 et P-504.
+
+32
+00:02:16,946 --> 00:02:18,748
+Voici le troisième exemple.
+
+33
+00:02:19,538 --> 00:02:23,935
+Les contrats de janvier et ceux de février sont dans deux tableaux structurés.
+
+34
+00:02:24,725 --> 00:02:33,649
+En D2, on écrit =ASSEMB.V(Janvier;Février).
+
+35
+00:02:34,439 --> 00:02:38,508
+Excel place les lignes de février juste en dessous de celles de janvier, et on
+
+36
+00:02:38,548 --> 00:02:40,878
+obtient quatre contrats dans un seul tableau.
+
+37
+00:02:41,668 --> 00:02:45,511
+Si on ajoute une ligne à l'un des deux tableaux, elle apparaît aussi dans le
+
+38
+00:02:45,551 --> 00:02:45,971
+résultat.
+
+39
+00:02:48,011 --> 00:02:50,524
+Attention à une erreur fréquente.
+
+40
+00:02:51,314 --> 00:02:54,639
+La cellule A4 contient une note, à vérifier.
+
+41
+00:02:55,429 --> 00:03:00,364
+On écrit la même formule SEQUENCE en A2, et Excel affiche #PROPAGATION!.
+
+42
+00:03:01,154 --> 00:03:06,176
+Le résultat a besoin des cellules A2 à A6, mais A4 n'est pas vide.
+
+43
+00:03:06,966 --> 00:03:10,270
+On vide A4, et Excel déverse aussitôt les cinq années.
+
+44
+00:03:12,315 --> 00:03:14,463
+Voici le quatrième exercice.
+
+45
+00:03:15,253 --> 00:03:19,023
+Le tableau Contrats contient les primes tarifées des cinq contrats.
+
+46
+00:03:19,813 --> 00:03:24,357
+En E2, écris une seule formule qui affiche le contrat et la prime des deux plus
+
+47
+00:03:24,397 --> 00:03:27,316
+petites primes, de la plus petite à la plus grande.
+
+48
+00:03:28,106 --> 00:03:30,354
+Mets la vidéo en pause et cherche.
+
+49
+00:03:36,894 --> 00:03:38,801
+Voici maintenant la correction.
+
+50
+00:03:39,591 --> 00:03:43,881
+En E2, on écrit
+
+51
+00:03:43,921 --> 00:03:58,025
+=PRENDRE(TRIER(CHOISIRCOLS(Contrats;1;3);2;1);2).
+
+52
+00:03:58,815 --> 00:04:01,507
+CHOISIRCOLS garde le contrat et la prime.
+
+53
+00:04:02,297 --> 00:04:06,556
+TRIER range les lignes selon la deuxième colonne, et le un demande l'ordre
+
+54
+00:04:06,596 --> 00:04:07,137
+croissant.
+
+55
+00:04:07,927 --> 00:04:10,719
+Enfin, PRENDRE garde les deux premières lignes.
+
+56
+00:04:11,509 --> 00:04:13,311
+Le résultat se déverse.
+
+57
+00:04:14,101 --> 00:04:20,630
+P-505, neuf cents euros, puis P-503, neuf cent soixante euros.
+
+58
+00:04:23,170 --> 00:04:24,365
+Ce qu'il faut retenir.
+
+59
+00:04:25,155 --> 00:04:27,053
+SEQUENCE crée une suite de nombres.
+
+60
+00:04:27,843 --> 00:04:32,062
+CHOISIRCOLS garde des colonnes, et PRENDRE garde les premières lignes.
+
+61
+00:04:32,852 --> 00:04:35,362
+ASSEMB.V empile des tableaux.
+
+62
+00:04:36,152 --> 00:04:40,400
+On lit les formules emboîtées de l'intérieur, et on laisse libre la zone de
+
+63
+00:04:40,440 --> 00:04:41,086
+déversement.
+
