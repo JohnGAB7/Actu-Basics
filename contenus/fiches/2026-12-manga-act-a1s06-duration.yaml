@@ -1,0 +1,652 @@
+# Parcours actuariel (DEC-086, suite DEC-131), vidéo 21 : « Duration de Macaulay et duration modifiée ».
+# BROUILLON. Écrite le 27/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; vidéos 21 à 26 lancées avec l'accord de JG du 27/12, 2 h 30 ; plan de la PR #442, section 7 de
+# docs/parcours/parcours-actuariel-manga.md).
+# Règles appliquées : DEC-119 (démonstrations à la craie ligne par ligne, calculs au crayon, graphiques en vectoriel),
+# DEC-120 (signe × entre les expressions, aucune étape supposée connue), DEC-123 (écriture silencieuse).
+# Neuf dans la vidéo : animation vectorielle `balance_duration` (valeurs actuelles des flux sur une frise, pivot qui
+# glisse jusqu'à la date moyenne pondérée, puis recule quand le taux monte) ; démonstrations écrites de D = n pour un
+# zéro-coupon, de la duration modifiée comme sensibilité −P'/P, de la duration de Macaulay comme sensibilité à la
+# force d'intérêt, de la duration d'une perpétuité, (1 + i) ÷ i, et de la duration d'un portefeuille.
+# Compétences : calculer la duration de Macaulay d'une suite de flux, la duration modifiée, estimer la variation de
+# valeur pour un petit choc de taux, connaître les durations d'un zéro-coupon, d'une annuité et d'une perpétuité, et
+# calculer la duration d'un portefeuille.
+# Prérequis enseignés avant : vidéo 3 (valeur actuelle, v, d, force d'intérêt δ), vidéo 5 (perpétuités, annuité
+# croissante (Ia)), vidéo 7 (obligations, première définition de la duration), Mathématiques 5 (dérivée, règle de
+# la composée).
+# Vidéo précédente : « Rentes viagères » (A3 s03). Vidéo suivante : « Convexité » (vidéo 22).
+# Fil rouge : Lina gère les placements d'Actu-Basics Assurance, entreprise fictive, avec John.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a1s06-duration
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Calculer la duration de Macaulay et la duration modifiée d'une suite de flux, estimer la variation de valeur pour un petit choc de taux, et calculer la duration d'une perpétuité et d'un portefeuille"
+  en: "Compute the Macaulay duration and the modified duration of a series of cash flows, estimate the change in value for a small rate shock, and compute the duration of a perpetuity and of a portfolio"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Duration de Macaulay et duration modifiée : sensibilité aux taux | Parcours actuariel 21"
+    miniature: "Duration : 2,79 ans"
+    description: >-
+      Séance A1 s06 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FM de la
+      Society of Actuaries). Deux placements valent le même prix : lequel perd le plus si les taux montent ? Tu vois la
+      duration apparaître comme le point d'équilibre des flux actualisés, tu démontres au tableau que la duration
+      modifiée mesure la pente du prix, puis tu calcules les durations d'un zéro-coupon, d'une annuité, d'une
+      perpétuité et d'un portefeuille, comme à l'examen. Exemples fictifs d'Actu-Basics Assurance, entreprise fictive.
+      Définitions formelles, démonstrations écrites à la main, exemples résolus pas à pas, erreurs fréquentes et
+      exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#duration", "#obligations", "#examenFM", "#manga"]
+  en:
+    titre: "Macaulay duration and modified duration: interest rate sensitivity | Actuarial path 21"
+    miniature: "Duration: 2.79 years"
+    description: >-
+      Session A1 s06 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FM). Two investments cost the same price: which one loses more if rates rise? You watch duration appear as the
+      balance point of the discounted cash flows, prove on the blackboard that modified duration measures the slope of
+      the price, then compute the durations of a zero-coupon bond, an annuity, a perpetuity and a portfolio, as in the
+      exam. Fictional examples from Actu-Basics Insurance, a fictional company. Formal definitions, handwritten proofs,
+      worked examples step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#duration", "#bonds", "#examFM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: sablier, x: 1000, y: 620, hauteur: 240, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: lina-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Même prix… et si les taux montent ?", en: "Same price… and if rates rise?"}, x: 1000, y: 210, largeur: 620, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Plus l'argent arrive tard, plus il craint les taux", en: "The later the money comes, the more it fears rates"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on termine les mathématiques financières de l'examen FM.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Lina gère les placements. Elle hésite entre deux titres qui coûtent le même prix : l'un paie un peu chaque année, l'autre paie tout à la fin.",
+           "Si les taux d'intérêt montent demain, les deux perdent de la valeur. Mais lequel perd le plus, et de combien ?",
+           "Dans cette séance, on mesure cette sensibilité par un seul nombre, la duration. On la calcule, on la démontre, et on s'en sert comme à l'examen."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we finish the financial mathematics of Exam FM.",
+           "At Actu-Basics Insurance, a fictional company, Lina manages the investments. She hesitates between two securities that cost the same price: one pays a little every year, the other pays everything at the end.",
+           "If interest rates rise tomorrow, both lose value. But which one loses more, and by how much?",
+           "In this session, we measure this sensitivity with a single number, the duration. We compute it, prove it, and use it as in the exam."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-executif
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Perpétuité immédiate de 100 par an + zéro-coupon de 1 000 à 10 ans", en: "Perpetuity-immediate of 100 a year + zero-coupon bond of 1,000 at 10 years"}, a: [0, 0.4]}
+      - {texte: {fr: "Taux effectif annuel 5 %", en: "Annual effective rate 5%"}, a: [0, 2.0]}
+      - {texte: {fr: "Duration de Macaulay ? Variation si le taux passe à 5,5 % ?", en: "Macaulay duration? Change if the rate moves to 5.5%?"}, a: [1, 0.1]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un portefeuille contient une perpétuité immédiate qui verse cent par an, et un zéro-coupon qui verse mille dans dix ans. Le taux effectif annuel est de cinq pour cent.",
+           "Quelle est la duration de Macaulay du portefeuille ? Et de combien sa valeur varie-t-elle environ si le taux passe à cinq virgule cinq pour cent ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A portfolio contains a perpetuity-immediate that pays one hundred a year, and a zero-coupon bond that pays one thousand in ten years. The annual effective rate is five percent.",
+           "What is the Macaulay duration of the portfolio? And by about how much does its value change if the rate moves to five point five percent? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-executif
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 3, 5 et 7, et Mathématiques 5 !", en: "Prerequisite: videos 3, 5 and 7, and Mathematics 5!"}, x: 960, y: 230, largeur: 700, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut la valeur actuelle, le facteur v et la force d'intérêt de la vidéo trois, les perpétuités et l'annuité croissante de la vidéo cinq, et les obligations de la vidéo sept. On dérivera aussi une puissance, comme dans la vidéo cinq du parcours mathématiques. Tout le reste sera défini ici."]
+      en: ["For this session, you need the present value, the factor v and the force of interest from video three, perpetuities and the increasing annuity from video five, and the bonds from video seven. We will also differentiate a power, as in video five of the mathematics path. Everything else will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La duration de Macaulay", en: "Macaulay duration"}, a: [1, 0.0]}
+      - {texte: {fr: "La duration modifiée et la sensibilité", en: "Modified duration and sensitivity"}, a: [2, 0.0]}
+      - {texte: {fr: "Perpétuité et portefeuille", en: "Perpetuity and portfolio"}, a: [3, 0.0]}
+      - {texte: {fr: "Le problème d'examen", en: "The exam problem"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, la duration de Macaulay, la date moyenne à laquelle l'argent arrive.",
+           "Deux, la duration modifiée, qui donne la variation de valeur pour un petit choc de taux.",
+           "Trois, les durations d'une annuité, d'une perpétuité et d'un portefeuille.",
+           "Quatre, le problème d'examen du début, et les limites de la méthode."]
+      en: ["Here are the four chapters of this session.",
+           "One, Macaulay duration, the average date at which the money arrives.",
+           "Two, modified duration, which gives the change in value for a small rate shock.",
+           "Three, the durations of an annuity, a perpetuity and a portfolio.",
+           "Four, the exam problem from the start, and the limits of the method."]
+
+  # ------------------------------------------------------------------ chapitre 1 · Macaulay
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la duration de Macaulay", en: "Macaulay duration"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: pieces, x: 1000, y: 620, hauteur: 220, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Quand l'argent arrive-t-il, en moyenne ?", en: "When does the money arrive, on average?"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, la duration de Macaulay. Dans la vidéo sept, on l'a rencontrée en passant, pour une obligation. Ici, on la prend au sérieux.",
+           "L'idée est simple : un titre paie à plusieurs dates. On cherche la date moyenne à laquelle son argent arrive, chaque date pesant selon ce que son paiement vaut aujourd'hui."]
+      en: ["Let us move on to chapter one, Macaulay duration. In video seven, we met it in passing, for a bond. Here, we take it seriously.",
+           "The idea is simple: a security pays at several dates. We look for the average date at which its money arrives, each date weighing by what its payment is worth today."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "duration de Macaulay", en: "Macaulay duration"}
+    hypotheses:
+      fr: "Des flux certains C(t) aux dates t, un taux effectif i, et le prix P = somme des C(t) × v puissance t.\nLa duration de Macaulay est la moyenne des dates, chacune pondérée par la part w(t) du prix qu'elle apporte :"
+      en: "Certain cash flows C(t) at times t, an effective rate i, and the price P = sum of C(t) × v to the t.\nMacaulay duration is the average of the dates, each weighted by the share w(t) of the price it brings:"
+    formule: 'D_{Mac}=\dfrac{\sum_{t}t\times C_{t}\times v^{t}}{\sum_{t}C_{t}\times v^{t}}=\sum_{t}t\times w_{t}\qquad w_{t}=\dfrac{C_{t}\times v^{t}}{P}'
+    lecture: {fr: "Les poids w(t) sont positifs et leur somme vaut 1 : D se mesure en années", en: "The weights w(t) are positive and add up to 1: D is measured in years"}
+    voix:
+      fr: ["Définition. On a des flux certains, C t, payés aux dates t, et un taux effectif i. Le prix est la somme des flux actualisés, C t fois v puissance t. La duration de Macaulay est la somme des t fois C t fois v puissance t, divisée par le prix. Autrement dit, c'est la somme des dates t, chacune multipliée par son poids w t, la part du prix apportée par le flux de la date t.",
+           "Dit simplement, la duration est une moyenne des dates. Les poids sont positifs et leur somme vaut un, comme des probabilités. La duration se mesure donc en années, et elle se situe toujours entre la première et la dernière date de paiement."]
+      en: ["Definition. We have certain cash flows, C t, paid at times t, and an effective rate i. The price is the sum of the discounted cash flows, C t times v to the power t. Macaulay duration is the sum of t times C t times v to the power t, divided by the price. In other words, it is the sum of the dates t, each multiplied by its weight w t, the share of the price brought by the cash flow at time t.",
+           "Put simply, duration is an average of the dates. The weights are positive and add up to one, like probabilities. So duration is measured in years, and it always lies between the first and the last payment date."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "l'obligation de Lina : le point d'équilibre", en: "Lina's bond: the balance point"}
+    animation: balance_duration
+    pleine: true
+    donnees: {flux: [[1, 80], [2, 80], [3, 1080]], taux: 6, choc: 1}
+    voix:
+      fr: ["Voyons-le sur l'obligation de Lina : nominal mille euros, coupon de huit pour cent, trois ans, au taux de six pour cent. Elle paie quatre-vingts euros dans un an, quatre-vingts dans deux ans, et mille quatre-vingts dans trois ans.",
+           "On actualise chaque flux à six pour cent. Les coupons valent aujourd'hui septante-cinq euros quarante-sept et septante et un euros vingt ; le dernier flux vaut neuf cent six euros septante-neuf. Leur somme donne le prix, mille cinquante-trois euros quarante-six. On multiplie aussi chaque valeur actuelle par sa date.",
+           "Pose les barres dorées sur une planche : le pivot qui la tient en équilibre n'est pas au milieu des dates, à deux ans. Il glisse vers le gros paiement final, jusqu'à deux virgule sept huit neuf un ans. C'est la duration de Macaulay : deux mille neuf cent trente-huit virgule deux quatre divisé par le prix.",
+           "Et si le taux monte d'un point, à sept pour cent ? Toutes les barres rapetissent, mais les plus lointaines davantage, car elles sont actualisées plus longtemps. Le pivot recule un peu, à deux virgule sept huit six deux ans : quand le taux monte, la duration baisse."]
+      en: ["Let us see it on Lina's bond: face value one thousand euros, an eight percent coupon, three years, at a rate of six percent. It pays eighty euros in one year, eighty in two years, and one thousand and eighty in three years.",
+           "We discount each cash flow at six percent. The coupons are worth seventy-five euros forty-seven and seventy-one euros twenty today; the last cash flow is worth nine hundred and six euros seventy-nine. Their sum gives the price, one thousand and fifty-three euros forty-six. We also multiply each present value by its date.",
+           "Put the gold bars on a plank: the pivot that holds it in balance is not in the middle of the dates, at two years. It slides towards the big final payment, up to two point seven eight nine one years. That is the Macaulay duration: two thousand nine hundred and thirty-eight point two four divided by the price.",
+           "And if the rate rises by one point, to seven percent? All the bars shrink, but the distant ones more, because they are discounted for longer. The pivot moves back a little, to two point seven eight six two years: when the rate rises, duration falls."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.2", en: "EXAMPLE 1.2"}
+    sous_titre: {fr: "les poids de l'obligation, à 6 %", en: "the weights of the bond, at 6%"}
+    cartouche: {fr: "Valeurs actuelles : 75,4717 · 71,1997 · 906,7888 ; P = 1 053,4602", en: "Present values: 75.4717 · 71.1997 · 906.7888; P = 1,053.4602"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'w_{1}=0{,}0716\qquad w_{2}=0{,}0676\qquad w_{3}=0{,}8608', en: 'w_{1}=0.0716\qquad w_{2}=0.0676\qquad w_{3}=0.8608'}, a: [1, 0.2]}
+      - {tex: {fr: 'D_{Mac}=1\times 0{,}0716+2\times 0{,}0676+3\times 0{,}8608', en: 'D_{Mac}=1\times 0.0716+2\times 0.0676+3\times 0.8608'}, a: [2, 0.2]}
+      - {tex: {fr: 'D_{Mac}=0{,}0716+0{,}1352+2{,}5824=2{,}7892', en: 'D_{Mac}=0.0716+0.1352+2.5824=2.7892'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '2{,}789\ \text{ans}', en: '2.789\ \text{years}'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Somme des poids : 1", en: "Sum of the weights: 1"}
+    voix:
+      fr: ["Exemple résolu : refaisons le calcul avec les poids. Le prix vaut mille cinquante-trois virgule quatre six zéro deux, et les trois valeurs actuelles sont rappelées en haut.",
+           "Chaque poids est une valeur actuelle divisée par le prix : septante-cinq virgule quatre sept un sept divisé par le prix donne zéro virgule zéro sept un six. De même, w deux vaut zéro virgule zéro six sept six, et w trois zéro virgule huit six zéro huit. Le dernier flux porte plus de quatre-vingt-six pour cent du prix.",
+           "La duration est la moyenne des dates avec ces poids : un fois zéro virgule zéro sept un six, plus deux fois zéro virgule zéro six sept six, plus trois fois zéro virgule huit six zéro huit.",
+           "Cela fait zéro virgule zéro sept un six plus zéro virgule un trois cinq deux plus deux virgule cinq huit deux quatre, soit deux virgule sept huit neuf deux. Au dernier chiffre près, c'est l'arrondi des poids : on retrouve deux virgule sept huit neuf ans, et la somme des poids vaut bien un."]
+      en: ["Worked example: let us redo the calculation with the weights. The price is one thousand and fifty-three point four six zero two, and the three present values are recalled at the top.",
+           "Each weight is a present value divided by the price: seventy-five point four seven one seven divided by the price gives zero point zero seven one six. Likewise, w two is zero point zero six seven six, and w three zero point eight six zero eight. The last cash flow carries more than eighty-six percent of the price.",
+           "Duration is the average of the dates with these weights: one times zero point zero seven one six, plus two times zero point zero six seven six, plus three times zero point eight six zero eight.",
+           "That makes zero point zero seven one six plus zero point one three five two plus two point five eight two four, which is two point seven eight nine two. Up to the last digit, which comes from rounding the weights, we find two point seven eight nine years again, and the weights do add up to one."]
+
+  - type: demonstration
+    sous_titre: {fr: "un zéro-coupon a pour duration son échéance", en: "a zero-coupon bond has its maturity as duration"}
+    enonce: {fr: "Zéro-coupon : un seul flux C à la date n. Puis un titre avec des coupons, dernière date n.", en: "Zero-coupon bond: a single cash flow C at time n. Then a security with coupons, last date n."}
+    lignes:
+      - {tex: 'D_{Mac}=\dfrac{n\times C\times v^{n}}{C\times v^{n}}=n', encadre: true}
+      - {tex: {fr: 'w_{n}=1\ \text{: tout le poids sur la date }n', en: 'w_{n}=1\ \text{: all the weight on date }n'}}
+      - {tex: {fr: '\text{coupons : }t\leq n\ \text{et}\ w_{t}>0\ \Rightarrow\ D_{Mac}<n', en: '\text{coupons: }t\leq n\ \text{and}\ w_{t}>0\ \Rightarrow\ D_{Mac}<n'}}
+    voix:
+      fr: ["Démonstration au tableau. Un zéro-coupon ne paie qu'une fois : le montant C, à la date n. Il n'y a qu'un terme au numérateur et au dénominateur.",
+           "On simplifie par C fois v puissance n : la duration vaut exactement n. Tout le poids est sur la date n, donc la date moyenne est n.",
+           "Avec des coupons, une partie du poids passe sur des dates plus proches que n. Une moyenne de dates qui sont toutes au plus n, avec du poids sur des dates plus petites, est strictement plus petite que n. C'est pourquoi l'obligation de Lina, à trois ans, a une duration de deux virgule sept neuf ans seulement.",
+           "Retiens : à échéance égale, un titre qui paie tout à la fin a la plus grande duration."]
+      en: ["Proof on the blackboard. A zero-coupon bond pays only once: the amount C, at time n. There is only one term in the numerator and in the denominator.",
+           "We simplify by C times v to the power n: the duration is exactly n. All the weight is on date n, so the average date is n.",
+           "With coupons, part of the weight moves to dates closer than n. An average of dates that are all at most n, with weight on smaller dates, is strictly smaller than n. That is why Lina's three-year bond has a duration of only two point seven nine years.",
+           "Remember: for the same maturity, a security that pays everything at the end has the largest duration."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Pondérer par les flux bruts ?", en: "Weighting by the raw cash flows?"}
+    faux: {fr: '\dfrac{1\times 80+2\times 80+3\times 1\,080}{1\,240}=2{,}8065', en: '\dfrac{1\times 80+2\times 80+3\times 1{,}080}{1{,}240}=2.8065'}
+    explication: {fr: '\text{les poids sont les valeurs actuelles, pas les montants}', en: '\text{the weights are present values, not amounts}'}
+    cartouche: {fr: "On pondère par C(t) × v puissance t, puis on divise par le prix.", en: "We weight by C(t) × v to the t, then divide by the price."}
+    correction: {fr: 'D_{Mac}=2\,938{,}2376\div 1\,053{,}4602=2{,}7891', en: 'D_{Mac}=2{,}938.2376\div 1{,}053.4602=2.7891'}
+    voix:
+      fr: ["Erreur fréquente. On pondère les dates par les montants versés, sans les actualiser, et on divise par leur total, mille deux cent quarante. On trouve deux virgule huit zéro six cinq ans, une valeur trop grande.",
+           "Les paiements lointains valent moins aujourd'hui : leur poids doit être leur valeur actuelle. La bonne duration est deux mille neuf cent trente-huit virgule deux trois sept six divisé par le prix, soit deux virgule sept huit neuf un."]
+      en: ["Common mistake. We weight the dates by the amounts paid, without discounting them, and divide by their total, one thousand two hundred and forty. We get two point eight zero six five years, a value that is too large.",
+           "Distant payments are worth less today: their weight must be their present value. The correct duration is two thousand nine hundred and thirty-eight point two three seven six divided by the price, which is two point seven eight nine one."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Annuité immédiate de 1 000 € par an pendant 4 ans, taux 5 %.\nVidéo 5 : (Ia) = (ä − n × v puissance n) ÷ i. Duration de Macaulay ?"
+      en: "Annuity-immediate of €1,000 a year for 4 years, rate 5%.\nVideo 5: (Ia) = (ä − n × v to the n) ÷ i. Macaulay duration?"
+    lignes:
+      - {tex: {fr: 'a_{\overline{4}|}=(1-1{,}05^{-4})\div 0{,}05=3{,}545951', en: 'a_{\overline{4}|}=(1-1.05^{-4})\div 0.05=3.545951'}, a: [1, 0.3]}
+      - {tex: {fr: '(Ia)_{\overline{4}|}=(3{,}723248-3{,}290810)\div 0{,}05=8{,}648760', en: '(Ia)_{\overline{4}|}=(3.723248-3.290810)\div 0.05=8.648760'}, a: [2, 0.3]}
+      - {tex: {fr: 'D_{Mac}=8{,}648760\div 3{,}545951=2{,}4391', en: 'D_{Mac}=8.648760\div 3.545951=2.4391'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '2{,}44\ \text{ans}', en: '2.44\ \text{years}'}}
+    voix:
+      fr: ["À toi de jouer ! Une annuité immédiate verse mille euros par an pendant quatre ans, au taux de cinq pour cent. Quelle est sa duration de Macaulay ? Indice : dans la vidéo cinq, l'annuité croissante (I a) verse un, deux, trois, quatre aux dates un à quatre. Mets la vidéo sur pause.",
+           "Le montant de mille euros se simplifie : la duration est la somme des t fois v puissance t, divisée par la somme des v puissance t. Le dénominateur est l'annuité a quatre : un moins un virgule zéro cinq puissance moins quatre, divisé par zéro virgule zéro cinq, soit trois virgule cinq quatre cinq neuf cinq un.",
+           "Le numérateur est justement l'annuité croissante. L'annuité due vaut trois virgule sept deux trois deux quatre huit, et quatre fois v puissance quatre vaut trois virgule deux neuf zéro huit un zéro. Leur différence divisée par zéro virgule zéro cinq donne huit virgule six quatre huit sept six zéro.",
+           "La duration vaut huit virgule six quatre huit sept six zéro divisé par trois virgule cinq quatre cinq neuf cinq un, soit deux virgule quatre trois neuf un ans.",
+           "Des paiements égaux sur quatre ans : la date moyenne est un peu avant le milieu, deux virgule cinq, car les premiers paiements pèsent plus. Bravo si tu as trouvé !"]
+      en: ["Your turn! An annuity-immediate pays one thousand euros a year for four years, at a rate of five percent. What is its Macaulay duration? Hint: in video five, the increasing annuity (I a) pays one, two, three, four at times one to four. Pause the video.",
+           "The amount of one thousand euros cancels out: duration is the sum of t times v to the t, divided by the sum of v to the t. The denominator is the annuity a four: one minus one point zero five to the minus four, divided by zero point zero five, which is three point five four five nine five one.",
+           "The numerator is exactly the increasing annuity. The annuity-due is three point seven two three two four eight, and four times v to the fourth is three point two nine zero eight one zero. Their difference divided by zero point zero five gives eight point six four eight seven six zero.",
+           "Duration is eight point six four eight seven six zero divided by three point five four five nine five one, which is two point four three nine one years.",
+           "Equal payments over four years: the average date is a little before the middle, two point five, because the first payments weigh more. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 2 · duration modifiée
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "la duration modifiée et la sensibilité", en: "modified duration and sensitivity"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}, {nom: lina-surprise, x: 1640, hauteur: 520, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Une date moyenne… et le risque ?", en: "An average date… and the risk?"}, x: 1200, y: 300, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux. Une date moyenne, c'est bien, mais Lina veut savoir combien elle perd si les taux montent.",
+           "La réponse est une surprise : la duration mesure aussi la pente du prix par rapport au taux. Démontrons-le."]
+      en: ["Let us move on to chapter two. An average date is nice, but Lina wants to know how much she loses if rates rise.",
+           "The answer is a surprise: duration also measures the slope of the price with respect to the rate. Let us prove it."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "duration modifiée", en: "modified duration"}
+    hypotheses:
+      fr: "Le prix P(i) dépend du taux i. La duration modifiée est la baisse relative du prix par unité de taux, −P'(i) ÷ P(i).\nPour un petit choc de taux, écrit en décimal, la variation du prix est environ :"
+      en: "The price P(i) depends on the rate i. Modified duration is the relative fall in price per unit of rate, −P'(i) ÷ P(i).\nFor a small rate shock, written as a decimal, the change in price is about:"
+    formule: 'D_{mod}=-\dfrac{P^{\prime}(i)}{P(i)}=\dfrac{D_{Mac}}{1+i}\qquad \Delta P\approx -D_{mod}\times P\times\Delta i'
+    lecture: {fr: "Le lien D(mod) = D(Mac) ÷ (1 + i) est démontré page suivante", en: "The link D(mod) = D(Mac) ÷ (1 + i) is proved on the next page"}
+    voix:
+      fr: ["Définition. Le prix P de i dépend du taux. Sa dérivée, P prime de i, est la pente de la courbe du prix, vue dans la vidéo sept : elle est négative, car le prix baisse quand le taux monte. La duration modifiée est moins P prime de i, divisé par P de i : la baisse relative du prix par unité de taux. On va démontrer qu'elle vaut la duration de Macaulay divisée par un plus i.",
+           "Dit simplement, la tangente remplace la courbe pour un petit choc. La variation du prix est environ moins la duration modifiée, fois le prix, fois le choc delta i, écrit en décimal : un point, c'est zéro virgule zéro un."]
+      en: ["Definition. The price P of i depends on the rate. Its derivative, P prime of i, is the slope of the price curve, seen in video seven: it is negative, because the price falls when the rate rises. Modified duration is minus P prime of i, divided by P of i: the relative fall in price per unit of rate. We are going to prove that it equals Macaulay duration divided by one plus i.",
+           "Put simply, the tangent replaces the curve for a small shock. The change in price is about minus the modified duration, times the price, times the shock delta i, written as a decimal: one point is zero point zero one."]
+
+  - type: demonstration
+    sous_titre: {fr: "dériver le prix par rapport au taux", en: "differentiating the price with respect to the rate"}
+    enonce: {fr: "Prix P(i) = somme des C(t) × (1 + i) puissance −t. Les flux sont fixes ; on dérive par rapport à i.", en: "Price P(i) = sum of C(t) × (1 + i) to the −t. The cash flows are fixed; we differentiate with respect to i."}
+    lignes:
+      - {tex: 'P(i)=\sum_{t}C_{t}\times(1+i)^{-t}'}
+      - {tex: '\dfrac{d}{di}(1+i)^{-t}=-t\times(1+i)^{-t-1}'}
+      - {tex: 'P^{\prime}(i)=-\sum_{t}t\times C_{t}\times(1+i)^{-t-1}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On écrit le prix avec le taux en clair : la somme des C t fois un plus i, puissance moins t. Les flux C t sont fixes ; seul le taux bouge.",
+           "Dans la vidéo cinq du parcours mathématiques, la dérivée de x puissance n est n fois x puissance n moins un. Ici l'exposant est moins t, et la dérivée de un plus i par rapport à i vaut un. La dérivée de un plus i puissance moins t est donc moins t fois un plus i puissance moins t moins un.",
+           "La dérivée d'une somme est la somme des dérivées, et chaque flux C t est une constante qui reste en facteur. Chaque terme devient moins t fois C t fois un plus i puissance moins t moins un.",
+           "Voilà la pente de la courbe du prix. Elle est négative, puisque chaque terme l'est : le prix baisse quand le taux monte. Il reste à y reconnaître la duration."]
+      en: ["Proof on the blackboard. We write the price with the rate in full: the sum of C t times one plus i, to the power minus t. The cash flows C t are fixed; only the rate moves.",
+           "In video five of the mathematics path, the derivative of x to the n is n times x to the n minus one. Here the exponent is minus t, and the derivative of one plus i with respect to i is one. So the derivative of one plus i to the minus t is minus t times one plus i to the minus t minus one.",
+           "The derivative of a sum is the sum of the derivatives, and each cash flow C t is a constant that stays as a factor. Each term becomes minus t times C t times one plus i to the minus t minus one.",
+           "That is the slope of the price curve. It is negative, since every term is: the price falls when the rate rises. What remains is to recognize the duration in it."]
+
+  - type: demonstration
+    sous_titre: {fr: "d'où vient D(mod) = D(Mac) ÷ (1 + i)", en: "where D(mod) = D(Mac) ÷ (1 + i) comes from"}
+    enonce: {fr: "On repart de P'(i), et de la définition : somme des t × C(t) × v puissance t = D(Mac) × P.", en: "We start again from P'(i), and from the definition: sum of t × C(t) × v to the t = D(Mac) × P."}
+    lignes:
+      - {tex: 'P^{\prime}(i)=-\dfrac{1}{1+i}\times\sum_{t}t\times C_{t}\times v^{t}'}
+      - {tex: 'P^{\prime}(i)=-\dfrac{D_{Mac}\times P(i)}{1+i}'}
+      - {tex: '-\dfrac{P^{\prime}(i)}{P(i)}=\dfrac{D_{Mac}}{1+i}=D_{mod}', encadre: true}
+    voix:
+      fr: ["Suite de la démonstration. Dans chaque terme, un plus i puissance moins t moins un, c'est un plus i puissance moins t, divisé par un plus i. On sort ce facteur un sur un plus i de la somme, et il reste un plus i puissance moins t, c'est-à-dire v puissance t.",
+           "Par la définition du chapitre un, la somme des t fois C t fois v puissance t vaut la duration de Macaulay fois le prix. Donc P prime de i vaut moins la duration de Macaulay fois P, divisé par un plus i.",
+           "On divise par P et on change de signe : moins P prime sur P vaut la duration de Macaulay divisée par un plus i. C'est la duration modifiée.",
+           "La date moyenne et la sensibilité au taux sont donc presque le même nombre : il suffit de diviser par un plus i."]
+      en: ["Continuing the proof. In each term, one plus i to the minus t minus one is one plus i to the minus t, divided by one plus i. We take this factor one over one plus i out of the sum, and what remains is one plus i to the minus t, that is v to the t.",
+           "By the definition of chapter one, the sum of t times C t times v to the t equals Macaulay duration times the price. So P prime of i equals minus Macaulay duration times P, divided by one plus i.",
+           "We divide by P and change the sign: minus P prime over P equals Macaulay duration divided by one plus i. That is modified duration.",
+           "So the average date and the sensitivity to the rate are almost the same number: we just divide by one plus i."]
+
+  - type: demonstration
+    sous_titre: {fr: "avec la force d'intérêt, la duration de Macaulay est la sensibilité", en: "with the force of interest, Macaulay duration is the sensitivity"}
+    enonce: {fr: "Vidéo 3 : v puissance t = e puissance (−delta × t). On dérive le prix par rapport à la force d'intérêt delta.", en: "Video 3: v to the t = e to the (−delta × t). We differentiate the price with respect to the force of interest delta."}
+    lignes:
+      - {tex: 'P(\delta)=\sum_{t}C_{t}\times e^{-\delta\times t}'}
+      - {tex: 'P^{\prime}(\delta)=\sum_{t}C_{t}\times(-t)\times e^{-\delta\times t}=-\sum_{t}t\times C_{t}\times v^{t}'}
+      - {tex: '-\dfrac{P^{\prime}(\delta)}{P(\delta)}=D_{Mac}', encadre: true}
+    voix:
+      fr: ["Deuxième démonstration, très courte. Dans la vidéo trois, un plus i puissance t vaut e puissance delta t, où delta est la force d'intérêt. Donc v puissance t vaut e puissance moins delta t, et le prix s'écrit avec delta.",
+           "La dérivée de e puissance a fois delta, par rapport à delta, est a fois e puissance a fois delta, par la règle de la composée. Ici a vaut moins t : chaque terme devient moins t fois C t fois v puissance t.",
+           "On divise par le prix et on change de signe : on obtient exactement la duration de Macaulay, sans diviser par un plus i.",
+           "Retiens : par rapport à la force d'intérêt, la sensibilité est la duration de Macaulay ; par rapport au taux effectif i, c'est la duration modifiée. Les examens demandent souvent l'une ou l'autre."]
+      en: ["Second proof, a very short one. In video three, one plus i to the t equals e to the delta t, where delta is the force of interest. So v to the t equals e to the minus delta t, and the price can be written with delta.",
+           "The derivative of e to the a times delta, with respect to delta, is a times e to the a times delta, by the chain rule. Here a is minus t: each term becomes minus t times C t times v to the t.",
+           "We divide by the price and change the sign: we get exactly the Macaulay duration, without dividing by one plus i.",
+           "Remember: with respect to the force of interest, the sensitivity is the Macaulay duration; with respect to the effective rate i, it is the modified duration. Exams often ask for one or the other."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "la tangente au prix, à 6 %", en: "the tangent to the price, at 6%"}
+    animation: prix_rendement
+    pleine: true
+    donnees: {nominal: 1000, coupon: 8, annees: 3, rendements: [6, 7]}
+    voix:
+      fr: ["Voyons-le sur l'obligation de Lina. On trace son prix en fonction du taux : une courbe qui descend quand le taux monte.",
+           "La courbe passe au pair, mille euros, quand le taux vaut le coupon, huit pour cent. En dessous de huit pour cent, l'obligation cote en prime, au-dessus du pair.",
+           "On place deux points : à six pour cent, mille cinquante-trois euros quarante-six, et à sept pour cent, mille vingt-six euros vingt-quatre.",
+           "Au point de six pour cent, on trace la tangente. Sa pente est P prime : moins la duration modifiée fois le prix. Pour un petit choc, la tangente colle à la courbe ; plus le choc grandit, plus la courbe passe au-dessus de la tangente. Cet écart sera la convexité, dans la vidéo vingt-deux."]
+      en: ["Let us see it on Lina's bond. We draw its price as a function of the rate: a curve that goes down when the rate goes up.",
+           "The curve goes through par, one thousand euros, when the rate equals the coupon, eight percent. Below eight percent, the bond trades at a premium, above par.",
+           "We place two points: at six percent, one thousand and fifty-three euros forty-six, and at seven percent, one thousand and twenty-six euros twenty-four.",
+           "At the six percent point, we draw the tangent. Its slope is P prime: minus modified duration times the price. For a small shock, the tangent sticks to the curve; the bigger the shock, the more the curve passes above the tangent. This gap will be convexity, in video twenty-two."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le taux passe de 6 % à 7 %", en: "the rate moves from 6% to 7%"}
+    cartouche: {fr: "D(Mac) = 2,7891 · P = 1 053,46 € · choc : 1 point = 0,01", en: "D(Mac) = 2.7891 · P = €1,053.46 · shock: 1 point = 0.01"}
+    taille: 50
+    lignes:
+      - {tex: {fr: 'D_{mod}=2{,}7891\div 1{,}06=2{,}6312', en: 'D_{mod}=2.7891\div 1.06=2.6312'}, a: [0, 0.6]}
+      - {tex: {fr: '\Delta P\approx -2{,}6312\times 1\,053{,}46\times 0{,}01=-27{,}72\ \text{€}', en: '\Delta P\approx -2.6312\times 1{,}053.46\times 0.01=-\text{€}27.72'}, a: [1, 0.2]}
+      - {tex: {fr: 'P(7\ \%)\approx 1\,053{,}46-27{,}72=1\,025{,}74\ \text{€}', en: 'P(7\%)\approx 1{,}053.46-27.72=\text{€}1{,}025.74'}, a: [2, 0.2]}
+    resultat: {tex: {fr: '-27{,}72\ \text{€}', en: '-\text{€}27.72'}, a: [2, 0.6]}
+    verification:
+      a: [2, 0.55]
+      bulle: {fr: "Exact : −27,22 €", en: "Exact: −€27.22"}
+    voix:
+      fr: ["Exemple résolu. La duration modifiée vaut la duration de Macaulay divisée par un virgule zéro six : deux virgule sept huit neuf un divisé par un virgule zéro six, soit deux virgule six trois un deux.",
+           "Pour un choc d'un point, zéro virgule zéro un, la variation du prix vaut environ moins deux virgule six trois un deux, fois mille cinquante-trois euros quarante-six, fois zéro virgule zéro un, soit moins vingt-sept euros septante-deux.",
+           "Le prix estimé à sept pour cent est mille vingt-cinq euros septante-quatre. Le prix exact, recalculé avec les trois flux, vaut mille vingt-six euros vingt-quatre, une baisse de vingt-sept euros vingt-deux. L'estimation est bonne à cinquante centimes près, et elle exagère un peu la perte : c'est la courbure, vue sur le graphique."]
+      en: ["Worked example. Modified duration is Macaulay duration divided by one point zero six: two point seven eight nine one divided by one point zero six, which is two point six three one two.",
+           "For a one-point shock, zero point zero one, the change in price is about minus two point six three one two, times one thousand and fifty-three euros forty-six, times zero point zero one, which is minus twenty-seven euros seventy-two.",
+           "The estimated price at seven percent is one thousand and twenty-five euros seventy-four. The exact price, recomputed with the three cash flows, is one thousand and twenty-six euros twenty-four, a fall of twenty-seven euros twenty-two. The estimate is good to within fifty cents, and it slightly overstates the loss: that is the curvature, seen on the chart."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "La duration de Macaulay pour le taux i ?", en: "Macaulay duration for the rate i?"}
+    faux: {fr: '\Delta P\approx -2{,}7891\times 1\,053{,}46\times 0{,}01=-29{,}38\ \text{€}', en: '\Delta P\approx -2.7891\times 1{,}053.46\times 0.01=-\text{€}29.38'}
+    explication: {fr: '\text{pour un choc sur }i\text{, on divise d''abord par }1+i', en: '\text{for a shock on }i\text{, first divide by }1+i'}
+    cartouche: {fr: "Choc sur i : D(mod). Choc sur la force d'intérêt : D(Mac).", en: "Shock on i: D(mod). Shock on the force of interest: D(Mac)."}
+    correction: {fr: '\Delta P\approx -2{,}6312\times 1\,053{,}46\times 0{,}01=-27{,}72\ \text{€}', en: '\Delta P\approx -2.6312\times 1{,}053.46\times 0.01=-\text{€}27.72'}
+    voix:
+      fr: ["Erreur fréquente. On multiplie directement par la duration de Macaulay pour un choc sur le taux effectif. On trouve moins vingt-neuf euros trente-huit, une perte trop grande de deux euros.",
+           "Pour un choc sur i, la démonstration donne la duration modifiée : on divise d'abord par un plus i. La duration de Macaulay ne s'utilise telle quelle que pour un choc sur la force d'intérêt."]
+      en: ["Common mistake. We multiply directly by the Macaulay duration for a shock on the effective rate. We get minus twenty-nine euros thirty-eight, a loss that is two euros too large.",
+           "For a shock on i, the proof gives modified duration: first divide by one plus i. Macaulay duration is used as it is only for a shock on the force of interest."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Zéro-coupon de 10 000 € à 5 ans, taux 4 %.\nPrix, duration modifiée, et variation estimée si le taux monte de 0,25 point ?"
+      en: "Zero-coupon bond of €10,000 at 5 years, rate 4%.\nPrice, modified duration, and estimated change if the rate rises by 0.25 point?"
+    lignes:
+      - {tex: {fr: 'P=10\,000\div 1{,}04^{5}=8\,219{,}27\ \text{€}', en: 'P=10{,}000\div 1.04^{5}=\text{€}8{,}219.27'}, a: [1, 0.3]}
+      - {tex: {fr: 'D_{Mac}=5\qquad D_{mod}=5\div 1{,}04=4{,}8077', en: 'D_{Mac}=5\qquad D_{mod}=5\div 1.04=4.8077'}, a: [2, 0.3]}
+      - {tex: {fr: '\Delta P\approx -4{,}8077\times 8\,219{,}27\times 0{,}0025=-98{,}79\ \text{€}', en: '\Delta P\approx -4.8077\times 8{,}219.27\times 0.0025=-\text{€}98.79'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '-98{,}79\ \text{€}', en: '-\text{€}98.79'}}
+    voix:
+      fr: ["À toi de jouer ! Un zéro-coupon verse dix mille euros dans cinq ans, au taux de quatre pour cent. Calcule son prix, sa duration modifiée, et la variation estimée de son prix si le taux monte d'un quart de point. Mets la vidéo sur pause.",
+           "Le prix vaut dix mille divisé par un virgule zéro quatre puissance cinq, soit huit mille deux cent dix-neuf euros vingt-sept.",
+           "Un seul flux : la duration de Macaulay vaut l'échéance, cinq ans. La duration modifiée vaut cinq divisé par un virgule zéro quatre, soit quatre virgule huit zéro sept sept.",
+           "Un quart de point s'écrit zéro virgule zéro zéro deux cinq. La variation vaut environ moins quatre virgule huit zéro sept sept, fois huit mille deux cent dix-neuf euros vingt-sept, fois zéro virgule zéro zéro deux cinq, soit moins nonante-huit euros septante-neuf.",
+           "Le prix exact, à quatre virgule vingt-cinq pour cent, vaut huit mille cent vingt et un euros dix-neuf : une baisse de nonante-huit euros huit. L'estimation est très proche, car le choc est petit. Bravo si tu as trouvé !"]
+      en: ["Your turn! A zero-coupon bond pays ten thousand euros in five years, at a rate of four percent. Compute its price, its modified duration, and the estimated change in its price if the rate rises by a quarter of a point. Pause the video.",
+           "The price is ten thousand divided by one point zero four to the fifth, which is eight thousand two hundred and nineteen euros twenty-seven.",
+           "A single cash flow: Macaulay duration equals the maturity, five years. Modified duration is five divided by one point zero four, which is four point eight zero seven seven.",
+           "A quarter of a point is written zero point zero zero two five. The change is about minus four point eight zero seven seven, times eight thousand two hundred and nineteen euros twenty-seven, times zero point zero zero two five, which is minus ninety-eight euros seventy-nine.",
+           "The exact price, at four point two five percent, is eight thousand one hundred and twenty-one euros nineteen: a fall of ninety-eight euros eight. The estimate is very close, because the shock is small. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 3 · perpétuité et portefeuille
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "perpétuité et portefeuille", en: "perpetuity and portfolio"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: banque, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-invite, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Des paiements sans fin : quelle date moyenne ?", en: "Endless payments: what average date?"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois. Une perpétuité paie pour toujours : sa date moyenne est-elle infinie ?",
+           "Non, car les paiements lointains ne pèsent presque rien. Calculons sa duration, puis celle d'un portefeuille de plusieurs titres."]
+      en: ["Let us move on to chapter three. A perpetuity pays forever: is its average date infinite?",
+           "No, because distant payments weigh almost nothing. Let us compute its duration, then that of a portfolio of several securities."]
+
+  - type: demonstration
+    sous_titre: {fr: "perpétuité : la somme des t × v puissance t", en: "perpetuity: the sum of t × v to the t"}
+    enonce: {fr: "Perpétuité immédiate de 1 par an, dates 1, 2, 3… Vidéo 5 : (Ia) sur n ans.", en: "Perpetuity-immediate of 1 a year, dates 1, 2, 3… Video 5: (Ia) over n years."}
+    lignes:
+      - {tex: 'D_{Mac}=\dfrac{\sum_{t\geq 1}t\times v^{t}}{\sum_{t\geq 1}v^{t}}'}
+      - {tex: {fr: '(Ia)_{\overline{n}|}=\dfrac{\ddot{a}_{\overline{n}|}-n\times v^{n}}{i}\quad\text{et}\quad n\times v^{n}\rightarrow 0', en: '(Ia)_{\overline{n}|}=\dfrac{\ddot{a}_{\overline{n}|}-n\times v^{n}}{i}\quad\text{and}\quad n\times v^{n}\rightarrow 0'}, encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. La perpétuité immédiate verse un aux dates un, deux, trois, et ainsi de suite. Sa duration est la somme des t fois v puissance t, divisée par la somme des v puissance t. Le dénominateur est la perpétuité de la vidéo cinq : un sur i.",
+           "Le numérateur est l'annuité croissante, mais sans fin. Dans la vidéo cinq, l'annuité croissante sur n ans vaut l'annuité due moins n fois v puissance n, le tout divisé par i. Quand n devient très grand, n fois v puissance n tend vers zéro : v puissance n diminue d'un facteur fixe chaque année, bien plus vite que n ne grandit. À cinq pour cent, cent fois v puissance cent ne vaut déjà plus que zéro virgule sept six.",
+           "Il reste donc, à la limite, l'annuité due sans fin divisée par i. Calculons-la page suivante."]
+      en: ["Proof on the blackboard. The perpetuity-immediate pays one at times one, two, three, and so on. Its duration is the sum of t times v to the t, divided by the sum of v to the t. The denominator is the perpetuity of video five: one over i.",
+           "The numerator is the increasing annuity, but endless. In video five, the increasing annuity over n years equals the annuity-due minus n times v to the n, all divided by i. When n becomes very large, n times v to the n tends to zero: v to the n shrinks by a fixed factor every year, much faster than n grows. At five percent, one hundred times v to the hundredth is already only zero point seven six.",
+           "So what remains, in the limit, is the endless annuity-due divided by i. Let us compute it on the next page."]
+
+  - type: demonstration
+    sous_titre: {fr: "duration d'une perpétuité immédiate", en: "duration of a perpetuity-immediate"}
+    enonce: {fr: "Vidéo 5 : annuité due sans fin = 1 ÷ d ; vidéo 3 : d = i ÷ (1 + i).", en: "Video 5: endless annuity-due = 1 ÷ d; video 3: d = i ÷ (1 + i)."}
+    lignes:
+      - {tex: '\sum_{t\geq 1}t\times v^{t}=\dfrac{1}{d\times i}=\dfrac{1+i}{i^{2}}'}
+      - {tex: 'D_{Mac}=\dfrac{1+i}{i^{2}}\div\dfrac{1}{i}=\dfrac{1+i}{i}', encadre: true}
+      - {tex: 'D_{mod}=\dfrac{1+i}{i}\div(1+i)=\dfrac{1}{i}', encadre: true}
+    voix:
+      fr: ["Suite de la démonstration. L'annuité due sans fin vaut un sur d, vidéo cinq, et d vaut i divisé par un plus i, vidéo trois. La somme des t fois v puissance t vaut donc un sur d fois i, soit un plus i, divisé par i au carré.",
+           "On divise par la perpétuité, un sur i : la duration de Macaulay de la perpétuité vaut un plus i, divisé par i.",
+           "La duration modifiée, divisée par un plus i, vaut simplement un sur i.",
+           "Retiens : une perpétuité a une duration finie, d'autant plus grande que le taux est bas. À cinq pour cent, vingt et un ans."]
+      en: ["Continuing the proof. The endless annuity-due equals one over d, video five, and d equals i divided by one plus i, video three. So the sum of t times v to the t equals one over d times i, which is one plus i, divided by i squared.",
+           "We divide by the perpetuity, one over i: the Macaulay duration of the perpetuity equals one plus i, divided by i.",
+           "The modified duration, divided by one plus i, is simply one over i.",
+           "Remember: a perpetuity has a finite duration, larger when the rate is lower. At five percent, twenty-one years."]
+
+  - type: demonstration
+    sous_titre: {fr: "duration d'un portefeuille", en: "duration of a portfolio"}
+    enonce: {fr: "Deux titres A et B, de prix P(A) et P(B), de durations D(A) et D(B). Le portefeuille reçoit tous leurs flux.", en: "Two securities A and B, with prices P(A) and P(B), durations D(A) and D(B). The portfolio receives all their cash flows."}
+    lignes:
+      - {tex: 'P=P_{A}+P_{B}\qquad \sum_{t}t\times C_{t}\times v^{t}=D_{A}\times P_{A}+D_{B}\times P_{B}'}
+      - {tex: 'D=\dfrac{D_{A}\times P_{A}+D_{B}\times P_{B}}{P_{A}+P_{B}}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Le portefeuille reçoit les flux de A et ceux de B. Son prix est la somme des deux prix. Dans le numérateur de la duration, on sépare la somme en deux : la partie de A vaut D A fois P A, par la définition, et celle de B vaut D B fois P B.",
+           "On divise par le prix total : la duration du portefeuille est la moyenne des durations, pondérée par les prix.",
+           "Retiens : on pondère par les valeurs, jamais par le nombre de titres. Un titre cher pèse plus qu'un titre bon marché."]
+      en: ["Proof on the blackboard. The portfolio receives the cash flows of A and those of B. Its price is the sum of the two prices. In the numerator of duration, we split the sum in two: the part from A equals D A times P A, by the definition, and the part from B equals D B times P B.",
+           "We divide by the total price: the duration of the portfolio is the average of the durations, weighted by the prices.",
+           "Remember: we weight by values, never by the number of securities. An expensive security weighs more than a cheap one."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "l'obligation de Lina et un zéro-coupon à 10 ans, à 6 %", en: "Lina's bond and a 10-year zero-coupon bond, at 6%"}
+    cartouche: {fr: "Obligation : P = 1 053,46 €, D = 2,7891 · Zéro-coupon : 1 000 € dans 10 ans", en: "Bond: P = €1,053.46, D = 2.7891 · Zero-coupon: €1,000 in 10 years"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'P_{Z}=1\,000\div 1{,}06^{10}=558{,}39\ \text{€}\qquad D_{Z}=10', en: 'P_{Z}=1{,}000\div 1.06^{10}=\text{€}558.39\qquad D_{Z}=10'}, a: [1, 0.2]}
+      - {tex: {fr: 'D=\dfrac{2{,}7891\times 1\,053{,}46+10\times 558{,}39}{1\,053{,}46+558{,}39}', en: 'D=\dfrac{2.7891\times 1{,}053.46+10\times 558.39}{1{,}053.46+558.39}'}, a: [2, 0.2]}
+      - {tex: {fr: 'D=\dfrac{2\,938{,}2+5\,583{,}9}{1\,611{,}85}=5{,}2872', en: 'D=\dfrac{2{,}938.2+5{,}583.9}{1{,}611.85}=5.2872'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '5{,}29\ \text{ans}', en: '5.29\ \text{years}'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Moyenne simple : 6,39, fausse", en: "Simple average: 6.39, wrong"}
+    voix:
+      fr: ["Exemple résolu. Lina ajoute à son obligation un zéro-coupon qui verse mille euros dans dix ans, toujours à six pour cent.",
+           "Le zéro-coupon coûte mille divisé par un virgule zéro six puissance dix, soit cinq cent cinquante-huit euros trente-neuf, et sa duration est son échéance, dix ans.",
+           "La duration du portefeuille est la moyenne pondérée par les prix : deux virgule sept huit neuf un fois mille cinquante-trois euros quarante-six, plus dix fois cinq cent cinquante-huit euros trente-neuf, divisé par le prix total.",
+           "Le numérateur vaut deux mille neuf cent trente-huit virgule deux plus cinq mille cinq cent quatre-vingt-trois virgule neuf, et le prix total mille six cent onze euros quatre-vingt-cinq. La duration vaut cinq virgule deux huit sept deux ans. La moyenne simple des deux durations, six virgule trois neuf, oublie que l'obligation coûte presque deux fois plus cher."]
+      en: ["Worked example. Lina adds to her bond a zero-coupon bond that pays one thousand euros in ten years, still at six percent.",
+           "The zero-coupon bond costs one thousand divided by one point zero six to the tenth, which is five hundred and fifty-eight euros thirty-nine, and its duration is its maturity, ten years.",
+           "The duration of the portfolio is the average weighted by the prices: two point seven eight nine one times one thousand and fifty-three euros forty-six, plus ten times five hundred and fifty-eight euros thirty-nine, divided by the total price.",
+           "The numerator is two thousand nine hundred and thirty-eight point two plus five thousand five hundred and eighty-three point nine, and the total price is one thousand six hundred and eleven euros eighty-five. The duration is five point two eight seven two years. The simple average of the two durations, six point three nine, forgets that the bond costs almost twice as much."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Une perpétuité à 5 % : D = 20 ans ?", en: "A perpetuity at 5%: D = 20 years?"}
+    faux: {fr: 'D_{Mac}=\dfrac{1}{i}=\dfrac{1}{0{,}05}=20', en: 'D_{Mac}=\dfrac{1}{i}=\dfrac{1}{0.05}=20'}
+    explication: {fr: '1\div i\ \text{est la duration modifiée}', en: '1\div i\ \text{is the modified duration}'}
+    cartouche: {fr: "Perpétuité immédiate : D(Mac) = (1 + i) ÷ i, D(mod) = 1 ÷ i.", en: "Perpetuity-immediate: D(Mac) = (1 + i) ÷ i, D(mod) = 1 ÷ i."}
+    correction: {fr: 'D_{Mac}=\dfrac{1{,}05}{0{,}05}=21\qquad D_{mod}=20', en: 'D_{Mac}=\dfrac{1.05}{0.05}=21\qquad D_{mod}=20'}
+    voix:
+      fr: ["Erreur fréquente. On retient un sur i pour la duration de la perpétuité. À cinq pour cent, on annonce vingt ans comme duration de Macaulay.",
+           "Un sur i est la duration modifiée. La duration de Macaulay vaut un plus i, divisé par i : un virgule zéro cinq divisé par zéro virgule zéro cinq, soit vingt et un ans. À l'examen, les deux valeurs figurent parmi les réponses proposées."]
+      en: ["Common mistake. We remember one over i for the duration of the perpetuity. At five percent, we announce twenty years as the Macaulay duration.",
+           "One over i is the modified duration. Macaulay duration is one plus i, divided by i: one point zero five divided by zero point zero five, which is twenty-one years. In the exam, both values appear among the answer choices."]
+
+  # ------------------------------------------------------------------ chapitre 4 · problème d'examen et limites
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "le problème d'examen", en: "the exam problem"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Perpétuité + zéro-coupon : à toi !", en: "Perpetuity + zero-coupon: your turn!"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre. Tu as maintenant tous les outils pour le problème du début : la duration d'une perpétuité, celle d'un zéro-coupon, et celle d'un portefeuille.",
+           "Lina prend la calculatrice. À toi de faire de même."]
+      en: ["Let us move on to chapter four. You now have all the tools for the problem from the start: the duration of a perpetuity, that of a zero-coupon bond, and that of a portfolio.",
+           "Lina picks up the calculator. Now you do the same."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam level"}
+    pause: 10
+    enonce:
+      fr: "Perpétuité immédiate de 100 par an + zéro-coupon de 1 000 à 10 ans, taux 5 %.\n(a) Duration de Macaulay du portefeuille ? (b) Variation estimée si le taux passe à 5,5 % ?"
+      en: "Perpetuity-immediate of 100 a year + zero-coupon bond of 1,000 at 10 years, rate 5%.\n(a) Macaulay duration of the portfolio? (b) Estimated change if the rate moves to 5.5%?"
+    taille: 56
+    lignes:
+      - {tex: {fr: 'P_{A}=100\div 0{,}05=2\,000\quad D_{A}=21\qquad P_{B}=1\,000\div 1{,}05^{10}=613{,}91\quad D_{B}=10', en: 'P_{A}=100\div 0.05=2{,}000\quad D_{A}=21\qquad P_{B}=1{,}000\div 1.05^{10}=613.91\quad D_{B}=10'}, a: [1, 0.3]}
+      - {tex: {fr: '(a)\ D=\dfrac{21\times 2\,000+10\times 613{,}91}{2\,613{,}91}=18{,}4165', en: '(a)\ D=\dfrac{21\times 2{,}000+10\times 613.91}{2{,}613.91}=18.4165'}, a: [2, 0.3]}
+      - {tex: {fr: 'D_{mod}=18{,}4165\div 1{,}05=17{,}5395', en: 'D_{mod}=18.4165\div 1.05=17.5395'}, a: [3, 0.3]}
+      - {tex: {fr: '(b)\ \Delta P\approx -17{,}5395\times 2\,613{,}91\times 0{,}005=-229{,}23', en: '(b)\ \Delta P\approx -17.5395\times 2{,}613.91\times 0.005=-229.23'}, a: [4, 0.3]}
+    resultat: {tex: {fr: '18{,}42\ \text{ans}\ ;\ -229{,}23', en: '18.42\ \text{years};\ -229.23'}}
+    voix:
+      fr: ["Voici la question d'examen du début. Une perpétuité immédiate de cent par an et un zéro-coupon de mille à dix ans, au taux de cinq pour cent. Calcule la duration de Macaulay du portefeuille, puis la variation estimée de sa valeur si le taux passe à cinq virgule cinq pour cent. Mets la vidéo sur pause.",
+           "La perpétuité vaut cent divisé par zéro virgule zéro cinq, soit deux mille, et sa duration vaut un virgule zéro cinq divisé par zéro virgule zéro cinq, vingt et un ans. Le zéro-coupon vaut mille divisé par un virgule zéro cinq puissance dix, soit six cent treize virgule neuf un, et sa duration vaut dix ans.",
+           "La duration du portefeuille est la moyenne pondérée par les prix : vingt et un fois deux mille, plus dix fois six cent treize virgule neuf un, divisé par le prix total, deux mille six cent treize virgule neuf un. On obtient dix-huit virgule quatre un six cinq ans.",
+           "Pour un choc sur le taux effectif, on prend la duration modifiée : dix-huit virgule quatre un six cinq divisé par un virgule zéro cinq, soit dix-sept virgule cinq trois neuf cinq.",
+           "Un demi-point s'écrit zéro virgule zéro zéro cinq. La variation vaut environ moins dix-sept virgule cinq trois neuf cinq, fois deux mille six cent treize virgule neuf un, fois zéro virgule zéro zéro cinq, soit moins deux cent vingt-neuf virgule deux trois.",
+           "Le calcul exact à cinq virgule cinq pour cent donne deux mille quatre cent trois virgule six un, soit une baisse de deux cent dix virgule trois. L'écart de dix-neuf vient de la courbure, très forte pour une perpétuité. Bravo si tu as tout trouvé !"]
+      en: ["Here is the exam question from the start. A perpetuity-immediate of one hundred a year and a zero-coupon bond of one thousand at ten years, at a rate of five percent. Compute the Macaulay duration of the portfolio, then the estimated change in its value if the rate moves to five point five percent. Pause the video.",
+           "The perpetuity is worth one hundred divided by zero point zero five, which is two thousand, and its duration is one point zero five divided by zero point zero five, twenty-one years. The zero-coupon bond is worth one thousand divided by one point zero five to the tenth, which is six hundred and thirteen point nine one, and its duration is ten years.",
+           "The duration of the portfolio is the average weighted by the prices: twenty-one times two thousand, plus ten times six hundred and thirteen point nine one, divided by the total price, two thousand six hundred and thirteen point nine one. We get eighteen point four one six five years.",
+           "For a shock on the effective rate, we take modified duration: eighteen point four one six five divided by one point zero five, which is seventeen point five three nine five.",
+           "Half a point is written zero point zero zero five. The change is about minus seventeen point five three nine five, times two thousand six hundred and thirteen point nine one, times zero point zero zero five, which is minus two hundred and twenty-nine point two three.",
+           "The exact calculation at five point five percent gives two thousand four hundred and three point six one, a fall of two hundred and ten point three. The gap of nineteen comes from the curvature, which is very strong for a perpetuity. Well done if you found everything!"]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET LIMITES", en: "ASSUMPTIONS AND LIMITS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Flux certains, qui ne changent pas avec le taux", en: "Certain cash flows, which do not change with the rate"}, a: [0, 0.3]}
+      - {texte: {fr: "Un seul taux pour toutes les dates, qui bouge d'un bloc", en: "A single rate for all dates, which moves as a block"}, a: [0, 2.0]}
+      - {texte: {fr: "Petits chocs seulement : sinon, la convexité", en: "Small shocks only: otherwise, convexity"}, a: [1, 0.3]}
+    persos: [{nom: john-reflechi, x: 330, hauteur: 520}]
+    voix:
+      fr: ["La duration suppose des flux certains, qui ne dépendent pas du taux : ni défaut, ni remboursement anticipé. Elle suppose aussi un seul taux pour toutes les dates, qui monte ou descend d'un bloc. Dans la réalité, la courbe des taux de la vidéo sept peut se tordre.",
+           "Enfin, c'est une approximation par la tangente : bonne pour un petit choc, trop pessimiste pour un grand. La vidéo vingt-deux ajoute la courbure, la convexité, pour corriger cet écart."]
+      en: ["Duration assumes certain cash flows, which do not depend on the rate: no default, no early repayment. It also assumes a single rate for all dates, which goes up or down as a block. In reality, the yield curve of video seven can twist.",
+           "Finally, it is an approximation by the tangent: good for a small shock, too pessimistic for a large one. Video twenty-two adds the curvature, convexity, to correct this gap."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "D(Mac) = somme de t × C(t) × v puissance t, divisée par P", en: "D(Mac) = sum of t × C(t) × v to the t, divided by P"}, a: [0, 0.3]}
+      - {texte: {fr: "Zéro-coupon : D = n ; avec coupons, D < n", en: "Zero-coupon: D = n; with coupons, D < n"}, a: [0, 2.0]}
+      - {texte: {fr: "D(mod) = D(Mac) ÷ (1 + i) = −P' ÷ P ; variation ≈ −D(mod) × P × choc", en: "D(mod) = D(Mac) ÷ (1 + i) = −P' ÷ P; change ≈ −D(mod) × P × shock"}, a: [1, 0.3]}
+      - {texte: {fr: "Perpétuité : D(Mac) = (1 + i) ÷ i, D(mod) = 1 ÷ i", en: "Perpetuity: D(Mac) = (1 + i) ÷ i, D(mod) = 1 ÷ i"}, a: [2, 0.3]}
+      - {texte: {fr: "Portefeuille : moyenne des durations pondérée par les prix", en: "Portfolio: average of durations weighted by prices"}, a: [2, 2.0]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. La duration de Macaulay est la date moyenne des flux, pondérée par leurs valeurs actuelles. Un zéro-coupon a pour duration son échéance ; avec des coupons, la duration est plus courte.",
+           "La duration modifiée, la duration de Macaulay divisée par un plus i, mesure la baisse relative du prix par unité de taux. La variation du prix vaut environ moins la duration modifiée, fois le prix, fois le choc.",
+           "Une perpétuité immédiate a pour duration de Macaulay un plus i sur i, et pour duration modifiée un sur i. Un portefeuille a pour duration la moyenne des durations, pondérée par les prix."]
+      en: ["Let us sum up. Macaulay duration is the average date of the cash flows, weighted by their present values. A zero-coupon bond has its maturity as duration; with coupons, duration is shorter.",
+           "Modified duration, Macaulay duration divided by one plus i, measures the relative fall in price per unit of rate. The change in price is about minus modified duration, times the price, times the shock.",
+           "A perpetuity-immediate has a Macaulay duration of one plus i over i, and a modified duration of one over i. A portfolio has as duration the average of the durations, weighted by the prices."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'D_{Mac}=\dfrac{\sum t\times C_{t}\times v^{t}}{P}\qquad \Delta P\approx -\dfrac{D_{Mac}}{1+i}\times P\times\Delta i'
+    phrase:
+      fr: "La duration est la date moyenne de l'argent reçu, et c'est aussi la pente du prix face aux taux."
+      en: "Duration is the average date of the money received, and it is also the slope of the price against rates."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 22 : la convexité", en: "Video 22: convexity"}
+    voix:
+      fr: ["À retenir, la duration est la date moyenne à laquelle l'argent arrive, pondérée par les valeurs actuelles. Divisée par un plus i, elle donne la pente du prix face au taux : plus l'argent arrive tard, plus le prix craint une hausse des taux.",
+           "Et toi, voici ta question. Les deux titres de Lina du début coûtent le même prix : un zéro-coupon à trois ans, et l'obligation à coupons de trois ans. Lequel perd le plus si les taux montent, et pourquoi ? Donne ta réponse en commentaire, avec ton raisonnement ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo du parcours actuariel, « Convexité et approximation de la variation de valeur », on corrigera l'écart entre la tangente et la courbe. À très bientôt !"]
+      en: ["Key takeaway, duration is the average date at which the money arrives, weighted by present values. Divided by one plus i, it gives the slope of the price against the rate: the later the money arrives, the more the price fears a rise in rates.",
+           "Now here is your question. Lina's two securities from the start cost the same price: a three-year zero-coupon bond, and the three-year coupon bond. Which one loses more if rates rise, and why? Give your answer in the comments, with your reasoning! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video of the actuarial path, \"Convexity and approximating the change in value\", we will correct the gap between the tangent and the curve. See you very soon!"]
+
+verifier:
+  - {expression: "80 / 1.06", attendu: 75.4717, tolerance: 0.00005, libelle: "Ex. 1.1 : VA date 1"}
+  - {expression: "80 / 1.06**2", attendu: 71.1997, tolerance: 0.00005, libelle: "Ex. 1.1 : VA date 2"}
+  - {expression: "1080 / 1.06**3", attendu: 906.7888, tolerance: 0.00005, libelle: "Ex. 1.1 : VA date 3"}
+  - {expression: "80 / 1.06 + 80 / 1.06**2 + 1080 / 1.06**3", attendu: 1053.4602, tolerance: 0.00005, libelle: "Ex. 1.1 : prix"}
+  - {expression: "80 / 1.06 + 2 * 80 / 1.06**2 + 3 * 1080 / 1.06**3", attendu: 2938.2376, tolerance: 0.00005, libelle: "Ex. 1.1 : somme t × VA"}
+  - {expression: "(80 / 1.06 + 2 * 80 / 1.06**2 + 3 * 1080 / 1.06**3) / (80 / 1.06 + 80 / 1.06**2 + 1080 / 1.06**3)", attendu: 2.7891, tolerance: 0.00005, libelle: "Ex. 1.1 : duration à 6 %"}
+  - {expression: "(80 / 1.07 + 2 * 80 / 1.07**2 + 3 * 1080 / 1.07**3) / (80 / 1.07 + 80 / 1.07**2 + 1080 / 1.07**3)", attendu: 2.7862, tolerance: 0.00005, libelle: "Ex. 1.1 : duration à 7 %"}
+  - {expression: "75.4717 / 1053.4602", attendu: 0.0716, tolerance: 0.00005, libelle: "Ex. 1.2 : w1"}
+  - {expression: "71.1997 / 1053.4602", attendu: 0.0676, tolerance: 0.00005, libelle: "Ex. 1.2 : w2"}
+  - {expression: "906.7888 / 1053.4602", attendu: 0.8608, tolerance: 0.00005, libelle: "Ex. 1.2 : w3"}
+  - {expression: "0.0716 + 2 * 0.0676 + 3 * 0.8608", attendu: 2.7892, tolerance: 0.000001, libelle: "Ex. 1.2 : duration par les poids"}
+  - {expression: "(80 + 2 * 80 + 3 * 1080) / 1240", attendu: 2.8065, tolerance: 0.00005, libelle: "Erreur 1 : poids bruts"}
+  - {expression: "(1 - 1.05**-4) / 0.05", attendu: 3.545951, tolerance: 0.0000005, libelle: "Exercice 1.1 : a4"}
+  - {expression: "(1 - 1.05**-4) / (0.05 / 1.05)", attendu: 3.723248, tolerance: 0.0000005, libelle: "Exercice 1.1 : ä4"}
+  - {expression: "4 * 1.05**-4", attendu: 3.290810, tolerance: 0.0000005, libelle: "Exercice 1.1 : 4 v^4"}
+  - {expression: "(3.723248 - 3.290810) / 0.05", attendu: 8.648760, tolerance: 0.0000005, libelle: "Exercice 1.1 : (Ia)4"}
+  - {expression: "8.648760 / 3.545951", attendu: 2.4391, tolerance: 0.00005, libelle: "Exercice 1.1 : duration"}
+  - {expression: "2.7891 / 1.06", attendu: 2.6312, tolerance: 0.00005, libelle: "Ex. 2.2 : duration modifiée"}
+  - {expression: "-2.6312 * 1053.46 * 0.01", attendu: -27.72, tolerance: 0.005, libelle: "Ex. 2.2 : variation estimée"}
+  - {expression: "1053.46 - 27.72", attendu: 1025.74, tolerance: 0.000001, libelle: "Ex. 2.2 : prix estimé"}
+  - {expression: "80 / 1.07 + 80 / 1.07**2 + 1080 / 1.07**3", attendu: 1026.24, tolerance: 0.005, libelle: "Ex. 2.2 : prix exact à 7 %"}
+  - {expression: "80 / 1.07 + 80 / 1.07**2 + 1080 / 1.07**3 - 1053.4602", attendu: -27.22, tolerance: 0.005, libelle: "Ex. 2.2 : variation exacte"}
+  - {expression: "-2.7891 * 1053.46 * 0.01", attendu: -29.38, tolerance: 0.005, libelle: "Erreur 2 : duration de Macaulay"}
+  - {expression: "10000 / 1.04**5", attendu: 8219.27, tolerance: 0.005, libelle: "Exercice 2.1 : prix"}
+  - {expression: "5 / 1.04", attendu: 4.8077, tolerance: 0.00005, libelle: "Exercice 2.1 : duration modifiée"}
+  - {expression: "-4.8077 * 8219.27 * 0.0025", attendu: -98.79, tolerance: 0.005, libelle: "Exercice 2.1 : variation estimée"}
+  - {expression: "10000 / 1.0425**5", attendu: 8121.19, tolerance: 0.005, libelle: "Exercice 2.1 : prix exact"}
+  - {expression: "10000 / 1.0425**5 - 10000 / 1.04**5", attendu: -98.08, tolerance: 0.005, libelle: "Exercice 2.1 : variation exacte"}
+  - {expression: "100 * 1.05**-100", attendu: 0.76, tolerance: 0.005, libelle: "Démonstration perpétuité : n v^n"}
+  - {expression: "1.05 / 0.05", attendu: 21, tolerance: 0.000001, libelle: "Erreur 3 : perpétuité D(Mac)"}
+  - {expression: "1000 / 1.06**10", attendu: 558.39, tolerance: 0.005, libelle: "Ex. 3.1 : zéro-coupon"}
+  - {expression: "2.7891 * 1053.46", attendu: 2938.2, tolerance: 0.05, libelle: "Ex. 3.1 : part de l'obligation"}
+  - {expression: "10 * 558.39", attendu: 5583.9, tolerance: 0.000001, libelle: "Ex. 3.1 : part du zéro-coupon"}
+  - {expression: "1053.46 + 558.39", attendu: 1611.85, tolerance: 0.000001, libelle: "Ex. 3.1 : prix total"}
+  - {expression: "(2.7891 * 1053.46 + 10 * 558.39) / (1053.46 + 558.39)", attendu: 5.2872, tolerance: 0.00005, libelle: "Ex. 3.1 : duration du portefeuille"}
+  - {expression: "(2.7891 + 10) / 2", attendu: 6.39, tolerance: 0.005, libelle: "Ex. 3.1 : moyenne simple"}
+  - {expression: "1000 / 1.05**10", attendu: 613.91, tolerance: 0.005, libelle: "Exercice 4.1 : zéro-coupon"}
+  - {expression: "2000 + 613.91", attendu: 2613.91, tolerance: 0.000001, libelle: "Exercice 4.1 : prix total"}
+  - {expression: "(21 * 2000 + 10 * 613.91) / 2613.91", attendu: 18.4165, tolerance: 0.00005, libelle: "Exercice 4.1 : duration"}
+  - {expression: "18.4165 / 1.05", attendu: 17.5395, tolerance: 0.00005, libelle: "Exercice 4.1 : duration modifiée"}
+  - {expression: "-17.5395 * 2613.91 * 0.005", attendu: -229.23, tolerance: 0.005, libelle: "Exercice 4.1 : variation estimée"}
+  - {expression: "100 / 0.055 + 1000 / 1.055**10", attendu: 2403.61, tolerance: 0.005, libelle: "Exercice 4.1 : valeur exacte"}
+  - {expression: "100 / 0.055 + 1000 / 1.055**10 - 2613.91", attendu: -210.30, tolerance: 0.005, libelle: "Exercice 4.1 : variation exacte"}

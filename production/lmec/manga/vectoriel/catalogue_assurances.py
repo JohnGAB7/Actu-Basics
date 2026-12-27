@@ -104,4 +104,28 @@ def rente_barres(d: dict) -> int:
     return 4
 
 
-ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres)}
+def balance_duration(d: dict) -> int:
+    """`flux` : 1 à 8 paires [date entière de 1 à 30, montant positif], dates croissantes et distinctes ; `taux` en %
+    (0,5 à 20) ; `choc` facultatif, en points (0 à 5). Étapes : frise et flux ; actualisation et poids ; équilibre ;
+    et choc si `choc`."""
+    _exiger(d, "flux", "taux")
+    fl = d["flux"]
+    if not isinstance(fl, list) or not 1 <= len(fl) <= 8:
+        raise PageInvalide("vecto balance_duration : flux, 1 à 8 paires [date, montant]")
+    dates = []
+    for f in fl:
+        if (not isinstance(f, list) or len(f) != 2 or isinstance(f[0], bool) or not isinstance(f[0], int)
+                or not 1 <= f[0] <= 30 or isinstance(f[1], bool) or not isinstance(f[1], (int, float)) or f[1] <= 0):
+            raise PageInvalide("vecto balance_duration : chaque flux est [date entière de 1 à 30, montant positif]")
+        dates.append(f[0])
+    if dates != sorted(set(dates)):
+        raise PageInvalide("vecto balance_duration : dates croissantes et distinctes")
+    _reel(d, "taux", "balance_duration", 0.5, 20)
+    if "choc" in d:
+        _reel(d, "choc", "balance_duration", 0.001, 5)
+        return 4
+    return 3
+
+
+ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
+                                        balance_duration)}

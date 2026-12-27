@@ -409,4 +409,124 @@ def rente_barres(o, d):
     return etapes
 
 
-ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres)}
+def balance_duration(o, d):
+    """Duration de Macaulay vue comme un point d'équilibre : flux `flux` ([date, montant]) sur une frise, barres grises
+    des montants, puis barres dorées de leurs valeurs actuelles au taux `taux` (%) ; le pivot part du milieu des dates
+    et glisse jusqu'à la date moyenne pondérée par les valeurs actuelles, D = somme t × VA ÷ P. Avec `choc` (points),
+    le taux monte : les barres dorées rapetissent, les plus lointaines davantage, et le pivot recule. Étapes : frise et
+    flux ; actualisation et poids ; équilibre (; choc)."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    fl = [(int(t), float(c)) for t, c in d["flux"]]
+    i = float(d["taux"]) / 100
+    choc = d.get("choc")
+
+    def vals(taux):
+        va = [c / (1 + taux) ** t for t, c in fl]
+        P = sum(va)
+        return va, P, sum(t * v for (t, _), v in zip(fl, va)) / P
+
+    va, P, D = vals(i)
+    T = fl[-1][0]
+    W = x1 - x0
+    xg = x0 + 0.56 * W
+    R = Repere(o, x0 + 90, y0 + 150, xg - 40, y1 - 170)
+    cmax = max(c for _, c in fl)
+
+    def X(t):
+        return R.x0 + (R.x1 - R.x0) * t / (T + 0.6)
+
+    def H(val):
+        return (R.y1 - R.y0) * val / cmax
+
+    axe = mn.Arrow(o.px(R.x0 - 20, R.y1), o.px(R.x1 + 40, R.y1), color=ENCRE, stroke_width=TRAIT, buff=0,
+                   max_tip_length_to_length_ratio=0.04)
+    marques = mn.VGroup()
+    pas_m = 1 if T <= 12 else 5
+    for t in range(0, T + 1, pas_m):
+        marques.add(mn.Line(o.px(X(t), R.y1 - 12), o.px(X(t), R.y1 + 12), color=ENCRE, stroke_width=5),
+                    o.texte(str(t), 30).move_to(o.px(X(t), R.y1 + 40)))
+    marques.add(o.texte(mots(lg, "date (années)", "time (years)"), 26, GRIS)
+                .move_to(o.px((R.x0 + R.x1) / 2, R.y1 + 82)))
+    bw = min(70, (R.x1 - R.x0) / (T + 1) * 0.6)
+    gris, e_c, dores, e_va = [], [], [], []
+    for (t, c), v in zip(fl, va):
+        h = H(c)
+        gris.append(mn.Rectangle(width=o.lg_px(bw), height=o.lg_px(max(h, 2)), color=GRIS, stroke_width=4,
+                                 fill_color=GRIS, fill_opacity=0.15).move_to(o.px(X(t), R.y1 - h / 2)))
+        e_c.append(o.formule(_num(c, lg, 0), taille=34, couleur=GRIS).move_to(o.px(X(t), R.y1 - h - 28)))
+        hv = H(v)
+        dores.append(mn.Rectangle(width=o.lg_px(bw * 0.7), height=o.lg_px(max(hv, 2)), color=ENCRE, stroke_width=3,
+                                  fill_color=OR, fill_opacity=1).move_to(o.px(X(t), R.y1 - hv / 2)))
+        e_va.append(o.formule(_num(v, lg, 2), taille=32, couleur=ALERTE)
+                    .move_to(o.px(X(t), R.y1 - max(hv, H(c)) - (64 if abs(hv - H(c)) < 60 else 28))))
+
+    def pivot(t):
+        tri = mn.Triangle(color=ALERTE, fill_color=ALERTE, fill_opacity=1, stroke_width=3).scale(o.lg_px(26))
+        tri.move_to(o.px(X(t), R.y1 + 130))
+        return tri
+
+    milieu = sum(t for t, _ in fl) / len(fl)
+    piv = pivot(milieu)
+    xc = xg + (x1 - xg) / 2
+    lr = x1 - xg - 30
+    e_tx = o.formule(rf"i={_num(100 * i, lg, 2 if (100 * i) % 1 else 0)}\ \%" if lg == "fr" else
+                     rf"i={_num(100 * i, lg, 2 if (100 * i) % 1 else 0)}\%", taille=46)
+    e_tx.move_to(o.px(xc, y0 + 60))
+    pas = min(64, (0.42 * (y1 - y0)) / max(len(fl), 1))
+    lignes = [_ajuste(o, o.formule(rf"{t}\times{_num(v, lg, 2)}={_num(t * v, lg, 2)}", taille=42), lr)
+              for (t, _), v in zip(fl, va)]
+    for k, li in enumerate(lignes):
+        li.move_to(o.px(xc, y0 + 140 + k * pas))
+    ybas = y0 + 140 + len(fl) * pas
+    e_P = _ajuste(o, o.formule(rf"P={_num(P, lg, 2)}", taille=46, couleur=ALERTE), lr)
+    e_P.move_to(o.px(xc, ybas + 10))
+    carte = _ajuste(o, o.carte(o.formule(rf"D_{{Mac}}=\dfrac{{{_num(D * P, lg, 2)}}}{{{_num(P, lg, 2)}}}"
+                                         rf"={_num(D, lg, 4)}", taille=50), fond=OR), lr)
+    carte.move_to(o.px(xc, ybas + 120))
+    e_piv = o.texte(mots(lg, "point d'équilibre", "balance point"), 28, ALERTE).move_to(o.px(X(D), R.y1 + 180))
+    extra = []
+    if choc is not None:
+        i2 = i + float(choc) / 100
+        va2, P2, D2 = vals(i2)
+        neuves = [mn.Rectangle(width=o.lg_px(bw * 0.7), height=o.lg_px(max(H(v), 2)), color=ENCRE, stroke_width=3,
+                               fill_color=OR, fill_opacity=1).move_to(o.px(X(t), R.y1 - H(v) / 2))
+                  for (t, _), v in zip(fl, va2)]
+        pct = 100 * i2
+        s_tx = _num(pct, lg, 2 if pct % 1 else 0)
+        f2 = _ajuste(o, o.formule(rf"i={s_tx}\ \%:\ D_{{Mac}}={_num(D2, lg, 4)}" if lg == "fr" else
+                                  rf"i={s_tx}\%:\ D_{{Mac}}={_num(D2, lg, 4)}", taille=46, couleur=BLEU), lr)
+        f2.move_to(carte.get_center() + mn.DOWN * o.lg_px(110))
+        extra = [neuves, f2, X(D2)]
+    for mob in (e_tx, e_P, carte, e_piv, *lignes, *e_c, *e_va, *extra[1:2]):
+        o.dans_zone(mob)
+
+    def e_frise():
+        return o.Suite([[mn.Create(axe), mn.FadeIn(marques)],
+                        [mn.LaggedStart(*[mn.AnimationGroup(mn.GrowFromEdge(b, mn.DOWN), mn.FadeIn(t))
+                                          for b, t in zip(gris, e_c)], lag_ratio=0.4)], [mn.Write(e_tx)]])
+
+    def e_actualisation():
+        return o.Suite([[mn.LaggedStart(*[mn.AnimationGroup(mn.GrowFromEdge(b, mn.DOWN), mn.FadeIn(t))
+                                          for b, t in zip(dores, e_va)], lag_ratio=0.5)],
+                        [mn.LaggedStart(*[mn.Write(li) for li in lignes], lag_ratio=0.4)], [mn.Write(e_P)]])
+
+    def e_equilibre():
+        return o.Suite([[mn.FadeIn(piv, shift=mn.UP * 0.3)], 0.4,
+                        [piv.animate.move_to(o.px(X(D), R.y1 + 130))], [mn.FadeIn(e_piv), mn.FadeIn(carte, scale=1.1)]])
+
+    etapes = [e_frise, e_actualisation, e_equilibre]
+    if choc is not None:
+        neuves, f2, xd2 = extra
+
+        def e_choc():
+            return o.Suite([[mn.FadeOut(mn.VGroup(*e_va))],
+                            [*[mn.Transform(a, b) for a, b in zip(dores, neuves)]],
+                            [piv.animate.move_to(o.px(xd2, R.y1 + 130)), e_piv.animate.move_to(o.px(xd2, R.y1 + 180))],
+                            [mn.Write(f2)], 0.8])
+        etapes.append(e_choc)
+    return etapes
+
+
+ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
+                                        balance_duration)}
