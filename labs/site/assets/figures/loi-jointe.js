@@ -12,7 +12,9 @@
   var root = document.querySelector('[data-figure="loi-jointe"]');
   if (!root) return;
   var en = document.documentElement.lang === "en";
-  var calme = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Calm in light mode too (DEC-136): the figure starts on its final drawing, every step stays available.
+  var calme = (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) ||
+              document.documentElement.getAttribute("data-leger") === "1";
   var NS = "http://www.w3.org/2000/svg";
   var nf = new Intl.NumberFormat(en ? "en-GB" : "fr-FR", {minimumFractionDigits: 2, maximumFractionDigits: 2});
   var dec = function (v) { return nf.format(v); };
