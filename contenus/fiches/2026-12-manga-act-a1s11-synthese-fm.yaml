@@ -1,0 +1,566 @@
+# Parcours actuariel (DEC-086, suite DEC-131), vidéo 26 : « Problèmes de synthèse type examen FM ».
+# BROUILLON. Écrite le 27/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; vidéos 21 à 26 lancées avec l'accord de JG du 27/12, 2 h 30 ; plan de la PR #442).
+# Règles appliquées : DEC-119 (démonstrations à la craie, calculs au crayon, graphiques en vectoriel), DEC-120 (signe ×,
+# aucune étape supposée connue), DEC-123 (écriture silencieuse), DEC-124 (formules longues coupées en rangées).
+# Vidéo de synthèse : aucune notion nouvelle ; chaque problème reprend une séance précédente, citée à la voix. Une
+# méthode en quatre réflexes, puis des problèmes de difficulté croissante jusqu'au problème d'examen qui enchaîne
+# obligation, duration et convexité (vidéos 7, 21 et 22). Animations reprises : `amortissement`, `prix_rendement`,
+# `swap_jambes`, `approx_convexite` (même obligation que le problème d'examen).
+# Compétences : résoudre des problèmes complets de l'examen FM (prêts, taux effectifs, obligations, courbe des taux,
+# duration, convexité, immunisation, swaps), en choisissant la bonne méthode et en contrôlant le résultat.
+# Prérequis : vidéos 2 à 7 et 21 à 25.
+# Vidéo précédente : « Les déterminants des taux d'intérêt » (vidéo 25). Vidéo suivante : « Âges fractionnaires »
+# (vidéo 27, début de l'assurance vie).
+# Fil rouge : Lina et Marvette préparent l'examen FM avec John, au bureau d'Actu-Basics Assurance, entreprise fictive.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a1s11-synthese-fm
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Résoudre des problèmes complets de type examen FM : prêts, taux effectifs, obligations, courbe des taux, duration, convexité, immunisation et swaps"
+  en: "Solve complete Exam FM-style problems: loans, effective rates, bonds, yield curve, duration, convexity, immunization and swaps"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Examen FM : problèmes de synthèse corrigés pas à pas (prêts, obligations, duration) | Parcours actuariel 26"
+    miniature: "Examen FM : 7 problèmes"
+    description: >-
+      Séance A1 s11 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FM de la
+      Society of Actuaries). Une séance d'entraînement : une méthode en quatre réflexes, puis sept problèmes complets,
+      de difficulté croissante, corrigés au crayon sans sauter une étape : solde d'un prêt, taux effectif, prix et
+      amortissement de la prime d'une obligation, taux à terme, immunisation, taux de swap, et un problème d'examen
+      qui enchaîne prix, duration et convexité, avec les graphiques animés des séances précédentes. Exemples fictifs
+      d'Actu-Basics Assurance, entreprise fictive. Erreurs fréquentes et contrôles du résultat à chaque problème.
+    hashtags: ["#actuariat", "#examenFM", "#mathsfinancieres", "#duration", "#manga"]
+  en:
+    titre: "Exam FM: synthesis problems solved step by step (loans, bonds, duration) | Actuarial path 26"
+    miniature: "Exam FM: 7 problems"
+    description: >-
+      Session A1 s11 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FM). A practice session: a four-reflex method, then seven complete problems, of increasing difficulty, solved in
+      pencil without skipping a step: loan balance, effective rate, bond price and premium amortization, forward
+      rate, immunization, swap rate, and an exam problem chaining price, duration and convexity, with the animated
+      charts of earlier sessions. Fictional examples from Actu-Basics Insurance, a fictional company. Common mistakes
+      and result checks for every problem.
+    hashtags: ["#actuarial", "#examFM", "#financialmath", "#duration", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossier, x: 1000, y: 620, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: lina-determinee, x: 1450, hauteur: 540, a: [1, 0.0]}, {nom: marvette-presente, x: 1720, hauteur: 540, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Tout l'examen FM en une séance ?", en: "All of Exam FM in one session?"}, x: 1000, y: 210, largeur: 620, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Problèmes de synthèse, corrigés pas à pas", en: "Synthesis problems, solved step by step"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on boucle aujourd'hui les mathématiques financières de l'examen FM.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Lina et Marvette préparent l'examen. Elles connaissent chaque formule, séance par séance.",
+           "Mais à l'examen, les questions mélangent tout : un prêt, une obligation, une courbe des taux, une duration. Il faut reconnaître la bonne méthode, vite, et ne pas se tromper.",
+           "Dans cette séance d'entraînement, on résout sept problèmes complets, de plus en plus difficiles, sans sauter une étape. Aucune notion nouvelle : chaque outil vient d'une séance précédente."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, today we wrap up the financial mathematics of Exam FM.",
+           "At Actu-Basics Insurance, a fictional company, Lina and Marvette are preparing for the exam. They know every formula, session by session.",
+           "But in the exam, questions mix everything: a loan, a bond, a yield curve, a duration. You have to recognize the right method, quickly, without making mistakes.",
+           "In this practice session, we solve seven complete problems, increasingly difficult, without skipping a step. No new concept: every tool comes from an earlier session."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Obligation 1 000 €, 5 ans, coupon annuel 6 %", en: "Bond €1,000, 5 years, annual coupon 6%"}, a: [0, 0.4]}
+      - {texte: {fr: "Rendement 5 % : prix, duration, convexité", en: "Yield 5%: price, duration, convexity"}, a: [0, 2.0]}
+      - {texte: {fr: "Prix estimé si le rendement passe à 6 % ?", en: "Estimated price if the yield moves to 6%?"}, a: [1, 0.1]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Une obligation de mille euros, à cinq ans, verse un coupon annuel de six pour cent. Au rendement de cinq pour cent, calcule son prix, sa duration modifiée et sa convexité.",
+           "Puis estime son prix si le rendement passe à six pour cent, et compare au prix exact. On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. A one-thousand-euro bond, over five years, pays an annual coupon of six percent. At a yield of five percent, compute its price, its modified duration and its convexity.",
+           "Then estimate its price if the yield moves to six percent, and compare with the exact price. We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 2 à 7 et 21 à 25 !", en: "Prerequisite: videos 2 to 7 and 21 to 25!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut les vidéos deux à sept, des intérêts composés jusqu'à la courbe des taux, et les vidéos vingt et un à vingt-cinq, de la duration aux déterminants des taux. Chaque formule utilisée sera rappelée au moment voulu."]
+      en: ["For this session, you need videos two to seven, from compound interest to the yield curve, and videos twenty-one to twenty-five, from duration to what drives interest rates. Each formula used will be recalled when needed."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "La méthode en quatre réflexes", en: "The four-reflex method"}, a: [1, 0.0]}
+      - {texte: {fr: "Prêts et taux effectifs", en: "Loans and effective rates"}, a: [2, 0.0]}
+      - {texte: {fr: "Obligations, courbe, immunisation, swaps", en: "Bonds, curve, immunization, swaps"}, a: [3, 0.0]}
+      - {texte: {fr: "Le problème d'examen", en: "The exam problem"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, une méthode en quatre réflexes, qui sert pour tous les problèmes.",
+           "Deux, les prêts et les taux effectifs : solde restant dû, part des intérêts, taux mensuel.",
+           "Trois, les obligations et la courbe des taux, puis l'immunisation et les swaps.",
+           "Quatre, le problème d'examen du début, avec duration et convexité."]
+      en: ["Here are the four chapters of this session.",
+           "One, a four-reflex method, which works for every problem.",
+           "Two, loans and effective rates: outstanding balance, interest portion, monthly rate.",
+           "Three, bonds and the yield curve, then immunization and swaps.",
+           "Four, the exam problem from the start, with duration and convexity."]
+
+  # ------------------------------------------------------------------ chapitre 1 · méthode
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "la méthode en quatre réflexes", en: "the four-reflex method"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    x_liste: 1120
+    liste:
+      - {texte: {fr: "1. Dessiner la frise des flux", en: "1. Draw the cash flow timeline"}, a: [1, 0.2]}
+      - {texte: {fr: "2. Choisir une date de comparaison", en: "2. Choose a comparison date"}, a: [2, 0.2]}
+      - {texte: {fr: "3. Écrire l'équation de valeur", en: "3. Write the equation of value"}, a: [3, 0.2]}
+      - {texte: {fr: "4. Contrôler l'ordre de grandeur", en: "4. Check the order of magnitude"}, a: [4, 0.2]}
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    voix:
+      fr: ["Passons au chapitre un, la méthode. Face à un problème de mathématiques financières, John applique toujours les quatre mêmes réflexes.",
+           "Un, dessiner la frise : chaque montant, à sa date, avec son signe. La moitié des erreurs d'examen viennent d'un flux oublié ou mal daté.",
+           "Deux, choisir une date de comparaison, souvent aujourd'hui. Toutes les sommes y sont ramenées avec le facteur v puissance t de la vidéo trois.",
+           "Trois, écrire l'équation de valeur : à cette date, ce que l'on reçoit vaut ce que l'on paie.",
+           "Quatre, contrôler : un prix proche du pair si le coupon est proche du rendement, une duration plus courte que l'échéance, un taux de swap entre les taux spot. Un résultat absurde se voit tout de suite."]
+      en: ["Let us move on to chapter one, the method. Faced with a financial mathematics problem, John always applies the same four reflexes.",
+           "One, draw the timeline: each amount, at its date, with its sign. Half of exam mistakes come from a forgotten or misdated cash flow.",
+           "Two, choose a comparison date, often today. All the sums are brought to it with the factor v to the t of video three.",
+           "Three, write the equation of value: at this date, what is received is worth what is paid.",
+           "Four, check: a price close to par if the coupon is close to the yield, a duration shorter than the maturity, a swap rate between the spot rates. An absurd result shows immediately."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "RAPPEL", en: "REMINDER"}
+    sous_titre: {fr: "équation de valeur", en: "equation of value"}
+    hypotheses:
+      fr: "Des flux C(t), positifs si on les reçoit, négatifs si on les paie, aux dates t, au taux effectif annuel i.\nÀ la date 0, la valeur de tous les flux est nulle quand l'opération est équitable :"
+      en: "Cash flows C(t), positive if received, negative if paid, at times t, at the annual effective rate i.\nAt time 0, the value of all the cash flows is zero when the transaction is fair:"
+    formule: '\sum_{t}C_{t}\times v^{t}=0\qquad v=\dfrac{1}{1+i}'
+    lecture: {fr: "Vu à la vidéo 3 : ramener chaque montant à la même date avant de comparer", en: "Seen in video 3: bring each amount to the same date before comparing"}
+    voix:
+      fr: ["Rappel de la vidéo trois. Des flux C t, comptés positivement si on les reçoit et négativement si on les paie, ont lieu aux dates t, au taux effectif annuel i. L'opération est équitable quand la somme des C t fois v puissance t est nulle, avec v égal à un sur un plus i. C'est l'équation de valeur à la date zéro.",
+           "Dit simplement, on ne compare jamais des euros de dates différentes : on les ramène tous à la même date, puis on écrit que les deux plateaux de la balance s'équilibrent."]
+      en: ["Reminder from video three. Cash flows C t, counted positive if received and negative if paid, take place at times t, at the annual effective rate i. The transaction is fair when the sum of C t times v to the t is zero, with v equal to one over one plus i. This is the equation of value at time zero.",
+           "Put simply, we never compare euros of different dates: we bring them all to the same date, then write that the two sides of the scale balance."]
+
+  # ------------------------------------------------------------------ chapitre 2 · prêts et taux
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "prêts et taux effectifs", en: "loans and effective rates"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: maison, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-reflechie, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "100 000 € sur 10 ans à 6 %", en: "€100,000 over 10 years at 6%"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux. Actu-Basics Assurance prête cent mille euros à un client, remboursés par dix annuités constantes, au taux effectif de six pour cent.",
+           "L'examen demande presque toujours trois choses : l'annuité, le solde restant dû après quelques paiements, et la part d'intérêts dans un paiement donné."]
+      en: ["Let us move on to chapter two. Actu-Basics Insurance lends one hundred thousand euros to a client, repaid by ten level annual payments, at an effective rate of six percent.",
+           "The exam almost always asks three things: the payment, the outstanding balance after a few payments, and the interest portion of a given payment."]
+
+  - type: vecto
+    titre: {fr: "PROBLÈME 1", en: "PROBLEM 1"}
+    sous_titre: {fr: "le prêt, annuité par annuité", en: "the loan, payment by payment"}
+    animation: amortissement
+    pleine: true
+    donnees: {capital: 100000, taux: 6, annees: 10}
+    voix:
+      fr: ["Revoyons le prêt de la vidéo six. Chaque barre est une annuité, toujours la même : treize mille cinq cent quatre-vingt-six euros quatre-vingts.",
+           "La partie basse est l'intérêt de l'année : six pour cent du solde restant dû au début de l'année. Elle diminue, car le solde diminue.",
+           "La partie haute rembourse le capital. Elle augmente d'année en année : au début, on paie surtout des intérêts, à la fin, surtout du capital.",
+           "Sur dix ans, le client paie au total cent trente-cinq mille huit cent soixante-huit euros : trente-cinq mille huit cent soixante-huit euros d'intérêts. Calculons tout cela au crayon."]
+      en: ["Let us look again at the loan of video six. Each bar is a payment, always the same: thirteen thousand five hundred and eighty-six euros eighty.",
+           "The lower part is the year's interest: six percent of the outstanding balance at the start of the year. It decreases, because the balance decreases.",
+           "The upper part repays principal. It grows year after year: at the start, you pay mostly interest, at the end, mostly principal.",
+           "Over ten years, the client pays one hundred and thirty-five thousand eight hundred and sixty-eight euros in total: thirty-five thousand eight hundred and sixty-eight euros of interest. Let us compute all this in pencil."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "PROBLÈME 1", en: "PROBLEM 1"}
+    sous_titre: {fr: "annuité et solde après 4 paiements", en: "payment and balance after 4 payments"}
+    cartouche: {fr: "L = 100 000 € · i = 6 % · n = 10 annuités de fin d'année", en: "L = €100,000 · i = 6% · n = 10 end-of-year payments"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'a_{\overline{10}|}=\dfrac{1-1{,}06^{-10}}{0{,}06}=7{,}360087\qquad P=\dfrac{100\,000}{7{,}360087}=13\,586{,}80', en: 'a_{\overline{10}|}=\dfrac{1-1.06^{-10}}{0.06}=7.360087\qquad P=\dfrac{100{,}000}{7.360087}=13{,}586.80'}, a: [1, 0.2]}
+      - {tex: {fr: 'B_{4}=P\times a_{\overline{6}|}=13\,586{,}80\times 4{,}917324=66\,810{,}70', en: 'B_{4}=P\times a_{\overline{6}|}=13{,}586.80\times 4.917324=66{,}810.70'}, a: [2, 0.2]}
+      - {tex: {fr: 'I_{5}=0{,}06\times 66\,810{,}70=4\,008{,}64\qquad P-I_{5}=9\,578{,}16', en: 'I_{5}=0.06\times 66{,}810.70=4{,}008.64\qquad P-I_{5}=9{,}578.16'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'B_{4}=66\,810{,}70\ \text{€}', en: 'B_{4}=\text{€}66{,}810.70'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Rétrospectif : 100 000 × 1,06⁴ − P × s(4) donne pareil", en: "Retrospective: 100,000 × 1.06⁴ − P × s(4) gives the same"}
+    voix:
+      fr: ["Problème un. Réflexe un, la frise : cent mille euros reçus à la date zéro, dix annuités P payées aux dates un à dix. Réflexe deux et trois : à la date zéro, cent mille égale P fois a dix, la valeur actuelle d'une annuité de la vidéo trois.",
+           "A dix au taux de six pour cent vaut un moins un virgule zéro six puissance moins dix, divisé par zéro virgule zéro six, soit sept virgule trois six zéro zéro huit sept. L'annuité vaut cent mille divisé par ce nombre : treize mille cinq cent quatre-vingt-six euros quatre-vingts.",
+           "Après quatre paiements, il en reste six. Par la méthode prospective de la vidéo six, le solde est la valeur actuelle des six annuités restantes : P fois a six, treize mille cinq cent quatre-vingt-six virgule huit fois quatre virgule neuf un sept trois deux quatre, soit soixante-six mille huit cent dix euros septante.",
+           "Le cinquième paiement contient six pour cent de ce solde en intérêts : quatre mille huit euros soixante-quatre. Le reste, neuf mille cinq cent septante-huit euros seize, rembourse le capital. Contrôle : la méthode rétrospective, capital accumulé moins paiements accumulés, donne le même solde."]
+      en: ["Problem one. Reflex one, the timeline: one hundred thousand euros received at time zero, ten payments P paid at times one to ten. Reflexes two and three: at time zero, one hundred thousand equals P times a ten, the present value of an annuity from video three.",
+           "A ten at six percent is one minus one point zero six to the minus ten, divided by zero point zero six, which is seven point three six zero zero eight seven. The payment is one hundred thousand divided by this number: thirteen thousand five hundred and eighty-six euros eighty.",
+           "After four payments, six remain. By the prospective method of video six, the balance is the present value of the six remaining payments: P times a six, thirteen thousand five hundred and eighty-six point eight times four point nine one seven three two four, which is sixty-six thousand eight hundred and ten euros seventy.",
+           "The fifth payment contains six percent of this balance as interest: four thousand and eight euros sixty-four. The rest, nine thousand five hundred and seventy-eight euros sixteen, repays principal. Check: the retrospective method, accumulated loan minus accumulated payments, gives the same balance."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "4 paiements faits, donc a(4) ?", en: "4 payments made, so a(4)?"}
+    faux: {fr: 'B_{4}=P\times a_{\overline{4}|}=13\,586{,}80\times 3{,}465106=47\,079{,}70', en: 'B_{4}=P\times a_{\overline{4}|}=13{,}586.80\times 3.465106=47{,}079.70'}
+    explication: {fr: '\text{le solde est la valeur des paiements qui restent : }10-4=6', en: '\text{the balance is the value of the payments left: }10-4=6'}
+    cartouche: {fr: "Prospectif : on compte les annuités futures, pas celles déjà payées.", en: "Prospective: count the future payments, not those already paid."}
+    correction: {fr: 'B_{4}=P\times a_{\overline{6}|}=66\,810{,}70', en: 'B_{4}=P\times a_{\overline{6}|}=66{,}810.70'}
+    voix:
+      fr: ["Erreur fréquente. Quatre paiements ont été faits, alors on prend a quatre, et l'on trouve quarante-sept mille septante-neuf euros. C'est la valeur des paiements déjà faits, pas de la dette qui reste.",
+           "Le solde restant dû est la valeur actuelle des paiements qui restent à faire : dix moins quatre, soit six annuités. Le bon solde vaut soixante-six mille huit cent dix euros septante."]
+      en: ["Common mistake. Four payments have been made, so we take a four, and find forty-seven thousand and seventy-nine euros. That is the value of the payments already made, not of the debt that remains.",
+           "The outstanding balance is the present value of the payments still to be made: ten minus four, that is six payments. The correct balance is sixty-six thousand eight hundred and ten euros seventy."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "problème 2 · application", en: "problem 2 · application"}
+    pause: 8
+    enonce:
+      fr: "Un taux nominal de 12 % par an est payable mensuellement.\nTaux mensuel ? Taux effectif annuel ?"
+      en: "A nominal rate of 12% a year is payable monthly.\nMonthly rate? Annual effective rate?"
+    lignes:
+      - {tex: {fr: 'j=\dfrac{12\ \%}{12}=1\ \%\ \text{par mois}', en: 'j=\dfrac{12\%}{12}=1\%\ \text{a month}'}, a: [1, 0.3]}
+      - {tex: {fr: '1+i=1{,}01^{12}=1{,}126825', en: '1+i=1.01^{12}=1.126825'}, a: [2, 0.3]}
+      - {tex: {fr: 'i=12{,}6825\ \%', en: 'i=12.6825\%'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'i=12{,}68\ \%', en: 'i=12.68\%'}}
+    voix:
+      fr: ["À toi de jouer ! Un taux nominal de douze pour cent par an est payable mensuellement. Quel est le taux mensuel, et quel est le taux effectif annuel ? Mets la vidéo sur pause.",
+           "Par la vidéo quatre, un taux nominal payable douze fois par an se divise par douze : un pour cent par mois.",
+           "Sur un an, l'intérêt se capitalise douze fois : un plus i égale un virgule zéro un puissance douze, soit un virgule un deux six huit deux cinq.",
+           "Le taux effectif annuel vaut douze virgule six huit deux cinq pour cent, un peu plus que le taux nominal.",
+           "Contrôle : un taux effectif est toujours supérieur au taux nominal dès que l'intérêt se capitalise plus d'une fois par an. Bravo si tu as trouvé !"]
+      en: ["Your turn! A nominal rate of twelve percent a year is payable monthly. What is the monthly rate, and what is the annual effective rate? Pause the video.",
+           "By video four, a nominal rate payable twelve times a year is divided by twelve: one percent a month.",
+           "Over a year, interest compounds twelve times: one plus i equals one point zero one to the twelve, which is one point one two six eight two five.",
+           "The annual effective rate is twelve point six eight two five percent, a little more than the nominal rate.",
+           "Check: an effective rate is always higher than the nominal rate as soon as interest compounds more than once a year. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 3 · obligations, courbe, immunisation, swaps
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "obligations, courbe, immunisation, swaps", en: "bonds, curve, immunization, swaps"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-montre, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Coupon 6 %, rendement 5 % : au-dessus du pair !", en: "Coupon 6%, yield 5%: above par!"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois. Marvette gère les obligations d'Actu-Basics Assurance. Elle regarde une obligation de mille euros, à cinq ans, avec un coupon de six pour cent, quand le marché demande cinq pour cent.",
+           "Le coupon paie plus que le marché : l'obligation vaut plus que mille euros. De combien, et que devient cet excédent au fil des années ?"]
+      en: ["Let us move on to chapter three. Marvette manages Actu-Basics Insurance's bonds. She looks at a one-thousand-euro bond, over five years, with a six percent coupon, when the market asks for five percent.",
+           "The coupon pays more than the market: the bond is worth more than one thousand euros. By how much, and what happens to this excess over the years?"]
+
+  - type: vecto
+    titre: {fr: "PROBLÈME 3", en: "PROBLEM 3"}
+    sous_titre: {fr: "le prix selon le rendement", en: "price against yield"}
+    animation: prix_rendement
+    pleine: true
+    donnees: {nominal: 1000, coupon: 6, annees: 5, rendements: [4, 5, 6]}
+    voix:
+      fr: ["Revoyons la courbe de la vidéo sept : le prix de l'obligation selon le rendement demandé par le marché.",
+           "La courbe descend : quand le rendement monte, le prix baisse. Elle passe par mille euros exactement quand le rendement égale le coupon, six pour cent.",
+           "À cinq pour cent, sous le coupon, le prix dépasse le pair ; à quatre pour cent, il monte encore plus.",
+           "La tangente montre la pente, que mesure la duration de la vidéo vingt et un ; la courbure, elle, mesure la convexité de la vidéo vingt-deux. On s'en servira au problème d'examen."]
+      en: ["Let us look again at the curve of video seven: the bond's price against the yield the market demands.",
+           "The curve goes down: when the yield rises, the price falls. It goes through exactly one thousand euros when the yield equals the coupon, six percent.",
+           "At five percent, below the coupon, the price exceeds par; at four percent, it rises even more.",
+           "The tangent shows the slope, which the duration of video twenty-one measures; the curvature measures the convexity of video twenty-two. We will use them in the exam problem."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "PROBLÈME 3", en: "PROBLEM 3"}
+    sous_titre: {fr: "prix et amortissement de la prime", en: "price and premium amortization"}
+    cartouche: {fr: "F = 1 000 € · coupon 60 € par an · 5 ans · rendement 5 %", en: "F = €1,000 · coupon €60 a year · 5 years · yield 5%"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'P=60\times a_{\overline{5}|}+1\,000\times v^{5}=60\times 4{,}329477+1\,000\times 0{,}783526', en: 'P=60\times a_{\overline{5}|}+1{,}000\times v^{5}=60\times 4.329477+1{,}000\times 0.783526'}, a: [1, 0.2]}
+      - {tex: {fr: 'P=259{,}77+783{,}53=1\,043{,}29\ \text{€}', en: 'P=259.77+783.53=\text{€}1{,}043.29'}, a: [2, 0.2]}
+      - {tex: {fr: '\text{année 1 : }0{,}05\times 1\,043{,}29=52{,}16\qquad 60-52{,}16=7{,}84', en: '\text{year 1: }0.05\times 1{,}043.29=52.16\qquad 60-52.16=7.84'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '\text{valeur comptable : }1\,043{,}29-7{,}84=1\,035{,}45', en: '\text{book value: }1{,}043.29-7.84=1{,}035.45'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "À l'échéance, la valeur comptable vaut 1 000", en: "At maturity, the book value is 1,000"}
+    voix:
+      fr: ["Problème trois. La frise : un coupon de soixante euros aux dates un à cinq, et le remboursement de mille euros à la date cinq. Le prix est la valeur actuelle de ces flux au rendement de cinq pour cent : soixante fois a cinq, plus mille fois v puissance cinq.",
+           "A cinq à cinq pour cent vaut quatre virgule trois deux neuf quatre sept sept, et v puissance cinq vaut zéro virgule sept huit trois cinq deux six. Les coupons valent deux cent cinquante-neuf euros septante-sept, le remboursement sept cent quatre-vingt-trois euros cinquante-trois : le prix vaut mille quarante-trois euros vingt-neuf.",
+           "La première année, l'investisseur gagne cinq pour cent de ce qu'il a payé : cinquante-deux euros seize. Le coupon de soixante euros contient donc sept euros quatre-vingt-quatre de plus : c'est un remboursement d'une partie de la prime payée.",
+           "La valeur comptable de l'obligation descend à mille trente-cinq euros quarante-cinq. Année après année, elle rejoint mille euros à l'échéance."]
+      en: ["Problem three. The timeline: a sixty-euro coupon at times one to five, and the one-thousand-euro redemption at time five. The price is the present value of these cash flows at the five percent yield: sixty times a five, plus one thousand times v to the five.",
+           "A five at five percent is four point three two nine four seven seven, and v to the five is zero point seven eight three five two six. The coupons are worth two hundred and fifty-nine euros seventy-seven, the redemption seven hundred and eighty-three euros fifty-three: the price is one thousand and forty-three euros twenty-nine.",
+           "In the first year, the investor earns five percent of what they paid: fifty-two euros sixteen. So the sixty-euro coupon contains seven euros eighty-four more: it repays part of the premium paid.",
+           "The bond's book value goes down to one thousand and thirty-five euros forty-five. Year after year, it reaches one thousand euros at maturity."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "L'intérêt de l'année, c'est le coupon ?", en: "The year's interest is the coupon?"}
+    faux: {fr: '\text{intérêt gagné}=60\ \text{€, valeur comptable}=1\,043{,}29', en: '\text{interest earned}=\text{€}60,\ \text{book value}=1{,}043.29'}
+    explication: {fr: '\text{l''intérêt gagné est le rendement fois la valeur comptable}', en: '\text{interest earned is the yield times the book value}'}
+    cartouche: {fr: "Au-dessus du pair, chaque coupon rembourse une partie de la prime : la valeur comptable baisse.", en: "Above par, each coupon repays part of the premium: the book value falls."}
+    correction: {fr: '0{,}05\times 1\,043{,}29=52{,}16\ ;\ 1\,043{,}29-7{,}84=1\,035{,}45', en: '0.05\times 1{,}043.29=52.16;\ 1{,}043.29-7.84=1{,}035.45'}
+    voix:
+      fr: ["Erreur fréquente. On croit que l'intérêt gagné dans l'année est le coupon, soixante euros, et que la valeur comptable reste à mille quarante-trois euros vingt-neuf. À l'échéance, on ne reçoit pourtant que mille euros : l'écart doit bien disparaître quelque part.",
+           "L'intérêt gagné est le rendement fois la valeur comptable, cinquante-deux euros seize. Les sept euros quatre-vingt-quatre restants amortissent la prime, et la valeur comptable descend à mille trente-cinq euros quarante-cinq."]
+      en: ["Common mistake. We think the interest earned in the year is the coupon, sixty euros, and that the book value stays at one thousand and forty-three euros twenty-nine. Yet at maturity, only one thousand euros is received: the gap must disappear somewhere.",
+           "The interest earned is the yield times the book value, fifty-two euros sixteen. The remaining seven euros eighty-four amortize the premium, and the book value goes down to one thousand and thirty-five euros forty-five."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "problème 4 · intermédiaire", en: "problem 4 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Taux spot : 4 % à 1 an, 5 % à 2 ans.\nTaux à terme de la 2e année ? Prix d'une obligation de 1 000 € à 2 ans, coupon 5 % ?"
+      en: "Spot rates: 4% at 1 year, 5% at 2 years.\nForward rate for year 2? Price of a €1,000 2-year bond, 5% coupon?"
+    lignes:
+      - {tex: {fr: '1+f_{2}=\dfrac{1{,}05^{2}}{1{,}04}=1{,}060096\qquad f_{2}=6{,}0096\ \%', en: '1+f_{2}=\dfrac{1.05^{2}}{1.04}=1.060096\qquad f_{2}=6.0096\%'}, a: [1, 0.3]}
+      - {tex: {fr: 'P=\dfrac{50}{1{,}04}+\dfrac{1\,050}{1{,}05^{2}}=48{,}08+952{,}38', en: 'P=\dfrac{50}{1.04}+\dfrac{1{,}050}{1.05^{2}}=48.08+952.38'}, a: [2, 0.3]}
+      - {tex: {fr: 'P=1\,000{,}46\ \text{€}', en: 'P=\text{€}1{,}000.46'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'f_{2}=6{,}01\ \%\quad P=1\,000{,}46', en: 'f_{2}=6.01\%\quad P=1{,}000.46'}}
+    voix:
+      fr: ["À toi de jouer ! Les taux spot valent quatre pour cent à un an et cinq pour cent à deux ans. Quel est le taux à terme de la deuxième année ? Et le prix d'une obligation de mille euros à deux ans, avec un coupon de cinq pour cent ? Mets la vidéo sur pause.",
+           "Par la vidéo sept, placer deux ans au taux spot à deux ans revient à placer un an au taux spot à un an, puis un an au taux à terme. Un plus f deux vaut un virgule zéro cinq au carré divisé par un virgule zéro quatre, soit un virgule zéro six zéro zéro neuf six : six virgule zéro zéro neuf six pour cent.",
+           "Chaque flux s'actualise au taux spot de sa date : cinquante divisé par un virgule zéro quatre, soit quarante-huit euros zéro huit, plus mille cinquante divisé par un virgule zéro cinq au carré, soit neuf cent cinquante-deux euros trente-huit.",
+           "Le prix vaut mille euros quarante-six.",
+           "Contrôle : le taux à terme dépasse les deux taux spot, car la courbe monte ; et le prix est presque au pair, car le coupon égale le taux spot de la date du gros flux. Bravo si tu as trouvé !"]
+      en: ["Your turn! The spot rates are four percent at one year and five percent at two years. What is the forward rate for the second year? And the price of a one-thousand-euro two-year bond with a five percent coupon? Pause the video.",
+           "By video seven, investing two years at the two-year spot rate is the same as investing one year at the one-year spot rate, then one year at the forward rate. One plus f two is one point zero five squared divided by one point zero four, which is one point zero six zero zero nine six: six point zero zero nine six percent.",
+           "Each cash flow is discounted at the spot rate of its date: fifty divided by one point zero four, which is forty-eight euros zero eight, plus one thousand and fifty divided by one point zero five squared, which is nine hundred and fifty-two euros thirty-eight.",
+           "The price is one thousand euros forty-six.",
+           "Check: the forward rate exceeds both spot rates, because the curve is rising; and the price is almost at par, because the coupon equals the spot rate at the date of the large cash flow. Well done if you found it!"]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "problème 5 · intermédiaire", en: "problem 5 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "L'assureur doit 10 000 € dans 4 ans. Taux 5 %. Il achète des zéro-coupons à 2 et 6 ans,\nde même valeur actuelle, pour l'immunisation de Redington. Montants à l'échéance ?"
+      en: "The insurer owes €10,000 in 4 years. Rate 5%. It buys zero-coupons at 2 and 6 years,\nof equal present value, for Redington immunization. Amounts at maturity?"
+    lignes:
+      - {tex: {fr: 'L=10\,000\times 1{,}05^{-4}=8\,227{,}02\qquad \frac{1}{2}\times L=4\,113{,}51', en: 'L=10{,}000\times 1.05^{-4}=8{,}227.02\qquad \frac{1}{2}\times L=4{,}113.51'}, a: [1, 0.3]}
+      - {tex: {fr: 'X_{2}=4\,113{,}51\times 1{,}05^{2}=4\,535{,}15', en: 'X_{2}=4{,}113.51\times 1.05^{2}=4{,}535.15'}, a: [2, 0.3]}
+      - {tex: {fr: 'X_{6}=4\,113{,}51\times 1{,}05^{6}=5\,512{,}50', en: 'X_{6}=4{,}113.51\times 1.05^{6}=5{,}512.50'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'X_{2}=4\,535{,}15\quad X_{6}=5\,512{,}50', en: 'X_{2}=4{,}535.15\quad X_{6}=5{,}512.50'}}
+    voix:
+      fr: ["À toi de jouer ! L'assureur doit dix mille euros dans quatre ans, au taux de cinq pour cent. Il achète des zéro-coupons à deux ans et à six ans, de même valeur actuelle, pour réaliser l'immunisation de Redington. Quels montants doivent-ils payer à l'échéance ? Mets la vidéo sur pause.",
+           "Première condition de la vidéo vingt-trois : la valeur des actifs égale celle du passif, dix mille fois un virgule zéro cinq puissance moins quatre, soit huit mille deux cent vingt-sept euros zéro deux. Quatre est au milieu de deux et six : par la formule des poids de la vidéo vingt-trois, chaque zéro-coupon vaut la moitié, quatre mille cent treize euros cinquante et un. La deuxième condition, durations égales, est alors remplie.",
+           "Le zéro-coupon à deux ans paie quatre mille cent treize virgule cinq un fois un virgule zéro cinq au carré, soit quatre mille cinq cent trente-cinq euros quinze.",
+           "Le zéro-coupon à six ans paie quatre mille cent treize virgule cinq un fois un virgule zéro cinq puissance six, soit cinq mille cinq cent douze euros cinquante.",
+           "Contrôle de la troisième condition : les actifs sont répartis de part et d'autre de la date quatre, alors que le passif tombe à la date quatre exactement. Leur convexité est donc plus grande, et le surplus reste positif quand le taux bouge un peu. Bravo si tu as trouvé !"]
+      en: ["Your turn! The insurer owes ten thousand euros in four years, at a rate of five percent. It buys two-year and six-year zero-coupon bonds, of equal present value, to achieve Redington immunization. What amounts must they pay at maturity? Pause the video.",
+           "First condition of video twenty-three: the value of the assets equals that of the liability, ten thousand times one point zero five to the minus four, which is eight thousand two hundred and twenty-seven euros zero two. Four is halfway between two and six: by the weight formula of video twenty-three, each zero-coupon is worth half, four thousand one hundred and thirteen euros fifty-one. The second condition, equal durations, is then met.",
+           "The two-year zero-coupon pays four thousand one hundred and thirteen point five one times one point zero five squared, which is four thousand five hundred and thirty-five euros fifteen.",
+           "The six-year zero-coupon pays four thousand one hundred and thirteen point five one times one point zero five to the six, which is five thousand five hundred and twelve euros fifty.",
+           "Check of the third condition: the assets are spread on both sides of time four, while the liability falls exactly at time four. So their convexity is larger, and the surplus stays positive when the rate moves a little. Well done if you found it!"]
+
+  - type: vecto
+    titre: {fr: "PROBLÈME 6", en: "PROBLEM 6"}
+    sous_titre: {fr: "le swap sur la même courbe : 4 %, 5 %", en: "the swap on the same curve: 4%, 5%"}
+    animation: swap_jambes
+    pleine: true
+    donnees: {spots: [4, 5]}
+    voix:
+      fr: ["Problème six, sur la même courbe : quatre pour cent à un an, cinq pour cent à deux ans. Quel est le taux d'un swap à deux ans ? La somme des facteurs d'actualisation vaut un virgule huit six huit cinq six huit.",
+           "Les taux à terme sont quatre pour cent, puis six virgule zéro un pour cent, comme au problème quatre. La jambe variable vaut un moins v deux, zéro virgule zéro neuf deux neuf sept un.",
+           "Par la formule de la vidéo vingt-quatre, le taux du swap vaut zéro virgule zéro neuf deux neuf sept un divisé par un virgule huit six huit cinq six huit : quatre virgule neuf sept cinq cinq pour cent.",
+           "Contrôle : il se trouve entre les deux taux à terme, plus près du premier, mieux actualisé. Les écarts reçus par le payeur du fixe se compensent : le swap vaut zéro à la signature."]
+      en: ["Problem six, on the same curve: four percent at one year, five percent at two years. What is the rate of a two-year swap? The sum of the discount factors is one point eight six eight five six eight.",
+           "The forward rates are four percent, then six point zero one percent, as in problem four. The floating leg is one minus v two, zero point zero nine two nine seven one.",
+           "By the formula of video twenty-four, the swap rate is zero point zero nine two nine seven one divided by one point eight six eight five six eight: four point nine seven five five percent.",
+           "Check: it lies between the two forward rates, closer to the first, better discounted. The gaps received by the fixed payer offset each other: the swap is worth zero at signing."]
+
+  # ------------------------------------------------------------------ chapitre 4 · problème d'examen
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "le problème d'examen", en: "the exam problem"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: chronometre, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-invite, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Prix, duration, convexité : chrono !", en: "Price, duration, convexity: clock on!"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre, le problème d'examen. On reprend l'obligation du problème trois, dont on connaît déjà le prix, mille quarante-trois euros vingt-neuf.",
+           "Il reste à mesurer sa sensibilité aux taux, en deux temps : la duration d'abord, puis la convexité et l'estimation du nouveau prix."]
+      en: ["Let us move on to chapter four, the exam problem. We take the bond of problem three again, whose price we already know, one thousand and forty-three euros twenty-nine.",
+           "What remains is to measure its sensitivity to rates, in two steps: duration first, then convexity and the estimate of the new price."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "problème 7, partie 1 · type examen", en: "problem 7, part 1 · exam level"}
+    pause: 10
+    enonce:
+      fr: "Obligation 1 000 €, 5 ans, coupon 60 €, rendement 5 %, prix 1 043,29 €.\nDuration de Macaulay ? Duration modifiée ?"
+      en: "Bond €1,000, 5 years, coupon €60, yield 5%, price €1,043.29.\nMacaulay duration? Modified duration?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '\sum t\times C_{t}\times v^{t}=57{,}14+108{,}84+155{,}49+197{,}45+4\,152{,}69', en: '\sum t\times C_{t}\times v^{t}=57.14+108.84+155.49+197.45+4{,}152.69'}, a: [1, 0.3]}
+      - {tex: {fr: '\sum t\times C_{t}\times v^{t}=4\,671{,}61\qquad D_{Mac}=4\,671{,}61\div 1\,043{,}29=4{,}4778', en: '\sum t\times C_{t}\times v^{t}=4{,}671.61\qquad D_{Mac}=4{,}671.61\div 1{,}043.29=4.4778'}, a: [2, 0.3]}
+      - {tex: {fr: 'D_{mod}=4{,}4778\div 1{,}05=4{,}2645', en: 'D_{mod}=4.4778\div 1.05=4.2645'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'D_{Mac}=4{,}48\quad D_{mod}=4{,}26', en: 'D_{Mac}=4.48\quad D_{mod}=4.26'}}
+    voix:
+      fr: ["Voici la première partie de la question d'examen. L'obligation de mille euros à cinq ans, coupon de soixante euros, au rendement de cinq pour cent, vaut mille quarante-trois euros vingt-neuf. Quelles sont sa duration de Macaulay et sa duration modifiée ? Mets la vidéo sur pause.",
+           "Par la définition de la vidéo vingt et un, on pondère chaque date par la valeur actuelle de son flux. Les produits t fois C t fois v puissance t valent cinquante-sept virgule un quatre, cent huit virgule huit quatre, cent cinquante-cinq virgule quatre neuf, cent nonante-sept virgule quatre cinq, et quatre mille cent cinquante-deux virgule six neuf pour la date cinq. ",
+           "Leur somme vaut quatre mille six cent septante et un virgule six un. La duration de Macaulay vaut cette somme divisée par le prix : quatre virgule quatre sept sept huit ans.",
+           "La duration modifiée divise encore par un plus i, un virgule zéro cinq : quatre virgule deux six quatre cinq.",
+           "Contrôle : la duration est plus courte que l'échéance, cinq ans, car les coupons arrivent avant. Bravo si tu as trouvé !"]
+      en: ["Here is the first part of the exam question. The one-thousand-euro five-year bond, with a sixty-euro coupon, at a yield of five percent, is worth one thousand and forty-three euros twenty-nine. What are its Macaulay duration and its modified duration? Pause the video.",
+           "By the definition of video twenty-one, each date is weighted by the present value of its cash flow. The products t times C t times v to the t are fifty-seven point one four, one hundred and eight point eight four, one hundred and fifty-five point four nine, one hundred and ninety-seven point four five, and four thousand one hundred and fifty-two point six nine for time five. ",
+           "Their sum is four thousand six hundred and seventy-one point six one. The Macaulay duration is this sum divided by the price: four point four seven seven eight years.",
+           "The modified duration divides again by one plus i, one point zero five: four point two six four five.",
+           "Check: the duration is shorter than the maturity, five years, because the coupons come earlier. Well done if you found it!"]
+
+  - type: vecto
+    titre: {fr: "PROBLÈME 7", en: "PROBLEM 7"}
+    sous_titre: {fr: "tangente et parabole, de 5 % à 6 %", en: "tangent and parabola, from 5% to 6%"}
+    animation: approx_convexite
+    pleine: true
+    donnees: {flux: [[1, 60], [2, 60], [3, 60], [4, 60], [5, 1060]], taux: 5, choc: 1}
+    voix:
+      fr: ["Avant la deuxième partie, regardons ce que l'on va calculer. La courbe bleue est le prix exact de l'obligation selon le taux.",
+           "La tangente rouge est l'estimation par la duration seule : elle reste sous la courbe, elle exagère la baisse du prix.",
+           "La parabole dorée ajoute la convexité : elle colle presque à la courbe autour de cinq pour cent.",
+           "À six pour cent, l'écart entre les trois se lit à droite : la duration seule se trompe d'un peu plus d'un euro, la convexité corrige presque tout. Vérifions-le au crayon."]
+      en: ["Before the second part, let us look at what we are going to compute. The blue curve is the bond's exact price against the rate.",
+           "The red tangent is the estimate by duration alone: it stays below the curve, it exaggerates the price fall.",
+           "The gold parabola adds convexity: it almost sticks to the curve around five percent.",
+           "At six percent, the gap between the three reads on the right: duration alone is off by a little more than one euro, convexity corrects almost all of it. Let us check it in pencil."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "problème 7, partie 2 · type examen", en: "problem 7, part 2 · exam level"}
+    pause: 10
+    enonce:
+      fr: "Même obligation : P = 1 043,29 €, D(mod) = 4,2645.\nConvexité ? Prix estimé à 6 % avec duration et convexité ? Prix exact ?"
+      en: "Same bond: P = €1,043.29, D(mod) = 4.2645.\nConvexity? Estimated price at 6% with duration and convexity? Exact price?"
+    taille: 50
+    lignes:
+      - {tex: {fr: '\sum t\times(t+1)\times C_{t}\times v^{t+2}=103{,}66+296{,}17+564{,}14+895{,}46+22\,599{,}67', en: '\sum t\times(t+1)\times C_{t}\times v^{t+2}=103.66+296.17+564.14+895.46+22{,}599.67'}, a: [1, 0.3]}
+      - {tex: {fr: 'C=24\,459{,}10\div 1\,043{,}29=23{,}4441', en: 'C=24{,}459.10\div 1{,}043.29=23.4441'}, a: [2, 0.3]}
+      - {tex: {fr: '-4{,}2645\times 1\,043{,}29\times 0{,}01+\frac{1}{2}\times 23{,}4441\times 1\,043{,}29\times 0{,}01^{2}=-44{,}49+1{,}22', en: '-4.2645\times 1{,}043.29\times 0.01+\frac{1}{2}\times 23.4441\times 1{,}043.29\times 0.01^{2}=-44.49+1.22'}, a: [3, 0.3]}
+      - {tex: {fr: 'P(6\ \%)\approx 1\,043{,}29-43{,}27=1\,000{,}02\quad\text{exact : }1\,000{,}00', en: 'P(6\%)\approx 1{,}043.29-43.27=1{,}000.02\quad\text{exact: }1{,}000.00'}, a: [4, 0.3]}
+    resultat: {tex: {fr: 'P(6\ \%)\approx 1\,000{,}02\ \text{€}', en: 'P(6\%)\approx\text{€}1{,}000.02'}}
+    voix:
+      fr: ["Voici la deuxième partie. Même obligation, de prix mille quarante-trois euros vingt-neuf et de duration modifiée quatre virgule deux six quatre cinq. Calcule sa convexité, puis estime son prix à six pour cent avec la duration et la convexité, et compare au prix exact. Mets la vidéo sur pause.",
+           "Par la vidéo vingt-deux, la convexité est la somme des t fois t plus un fois C t fois v puissance t plus deux, divisée par le prix. Les cinq termes valent cent trois virgule six six, deux cent nonante-six virgule un sept, cinq cent soixante-quatre virgule un quatre, huit cent nonante-cinq virgule quatre six et vingt-deux mille cinq cent nonante-neuf virgule six sept.",
+           "Leur somme, vingt-quatre mille quatre cent cinquante-neuf virgule un, divisée par le prix, donne vingt-trois virgule quatre quatre quatre un.",
+           "Le taux monte d'un point, h égale zéro virgule zéro un. Le terme de duration vaut moins quatre virgule deux six quatre cinq fois mille quarante-trois virgule deux neuf fois zéro virgule zéro un, soit moins quarante-quatre euros quarante-neuf. Le terme de convexité vaut un demi fois vingt-trois virgule quatre quatre quatre un fois le prix fois zéro virgule zéro un au carré, soit plus un euro vingt-deux.",
+           "Le prix estimé vaut mille quarante-trois virgule deux neuf moins quarante-trois virgule deux sept, soit mille euros zéro deux. Le prix exact vaut mille euros pile, car à six pour cent le rendement égale le coupon.",
+           "Deux centimes d'écart seulement, contre plus d'un euro avec la duration seule. Bravo si tu as tout trouvé : tu as résolu un vrai problème d'examen FM !"]
+      en: ["Here is the second part. Same bond, with price one thousand and forty-three euros twenty-nine and modified duration four point two six four five. Compute its convexity, then estimate its price at six percent with duration and convexity, and compare with the exact price. Pause the video.",
+           "By video twenty-two, convexity is the sum of t times t plus one times C t times v to the t plus two, divided by the price. The five terms are one hundred and three point six six, two hundred and ninety-six point one seven, five hundred and sixty-four point one four, eight hundred and ninety-five point four six and twenty-two thousand five hundred and ninety-nine point six seven.",
+           "Their sum, twenty-four thousand four hundred and fifty-nine point one, divided by the price, gives twenty-three point four four four one.",
+           "The rate rises by one point, h equals zero point zero one. The duration term is minus four point two six four five times one thousand and forty-three point two nine times zero point zero one, which is minus forty-four euros forty-nine. The convexity term is one half times twenty-three point four four four one times the price times zero point zero one squared, which is plus one euro twenty-two.",
+           "The estimated price is one thousand and forty-three point two nine minus forty-three point two seven, which is one thousand euros zero two. The exact price is exactly one thousand euros, because at six percent the yield equals the coupon.",
+           "Only two cents of gap, against more than one euro with duration alone. Well done if you found everything: you have solved a real Exam FM problem!"]
+
+  - type: scene
+    titre: {fr: "LES PIÈGES DE L'EXAMEN", en: "EXAM TRAPS"}
+    decor: salle-de-classe
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Annuité de début ou de fin de période ?", en: "Annuity due or immediate?"}, a: [0, 0.3]}
+      - {texte: {fr: "Taux nominal, effectif, par période ?", en: "Nominal, effective, per-period rate?"}, a: [0, 2.0]}
+      - {texte: {fr: "Duration de Macaulay ou modifiée ?", en: "Macaulay or modified duration?"}, a: [1, 0.3]}
+    persos: [{nom: john-reflechi, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Trois pièges reviennent sans cesse. Les paiements ont-ils lieu en début ou en fin de période ? Un flux décalé d'une date change tout le résultat. Et le taux donné est-il nominal, effectif annuel, ou par période ? Convertis-le toujours avant de calculer, comme au problème deux.",
+           "Enfin, la formule de variation de prix utilise la duration modifiée, pas celle de Macaulay. Lis l'énoncé deux fois, et dessine toujours la frise."]
+      en: ["Three traps keep coming back. Do the payments take place at the start or at the end of the period? A cash flow shifted by one date changes the whole result. And is the given rate nominal, annual effective, or per period? Always convert it before computing, as in problem two.",
+           "Finally, the price change formula uses modified duration, not Macaulay duration. Read the question twice, and always draw the timeline."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Frise, date, équation de valeur, contrôle", en: "Timeline, date, equation of value, check"}, a: [0, 0.3]}
+      - {texte: {fr: "Solde d'un prêt : valeur des paiements restants", en: "Loan balance: value of the remaining payments"}, a: [0, 2.0]}
+      - {texte: {fr: "Obligation : coupons et remboursement actualisés", en: "Bond: discounted coupons and redemption"}, a: [1, 0.3]}
+      - {texte: {fr: "Variation : − D(mod) × P × h + ½ × C × P × h²", en: "Change: − D(mod) × P × h + ½ × C × P × h²"}, a: [2, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Pour tout problème de l'examen FM : dessine la frise, choisis une date de comparaison, écris l'équation de valeur, puis contrôle l'ordre de grandeur. Le solde d'un prêt est la valeur actuelle des paiements qui restent.",
+           "Le prix d'une obligation est la valeur actuelle des coupons et du remboursement ; au-dessus du pair, chaque coupon amortit une partie de la prime.",
+           "Pour une variation de taux h, le prix change d'environ moins la duration modifiée fois P fois h, plus un demi fois la convexité fois P fois h au carré. Et pour l'immunisation et les swaps, tout repose sur les facteurs d'actualisation."]
+      en: ["Let us sum up. For every Exam FM problem: draw the timeline, choose a comparison date, write the equation of value, then check the order of magnitude. A loan's balance is the present value of the payments that remain.",
+           "A bond's price is the present value of the coupons and the redemption; above par, each coupon amortizes part of the premium.",
+           "For a rate change h, the price changes by about minus modified duration times P times h, plus one half times convexity times P times h squared. And for immunization and swaps, everything rests on the discount factors."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '\sum_{t}C_{t}\times v^{t}=0'
+    phrase:
+      fr: "Tout l'examen FM tient dans une frise bien dessinée et une équation de valeur."
+      en: "All of Exam FM fits in a well-drawn timeline and an equation of value."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 27 : âges fractionnaires", en: "Video 27: fractional ages"}
+    voix:
+      fr: ["À retenir, tout l'examen FM tient dans une frise bien dessinée et une équation de valeur : chaque euro ramené à la même date, puis comparé.",
+           "Et toi, voici ta question. Pour le prêt du problème un, quel est le solde restant dû après sept paiements, et combien d'intérêts contient le huitième paiement ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Les mathématiques financières sont bouclées. Dans la prochaine vidéo du parcours actuariel, « Âges fractionnaires », on ouvre l'assurance vie : comment répartir les décès à l'intérieur d'une année. À très bientôt !"]
+      en: ["Key takeaway, all of Exam FM fits in a well-drawn timeline and an equation of value: every euro brought to the same date, then compared.",
+           "Now here is your question. For the loan of problem one, what is the outstanding balance after seven payments, and how much interest does the eighth payment contain? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! Financial mathematics is wrapped up. In the next video of the actuarial path, \"Fractional ages\", we open life insurance: how to spread deaths within a year. See you very soon!"]
+
+verifier:
+  - {expression: "(1 - 1.06**-10) / 0.06", attendu: 7.360087, tolerance: 0.0000005, libelle: "Pb 1 : a10"}
+  - {expression: "100000 / ((1 - 1.06**-10) / 0.06)", attendu: 13586.80, tolerance: 0.005, libelle: "Pb 1 : annuité"}
+  - {expression: "(1 - 1.06**-6) / 0.06", attendu: 4.917324, tolerance: 0.0000005, libelle: "Pb 1 : a6"}
+  - {expression: "13586.80 * 4.917324", attendu: 66810.70, tolerance: 0.005, libelle: "Pb 1 : solde"}
+  - {expression: "100000 * 1.06**4 - 13586.80 * (1.06**4 - 1) / 0.06", attendu: 66810.70, tolerance: 0.05, libelle: "Pb 1 : rétrospectif"}
+  - {expression: "0.06 * 66810.70", attendu: 4008.64, tolerance: 0.005, libelle: "Pb 1 : intérêt 5"}
+  - {expression: "13586.80 - 4008.64", attendu: 9578.16, tolerance: 0.005, libelle: "Pb 1 : capital 5"}
+  - {expression: "10 * 13586.80 - 100000", attendu: 35868, tolerance: 0.005, libelle: "Pb 1 : total des intérêts"}
+  - {expression: "13586.80 * (1 - 1.06**-4) / 0.06", attendu: 47079.70, tolerance: 0.05, libelle: "Erreur 1 : a4"}
+  - {expression: "1.01**12", attendu: 1.126825, tolerance: 0.0000005, libelle: "Pb 2 : effectif"}
+  - {expression: "(1 - 1.05**-5) / 0.05", attendu: 4.329477, tolerance: 0.0000005, libelle: "Pb 3 : a5"}
+  - {expression: "1.05**-5", attendu: 0.783526, tolerance: 0.0000005, libelle: "Pb 3 : v5"}
+  - {expression: "60 * (1 - 1.05**-5) / 0.05", attendu: 259.77, tolerance: 0.005, libelle: "Pb 3 : coupons"}
+  - {expression: "60 * (1 - 1.05**-5) / 0.05 + 1000 * 1.05**-5", attendu: 1043.29, tolerance: 0.005, libelle: "Pb 3 : prix"}
+  - {expression: "0.05 * 1043.29", attendu: 52.16, tolerance: 0.005, libelle: "Pb 3 : intérêt gagné"}
+  - {expression: "1043.29 - (60 - 52.16)", attendu: 1035.45, tolerance: 0.005, libelle: "Pb 3 : valeur comptable"}
+  - {expression: "1.05**2 / 1.04", attendu: 1.060096, tolerance: 0.0000005, libelle: "Pb 4 : taux à terme"}
+  - {expression: "50 / 1.04", attendu: 48.08, tolerance: 0.005, libelle: "Pb 4 : coupon 1"}
+  - {expression: "1050 / 1.05**2", attendu: 952.38, tolerance: 0.005, libelle: "Pb 4 : flux 2"}
+  - {expression: "50 / 1.04 + 1050 / 1.05**2", attendu: 1000.46, tolerance: 0.005, libelle: "Pb 4 : prix"}
+  - {expression: "10000 * 1.05**-4", attendu: 8227.02, tolerance: 0.005, libelle: "Pb 5 : passif"}
+  - {expression: "10000 * 1.05**-4 / 2 * 1.05**2", attendu: 4535.15, tolerance: 0.005, libelle: "Pb 5 : X2"}
+  - {expression: "10000 * 1.05**-4 / 2 * 1.05**6", attendu: 5512.50, tolerance: 0.005, libelle: "Pb 5 : X6"}
+  - {expression: "1 / 1.04 + 1 / 1.05**2", attendu: 1.868568, tolerance: 0.0000005, libelle: "Pb 6 : somme des v"}
+  - {expression: "1 - 1 / 1.05**2", attendu: 0.092971, tolerance: 0.0000005, libelle: "Pb 6 : jambe variable"}
+  - {expression: "100 * (1 - 1.05**-2) / (1 / 1.04 + 1.05**-2)", attendu: 4.9755, tolerance: 0.00005, libelle: "Pb 6 : taux du swap"}
+  - {expression: "sum(t * 60 * 1.05**-t for t in range(1, 5)) + 5 * 1060 * 1.05**-5", attendu: 4671.61, tolerance: 0.005, libelle: "Pb 7 : somme t C v"}
+  - {expression: "4671.61 / 1043.29", attendu: 4.4778, tolerance: 0.00005, libelle: "Pb 7 : D Mac"}
+  - {expression: "4671.6144 / 1043.2948 / 1.05", attendu: 4.2645, tolerance: 0.00005, libelle: "Pb 7 : D mod"}
+  - {expression: "sum(t * (t + 1) * 60 * 1.05**-(t + 2) for t in range(1, 5)) + 30 * 1060 * 1.05**-7", attendu: 24459.10, tolerance: 0.005, libelle: "Pb 7 : somme convexité"}
+  - {expression: "24459.097 / 1043.2948", attendu: 23.4441, tolerance: 0.00005, libelle: "Pb 7 : convexité"}
+  - {expression: "-4.2645 * 1043.29 * 0.01", attendu: -44.49, tolerance: 0.005, libelle: "Pb 7 : terme duration"}
+  - {expression: "0.5 * 23.4441 * 1043.29 * 0.0001", attendu: 1.22, tolerance: 0.005, libelle: "Pb 7 : terme convexité"}
+  - {expression: "1043.29 - 44.49 + 1.22", attendu: 1000.02, tolerance: 0.005, libelle: "Pb 7 : estimation"}
+  - {expression: "60 * (1 - 1.06**-5) / 0.06 + 1000 * 1.06**-5", attendu: 1000.00, tolerance: 0.005, libelle: "Pb 7 : prix exact"}
