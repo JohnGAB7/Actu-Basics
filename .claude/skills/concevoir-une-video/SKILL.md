@@ -100,9 +100,9 @@ ci-dessus quand le terme désigne un objet déjà vu à l'écran.
 | Domaine d'une fonction de trois variables | solide en perspective qui tourne lentement : chaque surface frontière apparaît, puis la région solide ; coupe par un plan z = c qui ramène au cas à deux variables |
 | Limite en plusieurs variables | des chemins (droites, paraboles) qui convergent vers le point, la valeur suivie sur chacun ; deux chemins aux limites différentes = non-existence |
 | Dérivée partielle, dérivée directionnelle, gradient | tranche de la surface par un plan, tangente dans ce plan ; flèche du gradient perpendiculaire aux lignes de niveau |
-| Intégrale double, changement d'ordre | tranches verticales qui balaient la région, puis tranches horizontales ; la coupure de la région quand l'ordre change |
+| Intégrale double, changement d'ordre | tranches verticales qui balaient la région, puis tranches horizontales ; la coupure de la région quand l'ordre change (`loi_jointe` pour une région quelconque, `domaine_tranches` pour le triangle générique) |
 | Coordonnées polaires, cylindriques, sphériques ; jacobien | grille qui se déforme, petit rectangle qui devient secteur, facteur r (ou r² sin φ) lu sur l'aire du morceau |
-| Loi jointe, marginale | support D, surface z = f(x, y) qui se lève (volume 1), tranche OR qui donne f_X(x), courbe de la marginale tracée par la tranche |
+| Loi jointe, marginale | support D, surface z = f(x, y) qui se lève (volume 1), tranche OR qui donne f_X(x), courbe de la marginale tracée par la tranche ; animation du moteur `loi_jointe` (support, points tests, marginale, événement, deux ordres) |
 | Loi conditionnelle | la même tranche, renormalisée : sa hauteur divisée par f_X(x), l'aire repasse à 1 |
 | Indépendance | support rectangulaire et surface « produit » ; contre-exemple : support triangulaire, donc dépendance |
 | Somme X + Y, convolution | droite x + y = s qui glisse sur le support ; la masse sur la droite donne la densité de la somme |
@@ -140,9 +140,12 @@ Assurance (EN Actu-Basics Insurance), toujours annoncé comme fictif.
 
 ## 6. Le jumeau interactif sur le site
 
-Chaque signature visuelle d'une vidéo a, si possible, son équivalent interactif dans le module du parcours sur le
-site (`labs/`) : même exemple, mêmes couleurs, et l'étudiant manipule (déplacer la tranche, changer l'ordre
-d'intégration, bouger un point test). Prévenir le fil du site sur #88 dès que l'exemple est fixé.
+JG a validé l'animation interactive du domaine d'une loi jointe (séance P16 du site) et demande d'étendre cette
+approche à tout (DEC-135, 27/12/2026). Chaque leçon qui a une signature visuelle a donc son jumeau interactif dans le
+module du parcours sur le site (`labs/`) : même exemple chiffré, mêmes couleurs par rôle, mêmes règles de tracé, et
+l'étudiant manipule (déplacer la tranche, changer l'ordre d'intégration, bouger un point test, faire varier un
+paramètre). Fixer l'exemple de la vidéo avant d'écrire la fiche, puis le transmettre au fil du site sur #88 pour que
+les deux supports avancent ensemble. La vidéo explique et démontre ; le site laisse l'étudiant vérifier par lui-même.
 
 ## 7. Contrôles avant rendu
 
