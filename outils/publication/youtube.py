@@ -97,6 +97,39 @@ class YouTube:
         r.raise_for_status()
         return r.json()
 
+    def remplacer_dans_description(self, video_id: str, de: str, par: str, privee_seulement: bool = True) -> str:
+        """Remplace un texte (un lien) dans la description d'une vidéo, sans rien changer d'autre.
+        Refuse une vidéo publique si privee_seulement. Relit ensuite la vidéo et vérifie que seuls
+        la description a changé (titre, étiquettes, statut et date de sortie identiques)."""
+        def lire():
+            r = self.s.get(f"{API}/videos", params={"part": "snippet,status", "id": video_id}, headers=self._h(), timeout=60)
+            r.raise_for_status()
+            items = r.json().get("items", [])
+            if not items:
+                raise RuntimeError(f"vidéo {video_id} introuvable")
+            return items[0]
+        avant = lire()
+        sn, st = avant["snippet"], avant["status"]
+        if privee_seulement and st.get("privacyStatus") != "private":
+            return f"NON MODIFIÉE : vidéo {st.get('privacyStatus')} (seules les vidéos privées sont corrigées)"
+        n = sn.get("description", "").count(de)
+        if not n:
+            return "rien à changer (texte absent)"
+        nouveau = {k: sn[k] for k in ("title", "categoryId", "tags", "defaultLanguage", "defaultAudioLanguage") if k in sn}
+        nouveau["description"] = sn["description"].replace(de, par)
+        r = self.s.put(f"{API}/videos", params={"part": "snippet"}, headers=self._h(**{"Content-Type": "application/json"}),
+                       data=json.dumps({"id": video_id, "snippet": nouveau}), timeout=60)
+        r.raise_for_status()
+        apres = lire()
+        a, b = apres["snippet"], apres["status"]
+        ecarts = [k for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if sn.get(k) != a.get(k)]
+        ecarts += [k for k in ("privacyStatus", "publishAt") if st.get(k) != b.get(k)]
+        if a.get("description") != nouveau["description"]:
+            ecarts.append("description")
+        if ecarts:
+            return f"ERREUR : écart après modification ({', '.join(ecarts)})"
+        return f"lien remplacé ({n} fois) ; titre, étiquettes, statut et date de sortie inchangés ({b.get('publishAt') or 'sans date'})"
+
     def chaine(self) -> str:
         """Nom et adresse de la chaîne liée au jeton (contrôle, ne modifie rien)."""
         r = self.s.get(f"{API}/channels", params={"part": "snippet", "mine": "true"}, headers=self._h(), timeout=60)
