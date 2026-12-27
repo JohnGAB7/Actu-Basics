@@ -1,0 +1,563 @@
+# Parcours actuariel (DEC-086, suite DEC-131), vidéo 25 : « Les déterminants des taux d'intérêt : inflation, risque
+# de défaut, liquidité et politique monétaire ».
+# BROUILLON. Écrite le 27/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; vidéos 21 à 26 lancées avec l'accord de JG du 27/12, 2 h 30 ; plan de la PR #442).
+# Règles appliquées : DEC-119 (démonstrations à la craie, calculs au crayon, graphiques en vectoriel), DEC-120 (signe ×,
+# aucune étape supposée connue), DEC-123 (écriture silencieuse), DEC-124 (démonstrations découpées pour rester lisibles).
+# Neuf dans la vidéo : animation vectorielle `composantes_taux` (un taux construit tranche par tranche : taux réel,
+# inflation, défaut, liquidité), avec les nombres mêmes du problème d'examen ; démonstrations écrites de l'équation de
+# Fisher (pouvoir d'achat) et du rendement d'un titre risqué (paiement espéré, recouvrement).
+# Compétences : passer du taux nominal au taux réel et inversement, calculer le prix, le rendement et l'écart de
+# crédit d'un titre risqué, retrouver la probabilité de défaut implicite, relier taux directeur, anticipations et
+# courbe des taux, et assembler toutes les composantes d'un taux.
+# Prérequis enseignés avant : vidéo 3 (actualisation), vidéo 4 (taux effectifs), vidéo 7 (taux spot et à terme),
+# vidéos 12 et 13 (espérance d'un paiement aléatoire).
+# Étiquette (contrôle des programmes du 27/12/2026, PR #452, section 10) : contenu universitaire et FSA INV ; l'examen
+# FM 2027 n'en garde que la définition du taux réel (sujet 1).
+# Vidéo précédente : « Swaps de taux d'intérêt » (vidéo 24). Vidéo suivante : « Problèmes de synthèse type examen FM »
+# (vidéo 26).
+# Fil rouge : Marvette place l'argent d'Actu-Basics Assurance, entreprise fictive, et se demande pourquoi deux titres
+# d'un an n'ont pas le même taux ; John l'accompagne.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a1s10-determinants-taux
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Expliquer et calculer les composantes d'un taux d'intérêt : taux réel et inflation (Fisher), risque de défaut et recouvrement, liquidité, anticipations et politique monétaire"
+  en: "Explain and compute the components of an interest rate: real rate and inflation (Fisher), default risk and recovery, liquidity, expectations and monetary policy"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Taux réel, inflation, risque de défaut, liquidité : ce qui fait un taux | Parcours actuariel 25"
+    miniature: "Pourquoi 4,86 % ?"
+    description: >-
+      Séance A1 s10 du Parcours actuariel, contenu des cours universitaires d'actuariat (l'examen FM 2027 de la Society
+      of Actuaries n'en garde que la définition du taux réel). Deux titres d'un an, deux taux différents : pourquoi ? Tu démontres l'équation de Fisher
+      entre taux nominal, taux réel et inflation, tu calcules le prix et le rendement d'un titre qui peut faire
+      défaut, avec son recouvrement, tu retrouves la probabilité de défaut cachée dans un prix, tu relies le taux
+      directeur de la banque centrale à la courbe des taux, puis tu construis un taux tranche par tranche sur un
+      graphique animé, comme dans un examen universitaire. Exemples fictifs d'Actu-Basics Assurance, entreprise fictive. Définitions
+      formelles, démonstrations écrites à la main, exemples résolus pas à pas, erreurs fréquentes et exercices
+      corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#inflation", "#tauxdinteret", "#economie", "#manga"]
+  en:
+    titre: "Real rate, inflation, default risk, liquidity: what makes an interest rate | Actuarial path 25"
+    miniature: "Why 4.86%?"
+    description: >-
+      Session A1 s10 of the Actuarial path, university actuarial content (the Society of Actuaries Exam FM 2027 keeps
+      only the definition of the real rate). Two one-year securities, two different rates: why? You prove the Fisher equation between nominal rate,
+      real rate and inflation, compute the price and yield of a security that may default, with its recovery, find
+      the default probability hidden in a price, link the central bank's policy rate to the yield curve, then build a
+      rate slice by slice on an animated chart, as in a university exam. Fictional examples from Actu-Basics Insurance, a
+      fictional company. Formal definitions, handwritten proofs, worked examples step by step, common mistakes and
+      solved exercises up to exam level.
+    hashtags: ["#actuarial", "#inflation", "#interestrates", "#economics", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: journal, x: 1000, y: 620, hauteur: 230, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: marvette-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Même durée, pas le même taux ?", en: "Same term, not the same rate?"}, x: 1000, y: 210, largeur: 620, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Ce qui fait un taux d'intérêt", en: "What makes an interest rate"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on voit un sujet des cours universitaires d'actuariat. L'examen FM 2027 n'en garde que la définition du taux réel.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Marvette place l'argent de l'entreprise. Le journal annonce deux titres d'un an : celui de l'État rapporte quatre virgule zéro quatre pour cent, celui d'une entreprise, quatre virgule huit six pour cent.",
+           "Même durée, même monnaie, et pourtant pas le même taux. D'où vient cet écart, et que paie-t-on vraiment dans un taux ?",
+           "Dans cette séance, on démonte un taux d'intérêt pièce par pièce : inflation, risque de défaut, liquidité, anticipations et politique monétaire. Chaque pièce se calcule, comme dans un examen universitaire."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we cover a topic from university actuarial courses. Exam FM 2027 keeps only the definition of the real rate.",
+           "At Actu-Basics Insurance, a fictional company, Marvette invests the company's money. The newspaper lists two one-year securities: the government's yields four point zero four percent, a company's, four point eight six percent.",
+           "Same term, same currency, and yet not the same rate. Where does this gap come from, and what are we really paying for in a rate?",
+           "In this session, we take an interest rate apart piece by piece: inflation, default risk, liquidity, expectations and monetary policy. Each piece can be computed, as in a university exam."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-executif
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Taux réel 1,5 % · inflation attendue 2,5 %", en: "Real rate 1.5% · expected inflation 2.5%"}, a: [0, 0.4]}
+      - {texte: {fr: "Zéro-coupon d'entreprise, 1 an, 1 000 € : défaut 1 %, recouvrement 50 %", en: "Corporate zero-coupon, 1 year, €1,000: default 1%, recovery 50%"}, a: [0, 2.0]}
+      - {texte: {fr: "Prime de liquidité 0,3 point · prix ?", en: "Liquidity premium 0.3 point · price?"}, a: [1, 0.1]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Le taux réel vaut un virgule cinq pour cent et l'inflation attendue deux virgule cinq pour cent. Un zéro-coupon d'entreprise promet mille euros dans un an ; il fait défaut avec une probabilité d'un pour cent, et l'on récupère alors la moitié.",
+           "S'y ajoute une prime de liquidité de zéro virgule trois point. Quel est le prix de ce titre ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. The real rate is one point five percent and expected inflation two point five percent. A corporate zero-coupon bond promises one thousand euros in one year; it defaults with a probability of one percent, and then half is recovered.",
+           "A liquidity premium of zero point three point is added. What is the price of this security? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-executif
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 3, 4, 7 et 13 !", en: "Prerequisite: videos 3, 4, 7 and 13!"}, x: 960, y: 230, largeur: 640, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut l'actualisation de la vidéo trois, les taux effectifs de la vidéo quatre, les taux spot et à terme de la vidéo sept, et l'espérance d'un paiement aléatoire des vidéos douze et treize. Tout le reste sera défini ici."]
+      en: ["For this session, you need discounting from video three, effective rates from video four, spot and forward rates from video seven, and the expected value of a random payment from videos twelve and thirteen. Everything else will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "Inflation : taux réel et taux nominal", en: "Inflation: real and nominal rates"}, a: [1, 0.0]}
+      - {texte: {fr: "Risque de défaut et recouvrement", en: "Default risk and recovery"}, a: [2, 0.0]}
+      - {texte: {fr: "Liquidité, anticipations, banque centrale", en: "Liquidity, expectations, central bank"}, a: [3, 0.0]}
+      - {texte: {fr: "Le problème d'examen", en: "The exam problem"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, l'inflation, et le lien exact entre taux nominal et taux réel.",
+           "Deux, le risque de défaut : le prix, le rendement et l'écart de taux d'un titre qui peut ne pas payer.",
+           "Trois, la liquidité, les anticipations des marchés et le rôle de la banque centrale.",
+           "Quatre, le problème d'examen du début, où toutes les pièces s'assemblent."]
+      en: ["Here are the four chapters of this session.",
+           "One, inflation, and the exact link between nominal rate and real rate.",
+           "Two, default risk: the price, the yield and the rate spread of a security that may not pay.",
+           "Three, liquidity, market expectations and the role of the central bank.",
+           "Four, the exam problem from the start, where all the pieces come together."]
+
+  # ------------------------------------------------------------------ chapitre 1 · inflation et Fisher
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "taux réel et taux nominal", en: "real and nominal rates"}
+    decor: marche
+    decor_trace: true
+    ambiance: marche
+    profondeur: 24
+    objets: [{nom: panier-mangues, x: 1000, y: 620, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-surprise, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Le panier coûte 2 % de plus qu'il y a un an", en: "The basket costs 2% more than a year ago"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, l'inflation. Au marché, le même panier de mangues coûte deux pour cent de plus qu'il y a un an. Les prix montent : c'est l'inflation.",
+           "Si l'épargne de Marvette rapporte cinq pour cent, elle a plus d'euros, mais chaque euro achète un peu moins. Ce qui compte vraiment, c'est combien de paniers elle peut acheter en plus."]
+      en: ["Let us move on to chapter one, inflation. At the market, the same basket of mangoes costs two percent more than a year ago. Prices are rising: this is inflation.",
+           "If Marvette's savings earn five percent, she has more euros, but each euro buys a little less. What really matters is how many more baskets she can buy."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "taux nominal, inflation, taux réel", en: "nominal rate, inflation, real rate"}
+    hypotheses:
+      fr: "Le taux nominal i fait croître les euros ; le taux d'inflation pi fait croître le prix d'un panier fixe de biens.\nLe taux réel r fait croître le pouvoir d'achat, c'est-à-dire le nombre de paniers que l'on peut acheter :"
+      en: "The nominal rate i makes euros grow; the inflation rate pi makes the price of a fixed basket of goods grow.\nThe real rate r makes purchasing power grow, that is the number of baskets one can buy:"
+    formule: '1+r=\dfrac{1+i}{1+\pi}\qquad r=\dfrac{i-\pi}{1+\pi}'
+    lecture: {fr: "Équation de Fisher : 1 + i = (1 + r) × (1 + pi)", en: "Fisher equation: 1 + i = (1 + r) × (1 + pi)"}
+    voix:
+      fr: ["Définition. Le taux nominal i est le taux que l'on lit sur le contrat : il fait croître les euros. Le taux d'inflation pi est la hausse en un an du prix d'un panier fixe de biens. Le taux réel r est la hausse du pouvoir d'achat, c'est-à-dire du nombre de paniers que l'on peut acheter. Ils sont liés par l'équation de Fisher : un plus r égale un plus i, divisé par un plus pi. Autrement dit, un plus i égale un plus r, fois un plus pi.",
+           "Dit simplement, le taux nominal paie deux choses : la vraie récompense de l'épargne, le taux réel, et la compensation de la hausse des prix."]
+      en: ["Definition. The nominal rate i is the rate written on the contract: it makes euros grow. The inflation rate pi is the rise in one year of the price of a fixed basket of goods. The real rate r is the rise in purchasing power, that is in the number of baskets one can buy. They are linked by the Fisher equation: one plus r equals one plus i, divided by one plus pi. In other words, one plus i equals one plus r, times one plus pi.",
+           "Put simply, the nominal rate pays for two things: the true reward for saving, the real rate, and compensation for rising prices."]
+
+  - type: demonstration
+    sous_titre: {fr: "d'où vient l'équation de Fisher", en: "where the Fisher equation comes from"}
+    enonce: {fr: "Aujourd'hui, un panier coûte P euros. On place P euros pendant un an au taux nominal i.", en: "Today, a basket costs P euros. We invest P euros for one year at the nominal rate i."}
+    lignes:
+      - {tex: {fr: '\text{dans un an : }P\times(1+i)\text{ euros ; un panier coûte }P\times(1+\pi)', en: '\text{in one year: }P\times(1+i)\text{ euros; a basket costs }P\times(1+\pi)'}}
+      - {tex: {fr: '\text{paniers achetables : }\dfrac{P\times(1+i)}{P\times(1+\pi)}=\dfrac{1+i}{1+\pi}=1+r', en: '\text{baskets bought: }\dfrac{P\times(1+i)}{P\times(1+\pi)}=\dfrac{1+i}{1+\pi}=1+r'}}
+      - {tex: 'r=\dfrac{1+i}{1+\pi}-1=\dfrac{i-\pi}{1+\pi}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Aujourd'hui, un panier coûte P euros, et on place exactement P euros : on pourrait acheter un panier. Dans un an, on a P fois un plus i euros, et le panier coûte P fois un plus pi.",
+           "Le nombre de paniers achetables est le quotient : P fois un plus i, divisé par P fois un plus pi. Les P se simplifient. Par définition du taux réel, ce nombre de paniers vaut un plus r : un panier aujourd'hui devient un plus r paniers dans un an.",
+           "On retire un. Sur le même dénominateur, un plus i moins un plus pi donne i moins pi : le taux réel vaut i moins pi, divisé par un plus pi.",
+           "Retiens : on divise par un plus pi. Le taux réel est un peu plus petit que la simple différence i moins pi."]
+      en: ["Proof on the blackboard. Today, a basket costs P euros, and we invest exactly P euros: we could buy one basket. In one year, we have P times one plus i euros, and the basket costs P times one plus pi.",
+           "The number of baskets we can buy is the quotient: P times one plus i, divided by P times one plus pi. The P cancel. By definition of the real rate, this number of baskets is one plus r: one basket today becomes one plus r baskets in one year.",
+           "We subtract one. Over the same denominator, one plus i minus one plus pi gives i minus pi: the real rate is i minus pi, divided by one plus pi.",
+           "Remember: we divide by one plus pi. The real rate is a little smaller than the simple difference i minus pi."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "5 % nominal, 2 % d'inflation, sur 10 ans", en: "5% nominal, 2% inflation, over 10 years"}
+    cartouche: {fr: "Marvette place 1 000 € à 5 % pendant 10 ans · inflation 2 % par an", en: "Marvette invests €1,000 at 5% for 10 years · inflation 2% a year"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'r=\dfrac{0{,}05-0{,}02}{1{,}02}=\dfrac{0{,}03}{1{,}02}=2{,}9412\ \%', en: 'r=\dfrac{0.05-0.02}{1.02}=\dfrac{0.03}{1.02}=2.9412\%'}, a: [1, 0.2]}
+      - {tex: {fr: '1\,000\times 1{,}05^{10}=1\,628{,}89\ \text{€}\qquad 1{,}02^{10}=1{,}218994', en: '1{,}000\times 1.05^{10}=\text{€}1{,}628.89\qquad 1.02^{10}=1.218994'}, a: [2, 0.2]}
+      - {tex: {fr: '\dfrac{1\,628{,}89}{1{,}218994}=1\,336{,}26=1\,000\times 1{,}029412^{10}', en: '\dfrac{1{,}628.89}{1.218994}=1{,}336.26=1{,}000\times 1.029412^{10}'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '1\,336{,}26\ \text{€ d''aujourd''hui}', en: '\text{€}1{,}336.26\text{ of today}'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Pouvoir d'achat : + 33,6 %, pas + 62,9 %", en: "Purchasing power: + 33.6%, not + 62.9%"}
+    voix:
+      fr: ["Exemple résolu. Marvette place mille euros à cinq pour cent pendant dix ans, et les prix montent de deux pour cent par an. Que gagne-t-elle vraiment ?",
+           "Le taux réel vaut zéro virgule zéro cinq moins zéro virgule zéro deux, divisé par un virgule zéro deux : zéro virgule zéro trois sur un virgule zéro deux, soit deux virgule neuf quatre un deux pour cent.",
+           "En euros, dans dix ans, elle aura mille fois un virgule zéro cinq puissance dix, soit mille six cent vingt-huit euros quatre-vingt-neuf. Mais les prix auront été multipliés par un virgule zéro deux puissance dix, soit un virgule deux un huit neuf neuf quatre.",
+           "En euros d'aujourd'hui, on divise : mille trois cent trente-six euros vingt-six. C'est exactement mille fois un plus r, puissance dix. Son pouvoir d'achat monte de trente-trois virgule six pour cent, pas de soixante-deux virgule neuf."]
+      en: ["Worked example. Marvette invests one thousand euros at five percent for ten years, and prices rise by two percent a year. What does she really gain?",
+           "The real rate is zero point zero five minus zero point zero two, divided by one point zero two: zero point zero three over one point zero two, which is two point nine four one two percent.",
+           "In euros, in ten years, she will have one thousand times one point zero five to the ten, which is one thousand six hundred and twenty-eight euros eighty-nine. But prices will have been multiplied by one point zero two to the ten, which is one point two one eight nine nine four.",
+           "In today's euros, we divide: one thousand three hundred and thirty-six euros twenty-six. That is exactly one thousand times one plus r, to the ten. Her purchasing power rises by thirty-three point six percent, not sixty-two point nine."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Taux réel = i − pi ?", en: "Real rate = i − pi?"}
+    faux: {fr: 'i=20\ \%,\ \pi=15\ \%\ :\ r=20\ \%-15\ \%=5\ \%', en: 'i=20\%,\ \pi=15\%:\ r=20\%-15\%=5\%'}
+    explication: {fr: '\text{la soustraction n''est qu''une approximation, fausse quand les taux sont grands}', en: '\text{subtraction is only an approximation, wrong when rates are large}'}
+    cartouche: {fr: "i − pi convient pour une estimation rapide ; l'examen demande la formule exacte.", en: "i − pi is fine for a quick estimate; the exam asks for the exact formula."}
+    correction: {fr: 'r=\dfrac{1{,}20}{1{,}15}-1=4{,}35\ \%', en: 'r=\dfrac{1.20}{1.15}-1=4.35\%'}
+    voix:
+      fr: ["Erreur fréquente. On soustrait l'inflation du taux nominal. Avec cinq et deux pour cent, on annonce trois pour cent au lieu de deux virgule neuf quatre : l'écart est petit. Mais dans un pays où le taux vaut vingt pour cent et l'inflation quinze, la soustraction donne cinq pour cent.",
+           "La formule exacte divise : un virgule vingt sur un virgule quinze, moins un, soit quatre virgule trois cinq pour cent. Près d'un point d'écart : à l'examen, on utilise toujours la formule de Fisher."]
+      en: ["Common mistake. We subtract inflation from the nominal rate. With five and two percent, we announce three percent instead of two point nine four: the gap is small. But in a country where the rate is twenty percent and inflation fifteen, subtraction gives five percent.",
+           "The exact formula divides: one point twenty over one point fifteen, minus one, which is four point three five percent. Almost one point of gap: in the exam, we always use the Fisher formula."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Un épargnant veut un taux réel de 1,5 % ; l'inflation attendue vaut 3 %.\nQuel taux nominal doit-il exiger ?"
+      en: "A saver wants a real rate of 1.5%; expected inflation is 3%.\nWhat nominal rate must they require?"
+    lignes:
+      - {tex: '1+i=(1+r)\times(1+\pi)', a: [1, 0.3]}
+      - {tex: {fr: '1+i=1{,}015\times 1{,}03=1{,}04545', en: '1+i=1.015\times 1.03=1.04545'}, a: [2, 0.3]}
+      - {tex: {fr: 'i=4{,}545\ \%\quad(\text{et non }4{,}5\ \%)', en: 'i=4.545\%\quad(\text{not }4.5\%)'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'i=4{,}545\ \%', en: 'i=4.545\%'}}
+    voix:
+      fr: ["À toi de jouer ! Un épargnant veut un taux réel d'un virgule cinq pour cent, et l'inflation attendue vaut trois pour cent. Quel taux nominal doit-il exiger ? Mets la vidéo sur pause.",
+           "On part de l'équation de Fisher sous sa forme produit : un plus i égale un plus r, fois un plus pi.",
+           "Un plus i vaut un virgule zéro un cinq fois un virgule zéro trois, soit un virgule zéro quatre cinq quatre cinq.",
+           "Le taux nominal vaut quatre virgule cinq quatre cinq pour cent. La somme simple aurait donné quatre virgule cinq : il manque le produit r fois pi, zéro virgule zéro quatre cinq point.",
+           "Ce petit terme croisé, c'est l'inflation sur les intérêts réels eux-mêmes. Bravo si tu as trouvé !"]
+      en: ["Your turn! A saver wants a real rate of one point five percent, and expected inflation is three percent. What nominal rate must they require? Pause the video.",
+           "We start from the Fisher equation in its product form: one plus i equals one plus r, times one plus pi.",
+           "One plus i is one point zero one five times one point zero three, which is one point zero four five four five.",
+           "The nominal rate is four point five four five percent. The simple sum would have given four point five: the product r times pi is missing, zero point zero four five point.",
+           "This small cross term is inflation on the real interest itself. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 2 · risque de défaut
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "risque de défaut et recouvrement", en: "default risk and recovery"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-explique, x: 330, hauteur: 560}, {nom: marvette-ecoute, x: 1640, hauteur: 520, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Et si l'entreprise ne paie pas ?", en: "And if the company does not pay?"}, x: 1200, y: 300, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux. Une entreprise qui emprunte peut faire faillite avant d'avoir remboursé : c'est le défaut. En général, on récupère alors une partie de ce qui était promis.",
+           "Pour accepter ce risque, l'investisseur paie le titre moins cher, et son rendement monte. Calculons cet écart."]
+      en: ["Let us move on to chapter two. A company that borrows may go bankrupt before repaying: this is default. In general, part of what was promised is then recovered.",
+           "To accept this risk, the investor pays less for the security, and its yield goes up. Let us compute this gap."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "défaut, recouvrement, écart de crédit", en: "default, recovery, credit spread"}
+    hypotheses:
+      fr: "Un titre promet F à la date 1. Avec la probabilité q, l'émetteur fait défaut et l'on ne reçoit que rho × F (rho : taux de recouvrement).\nPrix P : paiement espéré actualisé au taux sans risque i. Rendement y : 1 + y = F ÷ P. Écart de crédit : y − i."
+      en: "A security promises F at time 1. With probability q, the issuer defaults and only rho × F is received (rho: recovery rate).\nPrice P: expected payment discounted at the risk-free rate i. Yield y: 1 + y = F ÷ P. Credit spread: y − i."
+    formule: 'P=\dfrac{F\times(1-q)+\rho\times F\times q}{1+i}=\dfrac{F\times(1-q\times(1-\rho))}{1+i}'
+    lecture: {fr: "Hypothèse : l'investisseur ne demande rien de plus que de compenser la perte espérée", en: "Assumption: the investor asks for nothing more than compensation for the expected loss"}
+    voix:
+      fr: ["Définition. Un titre promet le montant F dans un an. Avec la probabilité q, l'émetteur fait défaut, et l'on ne reçoit que rho fois F, où rho est le taux de recouvrement. Avec la probabilité un moins q, on reçoit F. Le prix P est le paiement espéré, actualisé au taux sans risque i : F fois un moins q, plus rho fois F fois q, le tout divisé par un plus i. Le rendement y est le taux qui relie le prix au montant promis : un plus y égale F divisé par P. L'écart de crédit est y moins i.",
+           "Dit simplement, le rendement affiché suppose que tout est payé ; l'écart de crédit est le supplément qui compense les euros perdus en cas de défaut. Ici, on suppose que l'investisseur ne demande que cette compensation."]
+      en: ["Definition. A security promises the amount F in one year. With probability q, the issuer defaults, and only rho times F is received, where rho is the recovery rate. With probability one minus q, F is received. The price P is the expected payment, discounted at the risk-free rate i: F times one minus q, plus rho times F times q, all divided by one plus i. The yield y is the rate linking the price to the promised amount: one plus y equals F divided by P. The credit spread is y minus i.",
+           "Put simply, the quoted yield assumes everything is paid; the credit spread is the extra that compensates for the euros lost in case of default. Here, we assume the investor asks only for this compensation."]
+
+  - type: demonstration
+    sous_titre: {fr: "le rendement d'un titre risqué", en: "the yield of a risky security"}
+    enonce: {fr: "Vidéos 12 et 13 : l'espérance d'un paiement est la somme des montants possibles, chacun multiplié par sa probabilité.", en: "Videos 12 and 13: the expected value of a payment is the sum of the possible amounts, each multiplied by its probability."}
+    lignes:
+      - {tex: ['E=F\times(1-q)+\rho\times F\times q', '=F\times(1-q+\rho\times q)=F\times(1-q\times(1-\rho))']}
+      - {tex: '1+y=\dfrac{F}{P}=\dfrac{F\times(1+i)}{F\times(1-q\times(1-\rho))}'}
+      - {tex: '1+y=\dfrac{1+i}{1-q\times(1-\rho)}', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Le paiement espéré vaut F fois un moins q, plus rho fois F fois q. On met F en facteur : un moins q plus rho fois q. Et moins q plus rho fois q, c'est moins q fois un moins rho. Le paiement espéré vaut F fois un moins q fois un moins rho.",
+           "Le prix est ce paiement espéré divisé par un plus i. Par définition, un plus y vaut F divisé par P : diviser par une fraction, c'est multiplier par son inverse, d'où F fois un plus i, divisé par F fois un moins q fois un moins rho.",
+           "Les F se simplifient : un plus y vaut un plus i, divisé par un moins q fois un moins rho.",
+           "Le produit q fois un moins rho est la perte espérée par euro promis. Plus elle est grande, plus le dénominateur est petit, et plus le rendement exigé monte."]
+      en: ["Proof on the blackboard. The expected payment is F times one minus q, plus rho times F times q. We factor out F: one minus q plus rho times q. And minus q plus rho times q is minus q times one minus rho. The expected payment is F times one minus q times one minus rho.",
+           "The price is this expected payment divided by one plus i. By definition, one plus y equals F divided by P: dividing by a fraction means multiplying by its inverse, hence F times one plus i, divided by F times one minus q times one minus rho.",
+           "The F cancel: one plus y equals one plus i, divided by one minus q times one minus rho.",
+           "The product q times one minus rho is the expected loss per euro promised. The larger it is, the smaller the denominator, and the higher the required yield."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "défaut 2 %, recouvrement 40 %", en: "default 2%, recovery 40%"}
+    cartouche: {fr: "F = 1 000 € dans 1 an · q = 2 % · rho = 40 % · taux sans risque 4 %", en: "F = €1,000 in 1 year · q = 2% · rho = 40% · risk-free rate 4%"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'E=1\,000\times(1-0{,}02\times 0{,}6)=1\,000\times 0{,}988=988\ \text{€}', en: 'E=1{,}000\times(1-0.02\times 0.6)=1{,}000\times 0.988=\text{€}988'}, a: [1, 0.2]}
+      - {tex: {fr: 'P=988\div 1{,}04=950{,}00\ \text{€}', en: 'P=988\div 1.04=\text{€}950.00'}, a: [2, 0.2]}
+      - {tex: {fr: 'y=\dfrac{1\,000}{950}-1=5{,}2632\ \%\qquad y-i=1{,}2632\ \%', en: 'y=\dfrac{1{,}000}{950}-1=5.2632\%\qquad y-i=1.2632\%'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '\text{écart de crédit : }1{,}26\ \text{point}', en: '\text{credit spread: }1.26\text{ point}'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "1,04 ÷ 0,988 = 1,052632", en: "1.04 ÷ 0.988 = 1.052632"}
+    voix:
+      fr: ["Exemple résolu. Un titre d'entreprise promet mille euros dans un an. La probabilité de défaut vaut deux pour cent, le recouvrement quarante pour cent, et le taux sans risque quatre pour cent.",
+           "La perte espérée par euro vaut zéro virgule zéro deux fois zéro virgule six, soit zéro virgule zéro un deux. Le paiement espéré vaut mille fois zéro virgule neuf huit huit, soit neuf cent quatre-vingt-huit euros.",
+           "Le prix est ce paiement espéré actualisé à quatre pour cent : neuf cent quatre-vingt-huit divisé par un virgule zéro quatre, soit neuf cent cinquante euros.",
+           "Le rendement vaut mille divisé par neuf cent cinquante, moins un : cinq virgule deux six trois deux pour cent. L'écart de crédit vaut un virgule deux six trois deux point. La formule démontrée donne la même chose : un virgule zéro quatre divisé par zéro virgule neuf huit huit."]
+      en: ["Worked example. A corporate security promises one thousand euros in one year. The default probability is two percent, the recovery forty percent, and the risk-free rate four percent.",
+           "The expected loss per euro is zero point zero two times zero point six, which is zero point zero one two. The expected payment is one thousand times zero point nine eight eight, which is nine hundred and eighty-eight euros.",
+           "The price is this expected payment discounted at four percent: nine hundred and eighty-eight divided by one point zero four, which is nine hundred and fifty euros.",
+           "The yield is one thousand divided by nine hundred and fifty, minus one: five point two six three two percent. The credit spread is one point two six three two point. The proved formula gives the same: one point zero four divided by zero point nine eight eight."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "En cas de défaut, on perd tout ?", en: "In default, everything is lost?"}
+    faux: {fr: '1+y=\dfrac{1{,}04}{1-0{,}02}\ :\ y=6{,}12\ \%', en: '1+y=\dfrac{1.04}{1-0.02}:\ y=6.12\%'}
+    explication: {fr: '\text{on oublie le recouvrement : la perte n''est que }q\times(1-\rho)', en: '\text{recovery is forgotten: the loss is only }q\times(1-\rho)'}
+    cartouche: {fr: "La perte espérée est q × (1 − rho), pas q : sauf si le recouvrement est nul.", en: "The expected loss is q × (1 − rho), not q: unless recovery is zero."}
+    correction: {fr: '1+y=\dfrac{1{,}04}{1-0{,}02\times 0{,}6}\ :\ y=5{,}26\ \%', en: '1+y=\dfrac{1.04}{1-0.02\times 0.6}:\ y=5.26\%'}
+    voix:
+      fr: ["Erreur fréquente. On fait comme si le défaut faisait tout perdre, et l'on divise par un moins q. On trouve six virgule un deux pour cent, presque un point de trop.",
+           "Le titre récupère quarante pour cent en cas de défaut : la perte n'est que q fois un moins rho, zéro virgule zéro un deux. Le bon rendement vaut cinq virgule deux six pour cent."]
+      en: ["Common mistake. We act as if default meant losing everything, and divide by one minus q. We find six point one two percent, almost one point too much.",
+           "The security recovers forty percent in default: the loss is only q times one minus rho, zero point zero one two. The correct yield is five point two six percent."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 2.1 · intermédiaire", en: "exercise 2.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Un zéro-coupon d'un an, 1 000 €, cote 940 €. Taux sans risque 4 %, recouvrement 50 %.\nQuelle probabilité de défaut le marché attribue-t-il à l'émetteur ?"
+      en: "A one-year zero-coupon bond, €1,000, trades at €940. Risk-free rate 4%, recovery 50%.\nWhat default probability does the market assign to the issuer?"
+    lignes:
+      - {tex: {fr: 'E=940\times 1{,}04=977{,}60\ \text{€}', en: 'E=940\times 1.04=\text{€}977.60'}, a: [1, 0.3]}
+      - {tex: {fr: 'q\times(1-0{,}5)=1-\dfrac{977{,}60}{1\,000}=0{,}0224', en: 'q\times(1-0.5)=1-\dfrac{977.60}{1{,}000}=0.0224'}, a: [2, 0.3]}
+      - {tex: {fr: 'q=0{,}0224\div 0{,}5=4{,}48\ \%', en: 'q=0.0224\div 0.5=4.48\%'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'q=4{,}48\ \%', en: 'q=4.48\%'}}
+    voix:
+      fr: ["À toi de jouer ! Un zéro-coupon d'un an qui promet mille euros cote neuf cent quarante euros. Le taux sans risque vaut quatre pour cent et le recouvrement cinquante pour cent. Quelle probabilité de défaut le marché attribue-t-il à l'émetteur ? Mets la vidéo sur pause.",
+           "On remonte la formule du prix. Le prix fois un plus i donne le paiement espéré : neuf cent quarante fois un virgule zéro quatre, soit neuf cent septante-sept euros soixante.",
+           "Par la démonstration, le paiement espéré vaut F fois un moins q fois un moins rho. Donc q fois un moins rho vaut un moins neuf cent septante-sept virgule six sur mille, soit zéro virgule zéro deux deux quatre.",
+           "On divise par un moins rho, zéro virgule cinq : la probabilité de défaut implicite vaut quatre virgule quatre huit pour cent.",
+           "C'est ainsi qu'on lit, dans un prix de marché, le risque que les investisseurs attribuent à un émetteur. Bravo si tu as trouvé !"]
+      en: ["Your turn! A one-year zero-coupon bond promising one thousand euros trades at nine hundred and forty euros. The risk-free rate is four percent and the recovery fifty percent. What default probability does the market assign to the issuer? Pause the video.",
+           "We work the price formula backwards. The price times one plus i gives the expected payment: nine hundred and forty times one point zero four, which is nine hundred and seventy-seven euros sixty.",
+           "By the proof, the expected payment is F times one minus q times one minus rho. So q times one minus rho is one minus nine hundred and seventy-seven point six over one thousand, which is zero point zero two two four.",
+           "We divide by one minus rho, zero point five: the implied default probability is four point four eight percent.",
+           "This is how we read, in a market price, the risk that investors assign to an issuer. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 3 · liquidité, anticipations, banque centrale
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "liquidité, anticipations, banque centrale", en: "liquidity, expectations, central bank"}
+    decor: kiosque-journaux
+    decor_trace: true
+    ambiance: rue-matin
+    profondeur: 24
+    objets: [{nom: banque, x: 1000, y: 600, hauteur: 260, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "La banque centrale relève son taux !", en: "The central bank raises its rate!"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois. Un titre difficile à revendre vaut moins qu'un titre que l'on vend en un clic : l'investisseur exige un supplément de taux, la prime de liquidité.",
+           "Et au-dessus de tous les taux, il y a la banque centrale. Elle fixe le taux auquel les banques se financent à très court terme, le taux directeur. Elle le relève pour freiner l'inflation, et le baisse pour soutenir l'activité. Voyons comment ce choix se transmet à la courbe des taux."]
+      en: ["Let us move on to chapter three. A security that is hard to resell is worth less than one that sells in a click: the investor demands an extra rate, the liquidity premium.",
+           "And above all rates, there is the central bank. It sets the rate at which banks fund themselves in the very short term, the policy rate. It raises it to slow inflation, and lowers it to support activity. Let us see how this choice passes on to the yield curve."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "anticipations et prime d'échéance", en: "expectations and term premium"}
+    hypotheses:
+      fr: "Le taux spot à 1 an s(1) suit le taux directeur. Soit E(r) le taux à 1 an que le marché attend dans un an, et p la prime d'échéance.\nLe taux à terme de la vidéo 7 vaut f(2) = E(r) + p, et le taux spot à 2 ans s'en déduit :"
+      en: "The 1-year spot rate s(1) follows the policy rate. Let E(r) be the 1-year rate the market expects in one year, and p the term premium.\nThe forward rate of video 7 is f(2) = E(r) + p, and the 2-year spot rate follows:"
+    formule: '(1+s_{2})^{2}=(1+s_{1})\times(1+f_{2})\qquad f_{2}=E(r)+p'
+    lecture: {fr: "Sans prime (p = 0), c'est l'hypothèse des anticipations pures", en: "With no premium (p = 0), this is the pure expectations hypothesis"}
+    voix:
+      fr: ["Définition. Le taux spot à un an, s un, suit de près le taux directeur de la banque centrale. On note E de r le taux à un an que le marché attend dans un an, et p la prime d'échéance, le supplément demandé pour immobiliser son argent plus longtemps. Le taux à terme de la vidéo sept vaut alors E de r plus p, et le taux spot à deux ans s'en déduit : un plus s deux, au carré, égale un plus s un, fois un plus f deux.",
+           "Dit simplement, un taux long est une moyenne des taux courts attendus, plus une prime. Si la prime est nulle, on parle de l'hypothèse des anticipations pures."]
+      en: ["Definition. The one-year spot rate, s one, closely follows the central bank's policy rate. We write E of r for the one-year rate the market expects in one year, and p for the term premium, the extra demanded to tie up money for longer. The forward rate of video seven is then E of r plus p, and the two-year spot rate follows: one plus s two, squared, equals one plus s one, times one plus f two.",
+           "Put simply, a long rate is an average of expected short rates, plus a premium. If the premium is zero, we speak of the pure expectations hypothesis."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "le taux à 2 ans après une hausse du taux directeur", en: "the 2-year rate after a policy rate hike"}
+    cartouche: {fr: "s(1) = 3 % · taux attendu dans un an : 4 % · prime d'échéance 0,3 point", en: "s(1) = 3% · rate expected in one year: 4% · term premium 0.3 point"}
+    taille: 48
+    lignes:
+      - {tex: {fr: 'f_{2}=4\ \%+0{,}3\ \%=4{,}3\ \%', en: 'f_{2}=4\%+0.3\%=4.3\%'}, a: [1, 0.2]}
+      - {tex: {fr: '(1+s_{2})^{2}=1{,}03\times 1{,}043=1{,}07429', en: '(1+s_{2})^{2}=1.03\times 1.043=1.07429'}, a: [2, 0.2]}
+      - {tex: {fr: 's_{2}=\sqrt{1{,}07429}-1=3{,}6480\ \%', en: 's_{2}=\sqrt{1.07429}-1=3.6480\%'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 's_{2}=3{,}65\ \%', en: 's_{2}=3.65\%'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Entre 3 % et 4,3 % : une moyenne", en: "Between 3% and 4.3%: an average"}
+    voix:
+      fr: ["Exemple résolu. La banque centrale vient de relever son taux : le taux spot à un an vaut trois pour cent. Le marché s'attend à ce que le taux à un an vaille quatre pour cent dans un an, et la prime d'échéance vaut zéro virgule trois point.",
+           "Le taux à terme de la deuxième année vaut quatre pour cent plus zéro virgule trois, soit quatre virgule trois pour cent.",
+           "Un plus s deux, au carré, vaut un virgule zéro trois fois un virgule zéro quatre trois, soit un virgule zéro sept quatre deux neuf.",
+           "On prend la racine carrée et on retire un : le taux spot à deux ans vaut trois virgule six quatre huit zéro pour cent, entre le taux d'aujourd'hui et celui attendu, comme une moyenne."]
+      en: ["Worked example. The central bank has just raised its rate: the one-year spot rate is three percent. The market expects the one-year rate to be four percent in one year, and the term premium is zero point three point.",
+           "The forward rate of the second year is four percent plus zero point three, which is four point three percent.",
+           "One plus s two, squared, is one point zero three times one point zero four three, which is one point zero seven four two nine.",
+           "We take the square root and subtract one: the two-year spot rate is three point six four eight zero percent, between today's rate and the expected one, like an average."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Taux directeur + 1 point, donc tous les taux + 1 point ?", en: "Policy rate + 1 point, so all rates + 1 point?"}
+    faux: {fr: 's_{1}:3\ \%\rightarrow 4\ \%\ \Rightarrow\ s_{2}:3{,}65\ \%\rightarrow 4{,}65\ \%', en: 's_{1}:3\%\rightarrow 4\%\ \Rightarrow\ s_{2}:3.65\%\rightarrow 4.65\%'}
+    explication: {fr: '\text{si le taux attendu dans un an ne bouge pas, seule la 1re année change}', en: '\text{if the rate expected in a year does not move, only year 1 changes}'}
+    cartouche: {fr: "Un taux long suit les taux courts attendus : une hausse jugée passagère le déplace peu.", en: "A long rate follows expected short rates: a hike seen as temporary moves it little."}
+    correction: {fr: 's_{2}=\sqrt{1{,}04\times 1{,}043}-1=4{,}15\ \%', en: 's_{2}=\sqrt{1.04\times 1.043}-1=4.15\%'}
+    voix:
+      fr: ["Erreur fréquente. La banque centrale relève encore son taux d'un point, et le taux à un an passe de trois à quatre pour cent. On croit que le taux à deux ans monte lui aussi d'un point, à quatre virgule six cinq pour cent.",
+           "Si le marché attend toujours quatre pour cent l'an prochain, seule la première année change : racine de un virgule zéro quatre fois un virgule zéro quatre trois, moins un, soit quatre virgule un cinq pour cent. Le taux à deux ans ne monte que d'un demi-point."]
+      en: ["Common mistake. The central bank raises its rate by one more point, and the one-year rate goes from three to four percent. We think the two-year rate also rises by one point, to four point six five percent.",
+           "If the market still expects four percent next year, only the first year changes: the square root of one point zero four times one point zero four three, minus one, which is four point one five percent. The two-year rate rises by only half a point."]
+
+  - type: vecto
+    titre: {fr: "SYNTHÈSE", en: "SYNTHESIS"}
+    sous_titre: {fr: "un taux, tranche par tranche", en: "a rate, slice by slice"}
+    animation: composantes_taux
+    pleine: true
+    donnees:
+      titres:
+        - {nom: {fr: "État, 1 an", en: "Government, 1 yr"}, reel: 1.5, inflation: 2.5375}
+        - {nom: {fr: "Entreprise", en: "Company"}, reel: 1.5, inflation: 2.5375, defaut: 0.5228}
+        - {nom: {fr: "Peu liquide", en: "Illiquid"}, reel: 1.5, inflation: 2.5375, defaut: 0.5228, liquidite: 0.3}
+    voix:
+      fr: ["Assemblons les pièces, avec les nombres du problème d'examen. Trois titres d'un an : celui de l'État, celui d'une entreprise, et le même titre d'entreprise, mais difficile à revendre. Tous partent du même taux réel, un virgule cinq pour cent.",
+           "L'inflation attendue, deux virgule cinq pour cent, s'ajoute par l'équation de Fisher : un virgule zéro un cinq fois un virgule zéro deux cinq donne quatre virgule zéro trois sept cinq pour cent. La tranche bleue vaut donc deux virgule cinq quatre point. Le titre de l'État s'arrête là.",
+           "Pour l'entreprise, le risque de défaut ajoute la tranche rouge : avec un pour cent de défaut et cinquante pour cent de recouvrement, le rendement passe à quatre virgule cinq six pour cent, soit zéro virgule cinq deux point de plus.",
+           "Enfin, si le titre est peu liquide, la prime de liquidité ajoute zéro virgule trois point, en or. Le taux total vaut quatre virgule huit six pour cent : c'est le taux du journal du début. Chaque tranche paie un risque précis."]
+      en: ["Let us put the pieces together, with the numbers of the exam problem. Three one-year securities: the government's, a company's, and the same company security, but hard to resell. They all start from the same real rate, one point five percent.",
+           "Expected inflation, two point five percent, is added through the Fisher equation: one point zero one five times one point zero two five gives four point zero three seven five percent. So the blue slice is two point five four points. The government security stops there.",
+           "For the company, default risk adds the red slice: with one percent default and fifty percent recovery, the yield goes to four point five six percent, that is zero point five two point more.",
+           "Finally, if the security is illiquid, the liquidity premium adds zero point three point, in gold. The total rate is four point eight six percent: this is the rate in the newspaper at the start. Each slice pays for a precise risk."]
+
+  # ------------------------------------------------------------------ chapitre 4 · problème d'examen
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "le problème d'examen", en: "the exam problem"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: marvette-pouce, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Fisher, défaut, liquidité : à toi !", en: "Fisher, default, liquidity: your turn!"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre. Le graphique a montré le résultat ; à toi maintenant de le démontrer au crayon, étape par étape, jusqu'au prix du titre.",
+           "Trois étapes, dans l'ordre : le taux sans risque nominal par Fisher, le rendement du titre risqué, puis la prime de liquidité."]
+      en: ["Let us move on to chapter four. The chart showed the result; now it is your turn to prove it in pencil, step by step, up to the price of the security.",
+           "Three steps, in order: the nominal risk-free rate by Fisher, the yield of the risky security, then the liquidity premium."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam level"}
+    pause: 10
+    enonce:
+      fr: "Taux réel 1,5 %, inflation attendue 2,5 %. Zéro-coupon d'entreprise : 1 000 € dans 1 an,\ndéfaut 1 %, recouvrement 50 %, prime de liquidité 0,3 point. Prix du titre ?"
+      en: "Real rate 1.5%, expected inflation 2.5%. Corporate zero-coupon: €1,000 in 1 year,\ndefault 1%, recovery 50%, liquidity premium 0.3 point. Price of the security?"
+    taille: 52
+    lignes:
+      - {tex: {fr: '1+i=1{,}015\times 1{,}025=1{,}040375', en: '1+i=1.015\times 1.025=1.040375'}, a: [1, 0.3]}
+      - {tex: {fr: '1+y=\dfrac{1{,}040375}{1-0{,}01\times 0{,}5}=\dfrac{1{,}040375}{0{,}995}=1{,}045603', en: '1+y=\dfrac{1.040375}{1-0.01\times 0.5}=\dfrac{1.040375}{0.995}=1.045603'}, a: [2, 0.3]}
+      - {tex: {fr: 'y=4{,}5603\ \%+0{,}3\ \%=4{,}8603\ \%\qquad P=\dfrac{1\,000}{1{,}048603}=953{,}65\ \text{€}', en: 'y=4.5603\%+0.3\%=4.8603\%\qquad P=\dfrac{1{,}000}{1.048603}=\text{€}953.65'}, a: [3, 0.3]}
+    resultat: {tex: {fr: 'P=953{,}65\ \text{€}', en: 'P=\text{€}953.65'}}
+    voix:
+      fr: ["Voici la question d'examen du début. Taux réel un virgule cinq pour cent, inflation attendue deux virgule cinq pour cent. Un zéro-coupon d'entreprise promet mille euros dans un an, avec un pour cent de défaut, cinquante pour cent de recouvrement, et une prime de liquidité de zéro virgule trois point. Quel est son prix ? Mets la vidéo sur pause.",
+           "Étape un, l'équation de Fisher : un plus i égale un virgule zéro un cinq fois un virgule zéro deux cinq, soit un virgule zéro quatre zéro trois sept cinq. Le taux sans risque nominal vaut quatre virgule zéro trois sept cinq pour cent.",
+           "Étape deux, le défaut : la perte espérée par euro vaut zéro virgule zéro un fois zéro virgule cinq, soit zéro virgule zéro zéro cinq. Un plus y vaut un virgule zéro quatre zéro trois sept cinq divisé par zéro virgule neuf neuf cinq, soit un virgule zéro quatre cinq six zéro trois.",
+           "Étape trois, la liquidité : on ajoute zéro virgule trois point, et le rendement exigé vaut quatre virgule huit six zéro trois pour cent. Le prix vaut mille divisé par un virgule zéro quatre huit six zéro trois : neuf cent cinquante-trois euros soixante-cinq.",
+           "Contrôle : le prix est sous celui du titre de l'État, mille divisé par un virgule zéro quatre zéro trois sept cinq, soit neuf cent soixante et un euros dix-neuf. Les huit euros d'écart paient le défaut et la liquidité. Bravo si tu as tout trouvé !"]
+      en: ["Here is the exam question from the start. Real rate one point five percent, expected inflation two point five percent. A corporate zero-coupon bond promises one thousand euros in one year, with one percent default, fifty percent recovery, and a liquidity premium of zero point three point. What is its price? Pause the video.",
+           "Step one, the Fisher equation: one plus i equals one point zero one five times one point zero two five, which is one point zero four zero three seven five. The nominal risk-free rate is four point zero three seven five percent.",
+           "Step two, default: the expected loss per euro is zero point zero one times zero point five, which is zero point zero zero five. One plus y is one point zero four zero three seven five divided by zero point nine nine five, which is one point zero four five six zero three.",
+           "Step three, liquidity: we add zero point three point, and the required yield is four point eight six zero three percent. The price is one thousand divided by one point zero four eight six zero three: nine hundred and fifty-three euros sixty-five.",
+           "Check: the price is below that of the government security, one thousand divided by one point zero four zero three seven five, which is nine hundred and sixty-one euros nineteen. The eight euros of gap pay for default and liquidity. Well done if you found everything!"]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET LIMITES", en: "ASSUMPTIONS AND LIMITS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Fisher utilise l'inflation attendue, pas celle qui arrivera", en: "Fisher uses expected inflation, not the one that will happen"}, a: [0, 0.3]}
+      - {texte: {fr: "Les investisseurs demandent souvent plus que la perte espérée", en: "Investors often demand more than the expected loss"}, a: [0, 2.0]}
+      - {texte: {fr: "La prime de liquidité ajoutée en points est une convention", en: "Adding the liquidity premium in points is a convention"}, a: [1, 0.3]}
+    persos: [{nom: john-reflechi, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Le taux nominal est fixé aujourd'hui avec l'inflation attendue. Si l'inflation réelle est plus forte, le taux réel obtenu sera plus faible que prévu : c'est le risque d'inflation des titres à taux fixe. Et dans la réalité, les investisseurs, qui n'aiment pas le risque, demandent un écart de crédit plus grand que la seule perte espérée.",
+           "Enfin, ajouter la prime de liquidité en points de pourcentage est une convention simple, celle des énoncés d'examen. Lis toujours l'énoncé : il dit comment les primes se combinent."]
+      en: ["The nominal rate is set today with expected inflation. If actual inflation is higher, the real rate obtained will be lower than planned: this is the inflation risk of fixed-rate securities. And in reality, investors, who dislike risk, demand a larger credit spread than the expected loss alone.",
+           "Finally, adding the liquidity premium in percentage points is a simple convention, the one used in exam questions. Always read the question: it says how the premiums combine."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Fisher : 1 + i = (1 + r) × (1 + pi)", en: "Fisher: 1 + i = (1 + r) × (1 + pi)"}, a: [0, 0.3]}
+      - {texte: {fr: "Défaut : 1 + y = (1 + i) ÷ (1 − q × (1 − rho))", en: "Default: 1 + y = (1 + i) ÷ (1 − q × (1 − rho))"}, a: [0, 2.0]}
+      - {texte: {fr: "Taux long : taux courts attendus + prime d'échéance", en: "Long rate: expected short rates + term premium"}, a: [1, 0.3]}
+      - {texte: {fr: "Taux = réel + inflation + défaut + liquidité", en: "Rate = real + inflation + default + liquidity"}, a: [2, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. Le taux nominal paie le taux réel et l'inflation attendue, par l'équation de Fisher : un plus i égale un plus r, fois un plus pi. Un titre qui peut faire défaut a un rendement plus élevé : un plus y égale un plus i, divisé par un moins q fois un moins rho.",
+           "Un taux long reflète les taux courts que le marché attend, fixés en grande partie par la banque centrale, plus une prime d'échéance.",
+           "Au total, un taux se construit tranche par tranche : taux réel, inflation, défaut et liquidité. Chaque tranche paie un risque précis."]
+      en: ["Let us sum up. The nominal rate pays the real rate and expected inflation, through the Fisher equation: one plus i equals one plus r, times one plus pi. A security that may default has a higher yield: one plus y equals one plus i, divided by one minus q times one minus rho.",
+           "A long rate reflects the short rates the market expects, set largely by the central bank, plus a term premium.",
+           "In total, a rate is built slice by slice: real rate, inflation, default and liquidity. Each slice pays for a precise risk."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: '1+i=(1+r)\times(1+\pi)'
+    phrase:
+      fr: "Un taux d'intérêt paie le temps, la hausse des prix et chaque risque que l'on accepte."
+      en: "An interest rate pays for time, rising prices and every risk one accepts."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 26 : synthèse type examen FM", en: "Video 26: Exam FM synthesis problems"}
+    voix:
+      fr: ["À retenir, un taux d'intérêt paie le temps, la hausse des prix et chaque risque que l'on accepte. Le lien exact entre taux nominal, taux réel et inflation est l'équation de Fisher.",
+           "Et toi, voici ta question. Avec un taux sans risque de quatre pour cent, un titre d'un an qui promet mille euros fait défaut avec trois pour cent de probabilité, et l'on récupère alors soixante pour cent. Quel est son prix ? Donne ta réponse en commentaire, avec ton calcul ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo du parcours actuariel, « Problèmes de synthèse type examen FM », on résout des problèmes complets qui mêlent toutes les notions de l'examen. À très bientôt !"]
+      en: ["Key takeaway, an interest rate pays for time, rising prices and every risk one accepts. The exact link between nominal rate, real rate and inflation is the Fisher equation.",
+           "Now here is your question. With a risk-free rate of four percent, a one-year security promising one thousand euros defaults with a three percent probability, and sixty percent is then recovered. What is its price? Give your answer in the comments, with your calculation! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video of the actuarial path, \"Exam FM synthesis problems\", we solve complete problems that mix all the topics of the exam. See you very soon!"]
+
+verifier:
+  - {expression: "100 * (0.05 - 0.02) / 1.02", attendu: 2.9412, tolerance: 0.00005, libelle: "Ex. 1.1 : taux réel"}
+  - {expression: "1000 * 1.05**10", attendu: 1628.89, tolerance: 0.005, libelle: "Ex. 1.1 : valeur nominale"}
+  - {expression: "1.02**10", attendu: 1.218994, tolerance: 0.0000005, libelle: "Ex. 1.1 : indice des prix"}
+  - {expression: "1000 * 1.05**10 / 1.02**10", attendu: 1336.26, tolerance: 0.005, libelle: "Ex. 1.1 : valeur réelle"}
+  - {expression: "1000 * (1.05 / 1.02)**10", attendu: 1336.26, tolerance: 0.005, libelle: "Ex. 1.1 : par le taux réel"}
+  - {expression: "100 * (1000 * 1.05**10 / 1.02**10 / 1000 - 1)", attendu: 33.6, tolerance: 0.05, libelle: "Ex. 1.1 : gain réel"}
+  - {expression: "100 * (1.20 / 1.15 - 1)", attendu: 4.35, tolerance: 0.005, libelle: "Erreur 1 : Fisher exact"}
+  - {expression: "1.015 * 1.03", attendu: 1.04545, tolerance: 0.000001, libelle: "Exercice 1.1 : 1 + i"}
+  - {expression: "100 * 0.015 * 0.03", attendu: 0.045, tolerance: 0.000001, libelle: "Exercice 1.1 : terme croisé"}
+  - {expression: "1000 * (1 - 0.02 * 0.6)", attendu: 988, tolerance: 0.001, libelle: "Ex. 2.1 : paiement espéré"}
+  - {expression: "988 / 1.04", attendu: 950.00, tolerance: 0.005, libelle: "Ex. 2.1 : prix"}
+  - {expression: "100 * (1000 / 950 - 1)", attendu: 5.2632, tolerance: 0.00005, libelle: "Ex. 2.1 : rendement"}
+  - {expression: "100 * (1.04 / 0.988 - 1)", attendu: 5.2632, tolerance: 0.00005, libelle: "Ex. 2.1 : par la formule"}
+  - {expression: "100 * (1.04 / 0.98 - 1)", attendu: 6.12, tolerance: 0.005, libelle: "Erreur 2 : sans recouvrement"}
+  - {expression: "940 * 1.04", attendu: 977.60, tolerance: 0.001, libelle: "Exercice 2.1 : paiement espéré"}
+  - {expression: "1 - 977.60 / 1000", attendu: 0.0224, tolerance: 0.0000005, libelle: "Exercice 2.1 : perte espérée"}
+  - {expression: "100 * 0.0224 / 0.5", attendu: 4.48, tolerance: 0.000001, libelle: "Exercice 2.1 : défaut implicite"}
+  - {expression: "1.03 * 1.043", attendu: 1.07429, tolerance: 0.000001, libelle: "Ex. 3.1 : produit"}
+  - {expression: "100 * (1.07429**0.5 - 1)", attendu: 3.6480, tolerance: 0.00005, libelle: "Ex. 3.1 : taux à 2 ans"}
+  - {expression: "100 * ((1.04 * 1.043)**0.5 - 1)", attendu: 4.15, tolerance: 0.005, libelle: "Erreur 3 : après la hausse"}
+  - {expression: "100 * (1.015 * 1.025 - 1) - 1.5", attendu: 2.5375, tolerance: 0.00001, libelle: "Synthèse : tranche inflation"}
+  - {expression: "100 * (1.015 * 1.025 / 0.995 - 1.015 * 1.025)", attendu: 0.5228, tolerance: 0.00005, libelle: "Synthèse : tranche défaut"}
+  - {expression: "1.015 * 1.025", attendu: 1.040375, tolerance: 0.0000005, libelle: "Exercice 4.1 : Fisher"}
+  - {expression: "1.040375 / 0.995", attendu: 1.045603, tolerance: 0.0000005, libelle: "Exercice 4.1 : défaut"}
+  - {expression: "100 * (1.040375 / 0.995 - 1) + 0.3", attendu: 4.8603, tolerance: 0.00005, libelle: "Exercice 4.1 : rendement exigé"}
+  - {expression: "1000 / 1.048603", attendu: 953.65, tolerance: 0.005, libelle: "Exercice 4.1 : prix"}
+  - {expression: "1000 / 1.040375", attendu: 961.19, tolerance: 0.005, libelle: "Exercice 4.1 : titre de l'État"}

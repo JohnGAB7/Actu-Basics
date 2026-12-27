@@ -104,4 +104,93 @@ def rente_barres(d: dict) -> int:
     return 4
 
 
-ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres)}
+def balance_duration(d: dict) -> int:
+    """`flux` : 1 à 8 paires [date entière de 1 à 30, montant positif], dates croissantes et distinctes ; `taux` en %
+    (0,5 à 20) ; `choc` facultatif, en points (0 à 5). Étapes : frise et flux ; actualisation et poids ; équilibre ;
+    et choc si `choc`."""
+    _exiger(d, "flux", "taux")
+    fl = d["flux"]
+    if not isinstance(fl, list) or not 1 <= len(fl) <= 8:
+        raise PageInvalide("vecto balance_duration : flux, 1 à 8 paires [date, montant]")
+    dates = []
+    for f in fl:
+        if (not isinstance(f, list) or len(f) != 2 or isinstance(f[0], bool) or not isinstance(f[0], int)
+                or not 1 <= f[0] <= 30 or isinstance(f[1], bool) or not isinstance(f[1], (int, float)) or f[1] <= 0):
+            raise PageInvalide("vecto balance_duration : chaque flux est [date entière de 1 à 30, montant positif]")
+        dates.append(f[0])
+    if dates != sorted(set(dates)):
+        raise PageInvalide("vecto balance_duration : dates croissantes et distinctes")
+    _reel(d, "taux", "balance_duration", 0.5, 20)
+    if "choc" in d:
+        _reel(d, "choc", "balance_duration", 0.001, 5)
+        return 4
+    return 3
+
+
+def approx_convexite(d: dict) -> int:
+    """`flux` : 1 à 8 paires [date entière de 1 à 30, montant positif], dates croissantes et distinctes ; `taux` en %
+    (0,5 à 20) ; `choc` en points (0 à 5, au plus le taux). Étapes : courbe et point ; tangente ; parabole ; écarts."""
+    _exiger(d, "flux", "taux", "choc")
+    balance_duration({"flux": d["flux"], "taux": d["taux"]})
+    _reel(d, "choc", "approx_convexite", 0.001, 5)
+    if d["choc"] * 1.6 >= d["taux"]:
+        raise PageInvalide("vecto approx_convexite : choc trop grand pour le taux (1,6 × choc < taux)")
+    return 4
+
+
+def surplus_redington(d: dict) -> int:
+    """`actifs` et `passifs` : chacun 1 à 8 paires [date entière de 1 à 30, montant positif], dates croissantes ;
+    `taux` en % (0,5 à 20) ; `ecart` en points (0 à 10, inférieur au taux). Étapes : actif et passif ; surplus ;
+    minimum et valeurs."""
+    _exiger(d, "actifs", "passifs", "taux", "ecart")
+    for cle in ("actifs", "passifs"):
+        balance_duration({"flux": d[cle], "taux": d["taux"]})
+    _reel(d, "ecart", "surplus_redington", 0.001, 10)
+    if d["ecart"] >= d["taux"]:
+        raise PageInvalide("vecto surplus_redington : ecart inférieur au taux")
+    return 3
+
+
+def swap_jambes(d: dict) -> int:
+    """`spots` : 2 à 6 taux spot en % (0 à 15), pour les années 1 à n. Étapes : spots ; taux à terme ; taux du swap ;
+    écarts."""
+    _exiger(d, "spots")
+    sp = d["spots"]
+    if (not isinstance(sp, list) or not 2 <= len(sp) <= 6
+            or any(isinstance(x, bool) or not isinstance(x, (int, float)) or not 0 < x < 15 for x in sp)):
+        raise PageInvalide("vecto swap_jambes : spots, 2 à 6 taux en % entre 0 et 15")
+    return 4
+
+
+def composantes_taux(d: dict) -> int:
+    """`titres` : 1 à 4 titres {nom (texte ou {fr, en}), et des composantes en points de % parmi reel, inflation,
+    defaut, liquidite, terme (positives ou nulles, au moins deux présentes en tout, total au plus 25)}. Une étape par
+    composante présente."""
+    _exiger(d, "titres")
+    tit = d["titres"]
+    cles = ("reel", "inflation", "defaut", "liquidite", "terme")
+    if not isinstance(tit, list) or not 1 <= len(tit) <= 4:
+        raise PageInvalide("vecto composantes_taux : titres, liste de 1 à 4 titres")
+    for t in tit:
+        if not isinstance(t, dict) or "nom" not in t or not set(t) <= {"nom", *cles}:
+            raise PageInvalide("vecto composantes_taux : titre {nom, reel, inflation, defaut, liquidite, terme}")
+        nm = t["nom"]
+        if isinstance(nm, dict):
+            if set(nm) != {"fr", "en"}:
+                raise PageInvalide("vecto composantes_taux : nom {fr, en}")
+        elif not isinstance(nm, str):
+            raise PageInvalide("vecto composantes_taux : nom en texte")
+        vals = [t.get(c, 0) for c in cles]
+        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or v < 0 for v in vals):
+            raise PageInvalide("vecto composantes_taux : composantes en % positives ou nulles")
+        if not 0 < sum(vals) <= 25:
+            raise PageInvalide("vecto composantes_taux : taux total entre 0 et 25 %")
+    n = sum(1 for c in cles if any(t.get(c, 0) > 0 for t in tit))
+    if n < 2:
+        raise PageInvalide("vecto composantes_taux : au moins deux composantes")
+    return n
+
+
+ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
+                                        balance_duration, approx_convexite, surplus_redington, swap_jambes,
+                                        composantes_taux)}
