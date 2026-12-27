@@ -89,8 +89,8 @@ English playlist: « Statistics path ».
 | | **Niveau 4 · Approfondissements** | | | |
 | 66 | Outils de calcul 6 : optimisation, convexité et multiplicateurs de Lagrange **→ faite dans le [Parcours mathématiques](parcours-mathematiques.md), vidéos 15 et 16 (DEC-121)** | Math tools 6: optimization, convexity and Lagrange multipliers | M2.07 Optimiser : convexité, minimum sous contrainte et multiplicateurs de Lagrange ; M4.05 Calculer avec un ordinateur : virgule flottante, conditionnement et Newton-Raphson | fil « Concevoir les leçons » |
 | 67 | Outils de calcul 7 : démonstrations, convergence, espaces probabilisés et intégrale de Lebesgue **→ faite dans le [Parcours mathématiques](parcours-mathematiques.md), vidéos 19 à 22 (DEC-121)** | Math tools 7: proofs, convergence, probability spaces and the Lebesgue integral | M4.03 Lire et écrire une démonstration ; M4.01 Suites, séries et convergence ; M4.02 Espace probabilisé : pourquoi les mathématiciens ont formalisé le hasard ; M4.04 L'espérance comme intégrale : l'idée de Lebesgue | fil « Parcours actuariel » |
-| 68 | Marche aléatoire et chaînes de Markov | Random walks and Markov chains | S16.01 La marche aléatoire ; S16.02 Les chaînes de Markov | fil « Concevoir les leçons » |
-| 69 | Processus de Poisson, mouvement brownien et martingales | Poisson processes, Brownian motion and martingales | S16.03 Processus de Poisson et files d'attente ; S16.04 Du hasard continu : le mouvement brownien ; S16.05 Les martingales : le jeu équitable | fil « Parcours actuariel » |
+| 68 | Marche aléatoire et chaînes de Markov **→ passe au [Parcours probabilités](parcours-probabilites.md), vidéos 36 à 38 (27/12/2026)** | Random walks and Markov chains | S16.01 La marche aléatoire ; S16.02 Les chaînes de Markov | fil « Concevoir les leçons » |
+| 69 | Processus de Poisson, mouvement brownien et martingales **→ passe au [Parcours probabilités](parcours-probabilites.md), vidéos 39 à 44 (27/12/2026)** | Poisson processes, Brownian motion and martingales | S16.03 Processus de Poisson et files d'attente ; S16.04 Du hasard continu : le mouvement brownien ; S16.05 Les martingales : le jeu équitable | fil « Parcours actuariel » |
 | 70 | Statistique bayésienne : loi a priori, modèle bêta-binomial et intervalle de crédibilité | Bayesian statistics: priors, the beta-binomial model and credible intervals | S12.01 De Bayes au raisonnement bayésien ; S12.02 Lois conjuguées : le modèle bêta-binomial ; S12.03 Intervalles de crédibilité et décisions | fil « Concevoir les leçons » |
 | 71 | Méthodes MCMC et modèles hiérarchiques bayésiens | MCMC methods and Bayesian hierarchical models | S12.04 Simuler l'a posteriori : l'idée des MCMC ; S12.05 Modèles hiérarchiques bayésiens ; S12.06 Bayésien ou fréquentiste ? Une comparaison honnête | fil « Parcours actuariel » |
 | 72 | Données multivariées et loi normale multivariée | Multivariate data and the multivariate normal distribution | S13.01 Les données comme nuage dans un espace à p dimensions ; S13.07 La loi normale multivariée | fil « Concevoir les leçons » |
@@ -124,3 +124,54 @@ English playlist: « Statistics path ».
 ## Les anciennes vidéos
 
 Les épisodes classiques déjà en ligne ne font pas partie de cette playlist. JG décide s'ils restent en ligne hors playlist ou s'ils passent en privé, et le registre `contenus/registre-publications.yaml` suivra sa décision.
+
+## Compléments pour une formation complète de statisticien (27/12/2026)
+
+**Demande de JG (27/12/2026)** : « Le parcours statistique doit former un statisticien dans son entièreté, il pourrait remplacer des années dans un bac à l'université. » **Statut : complément proposé par le fil « Présenter le programme de chaque parcours », à valider par JG.**
+
+Comparaison faite avec le contenu habituel d'un baccalauréat canadien en statistique (exemple : baccalauréat en statistique et science des données de l'Université Laval) et avec les examens SRM (SOA), MAS-I et MAS-II (CAS). Le plan ci-dessus couvrait déjà la statistique descriptive, l'inférence, la régression, les modèles linéaires généralisés, le bayésien, le multivarié, les séries temporelles, la survie et l'apprentissage statistique. Il manquait la programmation, la théorie du modèle linéaire en écriture matricielle, une partie de la statistique mathématique, l'analyse des données catégorielles, les données longitudinales, l'inférence causale, la maîtrise des procédés, la consultation et un projet de fin d'études.
+
+Règles : aucune vidéo produite ou programmée ne change ; les nouvelles vidéos prennent les numéros 93 et suivants, et la colonne « Place » dit après quelle vidéo elles se regardent. Les vidéos **68** (marche aléatoire, chaînes de Markov) et **69** (Poisson, brownien, martingales), non produites, **passent au Parcours probabilités** (vidéos 36 à 44 de ce parcours), où les processus stochastiques sont enseignés en entier. La vidéo **72** garde les données multivariées ; la théorie des vecteurs gaussiens passe à Probabilités 32. La crédibilité est enseignée au Parcours actuariel (vidéos 41 à 43), auquel la vidéo 123 renvoie.
+
+| N° | Titre (FR) | Title (EN) | Place | Prérequis hors parcours |
+|---:|---|---|---|---|
+| | **Outils du statisticien** | | | |
+| 93 | Programmer en R pour la statistique : données, graphiques et fonctions | Programming in R for statistics: data, plots and functions | après 16 | |
+| 94 | Python pour la statistique : pandas, graphiques et carnets | Python for statistics: pandas, plots and notebooks | après 93 | |
+| 95 | Bases de données et SQL pour le statisticien | Databases and SQL for statisticians | après 94 | |
+| 96 | Générer des variables aléatoires : inversion, rejet et Box-Muller | Generating random variables: inversion, rejection and Box-Muller | après 61 | Probabilités 14 |
+| 97 | Réduction de variance : variables antithétiques, variables de contrôle et échantillonnage préférentiel | Variance reduction: antithetic variables, control variates and importance sampling | après 96 | |
+| | **Statistique mathématique** | | | |
+| 98 | Familles exponentielles, complétude et estimateur sans biais de variance minimale | Exponential families, completeness and minimum variance unbiased estimators | après 87 | |
+| 99 | Théorie asymptotique du maximum de vraisemblance : convergence, normalité et intervalles de Wald | Asymptotic theory of maximum likelihood: consistency, normality and Wald intervals | après 98 | Probabilités 29 |
+| 100 | Théorie de la décision statistique : perte, risque, minimax et règle de Bayes | Statistical decision theory: loss, risk, minimax and Bayes rules | après 99 | |
+| | **Modèle linéaire et plans d'expérience** | | | |
+| 101 | Le modèle linéaire en écriture matricielle : moindres carrés et théorème de Gauss-Markov | The linear model in matrix form: least squares and the Gauss-Markov theorem | après 51 | Mathématiques 11 à 14 |
+| 102 | Inférence dans le modèle linéaire général : tests F emboîtés, contrastes et prévision | Inference in the general linear model: nested F tests, contrasts and prediction | après 101 | |
+| 103 | Moindres carrés pondérés et généralisés, erreurs corrélées | Weighted and generalized least squares, correlated errors | après 102 | |
+| 104 | Sélection de variables : AIC, BIC, méthodes pas à pas et leurs pièges | Variable selection: AIC, BIC, stepwise methods and their pitfalls | après 53 | |
+| 105 | Comparaisons multiples après une ANOVA : Tukey, Bonferroni et Scheffé | Multiple comparisons after ANOVA: Tukey, Bonferroni and Scheffé | après 49 | |
+| 106 | Analyse de covariance et plans à mesures répétées | Analysis of covariance and repeated measures designs | après 55 | |
+| | **Données catégorielles, longitudinales et sondages** | | | |
+| 107 | Tables de contingence : test exact de Fisher, test de McNemar et mesures d'association | Contingency tables: Fisher's exact test, McNemar's test and measures of association | après 45 | |
+| 108 | Régression logistique multinomiale et ordinale | Multinomial and ordinal logistic regression | après 57 | |
+| 109 | Modèles log-linéaires pour les tables de contingence | Log-linear models for contingency tables | après 58 | |
+| 110 | Estimer un modèle linéaire généralisé : vraisemblance, algorithme IRLS et résidus | Fitting a generalized linear model: likelihood, IRLS and residuals | après 58 | |
+| 111 | Données longitudinales : quasi-vraisemblance et équations d'estimation généralisées | Longitudinal data: quasi-likelihood and generalized estimating equations | après 60 | |
+| 112 | Estimateurs par le ratio et par la régression, sondage à deux degrés | Ratio and regression estimators, two-stage sampling | après 36 | |
+| | **Multivarié, séries temporelles, causalité, apprentissage** | | | |
+| 113 | MANOVA et T² de Hotelling | MANOVA and Hotelling's T² | après 72 | Probabilités 32 |
+| 114 | Séries saisonnières SARIMA et tests de racine unitaire | Seasonal SARIMA models and unit root tests | après 78 | |
+| 115 | Volatilité : modèles ARCH et GARCH | Volatility: ARCH and GARCH models | après 114 | |
+| 116 | Séries multivariées : modèles VAR et cointégration | Multivariate time series: VAR models and cointegration | après 115 | |
+| 117 | Inférence causale : résultats potentiels, appariement et score de propension | Causal inference: potential outcomes, matching and propensity scores | après 56 | |
+| 118 | Variables instrumentales, différences de différences et régression sur discontinuité | Instrumental variables, difference-in-differences and regression discontinuity | après 117 | |
+| 119 | k plus proches voisins et machines à vecteurs de support | k-nearest neighbors and support vector machines | après 84 | |
+| 120 | Maîtrise statistique des procédés : cartes de contrôle et capabilité | Statistical process control: control charts and capability | après 44 | |
+| | **Métier et synthèse** | | | |
+| 121 | Mener une consultation statistique et rédiger un rapport | Statistical consulting and report writing | après 63 | |
+| 122 | Problèmes de synthèse type examen SRM | Exam SRM style mixed problems | après 85 | |
+| 123 | Problèmes de synthèse type examens MAS-I et MAS-II | Exams MAS-I and MAS-II style mixed problems | après 122 | Probabilités 39, Actuariel 43 |
+| 124 | Projet de fin de parcours : une étude statistique complète, de la question au rapport | Capstone project: a complete statistical study, from question to report | dernière | |
+
+Total du parcours : 75 − 2 (68 et 69 passent aux probabilités) + 32 = **105 vidéos**. Avec les Parcours probabilités et mathématiques, on retrouve le contenu d'un baccalauréat en statistique : analyse, algèbre linéaire, probabilités, statistique mathématique, modèles linéaires et généralisés, sondages, plans d'expérience, données catégorielles, multivarié, séries temporelles, survie, bayésien, apprentissage statistique, calcul statistique, consultation et projet. Ce qu'une vidéo ne remplace pas : les stages, le diplôme lui-même et la pratique sur de vrais jeux de données, que les exercices et le projet 124 rapprochent le plus possible.

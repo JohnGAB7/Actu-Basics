@@ -146,3 +146,5 @@ Heures des Shorts (DEC-128, JG, 26/12/2026) : dès le 27/12, les Shorts sont pub
 Vidéos longues à 8 h et 16 h (DEC-129, JG, 26/12/2026) : les prochaines vidéos longues YouTube et Facebook sortent à 8 h ou 16 h (Bruxelles), FR et EN ensemble, jamais après leur premier Short ; celles déjà programmées gardent leur heure (JG, 26/12, 18 h). Les nouveaux lots s'écrivent directement à 8 h et 16 h.
 
 Pas de doublon à court intervalle (DEC-130, JG, 27/12/2026) : une même leçon ne repasse pas peu de temps après sa sortie, sur aucune plateforme ; elle peut revenir sous une autre forme, mais longtemps après. Avant de programmer, vérifier l'inventaire du robot et le catalogue de la chaîne (titres différents compris).
+
+Programmes complets (DEC-131, JG, 27/12/2026) : chaque parcours (statistique, probabilités, actuariat, mathématiques, Excel, anglais) doit former entièrement, au niveau d'un baccalauréat universitaire, en plus des examens SOA et CAS concernés ; les vidéos produites gardent leur numéro, la suite s'ajoute autour. Plans complétés dans `docs/parcours/` (à valider par JG).

@@ -1,6 +1,6 @@
 # Playlist « Parcours probabilités » (manga) : plan des vidéos
 
-**Statut : proposition, à valider par JG.** Version 1 du 15/12/2026 (fil « Produire la vidéo 1 du Parcours Probabilités »).
+**Statut : vidéos 1 à 26 produites (vidéos 21 à 26 ajoutées et rendues le 26/12/2026) ; compléments 27 à 48 proposés le 27/12/2026, à valider par JG.** Version 1 du 15/12/2026 (fil « Produire la vidéo 1 du Parcours Probabilités »).
 
 English playlist: « Probability path ».
 
@@ -39,9 +39,50 @@ Les mêmes que le Parcours statistique (DEC-053, DEC-054) : une vidéo = deux ou
 | 18 | Variance conditionnelle et mélanges de lois | Conditional variance and mixtures | loi de la variance totale, mélanges | 13 |
 | 19 | Probabilités et assurance : franchise, plafond et coassurance | Probability and insurance: deductibles, policy limits and coinsurance | paiement de l'assureur, espérance avec franchise et plafond | 14, 18 |
 | 20 | Problèmes de synthèse type examen P | Exam P style mixed problems | révision : questions à choix multiples chronométrées | 1 à 19 |
+| 21 | Loi binomiale négative et loi hypergéométrique | Negative binomial and hypergeometric distributions | lois de l'examen P manquantes au niveau 2 | 8, 2 |
+| 22 | Loi gamma et loi bêta | Gamma and beta distributions | lois gamma et bêta, fonction gamma | 9, 10 |
+| 23 | Somme de deux variables continues : la convolution | Sum of two continuous variables: convolution | convolution, loi d'une fonction de deux variables | 16 |
+| 24 | Combinaisons linéaires et loi normale à deux dimensions | Linear combinations and the bivariate normal distribution | combinaisons linéaires de normales, normale bivariée | 11, 16 |
+| 25 | Taux de panne et fonction de survie : la loi de Weibull et l'âge | Hazard rates and survival functions: the Weibull distribution and age | taux de panne, survie, Weibull | 14 |
+| 26 | Problèmes de synthèse type examen P (2) | Exam P style mixed problems (2) | révision : 7 questions chronométrées | 1 à 25 |
 
 ## Suite à donner
 
 - Le Parcours statistique, privé de ses vidéos 17 à 30, passe de la vidéo 16 aux « Outils de calcul 4 » (vidéo 31 de son plan) : la renumérotation de son plan est à faire par la session qui le tient, après validation de JG.
 - « Les pièges de l'intuition (2) », en pause (JG, 13/12), trouve sa place dans ce parcours (vidéos 3 à 5) si JG le souhaite.
 - Rythme proposé (à valider par JG, DEC-081) : voir `contenus/calendrier-publication.md`.
+
+## Compléments pour une formation universitaire complète en probabilités (27/12/2026)
+
+**Demande de JG (27/12/2026)** : le Parcours probabilités doit, comme le Parcours statistique, pouvoir remplacer les cours de probabilités d'un baccalauréat universitaire. **Statut : complément proposé par le fil « Présenter le programme de chaque parcours », à valider par JG.**
+
+Les vidéos 1 à 26 couvrent tout le programme de l'examen P (programme de mars 2027), sauf le **mode** et le **coefficient de variation**, que la vidéo 27 ajoute. Un baccalauréat en statistique ou en actuariat demande en plus un second cours de probabilités (inégalités, modes de convergence, fonctions caractéristiques, lois des grands nombres) et un cours de processus stochastiques (par exemple MAT2720 « Processus stochastiques » au baccalauréat en actuariat de l'UQAM), et prépare au calcul stochastique des métiers quantitatifs. Les vidéos 68 et 69 du Parcours statistique, non produites, passent ici (vidéos 36 à 44).
+
+| N° | Titre (FR) | Title (EN) | Compétences | Prérequis |
+|---:|---|---|---|---|
+| | **Niveau 4 · Probabilité avancée** | | | |
+| 27 | Mode, médiane et coefficient de variation : compléments pour l'examen P | Mode, median and coefficient of variation: Exam P extras | mode d'une loi discrète ou continue ; coefficient de variation ; comparer des risques | 14 |
+| 28 | Inégalités de Markov, Tchebychev, Jensen et Chernoff | Markov, Chebyshev, Jensen and Chernoff inequalities | majorer une probabilité ; convexité et espérance | 12, 15, Mathématiques 6 |
+| 29 | Modes de convergence, théorème de Slutsky et méthode delta | Modes of convergence, Slutsky's theorem and the delta method | convergence en probabilité, en moyenne quadratique, en loi ; Slutsky ; méthode delta | 28, Mathématiques 20 |
+| 30 | Fonction caractéristique et démonstration du théorème central limite | Characteristic functions and a proof of the central limit theorem | fonction caractéristique ; théorème de Lévy ; preuve du TCL | 15, 29, Mathématiques 24 |
+| 31 | Loi forte des grands nombres et lemmes de Borel-Cantelli | The strong law of large numbers and the Borel-Cantelli lemmas | convergence presque sûre ; Borel-Cantelli ; loi forte | 29, Mathématiques 21 |
+| 32 | Vecteurs gaussiens : matrice de covariance, transformations linéaires et lois conditionnelles | Gaussian vectors: covariance matrices, linear maps and conditional distributions | loi normale multivariée ; indépendance et covariance nulle ; lois conditionnelles | 24, Mathématiques 13 |
+| 33 | Sommes aléatoires : identité de Wald, lois composées et fonction génératrice des probabilités | Random sums: Wald's identity, compound distributions and probability generating functions | somme d'un nombre aléatoire de termes ; Poisson composée ; fonction génératrice des probabilités | 13, 15, 18 |
+| 34 | Processus de branchement de Galton-Watson et probabilité d'extinction | Galton-Watson branching processes and extinction probability | générations ; point fixe de la fonction génératrice | 33 |
+| 35 | Espérance conditionnelle par rapport à une tribu | Conditional expectation given a sigma-algebra | définition par la mesure ; propriétés ; projection orthogonale | 13, Mathématiques 21, 22 |
+| | **Niveau 5 · Processus stochastiques** | | | |
+| 36 | Marche aléatoire et ruine du joueur | Random walks and the gambler's ruin | marche simple ; probabilité de ruine ; durée du jeu | 13, Mathématiques 25 |
+| 37 | Chaînes de Markov : transitions, Chapman-Kolmogorov et classification des états | Markov chains: transitions, Chapman-Kolmogorov and classification of states | matrice de transition ; puissances ; états récurrents, transitoires, périodiques | 36, Mathématiques 13 |
+| 38 | Loi stationnaire, convergence et temps d'absorption | Stationary distributions, convergence and absorption times | loi stationnaire ; théorème ergodique ; probabilités et temps d'absorption (bonus-malus) | 37 |
+| 39 | Processus de Poisson : arrivées, amincissement, superposition, processus composé et non homogène | Poisson processes: arrivals, thinning, superposition, compound and nonhomogeneous processes | temps entre arrivées ; amincissement ; processus de Poisson composé ; intensité variable | 9, 22, 33 |
+| 40 | Chaînes de Markov à temps continu et processus de naissance et de mort | Continuous-time Markov chains and birth-death processes | générateur ; équations de Kolmogorov ; loi stationnaire | 38, 39, Mathématiques 18 |
+| 41 | Files d'attente : M/M/1, M/M/c et formule de Little | Queues: M/M/1, M/M/c and Little's law | longueur et attente moyennes ; formule de Little | 40 |
+| 42 | Processus de renouvellement et théorème du renouvellement | Renewal processes and the renewal theorem | fonction de renouvellement ; récompenses ; âge et durée résiduelle | 39 |
+| 43 | Martingales et théorème d'arrêt | Martingales and the optional stopping theorem | martingale ; temps d'arrêt ; applications à la ruine | 35, 36 |
+| 44 | Mouvement brownien : propriétés, principe de réflexion et temps d'atteinte | Brownian motion: properties, the reflection principle and hitting times | accroissements indépendants ; réflexion ; brownien géométrique | 30, 43 |
+| 45 | Intégrale d'Itô et lemme d'Itô | The Itô integral and Itô's lemma | variation quadratique ; intégrale d'Itô ; lemme d'Itô | 44, Mathématiques 22 |
+| 46 | Équations différentielles stochastiques : Black-Scholes, Vasicek et simulation | Stochastic differential equations: Black-Scholes, Vasicek and simulation | résoudre une EDS linéaire ; schéma d'Euler-Maruyama | 45, Mathématiques 17 |
+| 47 | Simuler des processus : chaînes de Markov, processus de Poisson et mouvement brownien | Simulating processes: Markov chains, Poisson processes and Brownian motion | algorithmes de simulation ; vérifier une simulation | 38, 39, 44, Statistique 96 |
+| 48 | Problèmes de synthèse : probabilité avancée et processus stochastiques | Mixed problems: advanced probability and stochastic processes | problèmes de niveau examen universitaire et partie probabilités de MAS-I | 27 à 47 |
+
+Total du parcours : **48 vidéos**. Avec les Parcours mathématiques (analyse, mesure, intégrale de Lebesgue) et statistique, on couvre les cours de probabilités d'un baccalauréat en statistique ou en actuariat, plus une introduction au calcul stochastique utile aux métiers quantitatifs. La théorie de la ruine de Cramér-Lundberg est enseignée au Parcours actuariel (vidéo 50).
