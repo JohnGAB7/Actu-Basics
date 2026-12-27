@@ -5,6 +5,8 @@ description: Conçoit une vidéo d'enseignement Actu-Basics (parcours statistiqu
 
 # Concevoir une vidéo Actu-Basics
 
+Méthode adoptée par JG le 27/12/2026 (DEC-134), à condition que le style reste original et propre à Actu-Basics.
+
 Cette compétence dit **comment penser** une vidéo avant de l'écrire. Les règles détaillées restent dans les
 fichiers du dépôt (ils font foi et évoluent) : `CLAUDE.md`, `00_STRATEGY/FORMAT_ETUDIANT.md`,
 `docs/technique/style-manga.md`, `docs/parcours/*.md`. Ici, on donne la méthode qui les relie, pour que chaque
