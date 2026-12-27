@@ -117,3 +117,24 @@ Le plan validé couvre les mathématiques des examens d'actuariat. Un baccalaur�
 | 40 | Problèmes de synthèse : niveau licence de mathématiques | Mixed problems: undergraduate mathematics level | démonstrations et calculs de toute la licence | dernière | |
 
 Total : **40 vidéos**. Avec les vidéos Statistique 4, 12 et 31 réutilisées, le parcours couvre l'analyse (réelle, plusieurs variables, vectorielle, complexe, Fourier), l'algèbre linéaire jusqu'au théorème spectral et à la réduction de Jordan, les équations différentielles ordinaires et une introduction aux dérivées partielles, l'algèbre, l'arithmétique, les mathématiques discrètes, l'optimisation, le calcul numérique et la mesure. Ce qui reste hors parcours : la topologie générale, la géométrie différentielle et les cours de spécialisation de dernière année.
+
+## Volet master : mathématiques avancées (vidéos 41 à 50)
+
+**Statut : volet master proposé le 27/12/2026 par le fil « Présenter le programme de chaque parcours », à la suite de la question de JG (« On pouvait même aller jusqu'au master universitaire non ? »), à valider par JG.** Ce volet est séparé du volet baccalauréat, qui n'est pas encore validé non plus ; il se regarde après lui.
+
+Comparé au contenu habituel d'une première année de master en mathématiques appliquées : topologie, analyse fonctionnelle, mesure avancée, distributions et Sobolev, équations aux dérivées partielles et leur résolution numérique, algèbre linéaire numérique, optimisation convexe et stochastique, géométrie différentielle.
+
+| N° | Titre (FR) | Title (EN) | Prérequis |
+|---:|---|---|---|
+| 41 | Topologie générale : espaces topologiques, connexité et compacité | General topology: topological spaces, connectedness and compactness | 29 |
+| 42 | Analyse fonctionnelle : espaces de Banach, opérateurs et théorème de Hahn-Banach | Functional analysis: Banach spaces, operators and the Hahn-Banach theorem | 39, 41 |
+| 43 | Mesure et intégration avancées : Radon-Nikodym, Fubini-Tonelli et espaces Lp | Advanced measure and integration: Radon-Nikodym, Fubini-Tonelli and Lp spaces | 22, 30 |
+| 44 | Distributions et espaces de Sobolev | Distributions and Sobolev spaces | 42, 43 |
+| 45 | Équations aux dérivées partielles : problèmes elliptiques et paraboliques, différences finies et éléments finis | Partial differential equations: elliptic and parabolic problems, finite differences and finite elements | 35, 44, 16 |
+| 46 | Algèbre linéaire numérique : factorisations QR et SVD, stabilité et conditionnement | Numerical linear algebra: QR and SVD factorizations, stability and conditioning | 14, 16, 31 |
+| 47 | Optimisation convexe : dualité, conditions de Karush-Kuhn-Tucker et méthodes de points intérieurs | Convex optimization: duality, Karush-Kuhn-Tucker conditions and interior-point methods | 15, 31 |
+| 48 | Optimisation stochastique et algorithmes pour l'apprentissage | Stochastic optimization and learning algorithms | 47, Probabilités 29 |
+| 49 | Géométrie différentielle : variétés, formes différentielles et courbure | Differential geometry: manifolds, differential forms and curvature | 28, 41 |
+| 50 | Problèmes de synthèse : mathématiques de niveau master | Mixed problems: master's level mathematics | 41 à 49 |
+
+Total du volet : **10 vidéos**. Qui enseigne quoi : l'optimisation convexe (47) et la mesure avancée (43) servent aux volets master de la Statistique et des Probabilités, qui les citent au lieu de les refaire.

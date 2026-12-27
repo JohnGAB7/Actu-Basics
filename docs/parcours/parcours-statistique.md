@@ -175,3 +175,33 @@ Règles : aucune vidéo produite ou programmée ne change ; les nouvelles vidéo
 | 124 | Projet de fin de parcours : une étude statistique complète, de la question au rapport | Capstone project: a complete statistical study, from question to report | dernière | |
 
 Total du parcours : 75 − 2 (68 et 69 passent aux probabilités) + 32 = **105 vidéos**. Avec les Parcours probabilités et mathématiques, on retrouve le contenu d'un baccalauréat en statistique : analyse, algèbre linéaire, probabilités, statistique mathématique, modèles linéaires et généralisés, sondages, plans d'expérience, données catégorielles, multivarié, séries temporelles, survie, bayésien, apprentissage statistique, calcul statistique, consultation et projet. Ce qu'une vidéo ne remplace pas : les stages, le diplôme lui-même et la pratique sur de vrais jeux de données, que les exercices et le projet 124 rapprochent le plus possible.
+
+## Volet master : statistique avancée (vidéos 125 à 143)
+
+**Statut : volet master proposé le 27/12/2026 par le fil « Présenter le programme de chaque parcours », à la suite de la question de JG (« On pouvait même aller jusqu'au master universitaire non ? »), à valider par JG.** Ce volet est séparé du volet baccalauréat, qui n'est pas encore validé non plus ; il se regarde après lui.
+
+Comparé au contenu habituel d'une maîtrise en statistique (au Canada, par exemple la maîtrise en statistique de l'Université Laval ou de l'Université de Montréal) et d'un Master of Science in Statistics américain : statistique mathématique avancée (théorie asymptotique, processus empiriques, semi-paramétrique), grande dimension, bayésien avancé, causalité, modèles mixtes, survie et séries temporelles avancées, théorie de l'apprentissage, calcul statistique et mémoire.
+
+| N° | Titre (FR) | Title (EN) | Prérequis |
+|---:|---|---|---|
+| 125 | M-estimateurs et Z-estimateurs : convergence et normalité asymptotique | M-estimators and Z-estimators: consistency and asymptotic normality | Statistique 99, Probabilités 29 |
+| 126 | Processus empiriques : théorèmes de Glivenko-Cantelli et de Donsker | Empirical processes: the Glivenko-Cantelli and Donsker theorems | 125, Probabilités 31, 44 |
+| 127 | Vraisemblance avancée : vraisemblance profilée, conditionnelle et marginale | Advanced likelihood: profile, conditional and marginal likelihood | Statistique 99 |
+| 128 | Inférence semi-paramétrique et estimateurs doublement robustes | Semiparametric inference and doubly robust estimators | 125, Statistique 117, 118 |
+| 129 | Tests multiples à grande échelle : taux de fausses découvertes de Benjamini-Hochberg | Large-scale multiple testing: the Benjamini-Hochberg false discovery rate | Statistique 47, 105 |
+| 130 | Statistique en grande dimension : parcimonie, théorie du lasso et inférence après sélection | High-dimensional statistics: sparsity, lasso theory and post-selection inference | Statistique 83, Probabilités 59 |
+| 131 | Estimation non paramétrique : vitesses de convergence et optimalité minimax | Nonparametric estimation: rates of convergence and minimax optimality | Statistique 64, 100 |
+| 132 | Bayésien avancé : échantillonneur de Gibbs, Monte-Carlo hamiltonien et inférence variationnelle | Advanced Bayesian computation: Gibbs sampling, Hamiltonian Monte Carlo and variational inference | Statistique 71 ; théorie de la convergence : Probabilités 60 |
+| 133 | Bayésien non paramétrique : processus de Dirichlet et processus gaussiens | Bayesian nonparametrics: Dirichlet processes and Gaussian processes | 132, Probabilités 32 |
+| 134 | Modèles linéaires généralisés mixtes et modèles hiérarchiques | Generalized linear mixed models and hierarchical models | Statistique 60, 110 |
+| 135 | Graphes causaux : modèles structurels, critère de la porte dérobée et calcul do | Causal graphs: structural models, the back-door criterion and do-calculus | Statistique 117, 118 |
+| 136 | Survie avancée : processus de comptage, modèles de fragilité et modèles multi-états | Advanced survival analysis: counting processes, frailty and multistate models | Statistique 81, Probabilités 43 |
+| 137 | Séries temporelles avancées : modèles espace-état, mémoire longue et modèles non linéaires | Advanced time series: state-space models, long memory and nonlinear models | Statistique 79, 116 |
+| 138 | Statistique spatiale et spatio-temporelle | Spatial and spatio-temporal statistics | Statistique 79, 134 |
+| 139 | Théorie de l'apprentissage : dimension de Vapnik-Tchervonenkis, bornes de généralisation et régularisation | Learning theory: VC dimension, generalization bounds and regularization | Statistique 82, Probabilités 59 |
+| 140 | Apprentissage profond pour le statisticien : incertitude, calibration et interprétabilité | Deep learning for statisticians: uncertainty, calibration and interpretability | Statistique 90, 85 |
+| 141 | Théorie du bootstrap et rééchantillonnage avancé | Bootstrap theory and advanced resampling | 126, Statistique 65 |
+| 142 | Statistique computationnelle : algorithmes d'estimation à grande échelle (EM, gradient stochastique, optimisation convexe appliquée) | Computational statistics: large-scale estimation algorithms (EM, stochastic gradient, applied convex optimization) | Statistique 88, 90 ; théorie de l'optimisation : Mathématiques 47 |
+| 143 | Mémoire de master : de la question de recherche à l'article | Master's thesis: from research question to paper | 125 à 142 |
+
+Total du volet : **19 vidéos**. Qui enseigne quoi : la théorie des chaînes de Markov Monte-Carlo est aux Probabilités (60), la statistique 132 l'utilise ; la théorie de l'optimisation est aux Mathématiques (47), la statistique 142 l'applique aux estimateurs ; la concentration de la mesure est aux Probabilités (59).
