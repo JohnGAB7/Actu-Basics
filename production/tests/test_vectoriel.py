@@ -129,6 +129,8 @@ EXEMPLES = {
     "aire_rectangles": ({"b": 3, "n": [3, 6, 12]}, 5),
     "aire_substitution": ({"b": 2, "bandes": 8}, 4),
     "domaine_tranches": ({"c": 2}, 4),
+    "loi_jointe": ({"densite": "6x", "support": "0 < x < y < 1", "points": [[0.25, 0.65], [0.7, 0.3]],
+                    "evenement": "x + y < 1"}, 6),
     "jacobien_grille": ({"matrice": [[2, 1], [0, 1]], "axe_x": {"min": -1, "max": 4, "pas": 1}, "axe_y": {"min": -1, "max": 3, "pas": 1}}, 4),
     "cases_polaires": ({"rayon": 4}, 4),
     "cloche_aire": ({}, 4),
@@ -496,7 +498,7 @@ def test_correlation_curseur_a_exactement_le_r_annonce():
     faux = types.ModuleType("rendu_manim")
     for c in ("ALERTE", "BLANC", "BLEU", "CASE", "ENCRE", "GRIS", "OR"):
         setattr(faux, c, "#" + c)
-    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites", "sondage", "analyse", "non_reponse")      # animations.py charge les autres modules
+    noms = ("rendu_manim", "animations", "liaisons", "exploration", "sondages", "lois_echantillon", "densites", "sondage", "analyse", "non_reponse", "lois_jointes", "jointes_calcul")      # animations.py charge les autres modules
     avant = {n: sys.modules.pop(n, None) for n in noms}
     sys.modules["rendu_manim"] = faux
     sys.path.insert(0, str(dossier))
@@ -558,3 +560,34 @@ def test_variance_ecart_type_et_division_par_n_moins_1():
     sigma2 = moyenne_ecart(pop)[1] ** 2
     assert abs(sum(carres) / 9 - sigma2) < 1e-9                            # division par n − 1 = 1
     assert abs(sum(c / 2 for c in carres) / 9 - sigma2 / 2) < 1e-9         # division par n = 2 : trop petit
+
+
+def test_loi_jointe_calculs_exacts():
+    """Loi jointe f = 6x sur 0 < x < y < 1 (Parcours probabilités 16, DEC-133) : marginale, P(X + Y < 1) = 1/4 dans
+    les deux ordres, coupure en y = 1/2 ; deuxième exemple f = 24xy sur le triangle x + y < 1."""
+    from fractions import Fraction as F
+    from lmec.manga.vectoriel import jointes_calcul as J
+    p, S = J.polynome("6x"), J.inegalites("0 < x < y < 1")
+    pts = J.polygone(S)
+    assert J.aire_polygone(pts) == F(1, 2) and J.masse(p, S, pts, "x") == J.masse(p, S, pts, "y") == 1
+    (u, v, lo, hi), = J.morceaux(S, pts, "x")
+    assert J.integrer_tranche(p, lo, hi, "x") == {1: 6, 2: -6}
+    E = S + J.inegalites("x + y < 1")
+    pe = J.polygone(E)
+    assert J.masse(p, E, pe, "x") == J.masse(p, E, pe, "y") == F(1, 4)
+    assert [m[0] for m in J.morceaux(E, pe, "y")] == [0, F(1, 2)]
+    q, T = J.polynome("24xy"), J.inegalites("x >= 0, y >= 0, x + y <= 1")
+    assert J.masse(q, T, J.polygone(T)) == 1
+    assert J.poly2_tex(q) == r"24x\cdot y" and J.droite_tex((1, -1), "x") == "1-x"
+
+
+@pytest.mark.parametrize("donnees", [
+    {"densite": "2x", "support": "0 < x < y < 1"},                       # masse 1/3
+    {"densite": "6x", "support": "0 < x < 1"},                           # support non borné
+    {"densite": "6x-4", "support": "0 < x < y < 1"},                     # densité négative
+    {"densite": "6x", "support": "0 < x < y < 1", "evenement": "x > 2"}, # événement hors du support
+    {"densite": "6x", "support": "0 < x < y < 1", "points": [[1, 2], [0, 0], [1, 1], [2, 2]]},
+])
+def test_loi_jointe_donnees_refusees(donnees):
+    with pytest.raises(PageInvalide):
+        pages.construire(page("loi_jointe", donnees), "fr")

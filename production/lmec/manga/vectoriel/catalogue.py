@@ -996,5 +996,9 @@ from .catalogue_assurances import ASSURANCES  # noqa: E402  (assurances vie : fi
 
 ANIMATIONS.update(ASSURANCES)
 
+from .catalogue_lois_jointes import LOIS_JOINTES  # noqa: E402  (loi jointe, DEC-133 et DEC-134 : fichier à part)
+
+ANIMATIONS.update(LOIS_JOINTES)
+
 # Parcours probabilités, vidéo 1
 ANIMATIONS.update({f.__name__: f for f in (evenements, deux_des, frequence)})
