@@ -16,6 +16,8 @@ from __future__ import annotations
 
 import html
 import json
+import time
+import hashlib
 import os
 import re
 import shutil
@@ -148,7 +150,7 @@ TXT = {
         "a_venir_seances": "séances à venir", "seances_bientot": "Les séances de ce module arrivent bientôt. En attendant, la vidéo pose les bases.",
         "labs": "Parcours", "tous_labs": "Tous les parcours", "site_ab": "Site Actu-Basics", "theme": "Mode clair ou sombre",
         "retour_ab": "Retour à l'accueil du site Actu-Basics",
-        "ressources_t": "Leçon complète", "ressource": "Ressource Actu-Basics", "ouvrir": "Ouvrir ↗",
+        "ressources_t": "Leçon complète", "ressource": "Ressource Actu-Basics", "ouvrir": "Ouvrir ↗", "animation": "Animation interactive", "explorer": "Explorer →", "animation_js": "Cette animation a besoin de JavaScript.",
         "telecharger": "Télécharger ↓", "telecharger_d": "fichier Actu-Basics, données fictives",
     },
     "en": {
@@ -168,7 +170,7 @@ TXT = {
         "a_venir_seances": "sessions coming soon", "seances_bientot": "The sessions of this module are coming soon. Meanwhile, the video lays the groundwork.",
         "labs": "Paths", "tous_labs": "All paths", "site_ab": "Actu-Basics website", "theme": "Light or dark mode",
         "retour_ab": "Back to the Actu-Basics home page",
-        "ressources_t": "Full lesson", "ressource": "Actu-Basics resource", "ouvrir": "Open ↗",
+        "ressources_t": "Full lesson", "ressource": "Actu-Basics resource", "ouvrir": "Open ↗", "animation": "Interactive animation", "explorer": "Explore →", "animation_js": "This animation needs JavaScript.",
         "telecharger": "Download ↓", "telecharger_d": "Actu-Basics file, fictitious data",
     },
 }
@@ -238,7 +240,10 @@ def logo_fichier(langue: str, variante: str = "dark") -> str:
 
 
 def copier_logos(dossier: Path) -> None:
-    """Copy the official logos, proportionally reduced to 256 px when Pillow is available (no crop, no colour change)."""
+    """Copy the official logos, proportionally reduced when Pillow is available (no crop, no colour change).
+
+    Shown at 44 px: 132 px covers screens of density 3, and a lossless optimised PNG weighs a few kilobytes
+    instead of about 60 (DEC-136, JG, 27/12/2026: lighter pages, same quality)."""
     dossier.mkdir(parents=True, exist_ok=True)
     for nom in ("logo-dark.png", "logo-dark-en.png", "logo-light.png", "logo-light-en.png"):
         source = LOGOS / nom
@@ -250,8 +255,8 @@ def copier_logos(dossier: Path) -> None:
             shutil.copyfile(source, dossier / nom)
             continue
         with Image.open(source) as image:
-            image.thumbnail((256, 256), Image.LANCZOS)
-            image.save(dossier / nom)
+            image.thumbnail((132, 132), Image.LANCZOS)
+            image.save(dossier / nom, optimize=True)
 
 
 def favicon_url(langue: str) -> str:
@@ -292,7 +297,13 @@ ICONES_THEME = ('<svg class="ico-lune" viewBox="0 0 24 24" width="18" height="18
 def bouton_theme(langue: str) -> str:
     """Light / dark switch, the same on the Actu-Basics site and every Lab (theme.js, JG, 20/12/2026)."""
     libelle = "Switch to dark mode" if langue == "en" else "Passer en mode sombre"
-    return f'<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{libelle}" title="{libelle}">{ICONES_THEME}</button>'
+    leger = "Light mode for slow connections" if langue == "en" else "Mode léger pour les connexions lentes"
+    court = "Lite" if langue == "en" else "Léger"
+    # DEC-136 (JG, 27/12/2026): a visible light mode, added to the full quality, never in its place (acces.js).
+    return (f'<button class="theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="{libelle}" title="{libelle}">{ICONES_THEME}</button>'
+            f'<button class="leger-toggle" type="button" data-leger-toggle aria-pressed="false" aria-label="{leger}" title="{leger}">'
+            '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 19v-3M10 19v-6M15 19V9M20 19V5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>'
+            f'<span class="leger-txt">{court}</span></button>')
 
 
 def entete(parcours: dict, racine: str, autre: str, langue: str, actif: str = "", base: str | None = None) -> str:
@@ -567,7 +578,7 @@ def plan_parcours(parcours: dict, langue: str) -> str:
     for d in parcours["domaines"]:
         lignes = []
         for m in d["modules"]:
-            if not (m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("fichiers")):
+            if not (m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("fichiers") or m.get("animations")):
                 if complet:
                     n += 1
                     code, nom = mod_titre(m, langue).split(" · ", 1) if " · " in mod_titre(m, langue) else ("", mod_titre(m, langue))
@@ -590,6 +601,10 @@ def plan_parcours(parcours: dict, langue: str) -> str:
                 etat = (f'<span class="pl-meta">{t["seance"](nb)}</span><span class="barre" aria-hidden="true"><i></i></span>'
                         f'<span class="pl-x" data-etat>{"Start →" if en else "Commencer →"}</span>')
                 attrs = f' data-module="{m["id"]}"' + (f' data-seance="{m["seances"][0]}"' if seule else "")
+            elif not v and m.get("animations"):
+                etat = (f'<span class="pl-meta">{"Interactive animation · sessions coming soon" if en else "Animation interactive · séances bientôt"}</span>'
+                        f'<span class="pl-x">{"Explore →" if en else "Explorer →"}</span>')
+                attrs = ""
             else:
                 sortie = f' data-sortie="{e(v["sortie"])}"' if v and v.get("sortie") else ""
                 etat = (f'<span class="pl-meta">{"Video · sessions coming soon" if en else "Vidéo · séances bientôt"}</span>'
@@ -635,8 +650,8 @@ def page_domaine(parcours: dict, d: dict, k: int, langue: str) -> str:
             lignes.append(f'<li><a class="mod" href="../{m["id"]}/index.html" data-module="{m["id"]}"><span class="mod-c">{corps}</span>'
                           f'<span class="mod-s"><span class="mod-n">{t["seance"](len(m["seances"]))}</span>'
                           f'<span class="barre" aria-hidden="true"><i></i></span></span></a></li>')
-        elif m.get("videos_intro") or m.get("ressources"):
-            etat = t["video_ab"] if m.get("videos_intro") else t["ressources_t"]
+        elif m.get("videos_intro") or m.get("ressources") or m.get("animations"):
+            etat = t["video_ab"] if m.get("videos_intro") else (t["ressources_t"] if m.get("ressources") else t["animation"])
             lignes.append(f'<li><a class="mod" href="../{m["id"]}/index.html"><span class="mod-c">{corps}</span>'
                           f'<span class="mod-s"><span class="mod-n">{etat} · {t["a_venir_seances"]}</span></span></a></li>')
         else:
@@ -699,6 +714,14 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
             f'<span class="sea-n mono" aria-hidden="true">↓</span>'
             f'<span class="sea-c"><span class="sea-t">{e(titre)}</span><span class="sea-en">{sorte} · {t["telecharger_d"]}</span></span>'
             f'<span class="sea-s"><span class="sea-x">{t["telecharger"]}</span></span></a></li>')
+    # Interactive figures of the module (JG, 27/12/2026: the site stands out by its animated explanations).
+    for a in m.get("animations", []):
+        intro.append(
+            f'<li><a class="sea sea-anim" href="{e(a["id"])}/index.html">'
+            f'<span class="sea-n mono" aria-hidden="true">◆</span>'
+            f'<span class="sea-c"><span class="sea-t">{e(a["en"] if langue == "en" else a["titre"])}</span>'
+            f'<span class="sea-en">{t["animation"]}</span></span>'
+            f'<span class="sea-s"><span class="sea-x">{t["explorer"]}</span></span></a></li>')
     bloc_intro = (f'<h2 class="eyebrow">{t["intro"]}</h2><ol class="seas">{"".join(intro)}</ol>'
                   f'<h2 class="eyebrow">{t["seances_t"]}</h2>') if intro else ""
     return (
@@ -709,6 +732,37 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
         f'<p class="en">{e(mod_sous(m, langue))}</p></div>'
         f'{bloc_intro}' + (f'<ol class="seas">{"".join(lignes)}</ol>' if lignes else f'<p class="lead">{t["seances_bientot"]}</p>')
         + '</main>')
+
+
+def page_animation(d: dict, m: dict, a: dict, langue: str) -> str:
+    """One interactive figure, in the board style of the sessions; the script and its stylesheet live in assets/figures/."""
+    t = TXT[langue]
+    base = "../../../" if langue == "en" else "../../"
+    code = mod_titre(m, langue).split(" · ", 1)[0]
+    titre = a["en"] if langue == "en" else a["titre"]
+    accroche = a["accroche_en"] if langue == "en" else a["accroche"]
+    return (
+        f'<link rel="stylesheet" href="{base}assets/figures/figures.css">'
+        f'<main class="page gutter fig-page">'
+        f'<nav class="fil" aria-label="{e(t["fil"])}"><a href="../../index.html">{t["accueil"]}</a><span>/</span>'
+        f'<a href="../../{d["id"]}/index.html">{e(dom_court(d, langue))}</a><span>/</span>'
+        f'<a href="../index.html">{e(code)}</a><span>/</span><span>{t["animation"]}</span></nav>'
+        f'<div class="page-head"><span class="eyebrow">{t["animation"]}</span><h1>{e(titre)}</h1>'
+        f'<p class="lead">{e(accroche)}</p></div>'
+        f'<section data-figure="{e(a["figure"])}"><noscript><p>{t["animation_js"]}</p></noscript></section>'
+        f'<script defer src="{base}assets/figures/figure-core.js"></script>'
+        f'<script defer src="{base}assets/figures/{e(a["figure"])}.js"></script>'
+        f'<p class="lead"><a href="../index.html">← {e(mod_titre(m, langue))}</a></p></main>')
+
+
+def codemirror(seance: dict, base: str) -> tuple[str, str]:
+    """The code editor (about 400 KB) only on sessions that show code (DEC-136: lighter pages, same quality)."""
+    texte = json.dumps(seance, ensure_ascii=False)
+    if '"type": "code"' not in texte and '"code":' not in texte:
+        return "", ""
+    v = f"{base}assets/vendor/codemirror/"
+    return (f'<link rel="stylesheet" href="{v}codemirror.css">',
+            "\n".join(f'<script src="{v}{n}.js"></script>' for n in ("codemirror", "python", "matchbrackets", "closebrackets")))
 
 
 def config_supabase(env=None) -> dict:
@@ -735,6 +789,33 @@ def chemins(chemin: str, langue: str) -> tuple[str, str, str]:
     racine = base + ("en/" if langue == "en" else "")
     autre = base + ("" if langue == "en" else "en/") + (chemin + "/" if chemin else "") + "index.html"
     return base, racine, autre
+
+
+def service_worker() -> str:
+    """Offline reading of the pages already opened (DEC-136, JG, 27/12/2026), one worker at the root of each path.
+
+    Pages and data: network first, so an online reader always gets the latest version; the copy is kept for offline.
+    Fonts libraries and logos (vendor, logos): cache first, they only change with a new build (versioned cache name).
+    Nothing is cached ahead of time: a phone with little data only stores what the reader has opened.
+    """
+    version = hashlib.sha256(json.dumps(sorted(str(p.relative_to(SORTIE)) for p in SORTIE.rglob("*") if p.is_file())
+                                        ).encode() + str(time.time_ns()).encode()).hexdigest()[:12]
+    return f"""/* Actu-Basics: offline reading of the pages already opened (DEC-136). Generated by tools/construire.py. */
+const CACHE = "ab-{version}";
+self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((cles) =>
+  Promise.all(cles.filter((c) => c.startsWith("ab-") && c !== CACHE).map((c) => caches.delete(c)))).then(() => self.clients.claim())));
+self.addEventListener("fetch", (e) => {{
+  const r = e.request, u = new URL(r.url);
+  if (r.method !== "GET" || u.origin !== location.origin) return;
+  const fixe = /\/assets\/(vendor|logos)\//.test(u.pathname);
+  const garder = (rep) => {{ if (rep && rep.ok) {{ const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(r, copie)); }} return rep; }};
+  e.respondWith(fixe
+    ? caches.match(r).then((vu) => vu || fetch(r).then(garder))
+    : fetch(r).then(garder).catch(() => caches.match(r).then((vu) => vu || (r.mode === "navigate" ? caches.match(r.url.replace(/[^/]*$/, "index.html")) : undefined)))
+        .then((rep) => rep || new Response("Hors connexion / Offline", {{status: 503, headers: {{"Content-Type": "text/plain; charset=utf-8"}}}})));
+}});
+"""
 
 
 def construire() -> None:
@@ -769,6 +850,7 @@ def construire() -> None:
                 titre=e(s["titre"]), site_title=e(titre_site(langue)), retour=retour_site(langue), marque=marque(racine, langue, base), favicon=base + favicon_url(langue), base=base, accueil=donnees["accueil"], lang=langue, autre=autre,
                 bascule=bascule(langue, autre), alt_fr=base + sid + "/index.html", alt_en=base + "en/" + sid + "/index.html", compte=t["compte"], racine=racine, theme=bouton_theme(langue), compte_url=url_compte(langue),
                 progression=t["progression"], etapes=t["etapes"],
+                codemirror_css=codemirror(s, base)[0], codemirror_js=codemirror(s, base)[1],
                 donnees=json.dumps(donnees, ensure_ascii=False).replace("</", "<\\/"))
             cible = sortie / sid / "index.html"
             cible.parent.mkdir(parents=True, exist_ok=True)
@@ -794,14 +876,18 @@ def construire() -> None:
         for k, d in enumerate(parcours["domaines"], 1):
             ecrire(d["id"], f'{dom_titre(d, langue)} · {nom_site}', dom_accroche(d, langue), page_domaine(parcours, d, k, langue), actif=d["id"])
             for m in d["modules"]:
-                if m.get("seances") or m.get("videos_intro") or m.get("ressources"):
+                if m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("animations") or m.get("fichiers"):
                     ecrire(m["id"], f'{mod_titre(m, langue)} · {nom_site}', mod_sous(m, langue), page_module(d, m, infos, langue), actif=d["id"])
+                for a in m.get("animations", []):
+                    ecrire(f'{m["id"]}/{a["id"]}', f'{a["en"] if langue == "en" else a["titre"]} · {nom_site}',
+                           a["accroche_en"] if langue == "en" else a["accroche"], page_animation(d, m, a, langue), actif=d["id"])
         # One account for all of Actu-Basics: the former per-path page (old bookmarks, magic links) leads to it.
         cible_compte = url_compte(langue)
         renvoi = (f'<main class="page gutter"><p class="lead"><a href="{cible_compte}">{t["compte"]} →</a></p>'
                   f'<script>location.replace({json.dumps(cible_compte)} + location.hash);</script></main>')
         ecrire("compte", f'{t["compte"]} · {nom_site}', t["compte_desc"], renvoi)
     (SORTIE / ".nojekyll").write_text("", encoding="utf-8")
+    (SORTIE / "sw.js").write_text(service_worker(), encoding="utf-8")
     print(f"Site construit dans {SORTIE}")
 
 

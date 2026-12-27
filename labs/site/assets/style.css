@@ -1008,7 +1008,7 @@ details.reference-fold > summary:focus-visible{outline:3px solid var(--data);out
 @media (max-width:640px){
  .pl-thumb{width:104px}
  .pl-c{flex:1 1 calc(100% - 120px)}
- .pl-s{width:100%;grid-template-columns:auto 1fr auto;align-items:center;justify-items:start;gap:10px}
+ .pl-s{width:100%;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;justify-items:start;gap:10px}
  .pl-s .pl-x{justify-self:end}
 }
 /* The seven sheet tabs wrap onto a second line instead of hiding the last ones (JG, 24/12/2026). */
@@ -1081,3 +1081,21 @@ details.reference-fold > summary:focus-visible{outline:3px solid var(--data);out
 /* Excel, pages intérieures : un quadrillage de feuille très léger et des références de cellules en vert. */
 :root[data-parcours="excel"] body{background-image:linear-gradient(rgba(24,121,74,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(24,121,74,.045) 1px,transparent 1px);background-size:96px 30px}
 :root[data-parcours="excel"] :not(pre)>code{background:var(--data-soft);color:var(--data);border:1px solid color-mix(in srgb,var(--data) 22%,transparent)}
+
+/* Light mode for slow connections (DEC-136): a visible switch and a suggestion; the full quality stays the default. */
+.leger-toggle{display:inline-grid;place-items:center;flex:none;height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font:600 .78rem/1 system-ui,sans-serif;cursor:pointer;letter-spacing:.02em}
+.leger-toggle:hover{color:var(--ink);border-color:var(--data)}
+.leger-toggle:focus-visible{outline:2px solid var(--data);outline-offset:2px}
+.leger-toggle[aria-pressed="true"]{background:var(--data-soft);color:var(--ink);border-color:var(--data)}
+.leger-toggle{grid-auto-flow:column;gap:5px}
+.leger-toggle svg{opacity:.75}
+@media (max-width:560px){.leger-toggle{height:32px;padding:0 8px}}
+/* Small phones: the switch keeps its icon only, and the back link its arrow (the logo beside it also leads to the site). */
+@media (max-width:420px){.leger-toggle{width:32px;padding:0}.leger-txt{display:none}}
+@media (max-width:374px){.retour-ab span{display:none}}
+.leger-bandeau{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:560px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--text);box-shadow:0 6px 24px rgba(0,0,0,.18);font:.92rem/1.4 system-ui,sans-serif}
+.leger-bandeau p{margin:0;flex:1 1 100%}
+.leger-bandeau button{border-radius:999px;padding:7px 14px;font:600 .85rem/1 system-ui,sans-serif;cursor:pointer;border:1px solid var(--data)}
+.leger-oui{background:var(--data);color:#fff}
+.leger-non{background:transparent;color:var(--ink)}
+:root[data-leger="1"] body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}

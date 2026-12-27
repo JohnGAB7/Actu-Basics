@@ -315,6 +315,7 @@ function lecteur(v) {
   const essai = () => tailles.length ? (vignette.src = "https://i.ytimg.com/vi/" + v.id + "/" + tailles.shift() + ".jpg") : vignette.remove();
   vignette.addEventListener("load", () => vignette.naturalWidth <= 120 ? essai() : bouton.classList.add("has-thumb"));
   vignette.addEventListener("error", essai);
+  if (document.documentElement.getAttribute("data-leger") === "1") tailles.length = 0;  // light mode (DEC-136): plain card
   const bouton = el("button", { type: "button", class: "video video-play", "aria-label": UI.play + " : " + v.titre },
     vignette,
     el("span", { class: "yt-play", "aria-hidden": "true" }),

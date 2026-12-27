@@ -177,3 +177,10 @@ brouillon `etat-veille-sorties`, à ne jamais publier ni supprimer). Une absence
 La veille ne publie et ne modifie aucun lot ; en panne, elle n'arrête pas le robot ; si un lot est illisible, elle passe
 son tour. Pour qu'elle voie un épisode, l'identifiant de sa publication doit suivre le motif de la série
 (`youtube-humankind-fb16`). Pour surveiller une autre chaîne, ajouter une série.
+
+
+## Corriger un lien dans une description YouTube (27/12/2026)
+
+Une entrée d'une liste de `publication/suppressions/` peut porter `remplacer: {de: "<ancien texte>", par: "<nouveau>"}` au lieu de `reprogrammer`. Le robot remplace ce texte dans la description, **pour une vidéo privée seulement** (une vidéo publique est signalée « NON MODIFIÉE »), sans toucher au titre, aux étiquettes, au statut ni à la date de sortie. Il relit ensuite la vidéo et signale « ERREUR : écart » si autre chose a changé. Coût : environ 52 unités de quota par vidéo. Premier usage : les leçons d'anglais à venir, de `johngab7.github.io/JG-s-Learning-English/` vers `jg-s-learning-english.pages.dev/` (copie Cloudflare du site, ouverte au Cameroun, décision du 24/12).
+
+Vidéos publiques (27/12/2026) : par défaut, seules les vidéos privées sont corrigées. Une liste qui porte `publiques: true` corrige aussi les vidéos publiques, seulement avec l'accord explicite de JG (exemple : `publication/suppressions/2026-12-27-liens-pages-dev-publiques.yaml`). Le contrôle après modification reste le même.

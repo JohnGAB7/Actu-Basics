@@ -529,10 +529,13 @@ def appliquer_suppression(doc: dict, essai: bool, faits: dict | None = None, cle
     faits : vidéos déjà traitées (« <cle>:<compte>:<id> » -> résultat), sautées puis complétées ;
     sert aux suppressions planifiées, refaites à chaque passage jusqu'à réussite."""
     garder = set(doc.get("garder") or [])
+    # « publiques: true » : la liste corrige aussi des vidéos publiques (accord explicite de JG, ex. 27/12/2026).
+    publiques = doc.get("publiques") is True
     lignes, clients, erreurs = [], {}, 0
     for v in doc.get("videos") or []:
         c, vid, titre = v["compte"], v["id"], v["titre"]
-        marque = f"{cle}:{c}:{vid}:{v.get('reprogrammer', 'supprimer')}"
+        action = "remplacer" if "remplacer" in v else v.get("reprogrammer", "supprimer")
+        marque = f"{cle}:{c}:{vid}:{action}"
         if faits is not None and marque in faits:
             continue
         if vid in garder:
@@ -549,6 +552,18 @@ def appliquer_suppression(doc: dict, essai: bool, faits: dict | None = None, cle
                 elif actuel.replace("|", "/").strip() != titre.replace("|", "/").strip():
                     res = f"NON SUPPRIMÉE : titre différent (« {actuel} »)"
                     erreurs += 1
+                elif "remplacer" in v:
+                    # Correction d'un texte de la description (lien), vidéo privée seulement ; le reste ne bouge pas.
+                    de, par = v["remplacer"]["de"], v["remplacer"]["par"]
+                    if essai:
+                        res = (f"remplacerait « {de} » par « {par} »"
+                               + (" (vidéos publiques comprises)" if publiques else " (vidéos privées seulement)"))
+                    elif not c.startswith("youtube"):
+                        res = "ERREUR : remplacement prévu pour YouTube seulement"
+                    else:
+                        res = client.remplacer_dans_description(vid, de, par, privee_seulement=not publiques)
+                    if res.startswith(("ERREUR", "NON MODIFIÉE")):
+                        erreurs += 1
                 elif "reprogrammer" in v:
                     quand = v["reprogrammer"]  # RFC 3339 UTC, ou vide : en attente (privée, sans date)
                     cible = f"programmée le {quand}" if quand else "remise en attente (privée, sans date)"
@@ -567,7 +582,7 @@ def appliquer_suppression(doc: dict, essai: bool, faits: dict | None = None, cle
                 if "quotaExceeded" in res:
                     QUOTA_YOUTUBE["epuise"] = True
                 erreurs += 1
-        if faits is not None and not essai and not res.startswith(("ERREUR", "NON SUPPRIMÉE")):
+        if faits is not None and not essai and not res.startswith(("ERREUR", "NON SUPPRIMÉE", "NON MODIFIÉE")):
             faits[marque] = res
         lien = f"https://www.facebook.com/{vid}" if c.startswith("facebook") else f"https://youtu.be/{vid}"
         lignes.append(f"| {c} | {lien} | {titre.replace('|', '/')} | {res} |")

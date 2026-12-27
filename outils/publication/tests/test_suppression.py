@@ -115,3 +115,83 @@ def test_suppressions_planifiees_une_seule_fois(tmp_path, monkeypatch):
     robot.traiter_planifiees(GH(), t(11), False, str(p))
     assert appels == ["a"] and GH.etat == {}                                            # quota : refait plus tard
     robot.QUOTA_YOUTUBE["epuise"] = False
+
+
+def test_remplacer_un_lien_sans_supprimer(tmp_path, monkeypatch):
+    appels = []
+
+    class F(Faux):
+        def remplacer_dans_description(self, vid, de, par, privee_seulement=True):
+            appels.append((vid, de, par, privee_seulement))
+            return "lien remplacé (1 fois) ; titre, étiquettes, statut et date de sortie inchangés (sans date)"
+
+    monkeypatch.setattr(yt, "YouTube", F)
+    monkeypatch.setattr(robot, "ecrire_resume", lambda t: None)
+    f = tmp_path / "s.yaml"
+    f.write_text(yaml.safe_dump({"videos": [{"compte": "youtube_anglais", "id": "a", "titre": "Ancienne A",
+                                             "remplacer": {"de": "https://x.github.io/", "par": "https://x.pages.dev/"}}]}))
+    Faux.supprimees = []
+    assert robot.cmd_supprimer(str(f), essai=True) == 0 and appels == []
+    assert robot.cmd_supprimer(str(f), essai=False) == 0
+    assert appels == [("a", "https://x.github.io/", "https://x.pages.dev/", True)] and Faux.supprimees == []
+    # « publiques: true » (accord de JG) : les vidéos publiques sont corrigées aussi.
+    appels.clear()
+    f.write_text(yaml.safe_dump({"publiques": True, "videos": [{"compte": "youtube_anglais", "id": "a", "titre": "Ancienne A",
+                                 "remplacer": {"de": "https://x.github.io/", "par": "https://x.pages.dev/"}}]}))
+    assert robot.cmd_supprimer(str(f), essai=False) == 0
+    assert appels == [("a", "https://x.github.io/", "https://x.pages.dev/", False)]
+
+
+class _Rep:
+    def __init__(self, data):
+        self.data = data
+
+    def raise_for_status(self):
+        pass
+
+    def json(self):
+        return self.data
+
+
+class _Session:
+    def __init__(self, video, casser=None):
+        self.video, self.casser, self.puts = video, casser, []
+
+    def get(self, url, params=None, headers=None, timeout=None):
+        return _Rep({"items": [self.video]})
+
+    def put(self, url, params=None, headers=None, data=None, timeout=None):
+        import json
+        corps = json.loads(data)
+        self.puts.append((params, corps))
+        self.video = {**self.video, "snippet": {**corps["snippet"]}}
+        if self.casser:
+            self.video["snippet"]["title"] = "cassé"
+        return _Rep(self.video)
+
+
+def _client(video, casser=None):
+    c = yt.YouTube.__new__(yt.YouTube)
+    c.s = _Session(video, casser)
+    c._h = lambda **k: {}
+    return c
+
+
+def test_remplacer_dans_description_ne_touche_que_le_lien():
+    v = {"snippet": {"title": "T", "categoryId": "27", "tags": ["a"], "description": "Lien : https://g.io/x\nFin"},
+         "status": {"privacyStatus": "private", "publishAt": "2027-01-01T17:00:00Z"}}
+    c = _client(v)
+    res = c.remplacer_dans_description("id", "https://g.io/", "https://p.dev/")
+    assert res.startswith("lien remplacé (1 fois)")
+    params, corps = c.s.puts[0]
+    assert params == {"part": "snippet"} and "status" not in corps
+    assert corps["snippet"] == {"title": "T", "categoryId": "27", "tags": ["a"], "description": "Lien : https://p.dev/x\nFin"}
+
+
+def test_remplacer_refuse_publique_et_signale_un_ecart():
+    pub = {"snippet": {"title": "T", "categoryId": "27", "description": "https://g.io/"}, "status": {"privacyStatus": "public"}}
+    c = _client(pub)
+    assert c.remplacer_dans_description("id", "https://g.io/", "https://p.dev/").startswith("NON MODIFIÉE")
+    assert c.s.puts == []
+    priv = {"snippet": {"title": "T", "categoryId": "27", "description": "https://g.io/"}, "status": {"privacyStatus": "private"}}
+    assert _client(priv, casser=True).remplacer_dans_description("id", "https://g.io/", "https://p.dev/").startswith("ERREUR : écart")
