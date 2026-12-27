@@ -73,3 +73,62 @@ def test_loi_jointe_page_construite_en_fr_et_en(tmp_path, monkeypatch):
     module = (tmp_path / "site" / "proba-16" / "index.html").read_text(encoding="utf-8")
     assert 'href="domaine-loi-jointe/index.html"' in module
     assert (tmp_path / "site" / "assets" / "figures" / "figures.css").is_file()
+
+
+# ---------- Lot 1 du Parcours probabilités (DEC-135) ----------
+FIGURES = builder.RACINE / "site" / "assets" / "figures"
+
+
+def test_somme_deux_variables_calculs():
+    # Uniformes indépendantes sur (0, 1) : F_S(s) = s²/2 si s ≤ 1, 1 − (2 − s)²/2 sinon.
+    assert integrale([F(4, 5), -1], 0, F(4, 5)) == F(8, 25) == F(4, 5) ** 2 / 2  # ∫ (0,8 − x) dx = 0,32
+    coupee = F(2, 5) + integrale([F(7, 5), -1], F(2, 5), 1)  # 0,4 + ∫_{0,4}^{1} (1,4 − x) dx
+    assert coupee == F(41, 50) == 1 - F(3, 5) ** 2 / 2  # 0,82 par les deux chemins
+    assert F(2, 5) + (F(7, 5) - F(1, 2)) - (F(14, 25) - F(2, 25)) == coupee  # 0,4 + 0,9 − 0,48
+    assert 1 - (2 - F(3, 2)) ** 2 / 2 == F(7, 8)  # exercice : 0,875
+    # La convolution est le triangle : aire 1.
+    assert integrale([0, 1], 0, 1) + integrale([2, -1], 1, 2) == 1
+
+
+def test_somme_trois_variables_calculs():
+    # Tranche à hauteur z : (1 − z)²/2 = (1 − 2z + z²)/2 ; empilée de 0 à 1 : 1/6.
+    assert integrale([F(1, 2), -1, F(1, 2)], 0, 1) == F(1, 6)
+    # Exercice : côtés divisés par 2 → volume ÷ 8 ; tranche (1/2 − z)²/2 de 0 à 1/2.
+    assert integrale([F(1, 8), F(-1, 2), F(1, 2)], 0, F(1, 2)) == F(1, 48)
+
+
+def test_min_max_calculs():
+    t = F(7, 10)
+    assert t * t == F(49, 100)  # F_M(0,7) = 0,49
+    assert (1 - F(3, 10)) ** 2 == F(49, 100)  # P(N > 0,3) = 0,49
+    assert 1 - (1 - F(3, 10)) ** 2 == F(51, 100)  # exercice : 0,51
+    assert integrale([0, 2], 0, 1) == 1 and integrale([2, -2], 0, 1) == 1  # densités 2t et 2(1 − t)
+
+
+def test_lois_conditionnelles_calculs():
+    # f(y | x) = 1/(1 − x) sur (x, 1) : aire 1 ; E[Y | X = x] = (1 + x)/2 ; E[X] = 1/2, E[Y] = 3/4.
+    x = F(1, 2)
+    assert (1 - x) * (1 / (1 - x)) == 1 and (1 + x) / 2 == F(3, 4)
+    assert integrale([0, 0, 6, -6], 0, 1) == F(1, 2)  # E[X] = ∫ x · 6x · (1 − x)
+    assert (1 + F(1, 2)) / 2 == integrale([0, 0, 0, 3], 0, 1) == F(3, 4)  # deux chemins pour E[Y]
+    y = F(3, 5)
+    assert 2 / y ** 2 * y ** 3 / 3 == 2 * y / 3 == F(2, 5)  # exercice : E[X | Y = 0,6] = 0,4
+
+
+def test_toutes_les_figures_declarees_existent_et_sont_bilingues():
+    import re
+    declarees = set()
+    for lab in ("probabilites", "mathematiques", "statistique", "actuariat"):
+        p = yaml.safe_load((builder.RACINE / "contenus" / lab / "parcours.yaml").read_text(encoding="utf-8"))
+        for d in p["domaines"]:
+            for m in d["modules"]:
+                for a in m.get("animations", []):
+                    declarees.add(a["figure"])
+    assert {"loi-jointe", "somme-deux-variables", "somme-trois-variables", "min-max", "lois-conditionnelles"} <= declarees
+    for nom in declarees - {"loi-jointe"}:
+        js = (FIGURES / f"{nom}.js").read_text(encoding="utf-8")
+        assert f'ABFig.monter("{nom}"' in js
+        assert "Actu-Basics Assurance" in js and "Actu-Basics Insurance" in js, nom  # entreprise fictive annoncée
+        assert "fictive" in js and "fictional" in js, nom
+        assert js.count("{t: ") % 2 == 0 and "\\\\cdot" not in js, nom  # autant d'étapes en FR et EN ; signe ×
+        assert re.search(r"exo: \{reponse:", js), nom  # chaque figure finit par un exercice corrigé
