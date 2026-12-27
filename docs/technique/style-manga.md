@@ -204,6 +204,7 @@ mieux qu'une image fixe (DEC-062), jamais pour décorer.
 | `aire_rectangles` | aire sous x², de 0 à `b`, par des rectangles de plus en plus fins | nombre de `n` + 2 | `b`, `n` (2 à 4 valeurs, de 2 à 60) |
 | `aire_substitution` | changement de variable u = x² : chaque bande d'aire se retrouve, égale, en u | 4 | `b`, `bandes` |
 | `domaine_tranches` | triangle 0 ≤ y ≤ x ≤ `c` balayé dans les deux ordres d'intégration | 4 | `c` |
+| `loi_jointe` | loi d'un couple (X, Y) : support construit inégalité par inégalité (frontière stricte en pointillé orange, incluse en trait plein), points tests, tranche or qui donne la marginale de X et trace sa courbe, contrôle de la masse, événement en or et sa probabilité, puis l'autre ordre d'intégration avec ses coupures (DEC-133, DEC-134) ; tout est recalculé en fractions exactes (`jointes_calcul.py`), la fiche n'écrit aucun résultat | 3, plus 1 par option (`points`, `evenement`, `deux_ordres`) | `densite` (polynôme en x et y : "6x", "24xy"), `support` ("0 < x < y < 1", ou inégalités séparées par des virgules ; convexe et borné), `points` (au plus 3), `evenement` ("x + y < 1"), `nom_evenement`, `deux_ordres` (vrai par défaut avec un événement), `tex_densite`, `tex_marginale` |
 | `jacobien_grille` | grille déformée par une application linéaire ; le carré unité devient un parallélogramme | 4 | `matrice` [[a, b], [c, d]], `axe_x`, `axe_y` |
 | `cases_polaires` | cases (r, θ) égales qui deviennent des cases d'aire r dr dθ | 4 | `rayon` |
 | `cloche_aire` | aire sous exp(-x²/2), compteur, puis division par √2π | 4 | aucune |
