@@ -86,3 +86,27 @@ Les vidéos 1 à 26 couvrent tout le programme de l'examen P (programme de mars 
 | 48 | Problèmes de synthèse : probabilité avancée et processus stochastiques | Mixed problems: advanced probability and stochastic processes | problèmes de niveau examen universitaire et partie probabilités de MAS-I | 27 à 47 |
 
 Total du parcours : **48 vidéos**. Avec les Parcours mathématiques (analyse, mesure, intégrale de Lebesgue) et statistique, on couvre les cours de probabilités d'un baccalauréat en statistique ou en actuariat, plus une introduction au calcul stochastique utile aux métiers quantitatifs. La théorie de la ruine de Cramér-Lundberg est enseignée au Parcours actuariel (vidéo 50).
+
+## Volet master : probabilités avancées (vidéos 49 à 61)
+
+**Statut : volet master proposé le 27/12/2026 par le fil « Présenter le programme de chaque parcours », à la suite de la question de JG (« On pouvait même aller jusqu'au master universitaire non ? »), à valider par JG.** Ce volet est séparé du volet baccalauréat, qui n'est pas encore validé non plus ; il se regarde après lui.
+
+Comparé au contenu habituel d'un master de probabilités (en France, par exemple les masters « Probabilités et modèles aléatoires » ou « Probabilités et finance » ; au Canada, les cours de probabilités des maîtrises en mathématiques) : martingales, grandes déviations, processus de Lévy, calcul stochastique complet, Girsanov, équations différentielles stochastiques, contrôle stochastique, concentration de la mesure et théorie des méthodes de Monte-Carlo.
+
+| N° | Titre (FR) | Title (EN) | Prérequis |
+|---:|---|---|---|
+| 49 | Martingales à temps discret : inégalités de Doob, convergence et uniforme intégrabilité | Discrete-time martingales: Doob's inequalities, convergence and uniform integrability | 43, Mathématiques 43 |
+| 50 | Chaînes de Markov sur un espace général et temps de mélange | Markov chains on general state spaces and mixing times | 38, 49 |
+| 51 | Grandes déviations : théorème de Cramér | Large deviations: Cramér's theorem | 28, 31 |
+| 52 | Processus de Lévy et processus à sauts | Lévy processes and jump processes | 39, 44 |
+| 53 | Calcul stochastique : semimartingales et formule d'Itô à plusieurs dimensions | Stochastic calculus: semimartingales and the multidimensional Itô formula | 45, 49 |
+| 54 | Théorème de Girsanov et changement de probabilité | Girsanov's theorem and change of measure | 53, Mathématiques 43 |
+| 55 | Équations différentielles stochastiques : existence, unicité et formule de Feynman-Kac | Stochastic differential equations: existence, uniqueness and the Feynman-Kac formula | 46, 53, Mathématiques 45 |
+| 56 | Diffusions, générateur infinitésimal et problèmes de martingale | Diffusions, infinitesimal generators and martingale problems | 40, 55 |
+| 57 | Contrôle stochastique et équation de Hamilton-Jacobi-Bellman | Stochastic control and the Hamilton-Jacobi-Bellman equation | 56, Mathématiques 47 |
+| 58 | Mouvement brownien approfondi : caractérisation de Lévy et temps local | Brownian motion in depth: Lévy's characterization and local time | 53 |
+| 59 | Concentration de la mesure et probabilités en grande dimension | Concentration of measure and high-dimensional probability | 28, 32 |
+| 60 | Théorie des méthodes de Monte-Carlo par chaînes de Markov : convergence et couplage | Theory of Markov chain Monte Carlo: convergence and coupling | 50 |
+| 61 | Problèmes de synthèse : probabilités de niveau master | Mixed problems: master's level probability | 49 à 60 |
+
+Total du volet : **13 vidéos**. Qui enseigne quoi : la théorie (Itô, Girsanov, équations différentielles stochastiques) est ici ; son usage pour les taux d'intérêt et les passifs d'assurance est à l'Actuariat (80, 83) ; la résolution numérique des équations aux dérivées partielles est aux Mathématiques (45).

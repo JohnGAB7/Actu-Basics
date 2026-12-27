@@ -183,3 +183,32 @@ Ce qui manquait après la vidéo 20 : la fin de l'examen FM (duration, convexit�
 | 76 | Projet de fin de parcours : le contrat d'épargne-pension de Marvette, de la tarification à la solvabilité | synthèse | 1 à 75 |
 
 Total du parcours : **76 vidéos**. Avec les Parcours probabilités (examen P), statistique (SRM, MAS-I, MAS-II, VEE Statistique mathématique) et mathématiques, cela couvre les examens préliminaires de la SOA et de la CAS, les cours d'un baccalauréat en actuariat et une introduction à chaque spécialité. Ce qui reste hors du parcours : l'approfondissement complet des examens de fellowship (FSA, FCAS 7 à 9), qui dépend de la spécialité choisie et pourra faire l'objet d'un parcours par spécialité ; le diplôme et les stages eux-mêmes. Les blocs VEE (70 à 73) pourront devenir le futur Parcours finance (DEC-114).
+
+## 8. Volet master : actuariat avancé (vidéos 77 à 94)
+
+**Statut : volet master proposé le 27/12/2026 par le fil « Présenter le programme de chaque parcours », à la suite de la question de JG (« On pouvait même aller jusqu'au master universitaire non ? »), à valider par JG.** Ce volet est séparé du volet baccalauréat, qui n'est pas encore validé non plus ; il se regarde après lui.
+
+Comparé au contenu habituel d'une maîtrise en actuariat (au Canada, par exemple à l'Université Laval, à l'UQAM ou à l'Université de Montréal ; en France, les masters d'actuariat comme ceux de l'ISFA ou de l'ENSAE) et aux examens de fellowship (FSA, FCAS) et au titre CERA : théorie du risque, dépendance, mortalité stochastique, évaluation cohérente avec le marché, Solvabilité II, modèles de taux, crédit, réassurance et catastrophes, apprentissage automatique, provisionnement stochastique, gestion des risques d'entreprise et mémoire.
+
+| N° | Titre (FR) | Title (EN) | Prérequis |
+|---:|---|---|---|
+| 77 | Ordres stochastiques et comparaison des risques | Stochastic orders and comparing risks | 49, Probabilités 28 |
+| 78 | Dépendance des risques en assurance : copules, agrégation et risque systémique | Dependence between insurance risks: copulas, aggregation and systemic risk | 64, Statistique 76 |
+| 79 | Mortalité stochastique : modèle de Cairns-Blake-Dowd et risque de longévité | Stochastic mortality: the Cairns-Blake-Dowd model and longevity risk | 54, Statistique 137 |
+| 80 | Évaluation cohérente avec le marché des passifs d'assurance et des options cachées | Market-consistent valuation of insurance liabilities and embedded options | 57, 62, Probabilités 54 |
+| 81 | Solvabilité II : meilleure estimation, formule standard et modèle interne | Solvency II: best estimate, standard formula and internal models | 64, 80 |
+| 82 | Générateurs de scénarios économiques et gestion actif-passif stochastique | Economic scenario generators and stochastic asset-liability management | 23, 83 |
+| 83 | Modèles de taux d'intérêt : Vasicek, Cox-Ingersoll-Ross, Hull-White et modèle de marché | Interest rate models: Vasicek, Cox-Ingersoll-Ross, Hull-White and the market model | 62 ; théorie : Probabilités 55 |
+| 84 | Risque de crédit et dérivés de crédit | Credit risk and credit derivatives | 83, Probabilités 52 |
+| 85 | Réassurance avancée et transfert alternatif de risque : obligations catastrophe et titrisation | Advanced reinsurance and alternative risk transfer: catastrophe bonds and securitization | 40, 49 |
+| 86 | Assurance des catastrophes naturelles et modélisation des événements extrêmes | Natural catastrophe insurance and extreme event modeling | 85, Statistique 89 |
+| 87 | Tarification par apprentissage automatique : modèles de boosting, réseaux et équité | Machine learning pricing: boosting, neural networks and fairness | 52, Statistique 84, 140 |
+| 88 | Provisionnement stochastique avancé : modèles bayésiens et modèles individuels de sinistres | Advanced stochastic reserving: Bayesian and individual claims models | 53, Statistique 132 |
+| 89 | Crédibilité avancée : modèles hiérarchiques et lien avec les modèles mixtes | Advanced credibility: hierarchical models and the link with mixed models | 43, Statistique 134 |
+| 90 | Santé et invalidité : modèles multi-états avancés | Health and disability: advanced multistate models | 34, Statistique 136 |
+| 91 | Retraite : financement stochastique et gestion actif-passif d'un régime | Pensions: stochastic funding and plan asset-liability management | 68, 82 |
+| 92 | Gestion des risques d'entreprise avancée : allocation du capital et appétit pour le risque | Advanced enterprise risk management: capital allocation and risk appetite | 67, 78 |
+| 93 | Projet de science des données actuarielle sur un vrai jeu de données public | Actuarial data science project on a real public dataset | 87, 88 |
+| 94 | Mémoire de master en actuariat | Master's thesis in actuarial science | 77 à 93 |
+
+Total du volet : **18 vidéos**. Qui enseigne quoi : les copules sont présentées en Statistique (76) et appliquées ici (78) ; les modèles de taux reposent sur la théorie des Probabilités (55) ; les valeurs extrêmes viennent de la Statistique (89). Le volet baccalauréat traite le cadre canadien (64 à 66) ; ce volet ajoute Solvabilité II, le cadre européen.
