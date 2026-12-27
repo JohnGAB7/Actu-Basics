@@ -1,0 +1,562 @@
+# Parcours actuariel (DEC-086, suite DEC-131), vidéo 23 : « Adossement des flux et immunisation ».
+# BROUILLON. Écrite le 27/12/2026 par le fil « Concevoir les leçons » (tout le Parcours actuariel à ce fil, Shorts
+# compris ; vidéos 21 à 26 lancées avec l'accord de JG du 27/12, 2 h 30 ; plan de la PR #442).
+# Règles appliquées : DEC-119 (démonstrations à la craie, calculs au crayon, graphiques en vectoriel), DEC-120 (signe ×,
+# aucune étape supposée connue), DEC-123 (écriture silencieuse), DEC-124 (démonstrations découpées pour rester lisibles).
+# Neuf dans la vidéo : animation vectorielle `surplus_redington` (actifs et passif selon le taux, puis surplus qui a un
+# minimum nul au taux initial) ; démonstrations écrites de l'adossement exact (en partant de la dernière date), des
+# conditions de Redington, des poids de deux zéro-coupons et de l'immunisation complète (minimum global).
+# Compétences : construire un adossement exact de flux, poser et vérifier les trois conditions de Redington, calculer
+# les deux placements qui immunisent un engagement, et reconnaître une immunisation complète.
+# Prérequis enseignés avant : vidéo 7 (obligations), vidéo 21 (duration, portefeuille), vidéo 22 (convexité, ordre 2,
+# haltère et concentré), Mathématiques 6 (variations, minimum, convexité d'une fonction).
+# Vidéo précédente : « Convexité » (vidéo 22). Vidéo suivante : « Swaps de taux d'intérêt » (vidéo 24).
+# Fil rouge : Lina protège un engagement d'Actu-Basics Assurance, entreprise fictive, avec John.
+# Voix narratrice (DEC-088) : elle parle des personnages, jamais en leur nom ; bouches immobiles.
+id: 2026-12-manga-act-a1s08-immunisation
+type_fiche: manga
+langues: [fr, en]
+competence:
+  fr: "Construire un adossement exact de flux, vérifier les conditions de Redington, calculer les placements qui immunisent un engagement et reconnaître une immunisation complète"
+  en: "Build an exact cash flow match, check Redington's conditions, compute the investments that immunize a liability and recognize full immunization"
+validation:
+  statut: brouillon
+
+editions:
+  fr:
+    titre: "Immunisation : adossement des flux, Redington, immunisation complète | Parcours actuariel 23"
+    miniature: "Surplus ≥ 0"
+    description: >-
+      Séance A1 s08 du Parcours actuariel, du niveau bac jusqu'aux examens professionnels d'actuariat (examen FM de la
+      Society of Actuaries). Un assureur doit payer 10 000 dans dix ans : comment placer son argent pour ne rien perdre,
+      que les taux montent ou baissent ? Tu construis un adossement exact des flux, tu démontres au tableau les trois
+      conditions de Redington, tu vois sur un graphique animé le surplus toucher zéro sans jamais passer dessous, puis
+      tu calcules une immunisation complète comme à l'examen. Exemples fictifs d'Actu-Basics Assurance, entreprise
+      fictive. Définitions formelles, démonstrations écrites à la main, exemples résolus pas à pas, erreurs fréquentes
+      et exercices corrigés jusqu'au type examen.
+    hashtags: ["#actuariat", "#immunisation", "#duration", "#examenFM", "#manga"]
+  en:
+    titre: "Immunization: cash flow matching, Redington, full immunization | Actuarial path 23"
+    miniature: "Surplus ≥ 0"
+    description: >-
+      Session A1 s08 of the Actuarial path, from high school to professional actuarial exams (Society of Actuaries Exam
+      FM). An insurer must pay 10,000 in ten years: how should it invest its money to lose nothing, whether rates rise
+      or fall? You build an exact cash flow match, prove on the blackboard Redington's three conditions, watch on an
+      animated chart the surplus touch zero without ever going below, then compute a full immunization as in the exam.
+      Fictional examples from Actu-Basics Insurance, a fictional company. Formal definitions, handwritten proofs, worked
+      examples step by step, common mistakes and solved exercises up to exam level.
+    hashtags: ["#actuarial", "#immunization", "#duration", "#examFM", "#manga"]
+
+pages:
+  # ------------------------------------------------------------------ ouverture
+  - type: scene
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    bruitages: [{nom: jingle, a: [-1, 0.0], volume: 2.5}]
+    pause_debut: 3.0
+    opacite_decor: 0.65
+    profondeur: 30
+    objets: [{nom: dossier-cadenas, x: 1000, y: 620, hauteur: 240, anim: trace, a: [1, 0.2]}]
+    persos: [{nom: john-salue, x: 330, hauteur: 600}, {nom: lina-reflechie, x: 1620, hauteur: 560, a: [1, 0.0]}]
+    bulles:
+      - {texte: {fr: "Taux en hausse ou en baisse : rien à perdre ?", en: "Rates up or down: nothing to lose?"}, x: 1000, y: 210, largeur: 640, a: [2, 0.2], queue: [0.8, 1.2]}
+    cartouche: {texte: {fr: "Placer l'argent pour qu'il suive l'engagement", en: "Investing the money so that it follows the liability"}, a: [3, 0.0]}
+    voix:
+      fr: ["Bonjour et bienvenue dans le parcours actuariel d'Actu-Basics ! Avec John, notre actuaire, on continue les mathématiques financières de l'examen FM.",
+           "Chez Actu-Basics Assurance, une entreprise fictive, Lina doit payer dix mille euros dans dix ans à un assuré. Elle a aujourd'hui juste assez pour cela, au taux de cinq pour cent.",
+           "Si les taux bougent, la valeur de ses placements bouge, et celle de son engagement aussi. Peut-elle placer son argent pour ne rien perdre, que les taux montent ou baissent ?",
+           "Dans cette séance, on répond avec la duration et la convexité des vidéos vingt et un et vingt-deux : c'est l'immunisation."]
+      en: ["Hello and welcome to the Actu-Basics actuarial path! With John, our actuary, we continue the financial mathematics of Exam FM.",
+           "At Actu-Basics Insurance, a fictional company, Lina must pay ten thousand euros in ten years to a policyholder. Today she has just enough for it, at a rate of five percent.",
+           "If rates move, the value of her investments moves, and so does that of her liability. Can she invest her money so as to lose nothing, whether rates rise or fall?",
+           "In this session, we answer with the duration and convexity of videos twenty-one and twenty-two: this is immunization."]
+
+  - type: scene
+    titre: {fr: "LA QUESTION D'EXAMEN", en: "THE EXAM QUESTION"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Engagement : 1 000 dans 4 ans · taux effectif 6 %", en: "Liability: 1,000 in 4 years · effective rate 6%"}, a: [0, 0.4]}
+      - {texte: {fr: "Placements : zéro-coupons à 1 an et à 6 ans", en: "Investments: zero-coupon bonds at 1 year and 6 years"}, a: [0, 2.0]}
+      - {texte: {fr: "Montants à placer pour une immunisation complète ?", en: "Amounts to invest for full immunization?"}, a: [1, 0.1]}
+    persos: [{nom: cubo-montre, x: 1700, hauteur: 380}]
+    voix:
+      fr: ["À la fin de cette vidéo, tu sauras résoudre ce problème de type examen. Un assureur doit payer mille dans quatre ans, et le taux effectif annuel est de six pour cent. Il peut acheter des zéro-coupons à un an et à six ans.",
+           "Quels montants doit-il prévoir à chaque échéance pour que son surplus ne devienne jamais négatif, quel que soit le nouveau taux ? On le résoudra ensemble à la fin."]
+      en: ["By the end of this video, you will solve this exam-style problem. An insurer must pay one thousand in four years, and the annual effective rate is six percent. It can buy zero-coupon bonds at one year and at six years.",
+           "What amounts must it plan at each maturity so that its surplus never becomes negative, whatever the new rate? We will solve it together at the end."]
+
+  - type: scene
+    decor: bureau-assurance
+    opacite_decor: 0.35
+    persos: [{nom: cubo-face, x: 960, hauteur: 520}]
+    bulles: [{texte: {fr: "Prérequis : vidéos 7, 21 et 22, et Mathématiques 6 !", en: "Prerequisite: videos 7, 21 and 22, and Mathematics 6!"}, x: 960, y: 230, largeur: 700, a: [0, 0.2]}]
+    voix:
+      fr: ["Pour cette séance, il te faut les obligations de la vidéo sept, la duration d'un portefeuille de la vidéo vingt et un, et la convexité de la vidéo vingt-deux, avec la formule d'ordre deux. On cherchera aussi le minimum d'une fonction, comme dans la vidéo six du parcours mathématiques. Tout le reste sera défini ici."]
+      en: ["For this session, you need the bonds of video seven, the duration of a portfolio from video twenty-one, and the convexity of video twenty-two, with the second-order formula. We will also look for the minimum of a function, as in video six of the mathematics path. Everything else will be defined here."]
+
+  - type: scene
+    titre: {fr: "AU PROGRAMME", en: "WHAT YOU WILL LEARN"}
+    x_liste: 880
+    liste:
+      - {texte: {fr: "L'adossement exact des flux", en: "Exact cash flow matching"}, a: [1, 0.0]}
+      - {texte: {fr: "Les trois conditions de Redington", en: "Redington's three conditions"}, a: [2, 0.0]}
+      - {texte: {fr: "L'immunisation complète", en: "Full immunization"}, a: [3, 0.0]}
+      - {texte: {fr: "Le problème d'examen", en: "The exam problem"}, a: [4, 0.0]}
+    persos: [{nom: john-presente, x: 370, hauteur: 520}]
+    voix:
+      fr: ["Voici les quatre chapitres de cette séance.",
+           "Un, l'adossement exact : acheter des titres qui paient exactement ce que l'on doit.",
+           "Deux, l'immunisation de Redington, qui protège contre de petits mouvements de taux.",
+           "Trois, l'immunisation complète, qui protège contre tous les mouvements d'un taux unique.",
+           "Quatre, le problème d'examen du début, et les limites de la méthode."]
+      en: ["Here are the four chapters of this session.",
+           "One, exact matching: buying securities that pay exactly what we owe.",
+           "Two, Redington immunization, which protects against small rate movements.",
+           "Three, full immunization, which protects against all movements of a single rate.",
+           "Four, the exam problem from the start, and the limits of the method."]
+
+  # ------------------------------------------------------------------ chapitre 1 · adossement exact
+  - type: scene
+    titre: {fr: "CHAPITRE 1", en: "CHAPTER 1"}
+    sous_titre: {fr: "l'adossement exact des flux", en: "exact cash flow matching"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: contrat, x: 1000, y: 620, hauteur: 230, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-presente, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Recevoir ce que l'on doit, le jour où on le doit", en: "Receive what we owe, on the day we owe it"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre un, l'adossement exact. La protection la plus simple consiste à acheter des titres qui paient, à chaque date, exactement le montant que l'on doit verser.",
+           "Alors, quel que soit le taux, chaque paiement est couvert par un encaissement le même jour. Le taux ne joue plus aucun rôle."]
+      en: ["Let us move on to chapter one, exact matching. The simplest protection is to buy securities that pay, at each date, exactly the amount we must pay out.",
+           "Then, whatever the rate, each payment is covered by an inflow on the same day. The rate no longer plays any role."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "adossement exact", en: "exact matching"}
+    hypotheses:
+      fr: "Un engagement verse L(t) aux dates t. Un adossement exact est un portefeuille de titres dont les flux A(t)\nsont égaux aux paiements à chaque date. On le construit en partant de la dernière date :"
+      en: "A liability pays L(t) at times t. An exact match is a portfolio of securities whose cash flows A(t)\nare equal to the payments at every date. We build it starting from the last date:"
+    formule: 'A_{t}=L_{t}\ \text{pour tout }t\qquad\Rightarrow\qquad A(i)-L(i)=0\ \text{pour tout }i'
+    lecture: {fr: "Le titre le plus long paie aussi des coupons aux dates plus proches : on les déduit ensuite", en: "The longest security also pays coupons at closer dates: we deduct them next"}
+    voix:
+      fr: ["Définition. Un engagement verse L t aux dates t. Un adossement exact est un portefeuille de titres dont les flux A t sont égaux aux paiements L t, à chaque date. Alors la valeur des actifs moins celle du passif vaut zéro, pour tous les taux.",
+           "Dit simplement, on achète d'abord le titre qui couvre le dernier paiement. Il verse aussi des coupons aux dates plus proches : on les déduit des paiements restants, puis on recommence avec la date précédente."]
+      en: ["Definition. A liability pays L t at times t. An exact match is a portfolio of securities whose cash flows A t are equal to the payments L t, at every date. Then the value of the assets minus that of the liability is zero, for every rate.",
+           "Put simply, we first buy the security that covers the last payment. It also pays coupons at closer dates: we deduct them from the remaining payments, then start again with the previous date."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 1.1", en: "EXAMPLE 1.1"}
+    sous_titre: {fr: "payer 1 000 dans un an et 2 000 dans deux ans", en: "paying 1,000 in one year and 2,000 in two years"}
+    cartouche: {fr: "Titres : obligation à 2 ans, coupon annuel 5 % · zéro-coupon à 1 an", en: "Securities: 2-year bond, 5% annual coupon · 1-year zero-coupon bond"}
+    taille: 48
+    lignes:
+      - {tex: {fr: '\text{date 2 : }F\times 1{,}05=2\,000\ \Rightarrow\ F=1\,904{,}76', en: '\text{time 2: }F\times 1.05=2{,}000\ \Rightarrow\ F=1{,}904.76'}, a: [1, 0.2]}
+      - {tex: {fr: '\text{coupon à la date 1 : }0{,}05\times 1\,904{,}76=95{,}24', en: '\text{coupon at time 1: }0.05\times 1{,}904.76=95.24'}, a: [2, 0.2]}
+      - {tex: {fr: '\text{date 1 : }Z=1\,000-95{,}24=904{,}76', en: '\text{time 1: }Z=1{,}000-95.24=904.76'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'F=1\,904{,}76\ ;\ Z=904{,}76', en: 'F=1{,}904.76;\ Z=904.76'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Date 1 : 95,24 + 904,76 = 1 000", en: "Time 1: 95.24 + 904.76 = 1,000"}
+    voix:
+      fr: ["Exemple résolu. Lina doit payer mille euros dans un an et deux mille dans deux ans. Elle peut acheter une obligation à deux ans, de coupon annuel cinq pour cent, et un zéro-coupon à un an.",
+           "On commence par la dernière date. Seule l'obligation paie à la date deux : son nominal F plus le dernier coupon, soit F fois un virgule zéro cinq. Pour couvrir deux mille, F vaut deux mille divisé par un virgule zéro cinq, mille neuf cent quatre virgule septante-six.",
+           "Cette obligation verse aussi un coupon à la date un : cinq pour cent de mille neuf cent quatre virgule septante-six, soit nonante-cinq virgule vingt-quatre.",
+           "Il reste à couvrir, à la date un, mille moins nonante-cinq virgule vingt-quatre, soit neuf cent quatre virgule septante-six : c'est le nominal du zéro-coupon. Chaque paiement est couvert au centime près, quel que soit le taux."]
+      en: ["Worked example. Lina must pay one thousand euros in one year and two thousand in two years. She can buy a two-year bond, with a five percent annual coupon, and a one-year zero-coupon bond.",
+           "We start with the last date. Only the bond pays at time two: its face value F plus the last coupon, that is F times one point zero five. To cover two thousand, F is two thousand divided by one point zero five, one thousand nine hundred and four point seven six.",
+           "This bond also pays a coupon at time one: five percent of one thousand nine hundred and four point seven six, which is ninety-five point two four.",
+           "What remains to cover at time one is one thousand minus ninety-five point two four, that is nine hundred and four point seven six: this is the face value of the zero-coupon bond. Each payment is covered to the cent, whatever the rate."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Commencer par la date 1 ?", en: "Start with time 1?"}
+    faux: {fr: 'Z=1\,000\quad\text{puis}\quad F=2\,000\div 1{,}05\ \Rightarrow\ \text{date 1 : }1\,095{,}24', en: 'Z=1{,}000\quad\text{then}\quad F=2{,}000\div 1.05\ \Rightarrow\ \text{time 1: }1{,}095.24'}
+    explication: {fr: '\text{le coupon de l''obligation tombe aussi à la date 1}', en: '\text{the bond coupon also falls at time 1}'}
+    cartouche: {fr: "On part toujours de la dernière date, puis on déduit les coupons déjà reçus.", en: "We always start from the last date, then deduct the coupons already received."}
+    correction: {fr: 'F=1\,904{,}76\quad\text{puis}\quad Z=1\,000-95{,}24=904{,}76', en: 'F=1{,}904.76\quad\text{then}\quad Z=1{,}000-95.24=904.76'}
+    voix:
+      fr: ["Erreur fréquente. On couvre d'abord la date un avec un zéro-coupon de mille, puis la date deux avec l'obligation. Mais le coupon de l'obligation arrive aussi à la date un : on reçoit mille nonante-cinq virgule vingt-quatre, trop d'argent placé pour rien.",
+           "On part toujours de la dernière date : l'obligation d'abord, puis le zéro-coupon pour ce qui manque, neuf cent quatre virgule septante-six."]
+      en: ["Common mistake. We first cover time one with a zero-coupon bond of one thousand, then time two with the bond. But the bond coupon also arrives at time one: we receive one thousand and ninety-five point two four, too much money invested for nothing.",
+           "We always start from the last date: the bond first, then the zero-coupon bond for what is missing, nine hundred and four point seven six."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 1.1 · application", en: "exercise 1.1 · application"}
+    pause: 8
+    enonce:
+      fr: "Payer 500 dans 1 an, 500 dans 2 ans, 1 500 dans 3 ans.\nTitres : obligation à 3 ans, coupon 4 % ; zéro-coupons à 1 an et à 2 ans. Nominaux ?"
+      en: "Pay 500 in 1 year, 500 in 2 years, 1,500 in 3 years.\nSecurities: 3-year bond, 4% coupon; zero-coupon bonds at 1 year and 2 years. Face values?"
+    lignes:
+      - {tex: {fr: 'F=1\,500\div 1{,}04=1\,442{,}31\qquad\text{coupon : }57{,}69', en: 'F=1{,}500\div 1.04=1{,}442.31\qquad\text{coupon: }57.69'}, a: [1, 0.3]}
+      - {tex: {fr: 'Z_{2}=500-57{,}69=442{,}31', en: 'Z_{2}=500-57.69=442.31'}, a: [2, 0.3]}
+      - {tex: {fr: 'Z_{1}=500-57{,}69=442{,}31', en: 'Z_{1}=500-57.69=442.31'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '1\,442{,}31\ ;\ 442{,}31\ ;\ 442{,}31', en: '1{,}442.31;\ 442.31;\ 442.31'}}
+    voix:
+      fr: ["À toi de jouer ! Il faut payer cinq cents dans un an, cinq cents dans deux ans et mille cinq cents dans trois ans. On dispose d'une obligation à trois ans de coupon quatre pour cent, et de zéro-coupons à un an et à deux ans. Quels nominaux acheter ? Mets la vidéo sur pause.",
+           "Date trois : seule l'obligation paie, F fois un virgule zéro quatre. Donc F vaut mille cinq cents divisé par un virgule zéro quatre, soit mille quatre cent quarante-deux virgule trente et un, et son coupon vaut cinquante-sept virgule soixante-neuf.",
+           "Date deux : il manque cinq cents moins le coupon, soit quatre cent quarante-deux virgule trente et un, à couvrir par le zéro-coupon à deux ans.",
+           "Date un : de même, quatre cent quarante-deux virgule trente et un, par le zéro-coupon à un an.",
+           "Chaque date reçoit exactement ce qu'elle doit. Bravo si tu as trouvé !"]
+      en: ["Your turn! We must pay five hundred in one year, five hundred in two years and one thousand five hundred in three years. We have a three-year bond with a four percent coupon, and zero-coupon bonds at one year and two years. Which face values should we buy? Pause the video.",
+           "Time three: only the bond pays, F times one point zero four. So F is one thousand five hundred divided by one point zero four, which is one thousand four hundred and forty-two point three one, and its coupon is fifty-seven point six nine.",
+           "Time two: what is missing is five hundred minus the coupon, that is four hundred and forty-two point three one, covered by the two-year zero-coupon bond.",
+           "Time one: likewise, four hundred and forty-two point three one, with the one-year zero-coupon bond.",
+           "Each date receives exactly what it owes. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 2 · Redington
+  - type: scene
+    titre: {fr: "CHAPITRE 2", en: "CHAPTER 2"}
+    sous_titre: {fr: "les trois conditions de Redington", en: "Redington's three conditions"}
+    decor: bureau-executif
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: tablette-graphique, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-determine, x: 330, hauteur: 560}, {nom: lina-surprise, x: 1640, hauteur: 520, a: [1, 0.0]}]
+    bulles: [{texte: {fr: "Pas de titre à 10 ans : que faire ?", en: "No 10-year security: what now?"}, x: 1200, y: 300, largeur: 520, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre deux. Souvent, on ne trouve pas de titre qui paie exactement à la bonne date. Lina n'a que des zéro-coupons à cinq ans et à quinze ans pour son engagement à dix ans.",
+           "Elle ne peut pas adosser exactement. Mais elle peut faire en sorte que ses placements réagissent aux taux comme son engagement, et un peu mieux."]
+      en: ["Let us move on to chapter two. Often, there is no security that pays exactly on the right date. Lina only has zero-coupon bonds at five and fifteen years for her ten-year liability.",
+           "She cannot match exactly. But she can make her investments react to rates like her liability, and a little better."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "immunisation de Redington", en: "Redington immunization"}
+    hypotheses:
+      fr: "A(i) est la valeur des actifs, L(i) celle du passif, S(i) = A(i) − L(i) le surplus. Le portefeuille est immunisé\nau taux i (Redington) si les trois conditions suivantes sont réunies :"
+      en: "A(i) is the value of the assets, L(i) that of the liability, S(i) = A(i) − L(i) the surplus. The portfolio is immunized\nat the rate i (Redington) if the three following conditions hold:"
+    formule: 'A(i)=L(i)\qquad D_{A}=D_{L}\qquad C_{A}>C_{L}'
+    lecture: {fr: "Mêmes valeurs, mêmes durations, et des actifs plus convexes que le passif", en: "Same values, same durations, and assets more convex than the liability"}
+    voix:
+      fr: ["Définition. A de i est la valeur des actifs au taux i, L de i celle du passif, et S de i, leur différence, est le surplus. Le portefeuille est immunisé au sens de Redington si trois conditions sont réunies : la valeur des actifs égale celle du passif ; la duration des actifs égale celle du passif ; et la convexité des actifs est plus grande que celle du passif.",
+           "Dit simplement, au taux d'aujourd'hui, les actifs paient l'engagement, ils réagissent aux taux à la même vitesse, et leur courbe est plus courbée. Alors, pour un petit mouvement de taux, dans un sens ou dans l'autre, le surplus devient positif."]
+      en: ["Definition. A of i is the value of the assets at rate i, L of i that of the liability, and S of i, their difference, is the surplus. The portfolio is immunized in Redington's sense if three conditions hold: the value of the assets equals that of the liability; the duration of the assets equals that of the liability; and the convexity of the assets is greater than that of the liability.",
+           "Put simply, at today's rate, the assets pay for the liability, they react to rates at the same speed, and their curve is more curved. Then, for a small rate movement, in either direction, the surplus becomes positive."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi ces trois conditions", en: "why these three conditions"}
+    enonce: {fr: "Vidéo 22 : variation environ égale à pente × h + 1/2 × dérivée seconde × h², pour un petit choc h. On l'applique au surplus S.", en: "Video 22: change about equal to slope × h + 1/2 × second derivative × h², for a small shock h. We apply it to the surplus S."}
+    lignes:
+      - {tex: 'S(i+h)\approx S(i)+S^{\prime}(i)\times h+\dfrac{1}{2}\times S^{\prime\prime}(i)\times h^{2}'}
+      - {tex: {fr: 'A=L\ \Rightarrow\ S(i)=0\qquad D_{A}=D_{L}\ \Rightarrow\ S^{\prime}(i)=0', en: 'A=L\ \Rightarrow\ S(i)=0\qquad D_{A}=D_{L}\ \Rightarrow\ S^{\prime}(i)=0'}}
+      - {tex: 'C_{A}>C_{L}\ \Rightarrow\ S^{\prime\prime}(i)=(C_{A}-C_{L})\times L>0'}
+      - {tex: 'S(i+h)\approx\dfrac{1}{2}\times S^{\prime\prime}(i)\times h^{2}>0', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. La formule d'ordre deux de la vidéo vingt-deux vaut pour toute fonction dérivable deux fois. On l'applique au surplus : S en i plus h vaut environ S de i, plus S prime fois h, plus un demi de S seconde fois h au carré.",
+           "Première condition : A égale L, donc S de i vaut zéro. Deuxième condition : par la vidéo vingt et un, A prime vaut moins la duration modifiée de A fois A, et de même pour L. Si les valeurs et les durations sont égales, A prime égale L prime, et S prime de i vaut zéro.",
+           "Troisième condition : par la vidéo vingt-deux, A seconde vaut la convexité de A fois A, et L seconde la convexité de L fois L. Comme A égale L, S seconde vaut la différence des convexités fois L : elle est positive si la convexité des actifs est plus grande.",
+           "Il ne reste que le terme un demi de S seconde fois h au carré, positif que h soit positif ou négatif. Le surplus a un minimum, nul, au taux d'aujourd'hui : un petit mouvement de taux le rend positif."]
+      en: ["Proof on the blackboard. The second-order formula of video twenty-two holds for any function that can be differentiated twice. We apply it to the surplus: S at i plus h is about S of i, plus S prime times h, plus one half of S double prime times h squared.",
+           "First condition: A equals L, so S of i is zero. Second condition: by video twenty-one, A prime is minus the modified duration of A times A, and likewise for L. If the values and the durations are equal, A prime equals L prime, and S prime of i is zero.",
+           "Third condition: by video twenty-two, A double prime is the convexity of A times A, and L double prime the convexity of L times L. As A equals L, S double prime is the difference of the convexities times L: it is positive if the convexity of the assets is larger.",
+           "Only the term one half of S double prime times h squared remains, positive whether h is positive or negative. The surplus has a minimum, zero, at today's rate: a small rate movement makes it positive."]
+
+  - type: demonstration
+    sous_titre: {fr: "les deux placements qui immunisent", en: "the two investments that immunize"}
+    enonce: {fr: "Passif L à la date t ; zéro-coupons aux dates a < t < b, de valeurs P(a) et P(b) aujourd'hui.", en: "Liability L at time t; zero-coupon bonds at times a < t < b, with values P(a) and P(b) today."}
+    lignes:
+      - {tex: 'P_{a}+P_{b}=L\qquad a\times P_{a}+b\times P_{b}=t\times L'}
+      - {tex: 'P_{b}=\dfrac{t-a}{b-a}\times L\qquad P_{a}=\dfrac{b-t}{b-a}\times L', encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. Il y a deux inconnues, les valeurs à placer aujourd'hui dans chaque zéro-coupon. Première condition : leur somme vaut L. Deuxième condition : par la vidéo vingt et un, la duration d'un portefeuille est la moyenne des durations pondérée par les valeurs, et un zéro-coupon a pour duration son échéance. Donc a fois P a plus b fois P b égale t fois L.",
+           "On remplace P a par L moins P b dans la deuxième équation : a fois L plus b moins a fois P b égale t fois L. Donc P b vaut t moins a, divisé par b moins a, fois L ; et P a vaut b moins t divisé par b moins a, fois L.",
+           "Retiens : chaque placement reçoit une part d'autant plus grande que son échéance est proche de celle de l'engagement. On obtient ensuite le nominal en capitalisant chaque valeur jusqu'à son échéance."]
+      en: ["Proof on the blackboard. There are two unknowns, the values to invest today in each zero-coupon bond. First condition: their sum is L. Second condition: by video twenty-one, the duration of a portfolio is the average of the durations weighted by the values, and a zero-coupon bond has its maturity as duration. So a times P a plus b times P b equals t times L.",
+           "We replace P a with L minus P b in the second equation: a times L plus b minus a times P b equals t times L. So P b is t minus a, divided by b minus a, times L; and P a is b minus t divided by b minus a, times L.",
+           "Remember: each investment receives a share that is larger the closer its maturity is to that of the liability. We then get the face value by accumulating each value to its maturity."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 2.1", en: "EXAMPLE 2.1"}
+    sous_titre: {fr: "10 000 dans 10 ans, zéro-coupons à 5 et 15 ans, 5 %", en: "10,000 in 10 years, zero-coupon bonds at 5 and 15 years, 5%"}
+    cartouche: {fr: "L = 10 000 × 1,05 puissance −10 = 6 139,13", en: "L = 10,000 × 1.05 to the −10 = 6,139.13"}
+    taille: 46
+    lignes:
+      - {tex: {fr: 'P_{15}=\dfrac{10-5}{15-5}\times 6\,139{,}13=3\,069{,}566=P_{5}', en: 'P_{15}=\dfrac{10-5}{15-5}\times 6{,}139.13=3{,}069.566=P_{5}'}, a: [1, 0.2]}
+      - {tex: {fr: 'X_{5}=3\,069{,}566\times 1{,}05^{5}=3\,917{,}63\qquad X_{15}=3\,069{,}566\times 1{,}05^{15}=6\,381{,}41', en: 'X_{5}=3{,}069.566\times 1.05^{5}=3{,}917.63\qquad X_{15}=3{,}069.566\times 1.05^{15}=6{,}381.41'}, a: [2, 0.2]}
+      - {tex: {fr: 'C_{A}=\dfrac{1}{2}\times\dfrac{30}{1{,}05^{2}}+\dfrac{1}{2}\times\dfrac{240}{1{,}05^{2}}=122{,}45>C_{L}=\dfrac{110}{1{,}05^{2}}=99{,}77', en: 'C_{A}=\dfrac{1}{2}\times\dfrac{30}{1.05^{2}}+\dfrac{1}{2}\times\dfrac{240}{1.05^{2}}=122.45>C_{L}=\dfrac{110}{1.05^{2}}=99.77'}, a: [3, 0.2]}
+    resultat: {tex: {fr: '3\,917{,}63\ \text{et}\ 6\,381{,}41', en: '3{,}917.63\ \text{and}\ 6{,}381.41'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Les trois conditions sont vérifiées", en: "All three conditions hold"}
+    voix:
+      fr: ["Exemple résolu. L'engagement de Lina vaut aujourd'hui dix mille fois un virgule zéro cinq puissance moins dix, soit six mille cent trente-neuf virgule treize. Elle dispose de zéro-coupons à cinq et à quinze ans.",
+           "Par la formule des poids, le zéro-coupon à quinze ans reçoit dix moins cinq sur quinze moins cinq, la moitié de L : trois mille soixante-neuf virgule cinq six six. L'autre moitié va au zéro-coupon à cinq ans.",
+           "Les nominaux s'obtiennent en capitalisant : trois mille soixante-neuf virgule cinq six six fois un virgule zéro cinq puissance cinq donne trois mille neuf cent dix-sept virgule soixante-trois à cinq ans ; et fois un virgule zéro cinq puissance quinze, six mille trois cent quatre-vingt-un virgule quarante et un à quinze ans.",
+           "Reste la troisième condition. Par la vidéo vingt-deux, la convexité d'un zéro-coupon vaut n fois n plus un sur un virgule zéro cinq au carré. Les actifs, moitié à cinq ans et moitié à quinze ans, ont une convexité de cent vingt-deux virgule quarante-cinq ; le passif, quatre-vingt-dix-neuf virgule septante-sept. Les actifs sont plus convexes : c'est l'haltère de la vidéo vingt-deux. Lina est immunisée."]
+      en: ["Worked example. Lina's liability is worth ten thousand times one point zero five to the minus ten today, which is six thousand one hundred and thirty-nine point one three. She has zero-coupon bonds at five and fifteen years.",
+           "By the weight formula, the fifteen-year zero-coupon bond receives ten minus five over fifteen minus five, half of L: three thousand and sixty-nine point five six six. The other half goes to the five-year zero-coupon bond.",
+           "The face values are obtained by accumulating: three thousand and sixty-nine point five six six times one point zero five to the fifth gives three thousand nine hundred and seventeen point six three at five years; and times one point zero five to the fifteenth, six thousand three hundred and eighty-one point four one at fifteen years.",
+           "The third condition remains. By video twenty-two, the convexity of a zero-coupon bond is n times n plus one over one point zero five squared. The assets, half at five years and half at fifteen years, have a convexity of one hundred and twenty-two point four five; the liability, ninety-nine point seven seven. The assets are more convex: it is the barbell of video twenty-two. Lina is immunized."]
+
+  - type: vecto
+    titre: {fr: "EXEMPLE 2.2", en: "EXAMPLE 2.2"}
+    sous_titre: {fr: "le surplus de Lina, de 2 % à 8 %", en: "Lina's surplus, from 2% to 8%"}
+    animation: surplus_redington
+    pleine: true
+    donnees: {actifs: [[5, 3917.63], [15, 6381.41]], passifs: [[10, 10000]], taux: 5, ecart: 3}
+    voix:
+      fr: ["Voyons-le sur un graphique. En haut, la valeur de l'engagement de Lina, en bleu, et celle de ses deux zéro-coupons, en or, selon le taux. Les deux courbes se touchent à cinq pour cent, où elles valent six mille cent trente-neuf virgule treize.",
+           "En bas, le surplus, la différence entre les deux courbes. Il descend, touche zéro à cinq pour cent, puis remonte.",
+           "À cinq pour cent, le surplus est nul et sa tangente est horizontale : ce sont les deux premières conditions. De part et d'autre, il est positif : quatre-vingt-six virgule trente-deux à deux pour cent, et quarante-six virgule zéro deux à huit pour cent. C'est la convexité qui fait remonter la courbe."]
+      en: ["Let us see it on a chart. At the top, the value of Lina's liability, in blue, and that of her two zero-coupon bonds, in gold, as a function of the rate. The two curves touch at five percent, where they are worth six thousand one hundred and thirty-nine point one three.",
+           "At the bottom, the surplus, the difference between the two curves. It goes down, touches zero at five percent, then goes back up.",
+           "At five percent, the surplus is zero and its tangent is horizontal: these are the first two conditions. On either side, it is positive: eighty-six point three two at two percent, and forty-six point zero two at eight percent. It is convexity that makes the curve go back up."]
+
+  - type: erreur
+    titre: {fr: "ERREUR FRÉQUENTE", en: "COMMON MISTAKE"}
+    bulle: {fr: "Moitié du nominal à 5 ans, moitié à 15 ans ?", en: "Half the face value at 5 years, half at 15?"}
+    faux: {fr: '5\,000\times 1{,}05^{-5}+5\,000\times 1{,}05^{-15}=6\,322{,}72\neq 6\,139{,}13', en: '5{,}000\times 1.05^{-5}+5{,}000\times 1.05^{-15}=6{,}322.72\neq 6{,}139.13'}
+    explication: {fr: '\text{les poids portent sur les valeurs actuelles, pas sur les nominaux}', en: '\text{the weights apply to present values, not to face values}'}
+    cartouche: {fr: "On partage la valeur actuelle L, puis on capitalise jusqu'à chaque échéance.", en: "We split the present value L, then accumulate to each maturity."}
+    correction: {fr: 'P_{5}=P_{15}=3\,069{,}57\ \Rightarrow\ X_{5}=3\,917{,}63,\ X_{15}=6\,381{,}41', en: 'P_{5}=P_{15}=3{,}069.57\ \Rightarrow\ X_{5}=3{,}917.63,\ X_{15}=6{,}381.41'}
+    voix:
+      fr: ["Erreur fréquente. On met cinq mille de nominal à cinq ans et cinq mille à quinze ans, puisque dix est au milieu. Mais la valeur de ces placements vaut six mille trois cent vingt-deux virgule septante-deux, plus que l'engagement : la première condition est fausse, et la duration aussi.",
+           "Le partage moitié-moitié porte sur les valeurs actuelles. On capitalise ensuite : trois mille neuf cent dix-sept virgule soixante-trois à cinq ans, et six mille trois cent quatre-vingt-un virgule quarante et un à quinze ans."]
+      en: ["Common mistake. We put five thousand of face value at five years and five thousand at fifteen years, since ten is in the middle. But the value of these investments is six thousand three hundred and twenty-two point seven two, more than the liability: the first condition fails, and so does the duration.",
+           "The half-and-half split applies to the present values. We then accumulate: three thousand nine hundred and seventeen point six three at five years, and six thousand three hundred and eighty-one point four one at fifteen years."]
+
+  # ------------------------------------------------------------------ chapitre 3 · immunisation complète
+  - type: scene
+    titre: {fr: "CHAPITRE 3", en: "CHAPTER 3"}
+    sous_titre: {fr: "l'immunisation complète", en: "full immunization"}
+    decor: salle-de-classe
+    decor_trace: true
+    ambiance: salle-de-classe
+    profondeur: 24
+    objets: [{nom: parapluie, x: 1000, y: 610, hauteur: 240, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: john-prof-invite, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Et pour un grand choc de taux ?", en: "And for a large rate shock?"}, x: 1320, y: 320, largeur: 560, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre trois. Redington protège contre de petits mouvements de taux. Mais si le taux passe de cinq à dix pour cent ?",
+           "Dans le cas de Lina, un placement avant l'engagement et un après, la protection vaut pour tout nouveau taux unique. C'est l'immunisation complète."]
+      en: ["Let us move on to chapter three. Redington protects against small rate movements. But what if the rate moves from five to ten percent?",
+           "In Lina's case, one investment before the liability and one after, the protection holds for any new single rate. This is full immunization."]
+
+  - type: definition
+    style: tableau
+    perso_parle: false
+    titre: {fr: "DÉFINITION", en: "DEFINITION"}
+    sous_titre: {fr: "immunisation complète", en: "full immunization"}
+    hypotheses:
+      fr: "Un seul engagement L à la date t. Les actifs sont deux flux, A à la date t − a et B à la date t + b, avec a > 0 et b > 0.\nSi leurs valeurs et leurs durations égalent celles de l'engagement au taux i, le surplus est positif pour tout nouveau taux :"
+      en: "A single liability L at time t. The assets are two cash flows, A at time t − a and B at time t + b, with a > 0 and b > 0.\nIf their values and durations equal those of the liability at rate i, the surplus is positive for any new rate:"
+    formule: 'A(i)=L(i)\ \text{et}\ D_{A}=D_{L}\qquad\Rightarrow\qquad S(j)\geq 0\ \text{pour tout taux }j'
+    lecture: {fr: "Un actif avant l'engagement, un actif après : la convexité est alors automatique", en: "One asset before the liability, one after: convexity then comes automatically"}
+    voix:
+      fr: ["Définition. Il y a un seul engagement, L, à la date t. Les actifs sont deux flux : A à la date t moins a, avant l'engagement, et B à la date t plus b, après. Si, au taux d'aujourd'hui, la valeur et la duration des actifs égalent celles de l'engagement, alors le surplus reste positif ou nul pour tout nouveau taux j.",
+           "Dit simplement, plus besoin de vérifier la convexité, ni de se limiter aux petits chocs : un placement de chaque côté de l'engagement protège contre n'importe quel mouvement du taux, tant que toutes les dates gardent le même taux."]
+      en: ["Definition. There is a single liability, L, at time t. The assets are two cash flows: A at time t minus a, before the liability, and B at time t plus b, after. If, at today's rate, the value and the duration of the assets equal those of the liability, then the surplus stays positive or zero for any new rate j.",
+           "Put simply, no need to check convexity any more, nor to restrict ourselves to small shocks: one investment on each side of the liability protects against any movement of the rate, as long as all dates keep the same rate."]
+
+  - type: demonstration
+    sous_titre: {fr: "pourquoi la protection vaut pour tout taux", en: "why the protection holds for every rate"}
+    enonce: {fr: "On compare les valeurs à la date t de l'engagement, avec x = 1 + j : il faut g(x) au moins égal à L pour tout x > 0.", en: "We compare values at the time t of the liability, with x = 1 + j: we need g(x) at least L for every x > 0."}
+    lignes:
+      - {tex: 'g(x)=A\times x^{a}+B\times x^{-b}'}
+      - {tex: {fr: 'g(x_{0})=L\qquad g^{\prime}(x_{0})=a\times A\times x_{0}^{a-1}-b\times B\times x_{0}^{-b-1}=0', en: 'g(x_{0})=L\qquad g^{\prime}(x_{0})=a\times A\times x_{0}^{a-1}-b\times B\times x_{0}^{-b-1}=0'}}
+      - {tex: 'g^{\prime\prime}(x)=a\times(a-1)\times A\times x^{a-2}+b\times(b+1)\times B\times x^{-b-2}'}
+      - {tex: {fr: 'g^{\prime}\ \text{croît}\ \Rightarrow\ g(x)\geq g(x_{0})=L\ \text{pour tout }x', en: 'g^{\prime}\ \text{increases}\ \Rightarrow\ g(x)\geq g(x_{0})=L\ \text{for every }x'}, encadre: true}
+    voix:
+      fr: ["Démonstration au tableau. On compare tout à la date t de l'engagement, au nouveau taux j, avec x égal un plus j. L'actif A, reçu a ans plus tôt, a été placé a ans : il vaut A fois x puissance a. L'actif B, reçu b ans plus tard, est actualisé de b ans : B fois x puissance moins b. Leur somme est g de x, et l'engagement vaut L à cette date.",
+           "Au taux d'aujourd'hui, x zéro, l'égalité des valeurs donne g de x zéro égale L. L'égalité des durations revient à dire que la dérivée de g s'annule en x zéro : la pente due à A, positive, compense exactement celle due à B, négative.",
+           "La dérivée seconde de g a deux termes. Le second est toujours positif. Le premier l'est aussi dès que a vaut au moins un, ce qui est le cas de Lina, avec cinq ans ; pour a plus petit que un, on montre de la même façon que g prime croît, en écrivant g prime avec x puissance moins b moins un en facteur.",
+           "La dérivée de g est donc croissante et s'annule en x zéro : g descend jusqu'à x zéro puis remonte, comme dans la vidéo six du parcours mathématiques. Son minimum est L : pour tout nouveau taux, les actifs valent au moins l'engagement.",
+           "Retiens : avec un actif de chaque côté de l'engagement, l'égalité des valeurs et des durations suffit."]
+      en: ["Proof on the blackboard. We compare everything at the time t of the liability, at the new rate j, with x equal to one plus j. Asset A, received a years earlier, has been invested for a years: it is worth A times x to the a. Asset B, received b years later, is discounted for b years: B times x to the minus b. Their sum is g of x, and the liability is worth L at that date.",
+           "At today's rate, x zero, equal values give g of x zero equals L. Equal durations amount to saying that the derivative of g vanishes at x zero: the slope due to A, positive, exactly offsets that due to B, negative.",
+           "The second derivative of g has two terms. The second is always positive. The first one is too as soon as a is at least one, which is Lina's case, with five years; for a smaller than one, we show in the same way that g prime increases, by writing g prime with x to the minus b minus one as a factor.",
+           "So the derivative of g is increasing and vanishes at x zero: g goes down until x zero and then back up, as in video six of the mathematics path. Its minimum is L: for any new rate, the assets are worth at least the liability.",
+           "Remember: with one asset on each side of the liability, equal values and equal durations are enough."]
+
+  - type: calcul
+    ecriture: main
+    titre: {fr: "EXEMPLE 3.1", en: "EXAMPLE 3.1"}
+    sous_titre: {fr: "Lina face à de grands chocs", en: "Lina facing large shocks"}
+    cartouche: {fr: "Actifs : 3 917,63 à 5 ans et 6 381,41 à 15 ans · passif : 10 000 à 10 ans", en: "Assets: 3,917.63 at 5 years and 6,381.41 at 15 years · liability: 10,000 at 10 years"}
+    taille: 46
+    lignes:
+      - {tex: {fr: 'j=10\ \%\ :\ 3\,917{,}63\times 1{,}1^{-5}+6\,381{,}41\times 1{,}1^{-15}=3\,960{,}20', en: 'j=10\%:\ 3{,}917.63\times 1.1^{-5}+6{,}381.41\times 1.1^{-15}=3{,}960.20'}, a: [1, 0.2]}
+      - {tex: {fr: 'L=10\,000\times 1{,}1^{-10}=3\,855{,}43\qquad S=+104{,}77', en: 'L=10{,}000\times 1.1^{-10}=3{,}855.43\qquad S=+104.77'}, a: [2, 0.2]}
+      - {tex: {fr: 'j=1\ \%\ :\ A=9\,224{,}11\qquad L=9\,052{,}87\qquad S=+171{,}24', en: 'j=1\%:\ A=9{,}224.11\qquad L=9{,}052.87\qquad S=+171.24'}, a: [3, 0.2]}
+    resultat: {tex: {fr: 'S>0', en: 'S>0'}, a: [3, 0.6]}
+    verification:
+      a: [3, 0.55]
+      bulle: {fr: "Protégée aussi pour de grands chocs", en: "Protected for large shocks too"}
+    voix:
+      fr: ["Exemple résolu. Vérifions sur deux grands chocs. Lina a un actif à cinq ans, avant son engagement à dix ans, et un à quinze ans, après : la protection doit être complète.",
+           "Si le taux passe à dix pour cent, ses actifs valent trois mille neuf cent dix-sept virgule soixante-trois fois un virgule un puissance moins cinq, plus six mille trois cent quatre-vingt-un virgule quarante et un fois un virgule un puissance moins quinze : trois mille neuf cent soixante virgule vingt.",
+           "L'engagement vaut dix mille fois un virgule un puissance moins dix, trois mille huit cent cinquante-cinq virgule quarante-trois. Le surplus est de plus cent quatre virgule septante-sept.",
+           "Si le taux tombe à un pour cent, les actifs valent neuf mille deux cent vingt-quatre virgule onze, l'engagement neuf mille cinquante-deux virgule quatre-vingt-sept : le surplus est de plus cent septante et un virgule vingt-quatre. Dans les deux sens, Lina gagne."]
+      en: ["Worked example. Let us check with two large shocks. Lina has one asset at five years, before her ten-year liability, and one at fifteen years, after: the protection must be full.",
+           "If the rate moves to ten percent, her assets are worth three thousand nine hundred and seventeen point six three times one point one to the minus five, plus six thousand three hundred and eighty-one point four one times one point one to the minus fifteen: three thousand nine hundred and sixty point two zero.",
+           "The liability is worth ten thousand times one point one to the minus ten, three thousand eight hundred and fifty-five point four three. The surplus is plus one hundred and four point seven seven.",
+           "If the rate falls to one percent, the assets are worth nine thousand two hundred and twenty-four point one one, the liability nine thousand and fifty-two point eight seven: the surplus is plus one hundred and seventy-one point two four. In both directions, Lina gains."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 3.1 · intermédiaire", en: "exercise 3.1 · intermediate"}
+    pause: 8
+    enonce:
+      fr: "Engagement : 5 000 dans 6 ans, taux 4 %. Zéro-coupons à 2 ans et à 10 ans.\nValeurs à placer, puis nominaux, pour une immunisation complète ?"
+      en: "Liability: 5,000 in 6 years, rate 4%. Zero-coupon bonds at 2 years and 10 years.\nValues to invest, then face values, for full immunization?"
+    lignes:
+      - {tex: {fr: 'L=5\,000\times 1{,}04^{-6}=3\,951{,}57', en: 'L=5{,}000\times 1.04^{-6}=3{,}951.57'}, a: [1, 0.3]}
+      - {tex: {fr: 'P_{10}=\dfrac{6-2}{10-2}\times L=1\,975{,}79=P_{2}', en: 'P_{10}=\dfrac{6-2}{10-2}\times L=1{,}975.79=P_{2}'}, a: [2, 0.3]}
+      - {tex: {fr: 'X_{2}=1\,975{,}79\times 1{,}04^{2}=2\,137{,}01\qquad X_{10}=1\,975{,}79\times 1{,}04^{10}=2\,924{,}65', en: 'X_{2}=1{,}975.79\times 1.04^{2}=2{,}137.01\qquad X_{10}=1{,}975.79\times 1.04^{10}=2{,}924.65'}, a: [3, 0.3]}
+    resultat: {tex: {fr: '2\,137{,}01\ \text{et}\ 2\,924{,}65', en: '2{,}137.01\ \text{and}\ 2{,}924.65'}}
+    voix:
+      fr: ["À toi de jouer ! Un engagement de cinq mille est dû dans six ans, au taux de quatre pour cent. On dispose de zéro-coupons à deux ans et à dix ans. Quelles valeurs placer aujourd'hui, et quels nominaux acheter, pour une immunisation complète ? Mets la vidéo sur pause.",
+           "L'engagement vaut aujourd'hui cinq mille fois un virgule zéro quatre puissance moins six, soit trois mille neuf cent cinquante et un virgule cinquante-sept.",
+           "Par la formule des poids, le zéro-coupon à dix ans reçoit six moins deux sur dix moins deux, la moitié : mille neuf cent septante-cinq virgule septante-neuf. L'autre moitié va au zéro-coupon à deux ans.",
+           "On capitalise : fois un virgule zéro quatre au carré, deux mille cent trente-sept virgule zéro un à deux ans ; fois un virgule zéro quatre puissance dix, deux mille neuf cent vingt-quatre virgule soixante-cinq à dix ans.",
+           "Un actif avant l'engagement, un après, mêmes valeurs et mêmes durations : la protection est complète. Bravo si tu as trouvé !"]
+      en: ["Your turn! A liability of five thousand is due in six years, at a rate of four percent. We have zero-coupon bonds at two years and ten years. What values should we invest today, and which face values should we buy, for full immunization? Pause the video.",
+           "The liability is worth five thousand times one point zero four to the minus six today, which is three thousand nine hundred and fifty-one point five seven.",
+           "By the weight formula, the ten-year zero-coupon bond receives six minus two over ten minus two, one half: one thousand nine hundred and seventy-five point seven nine. The other half goes to the two-year zero-coupon bond.",
+           "We accumulate: times one point zero four squared, two thousand one hundred and thirty-seven point zero one at two years; times one point zero four to the tenth, two thousand nine hundred and twenty-four point six five at ten years.",
+           "One asset before the liability, one after, same values and same durations: the protection is full. Well done if you found it!"]
+
+  # ------------------------------------------------------------------ chapitre 4 · problème d'examen et limites
+  - type: scene
+    titre: {fr: "CHAPITRE 4", en: "CHAPTER 4"}
+    sous_titre: {fr: "le problème d'examen", en: "the exam problem"}
+    decor: bureau-assurance
+    decor_trace: true
+    ambiance: bureau
+    profondeur: 24
+    objets: [{nom: calculatrice, x: 1000, y: 600, hauteur: 250, anim: trace, a: [0, 0.3]}]
+    persos: [{nom: lina-determinee, x: 330, hauteur: 560}]
+    bulles: [{texte: {fr: "Les poids n'ont plus la moitié : à toi !", en: "The weights are no longer one half: your turn!"}, x: 1320, y: 320, largeur: 580, a: [1, 0.3]}]
+    voix:
+      fr: ["Passons au chapitre quatre. Dans le problème du début, l'engagement n'est plus au milieu des deux placements : les poids ne valent plus un demi.",
+           "Lina reprend la formule des poids. À toi de faire de même."]
+      en: ["Let us move on to chapter four. In the problem from the start, the liability is no longer in the middle of the two investments: the weights are no longer one half.",
+           "Lina takes the weight formula again. Now you do the same."]
+
+  - type: exercice
+    ecriture: main
+    sous_titre: {fr: "exercice 4.1 · type examen", en: "exercise 4.1 · exam level"}
+    pause: 10
+    enonce:
+      fr: "Engagement : 1 000 dans 4 ans, taux effectif 6 %. Zéro-coupons à 1 an et à 6 ans.\nMontants dus à chaque échéance pour une immunisation complète ?"
+      en: "Liability: 1,000 in 4 years, effective rate 6%. Zero-coupon bonds at 1 year and 6 years.\nAmounts due at each maturity for full immunization?"
+    taille: 54
+    lignes:
+      - {tex: {fr: 'L=1\,000\times 1{,}06^{-4}=792{,}09', en: 'L=1{,}000\times 1.06^{-4}=792.09'}, a: [1, 0.3]}
+      - {tex: {fr: 'P_{6}=\dfrac{4-1}{6-1}\times 792{,}09=475{,}256\qquad P_{1}=\dfrac{6-4}{6-1}\times 792{,}09=316{,}84', en: 'P_{6}=\dfrac{4-1}{6-1}\times 792.09=475.256\qquad P_{1}=\dfrac{6-4}{6-1}\times 792.09=316.84'}, a: [2, 0.3]}
+      - {tex: {fr: 'X_{1}=316{,}84\times 1{,}06=335{,}85', en: 'X_{1}=316.84\times 1.06=335.85'}, a: [3, 0.3]}
+      - {tex: {fr: 'X_{6}=475{,}256\times 1{,}06^{6}=674{,}16', en: 'X_{6}=475.256\times 1.06^{6}=674.16'}, a: [4, 0.3]}
+    resultat: {tex: {fr: '335{,}85\ \text{et}\ 674{,}16', en: '335.85\ \text{and}\ 674.16'}}
+    voix:
+      fr: ["Voici la question d'examen du début. Un engagement de mille est dû dans quatre ans, au taux effectif de six pour cent. On dispose de zéro-coupons à un an et à six ans. Quels montants doivent être dus à chaque échéance pour une immunisation complète ? Mets la vidéo sur pause.",
+           "L'engagement vaut aujourd'hui mille fois un virgule zéro six puissance moins quatre, soit sept cent nonante-deux virgule zéro neuf.",
+           "Par la formule des poids, le zéro-coupon à six ans reçoit quatre moins un sur six moins un, trois cinquièmes de L : quatre cent septante-cinq virgule deux cinq six. Le zéro-coupon à un an reçoit six moins quatre sur six moins un, deux cinquièmes : trois cent seize virgule quatre-vingt-quatre.",
+           "On capitalise le premier d'un an : trois cent seize virgule quatre-vingt-quatre fois un virgule zéro six, trois cent trente-cinq virgule quatre-vingt-cinq dus dans un an.",
+           "On capitalise le second de six ans : quatre cent septante-cinq virgule deux cinq six fois un virgule zéro six puissance six, six cent septante-quatre virgule seize dus dans six ans.",
+           "Un actif avant quatre ans, un après : l'immunisation est complète. Vérifie aussi la duration : un fois deux cinquièmes plus six fois trois cinquièmes donne bien quatre. Bravo si tu as tout trouvé !"]
+      en: ["Here is the exam question from the start. A liability of one thousand is due in four years, at an effective rate of six percent. We have zero-coupon bonds at one year and six years. What amounts must be due at each maturity for full immunization? Pause the video.",
+           "The liability is worth one thousand times one point zero six to the minus four today, which is seven hundred and ninety-two point zero nine.",
+           "By the weight formula, the six-year zero-coupon bond receives four minus one over six minus one, three fifths of L: four hundred and seventy-five point two five six. The one-year zero-coupon bond receives six minus four over six minus one, two fifths: three hundred and sixteen point eight four.",
+           "We accumulate the first one for one year: three hundred and sixteen point eight four times one point zero six, three hundred and thirty-five point eight five due in one year.",
+           "We accumulate the second one for six years: four hundred and seventy-five point two five six times one point zero six to the sixth, six hundred and seventy-four point one six due in six years.",
+           "One asset before four years, one after: the immunization is full. Check the duration too: one times two fifths plus six times three fifths does give four. Well done if you found everything!"]
+
+  - type: scene
+    titre: {fr: "HYPOTHÈSES ET LIMITES", en: "ASSUMPTIONS AND LIMITS"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 640
+    liste:
+      - {texte: {fr: "Un seul taux pour toutes les dates, qui bouge d'un bloc", en: "A single rate for all dates, which moves as a block"}, a: [0, 0.3]}
+      - {texte: {fr: "La protection vaut un instant : on rééquilibre quand le temps passe", en: "The protection holds for an instant: rebalance as time passes"}, a: [0, 2.0]}
+      - {texte: {fr: "Flux certains : ni défaut, ni rachat anticipé", en: "Certain cash flows: no default, no early surrender"}, a: [1, 0.3]}
+    persos: [{nom: john-reflechi, x: 330, hauteur: 520}]
+    voix:
+      fr: ["L'immunisation suppose un seul taux pour toutes les dates, qui bouge d'un bloc. Si les taux courts montent et les taux longs baissent, la courbe des taux de la vidéo sept se tord, et la protection peut tomber. Elle vaut aussi à un instant donné : quand le temps passe et que les taux bougent, les durations changent, et il faut rééquilibrer le portefeuille.",
+           "Enfin, les flux doivent être certains : un émetteur qui fait défaut, ou un assuré qui rachète son contrat, changent les montants. L'adossement exact, lui, ne dépend d'aucun taux, mais il coûte souvent plus cher à trouver."]
+      en: ["Immunization assumes a single rate for all dates, which moves as a block. If short rates rise and long rates fall, the yield curve of video seven twists, and the protection can fail. It also holds at a given instant: as time passes and rates move, durations change, and the portfolio must be rebalanced.",
+           "Finally, the cash flows must be certain: an issuer that defaults, or a policyholder who surrenders a contract, change the amounts. Exact matching, for its part, depends on no rate, but it is often more expensive to find."]
+
+  # ------------------------------------------------------------------ résumé et fin
+  - type: scene
+    titre: {fr: "RÉSUMÉ", en: "SUMMARY"}
+    decor: bureau-assurance
+    opacite_decor: 0.3
+    x_liste: 700
+    liste:
+      - {texte: {fr: "Adossement exact : mêmes flux à chaque date, en partant de la dernière", en: "Exact matching: same cash flows at each date, starting from the last"}, a: [0, 0.3]}
+      - {texte: {fr: "Redington : A = L, D(A) = D(L), C(A) > C(L)", en: "Redington: A = L, D(A) = D(L), C(A) > C(L)"}, a: [1, 0.3]}
+      - {texte: {fr: "Poids : P(b) = (t − a) ÷ (b − a) × L", en: "Weights: P(b) = (t − a) ÷ (b − a) × L"}, a: [1, 2.0]}
+      - {texte: {fr: "Complète : un actif avant, un après, mêmes valeurs et durations", en: "Full: one asset before, one after, same values and durations"}, a: [2, 0.3]}
+    persos: [{nom: john-presente, x: 330, hauteur: 520}]
+    voix:
+      fr: ["Résumons. L'adossement exact achète des titres qui paient exactement les engagements, en partant de la dernière date et en déduisant les coupons déjà reçus.",
+           "L'immunisation de Redington demande trois conditions : valeurs égales, durations égales, et actifs plus convexes. Avec deux zéro-coupons, chacun reçoit un poids donné par la distance de l'autre échéance à celle de l'engagement.",
+           "L'immunisation est complète avec un actif avant l'engagement et un après : l'égalité des valeurs et des durations protège alors contre tout nouveau taux unique."]
+      en: ["Let us sum up. Exact matching buys securities that pay exactly the liabilities, starting from the last date and deducting the coupons already received.",
+           "Redington immunization requires three conditions: equal values, equal durations, and more convex assets. With two zero-coupon bonds, each receives a weight given by the distance from the other maturity to that of the liability.",
+           "Immunization is full with one asset before the liability and one after: equal values and durations then protect against any new single rate."]
+
+  - type: retenir
+    bruitages: [{nom: jingle, a: [2, 1.0, 0.4], volume: 2.5}]
+    pause_fin: 3.0
+    formule: 'A(i)=L(i)\qquad D_{A}=D_{L}\qquad C_{A}>C_{L}'
+    phrase:
+      fr: "Immuniser, c'est donner aux actifs la même valeur et la même duration que l'engagement, et un peu plus de courbure."
+      en: "To immunize is to give the assets the same value and the same duration as the liability, and a little more curvature."
+    bulle: {fr: "Ta réponse en commentaire !", en: "Your answer in the comments!"}
+    suite: {fr: "Vidéo 24 : les swaps de taux d'intérêt", en: "Video 24: interest rate swaps"}
+    voix:
+      fr: ["À retenir, immuniser un engagement, c'est donner à ses actifs la même valeur et la même duration, et une convexité plus grande. Le surplus a alors un minimum nul au taux d'aujourd'hui : un mouvement de taux ne peut que l'augmenter.",
+           "Et toi, voici ta question. Lina pourrait-elle immuniser son engagement à dix ans avec deux zéro-coupons à deux et à huit ans ? Pourquoi ? Donne ta réponse en commentaire, avec ton raisonnement ! Si cette séance t'a aidé, clique sur j'aime, partage la vidéo et abonne-toi pour suivre le parcours actuariel.",
+           "Merci d'avoir suivi cette séance ! Dans la prochaine vidéo du parcours actuariel, « Swaps de taux d'intérêt », on échangera un taux variable contre un taux fixe. À très bientôt !"]
+      en: ["Key takeaway, to immunize a liability is to give its assets the same value and the same duration, and a larger convexity. The surplus then has a zero minimum at today's rate: a rate movement can only increase it.",
+           "Now here is your question. Could Lina immunize her ten-year liability with two zero-coupon bonds at two and eight years? Why? Give your answer in the comments, with your reasoning! If this session helped you, like the video, share it and subscribe to follow the actuarial path.",
+           "Thanks for watching this session! In the next video of the actuarial path, \"Interest rate swaps\", we will exchange a floating rate for a fixed rate. See you very soon!"]
+
+verifier:
+  - {expression: "2000 / 1.05", attendu: 1904.76, tolerance: 0.005, libelle: "Ex. 1.1 : nominal de l'obligation"}
+  - {expression: "0.05 * 2000 / 1.05", attendu: 95.24, tolerance: 0.005, libelle: "Ex. 1.1 : coupon"}
+  - {expression: "1000 - 0.05 * 2000 / 1.05", attendu: 904.76, tolerance: 0.005, libelle: "Ex. 1.1 : zéro-coupon"}
+  - {expression: "1000 + 95.24", attendu: 1095.24, tolerance: 0.000001, libelle: "Erreur 1 : trop reçu"}
+  - {expression: "1500 / 1.04", attendu: 1442.31, tolerance: 0.005, libelle: "Exercice 1.1 : obligation"}
+  - {expression: "0.04 * 1500 / 1.04", attendu: 57.69, tolerance: 0.005, libelle: "Exercice 1.1 : coupon"}
+  - {expression: "500 - 0.04 * 1500 / 1.04", attendu: 442.31, tolerance: 0.005, libelle: "Exercice 1.1 : zéro-coupons"}
+  - {expression: "10000 * 1.05**-10", attendu: 6139.13, tolerance: 0.005, libelle: "Ex. 2.1 : passif"}
+  - {expression: "(10 - 5) / (15 - 5) * 10000 * 1.05**-10", attendu: 3069.566, tolerance: 0.005, libelle: "Ex. 2.1 : poids"}
+  - {expression: "3069.566 * 1.05**5", attendu: 3917.63, tolerance: 0.005, libelle: "Ex. 2.1 : nominal à 5 ans"}
+  - {expression: "3069.566 * 1.05**15", attendu: 6381.41, tolerance: 0.005, libelle: "Ex. 2.1 : nominal à 15 ans"}
+  - {expression: "0.5 * 30 / 1.05**2 + 0.5 * 240 / 1.05**2", attendu: 122.45, tolerance: 0.005, libelle: "Ex. 2.1 : convexité des actifs"}
+  - {expression: "110 / 1.05**2", attendu: 99.77, tolerance: 0.005, libelle: "Ex. 2.1 : convexité du passif"}
+  - {expression: "3917.63 * 1.02**-5 + 6381.41 * 1.02**-15 - 10000 * 1.02**-10", attendu: 86.32, tolerance: 0.01, libelle: "Ex. 2.2 : surplus à 2 %"}
+  - {expression: "3917.63 * 1.08**-5 + 6381.41 * 1.08**-15 - 10000 * 1.08**-10", attendu: 46.02, tolerance: 0.01, libelle: "Ex. 2.2 : surplus à 8 %"}
+  - {expression: "5000 * 1.05**-5 + 5000 * 1.05**-15", attendu: 6322.72, tolerance: 0.005, libelle: "Erreur 2 : nominaux égaux"}
+  - {expression: "3917.63 * 1.1**-5 + 6381.41 * 1.1**-15", attendu: 3960.20, tolerance: 0.01, libelle: "Ex. 3.1 : actifs à 10 %"}
+  - {expression: "10000 * 1.1**-10", attendu: 3855.43, tolerance: 0.005, libelle: "Ex. 3.1 : passif à 10 %"}
+  - {expression: "3960.20 - 3855.43", attendu: 104.77, tolerance: 0.000001, libelle: "Ex. 3.1 : surplus à 10 %"}
+  - {expression: "3917.63 * 1.01**-5 + 6381.41 * 1.01**-15", attendu: 9224.11, tolerance: 0.01, libelle: "Ex. 3.1 : actifs à 1 %"}
+  - {expression: "10000 * 1.01**-10", attendu: 9052.87, tolerance: 0.005, libelle: "Ex. 3.1 : passif à 1 %"}
+  - {expression: "9224.11 - 9052.87", attendu: 171.24, tolerance: 0.000001, libelle: "Ex. 3.1 : surplus à 1 %"}
+  - {expression: "5000 * 1.04**-6", attendu: 3951.57, tolerance: 0.005, libelle: "Exercice 3.1 : passif"}
+  - {expression: "(6 - 2) / (10 - 2) * 3951.57", attendu: 1975.79, tolerance: 0.005, libelle: "Exercice 3.1 : poids"}
+  - {expression: "1975.79 * 1.04**2", attendu: 2137.01, tolerance: 0.005, libelle: "Exercice 3.1 : nominal à 2 ans"}
+  - {expression: "1975.79 * 1.04**10", attendu: 2924.65, tolerance: 0.005, libelle: "Exercice 3.1 : nominal à 10 ans"}
+  - {expression: "1000 * 1.06**-4", attendu: 792.09, tolerance: 0.005, libelle: "Exercice 4.1 : passif"}
+  - {expression: "(4 - 1) / (6 - 1) * 1000 * 1.06**-4", attendu: 475.256, tolerance: 0.005, libelle: "Exercice 4.1 : poids à 6 ans"}
+  - {expression: "(6 - 4) / (6 - 1) * 792.09", attendu: 316.84, tolerance: 0.005, libelle: "Exercice 4.1 : poids à 1 an"}
+  - {expression: "316.84 * 1.06", attendu: 335.85, tolerance: 0.005, libelle: "Exercice 4.1 : montant à 1 an"}
+  - {expression: "475.256 * 1.06**6", attendu: 674.16, tolerance: 0.005, libelle: "Exercice 4.1 : montant à 6 ans"}
+  - {expression: "1 * 0.4 + 6 * 0.6", attendu: 4, tolerance: 0.000001, libelle: "Exercice 4.1 : duration"}

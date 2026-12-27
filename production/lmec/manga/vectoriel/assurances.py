@@ -632,5 +632,95 @@ def approx_convexite(o, d):
     return [e_courbe, e_tangente, e_parabole, e_ecarts]
 
 
+def surplus_redington(o, d):
+    """Immunisation : en haut, la valeur des actifs `actifs` (or) et celle du passif `passifs` (bleu) selon le taux,
+    autour de `taux` (%), qui se touchent au taux initial ; en bas, le surplus S(i) = actifs − passif, nul et de pente
+    nulle au taux initial, positif de part et d'autre (minimum) ; aux taux `taux` ± `ecart` (points), les surplus
+    chiffrés. Étapes : actif et passif ; surplus ; minimum et valeurs."""
+    mn, lg = o.mn, o.lg
+    x0, y0, x1, y1 = o.zone
+    fa = [(int(t), float(c)) for t, c in d["actifs"]]
+    fp = [(int(t), float(c)) for t, c in d["passifs"]]
+    i0 = float(d["taux"]) / 100
+    h = float(d["ecart"]) / 100
+
+    def va(fl, y):
+        return sum(c * (1 + y) ** -t for t, c in fl)
+
+    def S(y):
+        return va(fa, y) - va(fp, y)
+
+    ya, yb = max(0.001, i0 - h), i0 + h
+    xs = [ya + (yb - ya) * k / 60 for k in range(61)]
+    hautv = [va(fa, y) for y in xs] + [va(fp, y) for y in xs]
+    pas = pas_joli(max(hautv) - min(hautv), 4)
+    lo, hi = math.floor(min(hautv) / pas) * pas, math.ceil(max(hautv) / pas) * pas
+    ym = y0 + 0.52 * (y1 - y0)
+    Rh = Repere(o, x0 + 190, y0 + 60, x1 - 640, ym - 40)
+    Rb = Repere(o, x0 + 190, ym + 60, x1 - 640, y1 - 110)
+    smax = max(S(y) for y in xs)
+    pas_s = pas_joli(smax, 3)
+    hs = math.ceil(smax / pas_s) * pas_s
+
+    def X(y, R):
+        return R.x0 + (R.x1 - R.x0) * (y - ya) / (yb - ya)
+
+    def trace(f, R, lo_, hi_, coul):
+        return mn.VMobject(color=coul, stroke_width=TRAIT).set_points_smoothly(
+            [o.px(X(y, R), R.y(f(y), lo_, hi_)) for y in xs])
+
+    def pct(y):
+        v = 100 * y
+        t = fmt(v, lg, 0 if abs(v - round(v)) < 1e-9 else 1)
+        return f"{t} %" if lg == "fr" else f"{t}%"
+
+    gh = Rh.graduation(lo, hi, pas, lg, "gauche", taille=26)
+    gb = Rb.graduation(0, hs, pas_s, lg, "gauche", taille=26)
+    gx = mn.VGroup(*[o.texte(pct(y), 28).move_to(o.px(X(y, Rb), Rb.y1 + 30)) for y in (ya, i0, yb)])
+    unite = o.texte(mots(lg, "taux i", "rate i"), 28).move_to(o.px((Rb.x0 + Rb.x1) / 2, Rb.y1 + 70))
+    cA = trace(lambda y: va(fa, y), Rh, lo, hi, OR)
+    cL = trace(lambda y: va(fp, y), Rh, lo, hi, BLEU)
+    tA = o.texte(mots(lg, "actifs", "assets"), 30, OR).move_to(o.px(X(ya, Rh) + 70, Rh.y(va(fa, ya), lo, hi) - 34))
+    tL = o.texte(mots(lg, "passif", "liability"), 30, BLEU).move_to(o.px(X(ya, Rh) + 90, Rh.y(va(fp, ya), lo, hi) + 34))
+    cS = trace(S, Rb, 0, hs, ALERTE)
+    tS = o.formule(r"S(i)=A(i)-L(i)", taille=36, couleur=ALERTE).move_to(o.px((Rb.x0 + Rb.x1) / 2, Rb.y0 + 10))
+    pt = mn.Dot(o.px(X(i0, Rb), Rb.y(S(i0), 0, hs)), radius=o.lg_px(11), color=ENCRE)
+    tg = mn.Line(o.px(X(i0, Rb) - 160, Rb.y(0, 0, hs)), o.px(X(i0, Rb) + 160, Rb.y(0, 0, hs)), color=ENCRE,
+                 stroke_width=TRAIT - 2)
+    rx0 = Rh.x1 + 90
+    lw = o.lg_px(x1 - rx0 - 20)
+
+    def place(m, yy):
+        if m.width > lw:
+            m.scale(lw / m.width)
+        m.move_to(o.px(rx0, yy)).align_to(o.px(rx0, 0), mn.LEFT)
+        o.dans_zone(m)
+        return m
+
+    e_c = place(o.formule(rf"A={_num(va(fa, i0), lg, 2)}=L", taille=44), Rh.y0 + 60)
+    e_0 = place(o.formule(r"S=0\qquad S^{\prime}=0", taille=44), Rb.y0 + 40)
+
+    def s_pct(y):
+        v = 100 * y
+        return _num(v, lg, 0 if abs(v - round(v)) < 1e-9 else 1) + r"\%"
+
+    e_v = [place(o.formule(rf"S({s_pct(y)})={_num(S(y), lg, 2)}", taille=40, couleur=ALERTE), Rb.y0 + 130 + 80 * k)
+           for k, y in enumerate((ya, yb))]
+    e_m = place(o.texte(mots(lg, "minimum : S positif autour", "minimum: S positive around"), 32, ENCRE), Rb.y0 + 300)
+
+    def e_actif_passif():
+        return o.Suite([[mn.Create(Rh.axes()), mn.FadeIn(gh), mn.FadeIn(gx), mn.FadeIn(unite)],
+                        [mn.Create(cL), mn.FadeIn(tL)], [mn.Create(cA), mn.FadeIn(tA)], [mn.Write(e_c)]])
+
+    def e_surplus():
+        return o.Suite([[mn.Create(Rb.axes()), mn.FadeIn(gb), mn.FadeIn(tS)], [mn.Create(cS)]])
+
+    def e_minimum():
+        return o.Suite([[mn.FadeIn(pt, scale=1.6), mn.Create(tg)], [mn.Write(e_0)],
+                        [mn.LaggedStart(*[mn.Write(e) for e in e_v], lag_ratio=0.5)], [mn.FadeIn(e_m)], 0.8])
+
+    return [e_actif_passif, e_surplus, e_minimum]
+
+
 ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
-                                        balance_duration, approx_convexite)}
+                                        balance_duration, approx_convexite, surplus_redington)}

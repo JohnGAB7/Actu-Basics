@@ -138,5 +138,18 @@ def approx_convexite(d: dict) -> int:
     return 4
 
 
+def surplus_redington(d: dict) -> int:
+    """`actifs` et `passifs` : chacun 1 à 8 paires [date entière de 1 à 30, montant positif], dates croissantes ;
+    `taux` en % (0,5 à 20) ; `ecart` en points (0 à 10, inférieur au taux). Étapes : actif et passif ; surplus ;
+    minimum et valeurs."""
+    _exiger(d, "actifs", "passifs", "taux", "ecart")
+    for cle in ("actifs", "passifs"):
+        balance_duration({"flux": d[cle], "taux": d["taux"]})
+    _reel(d, "ecart", "surplus_redington", 0.001, 10)
+    if d["ecart"] >= d["taux"]:
+        raise PageInvalide("vecto surplus_redington : ecart inférieur au taux")
+    return 3
+
+
 ASSURANCES = {f.__name__: f for f in (capital_differe, flux_deces, sensibilite_taux, rente_barres,
-                                        balance_duration, approx_convexite)}
+                                        balance_duration, approx_convexite, surplus_redington)}
