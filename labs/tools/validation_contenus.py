@@ -104,6 +104,35 @@ def _verifier_ressources(ressources: Any, label: str) -> list[str]:
     return errors
 
 
+FIGURES_DIR = Path(__file__).resolve().parents[1] / "site" / "assets" / "figures"
+
+
+def _verifier_animations(animations: Any, label: str) -> list[str]:
+    """Interactive figures of a module (JG, 27/12/2026): one page each, built from site/assets/figures/<figure>.js."""
+    if animations is None:
+        return []
+    if not isinstance(animations, list) or not animations:
+        return [f"{label}: doit être une liste non vide."]
+    errors: list[str] = []
+    vus: set[str] = set()
+    for k, a in enumerate(animations, 1):
+        lab = f"{label} {k}"
+        if not isinstance(a, dict):
+            errors.append(f"{lab}: doit être un objet.")
+            continue
+        errors.extend(_unknown_keys(a, {"id", "figure", "titre", "en", "accroche", "accroche_en"}, lab))
+        for key in ("id", "figure", "titre", "en", "accroche", "accroche_en"):
+            if not _text(a.get(key)):
+                errors.append(f"{lab}: « {key} » est requis.")
+        ident, figure = a.get("id"), a.get("figure")
+        if _text(ident) and (PLAN_ID.fullmatch(ident) is None or ident in vus):
+            errors.append(f"{lab}: « id » doit être un segment de chemin sûr et unique dans le module.")
+        vus.add(ident)
+        if _text(figure) and (PLAN_ID.fullmatch(figure) is None or not (FIGURES_DIR / f"{figure}.js").is_file()):
+            errors.append(f"{lab}: la figure {figure}.js est absente de site/assets/figures/.")
+    return errors
+
+
 def _fichiers_externes(dossier: Path) -> dict:
     """Workbooks copied at build time from another Actu-Basics repository (fichiers/sources.yaml), never versioned here."""
     source = dossier / "sources.yaml"
@@ -613,7 +642,8 @@ def verifier_parcours(plan: Any) -> list[str]:
             if not isinstance(module, dict):
                 errors.append(f"{module_label}: le module doit être un objet YAML.")
                 continue
-            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro", "ressources", "fichiers"}, module_label))
+            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro", "ressources", "fichiers", "animations"}, module_label))
+            errors.extend(_verifier_animations(module.get("animations"), f"{module_label}, animations"))
             errors.extend(_verifier_fichiers(module.get("fichiers"), f"{module_label}, fichiers"))
             errors.extend(_verifier_videos(module.get("videos_intro"), f"{module_label}, videos_intro"))
             errors.extend(_verifier_ressources(module.get("ressources"), f"{module_label}, ressources"))
