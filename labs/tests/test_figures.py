@@ -132,3 +132,25 @@ def test_toutes_les_figures_declarees_existent_et_sont_bilingues():
         assert "fictive" in js and "fictional" in js, nom
         assert js.count("{t: ") % 2 == 0 and "\\\\cdot" not in js, nom  # autant d'étapes en FR et EN ; signe ×
         assert re.search(r"exo: \{reponse:", js), nom  # chaque figure finit par un exercice corrigé
+
+
+def test_domaine_deux_variables_calculs():
+    # Area of {x² < y ≤ 1} in both orders, then the exercise between two parabolas.
+    vertical = (F(1) - F(1, 3)) - (F(-1) - F(-1, 3))  # [x − x³/3] from −1 to 1
+    horizontal = F(4, 3)  # [4/3 × y^(3/2)] from 0 to 1
+    assert vertical == horizontal == F(4, 3)
+    assert F(2, 3) - F(1, 3) == F(1, 3)
+    js = (FIGURES / "domaine-deux-variables.js").read_text(encoding="utf-8")
+    assert "reponse: 1 / 3" in js and "fj-square" in js and "fj-line-in" in js  # strict dashed, included solid
+
+
+def test_riemann_integrale_calculs():
+    L = lambda n: F((n - 1) * (2 * n - 1), 6 * n * n)
+    R = lambda n: F((n + 1) * (2 * n + 1), 6 * n * n)
+    assert L(4) == F(1, 4) * (F(0) + F(1, 16) + F(4, 16) + F(9, 16)) == F(7, 32)
+    assert R(4) == F(1, 4) * F(1 + 4 + 9 + 16, 16) == F(15, 32)
+    for n in (1, 5, 40):
+        assert R(n) == sum(F(k * k, n ** 3) for k in range(1, n + 1))
+        assert R(n) - L(n) == F(1, n)
+        assert R(n) == F(1, 3) + F(1, 2 * n) + F(1, 6 * n * n)
+    assert F(8, 3) - F(1, 3) == F(7, 3)
