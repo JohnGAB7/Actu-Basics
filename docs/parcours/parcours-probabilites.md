@@ -1,6 +1,6 @@
 # Playlist « Parcours probabilités » (manga) : plan des vidéos
 
-**Statut : vidéos 1 à 26 produites (vidéos 21 à 26 ajoutées et rendues le 26/12/2026) ; compléments 27 à 48 proposés le 27/12/2026, à valider par JG.** Version 1 du 15/12/2026 (fil « Produire la vidéo 1 du Parcours Probabilités »).
+**Statut : vidéos 1 à 26 produites (vidéos 21 à 26 ajoutées et rendues le 26/12/2026) ; compléments 27 à 48 proposés le 27/12/2026, à valider par JG ; compléments 68 à 78 du contrôle approfondi proposés le 27/12/2026, à valider par JG.** Version 1 du 15/12/2026 (fil « Produire la vidéo 1 du Parcours Probabilités »).
 
 English playlist: « Probability path ».
 
@@ -106,6 +106,50 @@ Les vidéos 11, 16, 23 et 24, déjà produites, ne sont pas refaites. La vidéo 
 
 **Exigence de qualité (DEC-133, JG, 27/12/2026)** : chaque notion est expliquée « à la perfection », pas à pas, avec une animation vectorielle de haut niveau. Toute région d'intégration ou de sommation, à deux ou trois variables, se construit à l'écran en vectoriel. Les bandes ou les tranches balaient la région au rythme de la voix, et une région à trois variables tourne en perspective. Chaque intégrale ou somme double est calculée dans les deux ordres (consigne de JG du 06/12/2026). Le domaine d'une fonction de deux ou trois variables est tracé, pas seulement décrit. Sur le site, chaque leçon de ce type a son animation interactive : un curseur déplace la bande et un bouton change l'ordre d'intégration.
 
+## Compléments du contrôle approfondi (vidéos 68 et suivantes, 27/12/2026)
+
+**Demande de JG (27/12/2026)** : des programmes « extrêmement complets ». **Statut : compléments proposés le 27/12/2026, à valider par JG.** Le plan a été contrôlé objectif par objectif face à l'examen P de la Society of Actuaries (programmes de juillet 2026 et de mars 2027, mêmes objectifs et mêmes poids), au cours ACT-1002 « Analyse probabiliste des risques actuariels » (Université Laval), au cours MAT2720 « Processus stochastiques » du baccalauréat en actuariat de l'UQAM et aux cours STAT 230, 330, 333 et 433 de l'Université de Waterloo. Sources et liens : `docs/parcours/controle-programmes-2026-12-27.md`. Le programme détaillé de chaque leçon, dans l'ordre de visionnage, est dans `docs/parcours/programme-detaille-probabilites.md`.
+
+**Vérification dans les fiches-résumés des vidéos produites.** Avant d'ajouter une leçon, chaque manque signalé par le contrôle a été cherché dans les fiches des vidéos 1 à 26 :
+
+| Notion signalée | Ce que disent les fiches produites | Décision |
+|---|---|---|
+| Inflation dans le paiement de l'assureur (examen P, objectif 2e) | absente de la vidéo 19 ; la vidéo 14 ne fait qu'un changement d'échelle Y = 1,1 × X (question au public : « 20 % d'inflation ») | leçon 68 |
+| Variables mixtes, masse en 0 du paiement par perte, paiement par perte contre par paiement (objectif 2f, ACT-1002 ch. 5) | la vidéo 19 calcule E(Y_L) et E(Y_P) = E(Y_L) / S(d), sans loi mixte, sans saut de la fonction de répartition ni variance du paiement | leçon 68 |
+| Convolution discrète nommée, probabilités de combinaisons linéaires de variables discrètes (objectif 3g) | la vidéo 11 construit la loi de S = X + Y sur un tableau, sans la formule de convolution ; la vidéo 15 obtient Poisson + Poisson et binomiale + binomiale par les fonctions génératrices seulement | leçon 69 |
+| Méthode des indicatrices (ACT-1002 ch. 4, Ross ch. 7) | la vidéo 21 l'utilise une fois, pour E(X) de la loi hypergéométrique ; la variance y est admise | leçon 69 |
+| Inverse généralisée F⁻¹(u) = inf{x : F(x) ≥ u} (ACT-1002 ch. 5) | déjà là : la vidéo 14 définit le quantile comme « le plus petit x_q tel que F(x_q) ≥ q », avec le cas discret sans interpolation | notion ajoutée à la vidéo 27 (nom, notation et loi mixte) |
+| Inégalité de Cauchy-Schwarz et démonstration de \|ρ\| ≤ 1 | la vidéo 11 dit « ρ entre −1 et 1 » sans démonstration | notion ajoutée à la vidéo 28 |
+| Fonction génératrice des probabilités tôt dans le parcours (ACT-1002 ch. 4) | absente de la vidéo 15 (fonctions génératrices des moments seulement) ; prévue en 33, trop tard | leçon 70 |
+| Lois de type phase (Waterloo STAT 433) | absentes du plan | leçon 71 |
+| Analyse au premier pas, chaînes réductibles (MAT2720) | implicites dans les vidéos 37 et 38 | notions ajoutées aux vidéos 37 et 38 |
+| Pont brownien et maximum du mouvement brownien (MAT2720) | absents de la vidéo 44 | notions ajoutées à la vidéo 44 |
+| Loi d'Erlang, temps du n-ième événement (MAT2720) | la vidéo 22 l'établit (somme de n exponentielles) sans le nom ni le lien avec le processus de Poisson | notion ajoutée à la vidéo 39 |
+
+Comme les vidéos 62 à 67, ces vidéos appartiennent au volet baccalauréat malgré leur numéro : la colonne « Place » dit après quelle vidéo les regarder. Aucune vidéo produite ne change, aucun numéro ne change.
+
+| N° | Titre (FR) | Title (EN) | Notions détaillées | Place | Prérequis |
+|---:|---|---|---|---|---|
+| 68 | Le paiement de l'assureur (2) : variables mixtes, variance du paiement et inflation | The insurer's payment (2): mixed random variables, variance of the payment and inflation | variable mixte : une partie discrète (des masses) et une partie continue (une densité) ; fonction de répartition avec un saut ; E(X) = Σ x × P(X = x) + ∫ x × f(x) dx ; paiement par perte Y_L = (X − d)₊ : masse F(d) en 0, et masse S(u) au plafond u − d ; paiement par paiement Y_P = Y_L sachant Y_L > 0 : loi conditionnelle, E(Y_P) = E(Y_L) / S(d) ; E(Y_L²), V(Y_L), V(Y_P) ; perte discrète et franchise ; inflation de taux r : la perte devient (1 + r) × X, E(((1 + r) × X − d)₊) = (1 + r) × E((X − d / (1 + r))₊), plafond u / (1 + r), coassurance c après inflation ; effet de l'inflation sur la probabilité de paiement ; exemples exponentielle, uniforme, Pareto ; renvoi aux principes de prime (Actuariat 11 et 30) | après 67 | 14, 19, 67 |
+| 69 | Somme de variables discrètes : convolution discrète et méthode des indicatrices | Sums of discrete variables: discrete convolution and the indicator method | X, Y indépendantes à valeurs entières : P(X + Y = k) = Σ_j P(X = j) × P(Y = k − j), sommée le long d'une antidiagonale du tableau ; mêmes calculs dans les deux ordres de sommation ; Poisson + Poisson, binomiales de même p, géométriques qui donnent une binomiale négative, démontrées par la convolution puis vérifiées par les fonctions génératrices ; P(a × X + b × Y ≤ c) par une double somme (objectif 3g) ; indicatrice 1_A : E(1_A) = P(A), V(1_A) = P(A) × (1 − P(A)), Cov(1_A, 1_B) = P(A ∩ B) − P(A) × P(B) ; N = 1_{A₁} + … + 1_{Aₙ} : E(N) = Σ P(A_i), V(N) = Σ V(1_{A_i}) + 2 × Σ Cov(1_{A_i}, 1_{A_j}) ; problème des rencontres, anniversaires partagés, sinistres d'un portefeuille ; variance de la loi hypergéométrique démontrée (admise en 21) | après 21 | 11, 15, 21 |
+| 70 | Fonction génératrice des probabilités et moments factoriels | Probability generating functions and factorial moments | G_X(s) = E(s^X) = Σ P(X = k) × s^k pour X à valeurs entières positives ; G(1) = 1 ; P(X = k) = G^(k)(0) / k! ; G′(1) = E(X), G″(1) = E(X × (X − 1)) (moment factoriel), V(X) = G″(1) + G′(1) − G′(1)² ; lien M_X(t) = G_X(e^t) ; fonctions génératrices des lois de Bernoulli, binomiale, Poisson et géométrique ; unicité ; G_{X+Y}(s) = G_X(s) × G_Y(s) pour des variables indépendantes ; retrouver la loi d'une somme en identifiant les coefficients ; annonce des sommes aléatoires (vidéo 33) | après 15 | 7, 8, 15 |
+| 71 | Lois de type phase : le temps d'absorption d'une chaîne de Markov | Phase-type distributions: absorption times of Markov chains | loi de type phase discrète : temps T jusqu'à l'absorption, vecteur initial α et sous-matrice Q des états transitoires ; P(T > n) = α × Qⁿ × 𝟏 ; P(T = n) = α × Q^(n−1) × q ; matrice fondamentale N = (I − Q)⁻¹ et E(T) = α × N × 𝟏 ; loi continue : sous-générateur S, P(T > t) = α × e^(S × t) × 𝟏, f(t) = α × e^(S × t) × s₀, E(T) = −α × S⁻¹ × 𝟏 ; cas particuliers : géométrique, binomiale négative, exponentielle, Erlang, hyperexponentielle (mélange), loi de Cox ; stabilité par somme, mélange et minimum ; applications : durée d'invalidité, temps avant défaut, sévérités | après 40 | 38, 40 ; Mathématiques 13, 18 |
+
+**Notions ajoutées à des vidéos prévues** (pas de nouveau numéro) :
+
+- **Vidéo 27** : inverse généralisée nommée, F⁻¹(u) = inf{x : F(x) ≥ u}, rappel de la vidéo 14 ; quantile d'une loi discrète et d'une loi mixte (palier et saut de F lus sur le graphique).
+- **Vidéo 28** : inégalité de Cauchy-Schwarz, (E(X × Y))² ≤ E(X²) × E(Y²), démontrée par le discriminant de E((X + t × Y)²) ≥ 0 ; conséquence |ρ| ≤ 1, avec |ρ| = 1 si et seulement si Y est une fonction affine de X.
+- **Vidéo 30** : énoncé du théorème central limite de Lyapunov pour des variables indépendantes de lois différentes (démonstration au volet master, vidéo 75).
+- **Vidéo 33** : la fonction génératrice des probabilités est reprise de la vidéo 70 et non plus introduite ; G_S(s) = G_N(G_X(s)) pour une somme aléatoire.
+- **Vidéo 37** : chaînes réductibles : classes communicantes, classes fermées, décomposition de l'espace des états, forme canonique de la matrice de transition.
+- **Vidéo 38** : analyse au premier pas, nommée et animée : h_i = Σ_j p_ij × h_j pour les probabilités d'absorption, m_i = 1 + Σ_j p_ij × m_j pour les temps moyens ; lois limites d'une chaîne réductible.
+- **Vidéo 39** : loi d'Erlang nommée : le temps du n-ième événement d'un processus de Poisson de taux λ suit la loi gamma (n ; 1/λ), rappel de la vidéo 22 ; sachant N(t) = n, les instants d'arrivée sont des uniformes ordonnées (vidéo 17).
+- **Vidéo 44** : maximum du mouvement brownien, P(max_{s ≤ t} B_s ≥ a) = 2 × P(B_t ≥ a) par le principe de réflexion ; pont brownien B_t − t × B₁ sur [0, 1], covariance s × (1 − t) pour s ≤ t.
+
+**Ce que l'examen P exige, et ce qui va au-delà.** Au programme de l'examen P de 2026-2027, le multivarié est **discret seulement**, sauf la loi normale et les statistiques d'ordre : les lectures conseillées excluent les lois multivariées continues (Wackerly, chapitre 5 ; Ross, chapitre 7, « Discrete Only »). Les vidéos 16, 23, 64, 65 et 66 portent donc l'étiquette **« université et ACT-1002 »** dans leur fiche et sur le site : ACT-1002 et Waterloo STAT 330 les exigent, l'examen P non. Les vidéos 11, 13, 17, 18, 24 et 69 couvrent le multivarié de l'examen.
+
+Total du volet baccalauréat : **58 vidéos** (1 à 48 et 62 à 71).
+
 ## Volet master : probabilités avancées (vidéos 49 à 61)
 
 **Statut : volet master proposé le 27/12/2026 par le fil « Présenter le programme de chaque parcours », à la suite de la question de JG (« On pouvait même aller jusqu'au master universitaire non ? »), à valider par JG.** Ce volet est séparé du volet baccalauréat, qui n'est pas encore validé non plus ; il se regarde après lui.
@@ -129,3 +173,19 @@ Comparé au contenu habituel d'un master de probabilités (en France, par exempl
 | 61 | Problèmes de synthèse : probabilités de niveau master | Mixed problems: master's level probability | 49 à 60 |
 
 Total du volet : **13 vidéos**. Qui enseigne quoi : la théorie (Itô, Girsanov, équations différentielles stochastiques) est ici ; son usage pour les taux d'intérêt et les passifs d'assurance est à l'Actuariat (80, 83) ; la résolution numérique des équations aux dérivées partielles est aux Mathématiques (45).
+
+### Compléments du contrôle approfondi : volet master (vidéos 72 à 78, 27/12/2026)
+
+**Statut : proposés le 27/12/2026, à valider par JG.** Le contrôle face aux cours McGill MATH 587 et MATH 589 (« Advanced Probability Theory 1 et 2 ») montre qu'il manque au volet master le bloc classique d'un second cours de probabilités avancées. Sources : `docs/parcours/controle-programmes-2026-12-27.md`. Les vidéos 77 et 78 sont facultatives.
+
+| N° | Titre (FR) | Title (EN) | Notions détaillées | Place | Prérequis |
+|---:|---|---|---|---|---|
+| 72 | Théorèmes d'extension de Carathéodory et de Kolmogorov : construire une suite indépendante et un processus | Carathéodory and Kolmogorov extension theorems: constructing independent sequences and processes | algèbres et semi-algèbres ; mesure extérieure ; extension de Carathéodory ; mesures de Lebesgue-Stieltjes et fonctions de répartition ; lois fini-dimensionnelles cohérentes ; théorème d'extension de Kolmogorov ; existence d'une suite i.i.d. et du mouvement brownien | volet master, avant 49 | 35 ; Mathématiques 21, 22, 43 |
+| 73 | Lois du 0-1 de Kolmogorov et de Hewitt-Savage, théorème des trois séries | Kolmogorov and Hewitt-Savage 0-1 laws and the three-series theorem | tribu asymptotique ; loi du 0-1 de Kolmogorov ; événements échangeables et loi de Hewitt-Savage ; inégalité maximale de Kolmogorov ; théorème des deux et des trois séries ; démonstration de la loi forte de Kolmogorov | volet master, après 72 | 31, 72 |
+| 74 | Convergence faible des mesures : théorème de Portmanteau, tension, Prokhorov et représentation de Skorokhod | Weak convergence of measures: the Portmanteau theorem, tightness, Prokhorov and Skorokhod representation | définition par les fonctions continues bornées ; théorème de Portmanteau (cinq énoncés équivalents) ; théorème de l'application continue ; tension ; théorème de Prokhorov sur un espace polonais ; représentation de Skorokhod ; continuité de Lévy revue | volet master, après 49 | 29, 30, 49 ; Mathématiques 29, 43 |
+| 75 | Théorèmes centraux limites de Lindeberg-Feller et de Lyapunov | The Lindeberg-Feller and Lyapunov central limit theorems | tableaux triangulaires ; condition de Lindeberg ; théorème de Lindeberg-Feller, démontré par les fonctions caractéristiques ; condition de Lyapunov ; réciproque de Feller ; applications : sommes de risques hétérogènes, statistiques de rang | volet master, après 74 | 30, 74 |
+| 76 | Lois infiniment divisibles, formule de Lévy-Khintchine et lois stables | Infinitely divisible laws, the Lévy-Khintchine formula and stable laws | loi infiniment divisible ; exemples (normale, Poisson, Poisson composée, gamma, Cauchy) ; triplet de Lévy et formule de Lévy-Khintchine ; lois stables, indice α ∈ ]0, 2] ; domaines d'attraction et queues lourdes (Pareto) ; lien avec les processus de Lévy | volet master, après 75, avant 52 | 30, 33, 75 |
+| 77 | Théorème ergodique de Birkhoff et processus stationnaires (facultative) | Birkhoff's ergodic theorem and stationary processes (optional) | processus stationnaire ; transformation qui préserve la mesure ; ensembles invariants, ergodicité ; théorème ergodique de Birkhoff ; application aux chaînes de Markov et aux moyennes temporelles | volet master, après 50 | 31, 50 |
+| 78 | Loi du logarithme itéré (facultative) | The law of the iterated logarithm (optional) | énoncé de Khintchine et de Hartman-Wintner ; démonstration pour le mouvement brownien par Borel-Cantelli ; comparaison avec la loi forte et le théorème central limite | volet master, après 58 | 31, 44, 58, 73 |
+
+Total du volet master avec ces compléments : **20 vidéos** (49 à 61 et 72 à 78). Ordre de visionnage : 72, 73, 49, 74, 75, 76, 50, 77, 51 à 58, 78, 59, 60, 61.
