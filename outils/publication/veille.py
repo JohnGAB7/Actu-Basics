@@ -1,0 +1,120 @@
+"""Veille des sorties (JG, 27/12/2026 : « ne plus permettre ce decalage à l'avenir »).
+
+Les 25 et 26/12/2026, les épisodes 6 et 7 de HumanKind Rising sont sortis sur Facebook et TikTok mais pas sur
+YouTube : leurs envois YouTube n'avaient jamais été préparés, et rien ne le signalait. À chaque passage du robot,
+la veille relit les lots déjà chargés (aucune requête de plus) et signale, pour les séries de
+`publication/veille.yaml` :
+
+- un épisode prévu ou sorti sur un compte de la série, mais absent d'un autre ;
+- une sortie proche dont le lot n'est pas validé, ou que YouTube n'a pas encore reçue ;
+- une sortie manquée ou en erreur ;
+- un jour proche sans aucun épisode.
+
+Elle ne publie, ne programme et ne modifie aucun lot.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import os
+import re
+from zoneinfo import ZoneInfo
+
+from . import lot as L
+
+FICHIER = os.path.join(os.path.dirname(__file__), "..", "..", "publication", "veille.yaml")
+ETAT = "etat-veille-sorties"
+FAITES = ("programmee", "publiee")
+RAPPEL = dt.timedelta(hours=24)
+
+
+def series(chemin: str = FICHIER) -> list[dict]:
+    import yaml
+    if not os.path.isfile(chemin):
+        return []
+    with open(chemin, encoding="utf-8") as f:
+        return (yaml.safe_load(f) or {}).get("series") or []
+
+
+def problemes(serie: dict, lots: dict, approuves: set[str], annulees: set[str],
+              maintenant: dt.datetime) -> dict[str, str]:
+    """Problèmes d'une série : {clé stable: phrase}. « lots » : {id du lot: (Lot, état)}."""
+    motif = re.compile(serie["motif"])
+    comptes = serie["comptes"]
+    exceptions = set(serie.get("exceptions") or [])
+    recul = dt.timedelta(days=serie.get("jours_passes", 3))
+    avance = dt.timedelta(days=serie.get("jours_a_venir", 3))
+    marge = dt.timedelta(hours=serie.get("heures_avant_envoi", 24))
+    trouves, vues = {}, {}
+    for lot_id, (lot, etat) in lots.items():
+        for p in lot.publications:
+            m = motif.search(p.id)
+            if not m or p.compte not in comptes or f"{lot_id}:{p.id}" in annulees \
+                    or etat.get(p.id, {}).get("statut") == "annulee":
+                continue
+            vues.setdefault(m.group(1), []).append((lot_id, p, etat.get(p.id, {})))
+
+    for episode, pubs in sorted(vues.items()):
+        proches = [x for x in pubs if maintenant - recul <= x[1].quand <= maintenant + avance]
+        if not proches:
+            continue
+        presents = {p.compte for _, p, _ in pubs}
+        for compte in comptes:
+            if compte not in presents and f"{episode}:{compte}" not in exceptions:
+                premiere = min(proches, key=lambda x: x[1].quand)[1]
+                trouves[f"absent:{episode}:{compte}"] = (
+                    f"épisode « {episode} » absent de **{compte}** : aucun envoi préparé, alors qu'il est prévu sur "
+                    f"{premiere.compte} le {L.heure_locale(premiere.quand)}")
+        for lot_id, p, e in proches:
+            statut, ou = e.get("statut"), f"{lot_id} / {p.id} ({p.compte}, {L.heure_locale(p.quand)})"
+            if statut in FAITES or statut == "a_la_main":
+                continue
+            # Un même envoi peut avoir été refait dans un autre lot : ce qui compte est qu'un des deux soit parti.
+            if any(q is not p and q.compte == p.compte and (f.get("statut") in FAITES or q.quand > p.quand)
+                   for _, q, f in pubs):
+                continue
+            cle = f"{lot_id}:{p.id}"
+            if statut == "manquee":
+                trouves[f"manquee:{cle}"] = f"sortie manquée : {ou}"
+            elif lot_id not in approuves:
+                trouves[f"non_valide:{cle}"] = f"lot pas validé, rien ne partira : {ou}"
+            elif statut == "erreur":
+                trouves[f"erreur:{cle}"] = f"envoi en erreur : {ou}, {(e.get('erreur') or '')[:120]}"
+            elif p.plateforme == "youtube" and p.quand - maintenant <= marge:
+                trouves[f"pas_envoyee:{cle}"] = f"vidéo pas encore envoyée à YouTube : {ou}"
+
+    if serie.get("un_par_jour"):
+        fuseau = ZoneInfo("Europe/Brussels")
+        occupes = {p.quand.astimezone(fuseau).date() for pubs in vues.values() for _, p, _ in pubs}
+        for n in range(1, avance.days + 1):
+            jour = (maintenant.astimezone(fuseau) + dt.timedelta(days=n)).date()
+            if jour not in occupes:
+                trouves[f"vide:{jour}"] = f"aucun épisode prévu le {jour:%d/%m/%Y}"
+    return trouves
+
+
+def message(nom: str, trouves: list[str]) -> str:
+    lignes = "\n".join(f"- {t}" for t in trouves)
+    return (f"⚠️ **Veille des sorties, {nom}** : {len(trouves)} point(s) à corriger avant la sortie.\n\n{lignes}\n\n"
+            "Fil Diffusion : préparer ou valider l'envoi manquant. Si l'absence est voulue, l'inscrire dans "
+            "`publication/veille.yaml` (`exceptions`). Rappel chaque jour tant que ce n'est pas réglé."
+            "\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_")
+
+
+def surveiller(gh, lots: dict, approuves: set[str], annulees: set[str], maintenant: dt.datetime, essai: bool,
+               issue: int, liste: list[dict] | None = None) -> list[str]:
+    """Lignes du résumé ; commente l'issue pour chaque problème nouveau, puis une fois par jour."""
+    par_serie = {s["nom"]: problemes(s, lots, approuves, annulees, maintenant)
+                 for s in (series() if liste is None else liste)}
+    journal = [f"{nom} : ALERTE, {t}" for nom, tr in par_serie.items() for t in tr.values()]
+    if essai or not journal:
+        return journal
+    version = gh.version_etat(ETAT)
+    signales = gh.lire_etat(version)
+    for nom, trouves in par_serie.items():
+        a_dire = [c for c in trouves if f"{nom}|{c}" not in signales
+                  or maintenant - dt.datetime.fromisoformat(signales[f"{nom}|{c}"]) >= RAPPEL]
+        if a_dire:
+            gh.commenter(issue, message(nom, [trouves[c] for c in a_dire]))
+            signales.update({f"{nom}|{c}": maintenant.isoformat() for c in a_dire})
+            gh.ecrire_etat(version, signales)
+    return journal

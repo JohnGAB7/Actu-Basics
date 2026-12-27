@@ -160,3 +160,20 @@ leurs envois YouTube n'avaient jamais été préparés. Désormais :
   alors rien vérifier. Les générateurs de lots doivent remplir le champ.
 - Préparer les envois YouTube **plusieurs jours à l'avance** : le robot envoie d'abord les lots les plus proches,
   et le quota du jour épuisé ne fait que reporter l'envoi au passage suivant.
+
+## Veille des sorties (27/12/2026)
+
+Demande de JG du 27/12/2026 : « ne plus permettre ce decalage à l'avenir ». Le contrôle ci-dessus retient un Short sans sa
+vidéo longue ; la veille (`outils/publication/veille.py`) signale en plus une sortie **qui n'a jamais été préparée**, à
+l'avance. À la fin de chaque passage complet du robot, pour les séries de `publication/veille.yaml` (HumanKind Rising
+au départ), elle cherche dans les lots déjà lus, sur les trois jours passés et les trois jours à venir :
+
+- un épisode présent sur un compte de la série et absent d'un autre ;
+- un lot non validé, un envoi en erreur, une sortie manquée, une vidéo YouTube pas encore envoyée 24 h avant l'heure ;
+- un jour sans aucun épisode (`un_par_jour`).
+
+Chaque problème nouveau est écrit sur l'issue #88, puis rappelé une fois par jour tant qu'il dure (état dans la version
+brouillon `etat-veille-sorties`, à ne jamais publier ni supprimer). Une absence voulue s'inscrit dans `exceptions`.
+La veille ne publie et ne modifie aucun lot ; en panne, elle n'arrête pas le robot ; si un lot est illisible, elle passe
+son tour. Pour qu'elle voie un épisode, l'identifiant de sa publication doit suivre le motif de la série
+(`youtube-humankind-fb16`). Pour surveiller une autre chaîne, ajouter une série.

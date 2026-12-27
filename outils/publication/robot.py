@@ -20,6 +20,7 @@ import traceback
 
 from . import lot as L
 from . import tiktok as tk
+from . import veille
 from . import youtube as yt
 from .github import GitHub, depuis_environnement
 from .meta import Facebook, Instagram
@@ -288,9 +289,12 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
     empreinte = lot.empreinte()
     approbation = gh.approbation(lot.id, empreinte)
     if not approbation:
+        cache.setdefault("lus", {})[lot.id] = (lot, {})  # pour la veille des sorties
         return [f"Lot {lot.id} : pas approuvé par JG pour l'empreinte {empreinte[:12]}…, rien n'est fait "
                 f"({len(getattr(gh, '_validations', None) or [])} validations lues)."]
     etat = gh.lire_etat(version)
+    cache.setdefault("lus", {})[lot.id] = (lot, etat)  # « etat » est tenu à jour ci-dessous
+    cache.setdefault("approuves", set()).add(lot.id)
     journal = []
     with tempfile.TemporaryDirectory() as dossier:
         for p in lot.publications:
@@ -396,6 +400,7 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
     erreurs = 0
     QUOTA_YOUTUBE["epuise"] = False
     cache = {}  # lots des vidéos longues, lus une fois par passage
+    illisibles = 0
     try:  # d'abord les retraits planifiés : ils passent avant les envois, qui consomment le quota YouTube
         traiter_planifiees(gh, maintenant, essai)  # échecs (quota…) refaits aux passages suivants
     except Exception as e:
@@ -411,9 +416,18 @@ def cmd_publier(gh: GitHub, essai: bool, lot_id: str | None, maintenant=None) ->
             journal = traiter_lot(gh, version, maintenant, essai, cache=cache)
         except Exception as e:
             journal = [f"{version['name']} : ERREUR ({detail(e)})"]
+            illisibles += 1
             traceback.print_exc()
         erreurs += sum("ERREUR" in j for j in journal)
         ecrire_resume(f"### {version['name']}\n" + "\n".join(f"- {j}" for j in journal))
+    if not lot_id and not illisibles:  # un lot illisible ferait croire à une sortie absente
+        try:
+            alertes = veille.surveiller(gh, cache.get("lus", {}), cache.get("approuves", set()), annulations(),
+                                        maintenant, essai, ISSUE_ALERTES)
+            ecrire_resume("### Veille des sorties\n" + "\n".join(f"- {a}" for a in alertes or ["Rien à signaler."]))
+        except Exception as e:  # la veille ne doit jamais empêcher de publier
+            ecrire_resume(f"### Veille des sorties\n- non faite ({detail(e)})")
+            traceback.print_exc()
     return 1 if erreurs else 0
 
 
