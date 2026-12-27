@@ -1,4 +1,4 @@
-# Passation du fil Diffusion — 21/12/2026 (mise à jour du 26/12 au soir)
+# Passation du fil Diffusion — 21/12/2026 (mise à jour du 27/12 au soir)
 
 Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le fil Diffusion (deuxième compte Claude) ont fait depuis la reprise du 19/12, pour la session qui reprend **jeudi 24/12 à 14 h 01** : elle relance la **production des vidéos** pour refaire du stock (DEC-115, DEC-118). Guide technique : `docs/technique/publication-automatique.md`.
 
@@ -189,7 +189,35 @@ JG a choisi « Oui, programme tout » sur la carte du plan v4 (`/mnt/project-fil
 - Faut-il supprimer les 26 anciens posts Facebook avant le 20/01 ?
 - Playlist « Parcours mathématiques » à créer pour Mathématiques 1.
 
-## 4. Stock et production (au 26/12 au soir)
+## 3 quinquies. Journée du 27/12
+
+**Règles et choix de JG**
+- 7 h 56 : plan de publication en PDF (`/mnt/project-files/actu-basics/pilotage/plan-publication-27-decembre.pdf`, 451 publications).
+- 8 h 41 : « Oui corrige et les shorts d'anglais et Humankind rising passe aussi le matin plutôt que le soir » : liens github.io → pages.dev dans les descriptions, y compris les vidéos publiques, et Shorts d'anglais et d'HumanKind Rising le matin dès le 28/12 (ce soir inchangé).
+- 8 h 43 : la nouvelle adresse pages.dev s'ouvre bien.
+- 15 h 56 (carte) : Reels Facebook gardés, nouveau bilan le 10/01 (tous sous 10 vues au 27/12).
+
+**Robot et lots (fusionnés dans `main` ou validés)**
+- PR #460 : option `publiques: true` dans une liste de suppression (remplacer le lien aussi sur une vidéo publique). Listes `2026-12-27-shorts-anglais-matin.yaml` (55 Shorts YouTube et Reels A1-013 à A1-040 reprogrammés le lendemain à 8 h) et `2026-12-27-liens-pages-dev-publiques.yaml` ; 61 envois du soir annulés.
+- PR #461 : fenêtre de `planifiees.yaml` pour les Shorts d'anglais (27/12 10 h → 28/12 19 h). Les 28 Reels Facebook sont reprogrammés ; les Shorts YouTube attendent le quota.
+- Lots validés : `2026-12-28-anglais-shorts-matin` (Instagram 8 h, TikTok 6 h 30, du 29/12 au 25/01), Excel Niveaux 4 à 8 (YouTube FR et EN 16 h, 2, 5, 8, 11 et 14/01) et leurs fusions TikTok/Instagram (PR #462, #463), Parcours actuariel 21 à 26 (YouTube FR et EN 8 h, 13 → 18/01).
+- Autre compte (HumanKind Rising Studio, PR #464) : extraits du matin E09, E10, E06, E07, E02, E04 du 28/12 au 2/01 ; mes verticales des épisodes 10 à 14 annulées. Les alertes « fb10 à fb12 absents de TikTok/Instagram » du contrôle sont sans objet.
+
+**Publications** : relances horaires de 10 h 21 à 22 h 21, aucune erreur, seulement des attentes de quota YouTube. **Manqué** : rien.
+
+**Reste à faire**
+- 28/12 9 h 10 : vérifier les Shorts YouTube d'anglais reprogrammés, puis essai pages.dev sur A2-041, puis les listes pages.dev (32 privées, publiques, A1-012).
+- 29/12 : lots Facebook Excel N4 à N8 à 16 h dès les identifiants YouTube ; vérifier les 10 playlists Excel créées par JG.
+- Lots Facebook et Shorts à écrire dès les identifiants YouTube : Probabilités 8 à 26, Actuariel 13 EN et 15 à 26 (artefacts des Shorts jusqu'au 25/01).
+- Attend JG : identifiants d'A1-001 et A1-002 ; suppression des 26 anciens posts Facebook ; playlists « Parcours mathématiques » et « Speak English in Real Life ».
+
+## 4. Stock et production (au 27/12 au soir)
+
+- **YouTube Actu-Basics** : 8 h programmé jusqu'au 18/01 (Actuariel 21 à 26 du 13 au 18/01) ; 16 h jusqu'au 31/01 (Probabilités 8 à 26), Excel N4 à N8 à 16 h du 2 au 14/01.
+- **Anglais** : A1 jusqu'au 24/01, Shorts le matin.
+- **HumanKind Rising** : extraits jusqu'au 2/01 ; épisodes 12 à 15 jusqu'au 2/01.
+
+## 4 a. Stock au 26/12 au soir (pour mémoire)
 
 - **YouTube Actu-Basics** : programmé jusqu'au 11/01 sur le créneau Statistique, puis Actuariel 15 à 20 (7 → 12/01, en attente du rendu anglais corrigé) et Probabilités 8 à 26 jusqu'au 31/01.
 - **À faire** : lots Facebook de Probabilités 8 à 26 (16 h) une fois leurs identifiants YouTube connus ; Shorts de Probabilités 8 à 26 (sauvegardés dans `sauvegarde-probabilites`, à préparer avant le 25/01), avec `video_longue` ; Excel Niveaux 4 à 7 (DEC-126, à 8 h ou 16 h) ; Actuariel 13 EN à remplacer avant le 5/01 par son nouveau rendu.
