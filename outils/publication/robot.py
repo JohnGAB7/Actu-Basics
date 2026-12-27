@@ -529,6 +529,8 @@ def appliquer_suppression(doc: dict, essai: bool, faits: dict | None = None, cle
     faits : vidéos déjà traitées (« <cle>:<compte>:<id> » -> résultat), sautées puis complétées ;
     sert aux suppressions planifiées, refaites à chaque passage jusqu'à réussite."""
     garder = set(doc.get("garder") or [])
+    # « publiques: true » : la liste corrige aussi des vidéos publiques (accord explicite de JG, ex. 27/12/2026).
+    publiques = doc.get("publiques") is True
     lignes, clients, erreurs = [], {}, 0
     for v in doc.get("videos") or []:
         c, vid, titre = v["compte"], v["id"], v["titre"]
@@ -554,11 +556,12 @@ def appliquer_suppression(doc: dict, essai: bool, faits: dict | None = None, cle
                     # Correction d'un texte de la description (lien), vidéo privée seulement ; le reste ne bouge pas.
                     de, par = v["remplacer"]["de"], v["remplacer"]["par"]
                     if essai:
-                        res = f"remplacerait « {de} » par « {par} » (vidéos privées seulement)"
+                        res = (f"remplacerait « {de} » par « {par} »"
+                               + (" (vidéos publiques comprises)" if publiques else " (vidéos privées seulement)"))
                     elif not c.startswith("youtube"):
                         res = "ERREUR : remplacement prévu pour YouTube seulement"
                     else:
-                        res = client.remplacer_dans_description(vid, de, par)
+                        res = client.remplacer_dans_description(vid, de, par, privee_seulement=not publiques)
                     if res.startswith(("ERREUR", "NON MODIFIÉE")):
                         erreurs += 1
                 elif "reprogrammer" in v:
