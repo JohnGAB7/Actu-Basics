@@ -335,3 +335,14 @@ def test_brouillon_tiktok_non_livre_part_a_la_main(monkeypatch):
     assert version == robot.VERSION_TIKTOK_MAIN and nom.endswith("-tiktok-tt.mp4") and contenu == VIDEO
     (issue, texte), = gh.commentaires
     assert issue == robot.ISSUE_LEGENDES and "https://dl/" in texte and "Légende" in texte
+
+
+def test_horaires_remplacent_l_heure_du_manifeste(monkeypatch):
+    """28/12/2026 : publication/horaires.yaml change l'heure d'un envoi pas encore parti, sans toucher au manifeste."""
+    monkeypatch.setattr(L, "_horaires", {"essai-01:ig-fr": "2027-01-05 08:00"})
+    lot = L.charger(yaml.safe_dump(manifeste()))
+    ig = next(p for p in lot.publications if p.id == "ig-fr")
+    assert ig.quand == dt.datetime(2027, 1, 5, 7, 0, tzinfo=UTC)
+    assert lot.empreinte() == L.charger(yaml.safe_dump(manifeste())).empreinte()
+    monkeypatch.setattr(L, "_horaires", {})
+    assert next(p for p in L.charger(yaml.safe_dump(manifeste())).publications if p.id == "ig-fr").quand.hour == 12

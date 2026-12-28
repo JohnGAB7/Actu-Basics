@@ -124,6 +124,8 @@ def charger(texte: str) -> Lot:
             if not p.get(champ):
                 raise LotInvalide(f"{pid} : champ « {champ} » manquant")
         quand = creneau_dec129(plat, str(p["compte"]), lire_heure(p.get("quand"), fuseau), fuseau)
+        if f"{lot_id}:{pid}" in horaires():
+            quand = lire_heure(horaires()[f"{lot_id}:{pid}"], fuseau)
         pub = Publication(pid, plat, str(p["compte"]), quand, p)
         for nom in pub.fichiers():
             if nom not in fichiers:
@@ -199,6 +201,25 @@ def creneau_dec129(plateforme: str, compte: str, quand: dt.datetime, fuseau: str
     if not hm:
         return quand
     return local.replace(hour=hm[0], minute=hm[1], second=0, microsecond=0).astimezone(dt.timezone.utc)
+
+
+# Nouvelles heures d'envois pas encore partis (JG, 28/12/2026 : une publication par chaîne et par jour à 8 h,
+# deux à 8 h et 16 h, trois à 8 h, 12 h et 16 h). « <lot>:<publication> » -> « AAAA-MM-JJ HH:MM » (Bruxelles).
+# Le manifeste et son empreinte ne changent pas ; les envois déjà programmés se déplacent par une liste
+# de publication/suppressions/ (clé « reprogrammer »).
+HORAIRES = "publication/horaires.yaml"
+_horaires: dict | None = None
+
+
+def horaires() -> dict:
+    global _horaires
+    if _horaires is None:
+        try:
+            with open(HORAIRES, encoding="utf-8") as f:
+                _horaires = {str(k): str(v) for k, v in ((yaml.safe_load(f) or {}).get("horaires") or {}).items()}
+        except FileNotFoundError:
+            _horaires = {}
+    return _horaires
 
 
 def publication_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
