@@ -116,6 +116,31 @@ def message_legende(p: L.Publication) -> str:
             f"colle la légende ci-dessous puis publie.\n\n```\n{p.donnees.get('legende', '')}\n```")
 
 
+VERSION_TIKTOK_MAIN = "tiktok-a-publier"  # vidéos que TikTok n'a pas livrées en brouillon (JG, 28/12/2026)
+TIKTOK_NON_LIVRE = ("TikTok : brouillon toujours en traitement", "TikTok : échec")
+
+
+def message_tiktok_a_la_main(p: L.Publication, lien: str) -> str:
+    return (f"@JohnGAB7 TikTok n'a pas livré le brouillon de **{p.compte}**. Publie-le à la main "
+            f"le {L.heure_locale(L.publication_tiktok(p.quand))} : télécharge la vidéo ({lien}), "
+            f"puis appli TikTok sur ce compte › + › Importer, colle la légende ci-dessous et publie. "
+            f"Si le brouillon arrive quand même dans Notifications système, supprime-le sans le publier."
+            f"\n\n```\n{p.donnees.get('legende', '')}\n```")
+
+
+def tiktok_a_la_main(gh: GitHub, p: L.Publication, video: str) -> str:
+    """Brouillon non livré par TikTok : la vidéo va dans la version brouillon « tiktok-a-publier »
+    et JG reçoit le lien et la légende sur l'issue des légendes ; le robot ne réessaie pas
+    (pas de doublon dans la boîte de réception, pas de passage bloqué). Renvoie le lien."""
+    version = gh.version_etat(VERSION_TIKTOK_MAIN)
+    nom = f"{L.publication_tiktok(p.quand):%Y-%m-%d-%Hh%M}-{p.compte}-{p.id}.mp4"
+    with open(video, "rb") as f:
+        actif = gh.deposer(version, nom, f, "video/mp4")
+    lien = actif.get("browser_download_url") or version.get("html_url", "")
+    gh.commenter(ISSUE_LEGENDES, message_tiktok_a_la_main(p, lien))
+    return lien
+
+
 ISSUE_ALERTES = int(os.environ.get("ALERTES_ISSUE") or 88)  # « Coordination entre sessions Claude »
 SHORTS = ("tiktok", "instagram", "facebook_reel")
 DEJA_PUBLIEE = "deja_publiee"
@@ -384,6 +409,16 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                         journal.append(f"{p.id} : légende non envoyée ({e})")
             except Exception as e:
                 texte = detail(e)
+                if p.plateforme == "tiktok" and any(m in texte for m in TIKTOK_NON_LIVRE) and not essai:
+                    try:
+                        lien = tiktok_a_la_main(gh, p, chemins[p.donnees["video"]])
+                        etat[p.id] = {"statut": "a_la_main", "le": maintenant.isoformat(), "lien": lien,
+                                      "note": f"brouillon non livré par TikTok ({texte[:120]}) : vidéo et légende envoyées à JG"}
+                        journal.append(f"{p.id} : à publier à la main, vidéo et légende envoyées à JG ({lien})")
+                        gh.ecrire_etat(version, etat)
+                        continue
+                    except Exception as e2:
+                        texte += f" ; envoi à la main impossible : {detail(e2)}"
                 essais = etat.get(p.id, {}).get("essais", 0) + (0 if passagere(texte) else 1)
                 if p.plateforme == "youtube" and "quotaExceeded" in texte:
                     QUOTA_YOUTUBE["epuise"] = True

@@ -306,3 +306,32 @@ def test_short_retenu_si_video_longue_plus_tard():
     assert "après le Short" in robot.probleme_video_longue(gh, tt, {})
     tt.donnees["video_longue"] = "deja_publiee"
     assert robot.probleme_video_longue(gh, tt, {}) is None
+
+
+def test_brouillon_tiktok_non_livre_part_a_la_main(monkeypatch):
+    """28/12/2026 : TikTok garde le brouillon « en traitement ». Le robot envoie la vidéo et la légende
+    à JG (version « tiktok-a-publier » et issue des légendes) et ne réessaie pas."""
+    monkeypatch.delenv("TIKTOK_AUDITE", raising=False)
+    gh = FauxGitHub(manifeste())
+    gh.deposes = []
+    gh.version_etat = lambda nom: {"name": nom, "assets": [], "html_url": "https://github.com/x/releases"}
+    gh.deposer = lambda version, nom, contenu, type_mime="": (
+        gh.deposes.append((version["name"], nom, contenu.read())) or {"browser_download_url": "https://dl/" + nom})
+
+    class Bloque(FauxClient):
+        def publier(self, p, video):
+            FauxClient.appels.append(("tiktok", self.compte))
+            raise RuntimeError("TikTok : brouillon toujours en traitement, à vérifier dans l'appli")
+
+    fab = dict(FAB, tiktok=Bloque)
+    FauxClient.appels = []
+    gh.etat = {"yt-fr": {"statut": "programmee"}, "ig-fr": {"statut": "publiee"}}
+    apres = dt.datetime(2027, 1, 5, 12, 7, tzinfo=UTC)
+    robot.traiter_lot(gh, gh.version, apres, False, fab, pauses=set())
+    robot.traiter_lot(gh, gh.version, apres + dt.timedelta(minutes=30), False, fab, pauses=set())
+    assert FauxClient.appels == [("tiktok", "tiktok")]  # un seul essai
+    assert gh.etat["tt"]["statut"] == "a_la_main"
+    (version, nom, contenu), = gh.deposes
+    assert version == robot.VERSION_TIKTOK_MAIN and nom.endswith("-tiktok-tt.mp4") and contenu == VIDEO
+    (issue, texte), = gh.commentaires
+    assert issue == robot.ISSUE_LEGENDES and "https://dl/" in texte and "Légende" in texte

@@ -83,7 +83,7 @@ def morceaux(taille: int, morceau: int = MORCEAU) -> list[tuple[int, int]]:
 
 
 class TikTok:
-    def __init__(self, compte: str, session=None, attente=10, essais=90, coffre=None):
+    def __init__(self, compte: str, session=None, attente=10, essais=30, coffre=None):
         self.compte = compte
         self.coffre = coffre if coffre is not None else coffre_par_defaut()
         self.s = session or requests.Session()
