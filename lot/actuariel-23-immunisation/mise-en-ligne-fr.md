@@ -2,7 +2,7 @@
 
 Préparée le 27/12/2026 à partir du rendu du 27/12/2026 (manga, voix Qwen3, écriture silencieuse selon DEC-123). Modèle DEC-067 (`docs/technique/mise-en-ligne-youtube.md`). Statut : brouillon, **non validé par JG**. Claude ne publie rien : c'est toi qui importes et publies, à la date du calendrier global (DEC-081), fixée par le fil Diffusion.
 
-Programmation (fil Diffusion, DEC-129) : date à fixer par le fil Diffusion dans le calendrier global, à 16 h, heure de Bruxelles, en français comme en anglais. Les Shorts suivent la vidéo longue.
+Programmation (fil Diffusion, DEC-129) : le 15/01/2027 à 8 h, heure de Bruxelles, en français comme en anglais (créneaux de 16 h pris par le Parcours probabilités). Les Shorts suivent la vidéo longue.
 
 Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthèse), pas pour les enfants, catégorie Éducation, langue français, playlist « Parcours actuariel ».
 

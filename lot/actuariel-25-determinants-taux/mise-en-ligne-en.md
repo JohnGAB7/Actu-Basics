@@ -2,7 +2,7 @@
 
 Prepared on 27/12/2026 from the 27/12/2026 render (manga, Chatterbox voice, silent writing per DEC-123; university content, not on the 2027 FM exam). Template DEC-067. Status: draft, **not validated by JG**. Claude publishes nothing: you upload and publish, on the date of the global calendar (DEC-081), set by the Diffusion thread.
 
-Scheduling (Diffusion thread, DEC-129): date to be set by the Diffusion thread in the global calendar, at 16:00 Brussels time, in French and in English. The Shorts follow the long video.
+Scheduling (Diffusion thread, DEC-129): 17/01/2027 at 08:00 Brussels time, in French and in English (16:00 slots taken by the Probability path). The Shorts follow the long video.
 
 Common settings: altered or synthetic content "Yes" (synthetic voice), not made for kids, category Education, language English, playlist "Actuarial path".
 
