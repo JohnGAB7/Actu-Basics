@@ -40,6 +40,21 @@ def _date(texte: str) -> dt.datetime:
     return dt.datetime.fromisoformat(texte.replace("Z", "+00:00").replace("+0000", "+00:00"))
 
 
+def _ok(r) -> dict:
+    """Réponse YouTube vérifiée ; en cas de refus, la raison donnée par Google (jamais de jeton)."""
+    if r.status_code >= 400:
+        try:
+            e = r.json().get("error", {})
+            raison = ", ".join(x.get("reason", "") for x in e.get("errors", [])) or e.get("status", "")
+            raise RuntimeError(f"YouTube {r.status_code} {raison} : {e.get('message', '')[:200]}")
+        except ValueError:
+            raise RuntimeError(f"YouTube {r.status_code}")
+    return r.json()
+
+
+VUS: dict[str, tuple[int, int]] = {}  # compte -> (publications lues, commentaires vus), pour le rapport
+
+
 def _present(compte: str) -> bool:
     if compte.startswith("youtube"):
         return bool(os.environ.get(f"{compte.upper()}_REFRESH_TOKEN"))
@@ -51,20 +66,17 @@ def _present(compte: str) -> bool:
 
 def youtube_a_repondre(compte: str, depuis: dt.datetime, session=None, pages: int = 3) -> list[dict]:
     yt = YouTube(compte, session)
-    r = yt.s.get(f"{YT}/channels", params={"part": "id", "mine": "true"}, headers=yt._h(), timeout=60)
-    r.raise_for_status()
-    chaine = r.json()["items"][0]["id"]
-    res, jeton_page = [], None
+    chaine = _ok(yt.s.get(f"{YT}/channels", params={"part": "id", "mine": "true"}, headers=yt._h(), timeout=60))["items"][0]["id"]
+    res, jeton_page, vus = [], None, 0
     for _ in range(pages):
         params = {"part": "snippet,replies", "allThreadsRelatedToChannelId": chaine, "order": "time",
                   "maxResults": 100, "textFormat": "plainText"}
         if jeton_page:
             params["pageToken"] = jeton_page
-        r = yt.s.get(f"{YT}/commentThreads", params=params, headers=yt._h(), timeout=60)
-        r.raise_for_status()
-        d = r.json()
+        d = _ok(yt.s.get(f"{YT}/commentThreads", params=params, headers=yt._h(), timeout=60))
         trop_vieux = False
         for fil in d.get("items", []):
+            vus += 1
             haut = fil["snippet"]["topLevelComment"]
             sn = haut["snippet"]
             if _date(sn["publishedAt"]) < depuis:
@@ -82,12 +94,12 @@ def youtube_a_repondre(compte: str, depuis: dt.datetime, session=None, pages: in
         jeton_page = d.get("nextPageToken")
         if trop_vieux or not jeton_page:
             break
+    VUS[compte] = (0, vus)
     ids = sorted({c["video_id"] for c in res if c["video_id"]})
     titres = {}
     for i in range(0, len(ids), 50):
-        r = yt.s.get(f"{YT}/videos", params={"part": "snippet", "id": ",".join(ids[i:i + 50])}, headers=yt._h(), timeout=60)
-        r.raise_for_status()
-        titres.update({v["id"]: v["snippet"]["title"] for v in r.json().get("items", [])})
+        d = _ok(yt.s.get(f"{YT}/videos", params={"part": "snippet", "id": ",".join(ids[i:i + 50])}, headers=yt._h(), timeout=60))
+        titres.update({v["id"]: v["snippet"]["title"] for v in d.get("items", [])})
     for c in res:
         c["publication"] = titres.get(c["video_id"], "")
     return res
@@ -95,19 +107,14 @@ def youtube_a_repondre(compte: str, depuis: dt.datetime, session=None, pages: in
 
 def youtube_repondre(compte: str, parent: str, texte: str, session=None) -> str:
     yt = YouTube(compte, session)
-    r = yt.s.get(f"{YT}/channels", params={"part": "id", "mine": "true"}, headers=yt._h(), timeout=60)
-    r.raise_for_status()
-    chaine = r.json()["items"][0]["id"]
-    r = yt.s.get(f"{YT}/comments", params={"part": "snippet", "parentId": parent, "maxResults": 100},
-                 headers=yt._h(), timeout=60)
-    r.raise_for_status()
-    if any(c["snippet"].get("authorChannelId", {}).get("value") == chaine for c in r.json().get("items", [])):
+    chaine = _ok(yt.s.get(f"{YT}/channels", params={"part": "id", "mine": "true"}, headers=yt._h(), timeout=60))["items"][0]["id"]
+    d = _ok(yt.s.get(f"{YT}/comments", params={"part": "snippet", "parentId": parent, "maxResults": 100},
+                     headers=yt._h(), timeout=60))
+    if any(c["snippet"].get("authorChannelId", {}).get("value") == chaine for c in d.get("items", [])):
         return "déjà répondu"
     r = yt.s.post(f"{YT}/comments", params={"part": "snippet"}, headers=yt._h(**{"Content-Type": "application/json"}),
                   data=json.dumps({"snippet": {"parentId": parent, "textOriginal": texte}}), timeout=60)
-    if r.status_code >= 400:
-        raise RuntimeError(f"YouTube {r.status_code} : {r.json().get('error', {}).get('message', '')}")
-    return f"envoyé ({r.json().get('id', '')})"
+    return f"envoyé ({_ok(r).get('id', '')})"
 
 
 # ---------- Facebook ----------
@@ -116,17 +123,19 @@ def facebook_a_repondre(compte: str, depuis: dt.datetime, session=None) -> list[
     page, jeton = M._ids(compte)
     s = session or requests.Session()
     champs_com = "comments.limit(50).filter(stream).order(reverse_chronological){id,from,message,created_time,permalink_url,comments.limit(25){from}}"
-    vus, res = set(), []
+    vus, res, posts = set(), [], 0
     for arete, champs in (("published_posts", f"id,message,permalink_url,created_time,{champs_com}"),
                           ("video_reels", f"id,description,permalink_url,created_time,{champs_com}")):
         d = M._verifier(s.get(f"{M.GRAPH}/{page}/{arete}", timeout=60, params={
             "fields": champs, "limit": "50", "since": str(int(depuis.timestamp())), "access_token": jeton}))
         for post in d.get("data", []):
+            posts += 1
             titre = (post.get("message") or post.get("description") or "").split("\n")[0][:90]
             for c in (post.get("comments") or {}).get("data", []):
                 if c["id"] in vus or _date(c["created_time"]) < depuis:
                     continue
                 vus.add(c["id"])
+                VUS[compte] = (posts, len(vus))
                 if (c.get("from") or {}).get("id") == page:
                     continue
                 if any((x.get("from") or {}).get("id") == page for x in (c.get("comments") or {}).get("data", [])):
@@ -135,6 +144,7 @@ def facebook_a_repondre(compte: str, depuis: dt.datetime, session=None) -> list[
                             "auteur": (c.get("from") or {}).get("name", "(nom masqué par Meta)"),
                             "texte": c.get("message", ""), "date": c["created_time"], "publication": titre,
                             "lien": c.get("permalink_url") or post.get("permalink_url", "")})
+    VUS[compte] = (posts, len(vus))
     return res
 
 
@@ -159,8 +169,9 @@ def instagram_a_repondre(compte: str, depuis: dt.datetime, session=None) -> list
         "fields": "id,caption,permalink,timestamp,comments_count,"
                   "comments.limit(50){id,username,text,timestamp,replies{username}}",
         "limit": "50", "access_token": jeton}))
-    res = []
+    res, n = [], 0
     for m in d.get("data", []):
+        n += len((m.get("comments") or {}).get("data", []))
         for c in (m.get("comments") or {}).get("data", []):
             if c.get("username") == moi or _date(c["timestamp"]) < depuis:
                 continue
@@ -169,6 +180,7 @@ def instagram_a_repondre(compte: str, depuis: dt.datetime, session=None) -> list
             res.append({"reseau": "instagram", "compte": compte, "id": c["id"], "auteur": c.get("username", ""),
                         "texte": c.get("text", ""), "date": c["timestamp"],
                         "publication": (m.get("caption") or "").split("\n")[0][:90], "lien": m.get("permalink", "")})
+    VUS[compte] = (len(d.get("data", [])), n)
     return res
 
 
@@ -201,7 +213,9 @@ def lire(jours: int, maintenant: dt.datetime | None = None) -> tuple[list[dict],
             reseau = compte.split("_")[0]
             try:
                 trouves = LECTEURS[reseau](compte, depuis)
-                etats[compte] = f"{len(trouves)} sans réponse"
+                pubs, vus = VUS.get(compte, (0, 0))
+                lu = f"{pubs} publications, " if pubs else ""
+                etats[compte] = f"{lu}{vus} commentaires récents, {len(trouves)} sans réponse"
                 tous += trouves
             except Exception as e:  # un compte en erreur n'arrête pas les autres ; jamais de jeton dans le message
                 etats[compte] = f"ERREUR : {str(e)[:300]}"
