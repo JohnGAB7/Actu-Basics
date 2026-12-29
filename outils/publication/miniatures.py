@@ -1,9 +1,10 @@
 """Pose des miniatures sur des vidéos YouTube déjà en ligne, sans rien changer d'autre.
 
-Les images sont dans la version brouillon « miniatures-youtube » (à ne jamais publier ni
-supprimer), une par vidéo, nommée « <compte>__<id YouTube>.jpg » (par exemple
-« youtube_fr__iHH4TR42QbQ.jpg »). L'état (vidéos déjà faites, erreurs) est gardé dans son
-« etat.json » : une vidéo réussie n'est jamais renvoyée, donc relancer ne coûte rien.
+Les images sont dans `publication/miniatures/`, une par vidéo, nommée
+« <compte>__<id YouTube>.jpg » (par exemple « youtube_fr__iHH4TR42QbQ.jpg »). Une nouvelle image
+pour une vidéo déjà faite (empreinte différente) est reposée. L'état (vidéos faites, erreurs) est
+gardé dans « etat.json » de la version brouillon « miniatures-youtube » (créée par le workflow,
+à ne jamais publier ni supprimer) : une vidéo réussie n'est jamais renvoyée.
 
 Coût : 50 unités de quota par miniature (plus 1 pour la vérification). Arrêt net au premier
 refus de quota ; le reste part au passage suivant.
@@ -14,14 +15,15 @@ from __future__ import annotations
 
 import argparse
 import datetime as dt
+import hashlib
 import io
-import os
-import tempfile
+from pathlib import Path
 
 from .github import depuis_environnement
 from .youtube import API, YouTube
 
 VERSION = "miniatures-youtube"
+DOSSIER = Path(__file__).resolve().parents[2] / "publication" / "miniatures"
 
 
 def ressemblance(a: bytes, b: bytes) -> float | None:
@@ -46,15 +48,18 @@ def main() -> int:
     gh = depuis_environnement()
     version = gh.version_etat(VERSION)
     etat = gh.lire_etat(version)
-    images = sorted((x for x in version.get("assets", []) if x["name"].endswith(".jpg")), key=lambda x: x["name"])
+    images = sorted(DOSSIER.glob("*__*.jpg"))
     faits_par_compte: dict[str, int] = {}
     yts: dict[str, YouTube] = {}
     bilan = []
-    for actif in images:
-        compte, vid = actif["name"][:-4].split("__", 1)
-        if comptes and compte not in comptes:
+    refuses: set[str] = set()  # compte qui refuse (chaîne non vérifiée…) : on n'insiste pas
+    for chemin in images:
+        compte, vid = chemin.stem.split("__", 1)
+        image = chemin.read_bytes()
+        empreinte = hashlib.sha256(image).hexdigest()[:16]
+        if (comptes and compte not in comptes) or compte in refuses:
             continue
-        if etat.get(vid, {}).get("statut") == "posee":
+        if etat.get(vid, {}).get("statut") == "posee" and etat[vid].get("empreinte") == empreinte:
             continue
         if a.limite and faits_par_compte.get(compte, 0) >= a.limite:
             continue
@@ -63,11 +68,8 @@ def main() -> int:
             bilan.append(f"ESSAI {compte} {vid} : la miniature serait posée")
             continue
         yt = yts.setdefault(compte, YouTube(compte))
-        image = gh.lire_actif(actif)
-        with tempfile.NamedTemporaryFile(suffix=".jpg", delete=False) as f:
-            f.write(image)
         try:
-            yt.miniature(vid, f.name)
+            yt.miniature(vid, str(chemin))
         except Exception as e:  # message de Google, jamais de jeton dedans
             detail = getattr(getattr(e, "response", None), "text", "") or str(e)
             etat[vid] = {"compte": compte, "statut": "erreur", "detail": detail[:500],
@@ -76,9 +78,10 @@ def main() -> int:
             if "quota" in detail.lower():
                 bilan.append("Quota du jour épuisé : arrêt, le reste au prochain passage.")
                 break
+            if "forbidden" in detail.lower() or "403" in detail:
+                refuses.add(compte)
+                bilan.append(f"  {compte} refuse les miniatures : ses autres vidéos attendent.")
             continue
-        finally:
-            os.unlink(f.name)
         # vérification : l'image servie par YouTube ressemble-t-elle à la nôtre ?
         ecart = None
         try:
@@ -91,7 +94,7 @@ def main() -> int:
                 ecart = ressemblance(image, servie.content)
         except Exception as e:
             bilan.append(f"  (vérification impossible pour {vid} : {e})")
-        etat[vid] = {"compte": compte, "statut": "posee", "ecart": ecart,
+        etat[vid] = {"compte": compte, "statut": "posee", "empreinte": empreinte, "ecart": ecart,
                      "quand": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
         bilan.append(f"OK {compte} {vid} (écart avec l'image servie : {ecart if ecart is None else round(ecart, 1)})")
     if not a.essai:
