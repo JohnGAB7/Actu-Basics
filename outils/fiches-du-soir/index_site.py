@@ -1,5 +1,5 @@
 # Écrit docs/fiches-du-soir/index.html (lien de bio stable) d'après les PDF présents dans docs/fiches-du-soir/AAAA-MM-JJ/.
-import os, html, datetime
+import os, html, datetime, json
 RAC = os.path.join(os.path.dirname(__file__), "..", "..", "docs", "fiches-du-soir")
 NOMS = {"actu-basics-fr": ("Actu-Basics", "fr"), "actu-basics-en": ("Actu-Basics (English)", "en"), "excel-fr": ("Excel", "fr")}
 TITRES = {}
@@ -19,12 +19,22 @@ for j in jours:
         ko = os.path.getsize(os.path.join(RAC, j, f)) // 1024
         lignes.append(f'<li lang="{lang}"><a href="{j}/{f}">{html.escape(chaine)} · {html.escape(t)}</a> <small>(PDF, {ko} Ko)</small></li>')
     lignes.append("</ul>")
+car = []
+try:
+    for c in json.load(open(os.path.join(RAC, "carrousels", "liens.json"))):
+        ko = ""
+        chemin = os.path.normpath(os.path.join(RAC, c["lien"]))
+        if os.path.exists(chemin): ko = f" <small>(PDF, {os.path.getsize(chemin) // 1024} Ko)</small>"
+        car.append(f'<li lang="{c["lang"]}"><a href="{c["lien"]}">{html.escape(c["titre"])}</a>{ko}</li>')
+except FileNotFoundError:
+    pass
+bloc_car = ('<h2 id="carrousels">Carrousels · fiches</h2><ul>' + "".join(car) + "</ul>") if car else ""
 page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiches du soir · Actu-Basics</title><link rel="stylesheet" href="../assets/css/main.css"></head><body><main id="contenu"><section class="section"><div class="narrow">
 <h1>Fiches du soir</h1>
 <p>Chaque soir, une fiche de synthèse gratuite de la leçon du jour, en PDF léger, sans compte.</p>
 <p lang="en">Every evening, a free one-page summary of the day's lesson, as a light PDF. No account needed.</p>
-{''.join(lignes)}
+{bloc_car}{''.join(lignes)}
 <p><a href="../">Actu-Basics</a></p>
 </div></section></main></body></html>
 """
