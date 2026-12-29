@@ -145,7 +145,7 @@ def charger(contenu, lang=""):
 
 
 def main():
-    contenu, sortie = Path(sys.argv[1]), Path(sys.argv[2])
+    contenu, sortie = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
     g = charger(contenu, sys.argv[3] if len(sys.argv) > 3 else "")
     c = CHAINES[g["CHAINE"]]
     S = g["S"]
