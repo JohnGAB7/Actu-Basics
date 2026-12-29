@@ -1,0 +1,97 @@
+# Carrousels de lecture des chaînes Actu-Basics FR, Actu-Basics EN et Excel (JG, 29/12/2026) :
+# images 4:5 et 9:16, puis vidéo verticale avec la voix habituelle de la chaîne (Qwen3 en français,
+# Chatterbox en anglais : DEC-043), gratuite et locale. Lancement manuel. Ne publie rien.
+# Mode d'emploi : outils/carrousels/LISEZMOI.md
+name: Carrousels
+
+on:
+  workflow_dispatch:
+    inputs:
+      carrousels:
+        description: "Contenus et langues, séparés par des espaces (ex. ab-stat01:fr ab-stat01:en excel-n2-absolues:fr)"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  liste:
+    runs-on: ubuntu-latest
+    outputs:
+      matrice: ${{ steps.m.outputs.matrice }}
+    steps:
+      - id: m
+        env:
+          LISTE: ${{ github.event.inputs.carrousels }}
+        run: |
+          python3 -c 'import json, os; print("matrice=" + json.dumps([{"id": x.split(":")[0], "langue": x.split(":")[1]} for x in os.environ["LISTE"].split()]))' >> "$GITHUB_OUTPUT"
+
+  carrousel:
+    needs: liste
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      matrix:
+        c: ${{ fromJSON(needs.liste.outputs.matrice) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Outils système (ffmpeg, polices Inter et DejaVu)
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-inter fonts-dejavu-core
+      - name: Rendu des images (Playwright, KaTeX)
+        run: |
+          mkdir -p "$RUNNER_TEMP/js" && cd "$RUNNER_TEMP/js"
+          npm init -y -s > /dev/null && npm i -s katex@0.16 playwright@1 > /dev/null
+          npx playwright install --with-deps chromium > /dev/null
+      - name: Dépendances Python
+        run: pip install -q -r production/requirements.txt -r production/requirements-voix.txt -c production/contraintes.txt
+      - name: Images
+        env:
+          KATEX_DIST: ${{ runner.temp }}/js/node_modules/katex/dist
+          NODE_PATH: ${{ runner.temp }}/js/node_modules
+        run: python outils/carrousels/build.py "outils/carrousels/contenus/${{ matrix.c.id }}.py" "$RUNNER_TEMP/sortie" "${{ matrix.c.langue }}"
+      - name: Voix de la langue
+        id: voix
+        run: |
+          nom=$(python -c 'import sys, yaml; print(yaml.safe_load(open("production/tts.yaml", encoding="utf-8"))["fournisseur_par_langue"][sys.argv[1]])' "${{ matrix.c.langue }}")
+          echo "nom=$nom" >> "$GITHUB_OUTPUT"
+      - name: Modèles Kokoro (référence du timbre seulement)
+        uses: actions/cache@v4
+        with:
+          path: production/voix
+          key: voix-${{ hashFiles('production/tts.yaml') }}
+      - run: python production/telecharger_voix.py
+      - name: Chatterbox
+        if: steps.voix.outputs.nom == 'chatterbox'
+        uses: ./.github/actions/chatterbox
+      - name: Qwen3-TTS
+        if: steps.voix.outputs.nom == 'qwen3'
+        uses: ./.github/actions/qwen3
+      - name: Cache des phrases déjà synthétisées
+        uses: actions/cache@v4
+        with:
+          path: .cache-tts
+          key: tts-carrousel-${{ matrix.c.id }}-${{ matrix.c.langue }}-${{ github.run_id }}
+          restore-keys: |
+            tts-carrousel-${{ matrix.c.id }}-${{ matrix.c.langue }}-
+      - name: Vidéo avec voix
+        run: python outils/carrousels/video.py "outils/carrousels/contenus/${{ matrix.c.id }}.py" "${{ matrix.c.langue }}" "$RUNNER_TEMP/sortie" "$RUNNER_TEMP/sortie"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carrousel-${{ matrix.c.id }}-${{ matrix.c.langue }}
+          path: |
+            ${{ runner.temp }}/sortie/instagram/
+            ${{ runner.temp }}/sortie/tiktok/
+            ${{ runner.temp }}/sortie/video.mp4
+            ${{ runner.temp }}/sortie/video-tiktok.mp4
+            ${{ runner.temp }}/sortie/sous-titres.srt
+            ${{ runner.temp }}/sortie/durees.json
+          retention-days: 30
