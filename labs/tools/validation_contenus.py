@@ -107,6 +107,33 @@ def _verifier_ressources(ressources: Any, label: str) -> list[str]:
 FIGURES_DIR = Path(__file__).resolve().parents[1] / "site" / "assets" / "figures"
 
 
+COURT_URL = re.compile(r"^https://(www\.tiktok\.com/@actu[._]basics[._a-z]*/video/[0-9]{8,25}|www\.youtube\.com/shorts/[A-Za-z0-9_-]{11})$")
+
+
+def _verifier_courts(courts: Any, label: str) -> list[str]:
+    """Shorts already online (DEC-098): plain links in the « Format court » zone of a module, one per language."""
+    if courts is None:
+        return []
+    if not isinstance(courts, list) or not courts:
+        return [f"{label}: doit être une liste non vide."]
+    errors: list[str] = []
+    for k, c in enumerate(courts, 1):
+        lab = f"{label} {k}"
+        if not isinstance(c, dict):
+            errors.append(f"{lab}: doit être un objet.")
+            continue
+        errors.extend(_unknown_keys(c, {"plateforme", "langue", "url", "titre", "date"}, lab))
+        if c.get("plateforme") not in ("tiktok", "youtube"):
+            errors.append(f"{lab}: « plateforme » vaut tiktok ou youtube.")
+        if c.get("langue") not in ("fr", "en"):
+            errors.append(f"{lab}: « langue » vaut fr ou en.")
+        if not _text(c.get("titre")):
+            errors.append(f"{lab}: « titre » est requis.")
+        if not isinstance(c.get("url"), str) or COURT_URL.fullmatch(c["url"]) is None:
+            errors.append(f"{lab}: « url » doit être le lien d'une vidéo TikTok Actu-Basics ou d'un Short YouTube.")
+    return errors
+
+
 def _verifier_animations(animations: Any, label: str) -> list[str]:
     """Interactive figures of a module (JG, 27/12/2026): one page each, built from site/assets/figures/<figure>.js."""
     if animations is None:
@@ -642,7 +669,8 @@ def verifier_parcours(plan: Any) -> list[str]:
             if not isinstance(module, dict):
                 errors.append(f"{module_label}: le module doit être un objet YAML.")
                 continue
-            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro", "ressources", "fichiers", "animations"}, module_label))
+            errors.extend(_unknown_keys(module, {"id", "titre", "en", "seances", "videos_intro", "ressources", "fichiers", "animations", "courts"}, module_label))
+            errors.extend(_verifier_courts(module.get("courts"), f"{module_label}, courts"))
             errors.extend(_verifier_animations(module.get("animations"), f"{module_label}, animations"))
             errors.extend(_verifier_fichiers(module.get("fichiers"), f"{module_label}, fichiers"))
             errors.extend(_verifier_videos(module.get("videos_intro"), f"{module_label}, videos_intro"))

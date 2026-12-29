@@ -5,7 +5,7 @@
   // Session pages render their own steps and reference sheet (seance.js, fiche.js); a second pass would wrap math twice.
   if (document.getElementById("seance")) return;
 
-  const EXCLUDED = "code, pre, script, style, kbd, .katex, .math-rendered, .math-notation-source";
+  const EXCLUDED = "code, pre, script, style, kbd, .katex, .math-rendered, .math-notation-source, .no-math";
   const BARE_EQUATION = /(?<![\p{L}\d_])(?:[A-Za-zδΔ][\p{L}\d_{}]*|\d+(?:[.,]\d+)?)(?:\s*(?:=|<|>|≤|≥|≈|≠|\+|−|×|÷|\/|\^|\\cdot|\\times)\s*(?:[A-Za-zδΔ][\p{L}\d_{}]*|\d+(?:[.,]\d+)?|\([^)]*\)))+/gu;
   const BARE_INDEXED = /(?<![\p{L}\d])(?:[A-Za-zδΔ][\p{L}\d]*)(?:_(?:\{[^{}]+\}|[\p{L}\d]+)|\^(?:\{[^{}]+\}|[\p{L}\d]+))+(?![\p{L}\d])/gu;
   const DELIMITED = /(\$\$[\s\S]*?\$\$|\$[^$]*\$|\\\([\s\S]*?\\\)|\\\[[\s\S]*?\\\])/g;
@@ -48,7 +48,9 @@
         { left: "$", right: "$", display: false }
       ],
       throwOnError: false,
-      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"]
+      ignoredTags: ["script", "noscript", "style", "textarea", "pre", "code"],
+      // Text quoted as it is elsewhere (Short captions such as « $F$1 ») stays text.
+      ignoredClasses: ["no-math"]
     });
   }
 
