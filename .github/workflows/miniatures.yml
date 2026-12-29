@@ -1,0 +1,50 @@
+# Pose des miniatures sur des vidéos YouTube déjà en ligne (rien d'autre ne change).
+# Images : publication/miniatures/<compte>__<id>.jpg ; état : version brouillon « miniatures-youtube ». Mode d'emploi : outils/publication/miniatures.py
+name: Poser les miniatures YouTube
+
+on:
+  workflow_dispatch:
+    inputs:
+      essai:
+        description: "Essai à blanc : dire ce qui serait fait"
+        type: boolean
+        default: true
+      comptes:
+        description: "Comptes, séparés par des virgules (youtube_fr, youtube_en, youtube_anglais…) ; vide = tous"
+        required: false
+      limite:
+        description: "Au plus N miniatures par compte (0 = toutes)"
+        required: false
+        default: "0"
+
+permissions:
+  contents: write  # lire les images et écrire l'état de la version brouillon
+
+concurrency:
+  group: robot-publication  # jamais en même temps que le robot (même quota YouTube)
+  cancel-in-progress: false
+
+jobs:
+  poser:
+    runs-on: ubuntu-latest
+    environment: publication
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests pillow
+      - env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_FR_REFRESH_TOKEN: ${{ secrets.YOUTUBE_FR_REFRESH_TOKEN }}
+          YOUTUBE_EN_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EN_REFRESH_TOKEN }}
+          YOUTUBE_EXCEL_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EXCEL_REFRESH_TOKEN }}
+          YOUTUBE_ANGLAIS_REFRESH_TOKEN: ${{ secrets.YOUTUBE_ANGLAIS_REFRESH_TOKEN }}
+          YOUTUBE_HUMANKIND_REFRESH_TOKEN: ${{ secrets.YOUTUBE_HUMANKIND_REFRESH_TOKEN }}
+          ESSAI: ${{ inputs.essai && '--essai' || '' }}
+          COMPTES: ${{ inputs.comptes }}
+          LIMITE: ${{ inputs.limite }}
+        run: python -m outils.publication.miniatures $ESSAI --comptes "$COMPTES" --limite "${LIMITE:-0}"
