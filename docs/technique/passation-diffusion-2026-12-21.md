@@ -1,9 +1,16 @@
-# Passation du fil Diffusion — 21/12/2026 (mise à jour du 27/12 au soir)
+# Passation du fil Diffusion — 21/12/2026 (mise à jour du 29/12 au soir)
 
 Fait suite à `passation-diffusion-2026-12-19.md`. Résume tout ce que JG et le fil Diffusion (deuxième compte Claude) ont fait depuis la reprise du 19/12, pour la session qui reprend **jeudi 24/12 à 14 h 01** : elle relance la **production des vidéos** pour refaire du stock (DEC-115, DEC-118). Guide technique : `docs/technique/publication-automatique.md`.
 
 ## 1. Règles de JG en vigueur (dernières d'abord)
 
+- **Carrousels (JG, 29/12)** : on évite les tâches manuelles ; chaque carrousel devient une vidéo verticale envoyée par le robot.
+  - Elle défile au rythme de quelqu'un qui lit pour apprendre, avec une voix (Kokoro af_heart, gratuite, en anglais seulement), et chaque image dure le temps de la voix plus 5 s. L'exercice garde 15 s avant le corrigé.
+  - La dernière page invite à s'abonner. La légende est courte, avec le lien de la fiche écrit en entier.
+  - Rythme : un par jour et par chaîne, qui reprend les Shorts du jour. Anglais et Excel passent à deux par jour pendant le rattrapage, à 12 h (rattrapage) et 19 h (leçon du jour, toujours après sa vidéo longue).
+  - Facebook : vidéo classique, car le Reel est limité à 90 s, et au plus une par page et par jour. Pour Actu-Basics et Excel, brouillons TikTok seulement tant que JG n'a pas validé Instagram et Facebook.
+  - HumanKind Rising n'est pas concerné. Production : fil « Créer les carrousels des autres chaînes » ; outil : `/mnt/project-files/anglais/carrousels/outils/`.
+- **Invitation à s'abonner (JG, 29/12)** : sur les vidéos et Shorts pas encore programmés. Pour ce qui est déjà rendu, on colle une séquence de fin de 3,5 s : dernière image floutée, carte « ABONNE-TOI ! / SUBSCRIBE! », slogan et jingle. Ce qui est déjà programmé ne change pas.
 - **Heures par chaîne (JG, 28/12, 14 h 45 et 14 h 46)** : vidéos longues comme courtes le matin quand il n'y a qu'une publication. Par chaîne et par jour : 1 publication à 8 h, 2 à 8 h et 16 h, 3 à 8 h, 12 h et 16 h. Excel : FR 8 h, EN 16 h. HumanKind Rising garde ses heures du matin (DEC-127), et les brouillons TikTok suivent DEC-128. Anglais dès le 29/12, autres chaînes dès le 30/12. Ne jamais toucher une heure déjà passée. Quota YouTube dans cet ordre : sorties programmées, anglais du lendemain, changements d'heure les plus proches, puis inventaire, suppressions et pages.dev.
 - **Anciennes versions YouTube privées (JG, 28/12)** : « quand leur équivalent sortira ou si je les ai déjà téléchargé tu peux les supprimer du compte ». On supprime une ancienne version seulement quand sa nouvelle version est publique dans la même langue, en vérifiant chaque identifiant juste avant. Actuariat 13 EN est gardé. Liste : `/mnt/project-files/actu-basics/pilotage/youtube-videos-privees-28-12.md`.
 - **TikTok non livré (JG, 28/12)** : quand un brouillon n'arrive pas, envoyer à JG le MP4 et la légende. Le robot le fait seul depuis la PR #468 (statut `a_la_main`, MP4 dans la version brouillon `tiktok-a-publier`, légende sur l'issue #232). Le 28/12 au soir, JG veut aussi recevoir la veille les vidéos TikTok du lendemain, pour publier à l'heure de son choix : dossier `/mnt/project-files/actu-basics/diffusion/tiktok-<jour>/`.
@@ -243,12 +250,36 @@ JG a choisi « Oui, programme tout » sur la carte du plan v4 (`/mnt/project-fil
 - Lots Shorts Actuariel 8 à 13, Probabilités 2 à 7 et Statistique 7 (version `bibliotheque-2026-12-24`) ; lots Facebook et Shorts Probabilités 8 à 26, Actuariel 13 EN et 15 à 26.
 - Attend JG : identifiants A1-001 et A1-002 ; 26 anciens posts Facebook ; playlists Mathématiques et « Speak English in Real Life ».
 
-## 4. Stock et production (au 28/12 au soir)
+## 3 septies. Journée du 29/12
+
+- **Matin** : les brouillons TikTok ont été déposés à 7 h 18 après une relance. Les 234 changements d'heure YouTube sont tous appliqués, mais ils ont épuisé le quota. L'inventaire et les liens pages.dev sont reportés au 30/12 à 9 h 01 et 9 h 25.
+- **Excel** : les lots Facebook de N4 à N8 sont programmés, FR à 8 h et EN à 16 h, les 2, 5, 8, 11 et 14/01.
+- **« I'm 25 » (A1-001)**
+  - La version rapide de 53 s a été retirée : Reel Facebook supprimé, Instagram annulé.
+  - La version lente sans voix est sortie sur Instagram à 19 h 03.
+  - La version avec voix est en brouillon TikTok (légende « 🔊 With voice »). JG supprime les deux anciens brouillons.
+  - Facebook a été refusé 5 fois par Meta (limite anti-spam sur la page anglaise depuis 16 h 45). Il passe le 1/01 à 12 h (lot `2027-01-01-anglais-carrousel-a1-001-facebook`).
+- **A1-012 « advice »**
+  - Version avec voix, 3 min 22, validée par JG.
+  - Brouillon TikTok déposé ce soir.
+  - Instagram et Facebook le 30/12 à 12 h, avec la légende courte et le lien des fiches (lots `-court` pour Facebook, `-lien` pour Instagram). Les anciens éléments sont annulés.
+- **Page Facebook anglaise** : mise en pause (`plateformes_en_pause: ["facebook_anglais"]`, PR #484) pour la nuit. Reprise le 30/12 vers 10 h, avant A1-012.
+- **Shorts Actu-Basics FR/EN avec « Abonne-toi »**
+  - 52 Shorts : Probabilités 2 à 7, Actuariat 8 à 13 et Statistique 7. Ce sont les rendus du 25/12 des versions de sauvegarde, avec la fin collée.
+  - Fichiers sur la branche orpheline `claude/project-thread-bo3wq9-shorts`, qu'il ne faut jamais fusionner.
+  - 26 lots `2027-01-DD-shorts-abonne`, du 4/01 au 29/01, à 8 h et 16 h : TikTok, Instagram, et Reel Facebook (vidéo classique au-delà de 90 s).
+  - Lots du 4 et du 5/01 programmés. La relance horaire de 10 h 20 UTC prépare ensuite un lot par jour, pour ménager Meta.
+- **Carrousels des autres chaînes** : lots vérifiés et préparés pour le fil des carrousels (31/12 et 1/01 ; anglais, Actu-Basics FR/EN et Excel en TikTok).
+- **Quota YouTube du 30/12** : environ 8 800 unités sont prévues pour le robot et nos tâches, dont environ 2 600 pour les compléments ratés. Le fil des miniatures ne pose que 3 miniatures d'essai à 9 h 10, puis le reste selon ce qui reste après 9 h 25.
+
+## 4. Stock et production (au 29/12 au soir)
 
 - **YouTube Actu-Basics** : inchangé. Programmé jusqu'au 31/01, à 8 h et 16 h dès le 30/12.
 - **Anglais** : A1 jusqu'au 24/01. Short à 8 h, vidéo longue à 16 h dès le 29/12.
 - **Excel** : N4 à N8 du 2 au 14/01, FR 8 h et EN 16 h.
 - **HumanKind Rising** : épisodes jusqu'au 1/01 (le 15 au 7/02), extraits jusqu'au 2/01.
+- **Shorts Actu-Basics FR/EN** : jusqu'au 29/01 avec la fin « Abonne-toi ».
+- **Carrousels** : anglais jusqu'au 1/01, Actu-Basics et Excel en TikTok le 31/12 et le 1/01.
 - Bibliothèque : 9,1 Go sur 10.
 
 ## 4 a0. Stock au 27/12 au soir (pour mémoire)
