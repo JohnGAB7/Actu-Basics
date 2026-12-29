@@ -1,0 +1,89 @@
+# Commentaires des réseaux (DEC-105) : relève les commentaires sans réponse (YouTube, Facebook, Instagram)
+# et envoie les réponses que JG a validées (publication/reponses/*.yaml). Lancement à la main seulement.
+# « lire » ne modifie rien ; le relevé est un artefact gardé 3 jours (le journal public ne montre que les comptes).
+# Mode d'emploi : publication/reponses/LISEZMOI.md
+name: Commentaires des réseaux
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "lire (relevé, ne modifie rien) ou repondre (envoie un fichier de réponses validées)"
+        type: choice
+        options: [lire, repondre]
+        default: lire
+      jours:
+        description: "lire : nombre de jours à relever"
+        default: "14"
+      fichier:
+        description: "repondre : publication/reponses/<nom>.yaml"
+        required: false
+      essai:
+        description: "repondre : essai à blanc, ne rien envoyer"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: commentaires-reseaux
+  cancel-in-progress: false
+
+jobs:
+  commentaires:
+    runs-on: ubuntu-latest
+    environment: publication
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyyaml requests
+      - name: Lire ou répondre
+        env:
+          META_FACEBOOK_ACTU_BASICS_EN_ID: ${{ vars.META_FACEBOOK_ACTU_BASICS_EN_ID }}
+          META_FACEBOOK_ACTU_BASICS_EN_TOKEN: ${{ secrets.META_FACEBOOK_ACTU_BASICS_EN_TOKEN }}
+          META_FACEBOOK_ACTU_BASICS_ID: ${{ vars.META_FACEBOOK_ACTU_BASICS_ID }}
+          META_FACEBOOK_ACTU_BASICS_TOKEN: ${{ secrets.META_FACEBOOK_ACTU_BASICS_TOKEN }}
+          META_FACEBOOK_ANGLAIS_ID: ${{ vars.META_FACEBOOK_ANGLAIS_ID }}
+          META_FACEBOOK_ANGLAIS_TOKEN: ${{ secrets.META_FACEBOOK_ANGLAIS_TOKEN }}
+          META_FACEBOOK_EXCEL_ID: ${{ vars.META_FACEBOOK_EXCEL_ID }}
+          META_FACEBOOK_EXCEL_TOKEN: ${{ secrets.META_FACEBOOK_EXCEL_TOKEN }}
+          META_FACEBOOK_HUMANKIND_ID: ${{ vars.META_FACEBOOK_HUMANKIND_ID }}
+          META_FACEBOOK_HUMANKIND_TOKEN: ${{ secrets.META_FACEBOOK_HUMANKIND_TOKEN }}
+          META_GRAPH_VERSION: ${{ vars.META_GRAPH_VERSION }}
+          META_INSTAGRAM_ANGLAIS_ID: ${{ vars.META_INSTAGRAM_ANGLAIS_ID }}
+          META_INSTAGRAM_ANGLAIS_TOKEN: ${{ secrets.META_INSTAGRAM_ANGLAIS_TOKEN }}
+          META_INSTAGRAM_EN_ID: ${{ vars.META_INSTAGRAM_EN_ID }}
+          META_INSTAGRAM_EN_TOKEN: ${{ secrets.META_INSTAGRAM_EN_TOKEN }}
+          META_INSTAGRAM_EXCEL_ID: ${{ vars.META_INSTAGRAM_EXCEL_ID }}
+          META_INSTAGRAM_EXCEL_TOKEN: ${{ secrets.META_INSTAGRAM_EXCEL_TOKEN }}
+          META_INSTAGRAM_FR_ID: ${{ vars.META_INSTAGRAM_FR_ID }}
+          META_INSTAGRAM_FR_TOKEN: ${{ secrets.META_INSTAGRAM_FR_TOKEN }}
+          META_INSTAGRAM_HUMANKIND_ID: ${{ vars.META_INSTAGRAM_HUMANKIND_ID }}
+          META_INSTAGRAM_HUMANKIND_TOKEN: ${{ secrets.META_INSTAGRAM_HUMANKIND_TOKEN }}
+          YOUTUBE_ANGLAIS_REFRESH_TOKEN: ${{ secrets.YOUTUBE_ANGLAIS_REFRESH_TOKEN }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_EN_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EN_REFRESH_TOKEN }}
+          YOUTUBE_EXCEL_REFRESH_TOKEN: ${{ secrets.YOUTUBE_EXCEL_REFRESH_TOKEN }}
+          YOUTUBE_FR_REFRESH_TOKEN: ${{ secrets.YOUTUBE_FR_REFRESH_TOKEN }}
+          YOUTUBE_HUMANKIND_REFRESH_TOKEN: ${{ secrets.YOUTUBE_HUMANKIND_REFRESH_TOKEN }}
+          ACTION: ${{ inputs.action }}
+          JOURS: ${{ inputs.jours }}
+          FICHIER: ${{ inputs.fichier }}
+          ESSAI: ${{ inputs.essai && '--essai' || '' }}
+        run: |
+          if [ "$ACTION" = "repondre" ]; then
+            python -m outils.publication.commentaires repondre "$FICHIER" $ESSAI
+          else
+            python -m outils.publication.commentaires lire --jours "$JOURS" --sortie commentaires
+          fi
+      - if: inputs.action == 'lire'
+        uses: actions/upload-artifact@v4
+        with:
+          name: commentaires
+          path: commentaires/
+          retention-days: 3
