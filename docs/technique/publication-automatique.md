@@ -39,8 +39,11 @@ et il faut un nouveau lot et une nouvelle approbation.
   **verrouillée en privé pour toujours** : le robot ne touche pas à YouTube tant que la variable
   `YOUTUBE_AUDITE` ne vaut pas `oui`, et la mention « à publier à la main » apparaît dans l'état.
 - Même règle pour **TikTok** (`TIKTOK_AUDITE`).
-- Facebook et Instagram ne devraient pas demander d'examen de Meta pour les comptes de JG
-  (application en mode développement, JG administrateur) : ils peuvent marcher dès la mise en place.
+- Facebook et Instagram ne demandent pas d'examen de Meta pour les comptes de JG (accès standard,
+  JG administrateur), mais l'application doit être **en mode Live (publiée)** : en mode développement,
+  tout ce qu'elle publie n'est visible que des personnes qui ont un rôle sur l'app (documentation Meta
+  « App Modes »), même si la publication affiche « Public ». L'app « Actu-Basics Publication » est
+  passée en Live le 30/12/2026 vers 0 h 06 (Bruxelles). Vérifier toujours en fenêtre privée.
 - Annuler un lot pas encore commencé : flux « Préparer un lot de publication » avec « Supprimer ».
 
 ## 3. Mise en place par JG (une seule fois)
@@ -83,7 +86,7 @@ Aucun mot de passe n'est donné à Claude. Les jetons se collent dans GitHub, da
    Instagram) : actu_basics_fr → page « Actu-Basics » ; actu_basics_en → une page anglaise
    (à choisir : nouvelle page « Actu-Basics English », ou la page Excel).
 3. https://developers.facebook.com → **Créer une app** → cas d'usage « Gérer tout sur votre Page »
-   et « Gérer les messages et le contenu sur Instagram ». Laisser l'app en **mode développement**.
+   et « Gérer les messages et le contenu sur Instagram ». Renseigner l'URL de politique de confidentialité (`https://johngab7.github.io/Actu-Basics/confidentialite/`), puis **Publier** l'app (mode Live), sinon les publications restent invisibles du public.
 4. **Outils → Explorateur de l'API Graph** : choisir l'app, « Obtenir un jeton d'utilisateur »,
    permissions `pages_show_list`, `pages_read_engagement`, `pages_manage_posts`, `business_management`,
    `instagram_basic`, `instagram_content_publish` → générer.
