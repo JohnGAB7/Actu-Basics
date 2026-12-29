@@ -150,7 +150,7 @@ TXT = {
         "a_venir_seances": "séances à venir", "seances_bientot": "Les séances de ce module arrivent bientôt. En attendant, la vidéo pose les bases.",
         "labs": "Parcours", "tous_labs": "Tous les parcours", "site_ab": "Site Actu-Basics", "theme": "Mode clair ou sombre",
         "retour_ab": "Retour à l'accueil du site Actu-Basics",
-        "ressources_t": "Leçon complète", "ressource": "Ressource Actu-Basics", "ouvrir": "Ouvrir ↗", "animation": "Animation interactive", "explorer": "Explorer →", "animation_js": "Cette animation a besoin de JavaScript.",
+        "ressources_t": "Leçon complète", "ressource": "Ressource Actu-Basics", "ouvrir": "Ouvrir ↗", "animation": "Animation interactive", "format_court": "Format court", "format_court_d": "Les vidéos courtes de ce module, déjà en ligne : une idée en moins d'une minute, avant ou après la séance.", "explorer": "Explorer →", "animation_js": "Cette animation a besoin de JavaScript.",
         "telecharger": "Télécharger ↓", "telecharger_d": "fichier Actu-Basics, données fictives",
     },
     "en": {
@@ -170,7 +170,7 @@ TXT = {
         "a_venir_seances": "sessions coming soon", "seances_bientot": "The sessions of this module are coming soon. Meanwhile, the video lays the groundwork.",
         "labs": "Paths", "tous_labs": "All paths", "site_ab": "Actu-Basics website", "theme": "Light or dark mode",
         "retour_ab": "Back to the Actu-Basics home page",
-        "ressources_t": "Full lesson", "ressource": "Actu-Basics resource", "ouvrir": "Open ↗", "animation": "Interactive animation", "explorer": "Explore →", "animation_js": "This animation needs JavaScript.",
+        "ressources_t": "Full lesson", "ressource": "Actu-Basics resource", "ouvrir": "Open ↗", "animation": "Interactive animation", "format_court": "Short format", "format_court_d": "The short videos of this module, already online: one idea in under a minute, before or after the session.", "explorer": "Explore →", "animation_js": "This animation needs JavaScript.",
         "telecharger": "Download ↓", "telecharger_d": "Actu-Basics file, fictitious data",
     },
 }
@@ -731,7 +731,21 @@ def page_module(d: dict, m: dict, infos: dict, langue: str) -> str:
         f'<div class="page-head"><span class="eyebrow">{t["module"]}</span><h1>{e(nom)}</h1>'
         f'<p class="en">{e(mod_sous(m, langue))}</p></div>'
         f'{bloc_intro}' + (f'<ol class="seas">{"".join(lignes)}</ol>' if lignes else f'<p class="lead">{t["seances_bientot"]}</p>')
-        + '</main>')
+        + format_court(m, langue) + '</main>')
+
+
+def format_court(m: dict, langue: str) -> str:
+    """Shorts already online, as plain links (DEC-098: only long videos are embedded; Shorts and TikTok are links)."""
+    t = TXT[langue]
+    courts = [c for c in m.get("courts", []) if c["langue"] == langue]
+    if not courts:
+        return ""
+    liens = "".join(
+        f'<li><a href="{e(c["url"])}" target="_blank" rel="noopener">'
+        f'<span class="court-p mono">{"TikTok" if c["plateforme"] == "tiktok" else "YouTube Shorts"}</span>'
+        f'<span class="court-t">{e(c["titre"])}</span><span class="court-x" aria-hidden="true">↗</span></a></li>' for c in courts)
+    return (f'<section class="courts no-math" aria-labelledby="courts-{e(m["id"])}"><h2 class="eyebrow" id="courts-{e(m["id"])}">{t["format_court"]}</h2>'
+            f'<p class="courts-d">{t["format_court_d"]}</p><ul class="courts-l">{liens}</ul></section>')
 
 
 def page_animation(d: dict, m: dict, a: dict, langue: str) -> str:
@@ -808,7 +822,7 @@ self.addEventListener("activate", (e) => e.waitUntil(caches.keys().then((cles) =
 self.addEventListener("fetch", (e) => {{
   const r = e.request, u = new URL(r.url);
   if (r.method !== "GET" || u.origin !== location.origin) return;
-  const fixe = /\/assets\/(vendor|logos)\//.test(u.pathname);
+  const fixe = /\\/assets\\/(vendor|logos)\\//.test(u.pathname);
   const garder = (rep) => {{ if (rep && rep.ok) {{ const copie = rep.clone(); caches.open(CACHE).then((c) => c.put(r, copie)); }} return rep; }};
   e.respondWith(fixe
     ? caches.match(r).then((vu) => vu || fetch(r).then(garder))
@@ -876,7 +890,7 @@ def construire() -> None:
         for k, d in enumerate(parcours["domaines"], 1):
             ecrire(d["id"], f'{dom_titre(d, langue)} · {nom_site}', dom_accroche(d, langue), page_domaine(parcours, d, k, langue), actif=d["id"])
             for m in d["modules"]:
-                if m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("animations") or m.get("fichiers"):
+                if m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("animations") or m.get("fichiers") or m.get("courts"):
                     ecrire(m["id"], f'{mod_titre(m, langue)} · {nom_site}', mod_sous(m, langue), page_module(d, m, infos, langue), actif=d["id"])
                 for a in m.get("animations", []):
                     ecrire(f'{m["id"]}/{a["id"]}', f'{a["en"] if langue == "en" else a["titre"]} · {nom_site}',
