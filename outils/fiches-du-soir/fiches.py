@@ -55,7 +55,7 @@ def ab(L):
     fr = L == "fr"
     t = {
         "kick": "PARCOURS ACTUARIEL · 6" if fr else "ACTUARIAL PATH · 6",
-        "date": "FICHE DU 29/12" if fr else "SUMMARY · DEC 29",
+        "date": "FICHE RÉSUMÉ · 29/12" if fr else "SUMMARY SHEET · DEC 29",
         "h1": "Prêts, amortissement et <em>taux de rendement</em>" if fr else "Loans, amortization and <em>yield rates</em>",
         "s1": "L'échéance constante" if fr else "The level payment",
         "f1": r"\(L = P \times a_{\overline{n}|}\quad\text{avec}\quad a_{\overline{n}|}=\dfrac{1-(1+i)^{-n}}{i}\)" if fr else
@@ -108,7 +108,7 @@ h1 em{color:#33C481}
 def excel():
     def l(code, cause, fix, ok=False):
         return f"<div class='ligne'><div class='code{' ok' if ok else ''}'>{code}</div><div class='txt'><b>{cause}</b><br>{fix}</div></div>"
-    corps = f"""<div class="kick"><span>EXCEL · NIVEAU 2 · COMPÉTENCE 6</span><span class="date">FICHE DU 29/12</span></div>
+    corps = f"""<div class="kick"><span>EXCEL · NIVEAU 2 · COMPÉTENCE 6</span><span class="date">FICHE RÉSUMÉ · 29/12</span></div>
 <h1>Les erreurs d'Excel : <em>lire le code, corriger la cause</em></h1><img class="perso" src="img/john-prof-montre.png">
 {l('#DIV/0!', 'Division par zéro ou par une cellule vide.', "Tester d'abord : <span class='formule'>=SI(C5=0;\"\";B5/C5)</span>")}
 {l('#NOM?', 'Nom de fonction mal écrit, ou texte sans guillemets.', "<span class='formule'>=SOMM(B2:B6)</span> → <span class='formule'>=SOMME(B2:B6)</span>")}
@@ -150,7 +150,7 @@ def anglais():
          ("it", "its", "son, sa (chose)"), ("we", "our", "notre, nos"), ("they", "their", "leur, leurs"), (None, None, None)]
     g = "".join(f"<div class='c'><div class='s'>{s}</div><div class='p'>{p}</div><div class='fr'>{f}</div></div>" if s else
                 "<div class='c' style='display:flex;align-items:center;justify-content:center;font-size:24px;color:#cfd8cf;line-height:1.3'>+ a noun<br>+ un nom</div>" for s, p, f in P)
-    corps = f"""<span class="tag">A1 · LESSON 14</span><span class="date">SUMMARY · DEC 29</span>
+    corps = f"""<span class="tag">A1 · LESSON 14</span><span class="date">SUMMARY SHEET · DEC 29</span>
 <h1>Possessive adjectives: <em>my, your, his, her…</em></h1>
 <div class="grille">{g}</div>
 <ul class="regle">
