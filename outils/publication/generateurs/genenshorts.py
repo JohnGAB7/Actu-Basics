@@ -15,6 +15,6 @@ for j,items in PLAN.items():
         pubs.append({"id":f"tiktok-anglais-{slot}","plateforme":"tiktok","compte":"tiktok_anglais","quand":f"2026-12-{j} {'11:30' if slot=='A' else '17:30'}","video":f,
                      "legende":f"{a}\n\n{q}\n\nFull lesson on YouTube: JG's Learning English (link in bio)\n\n{t}"})
         pubs.append({"id":f"reel-anglais-{slot}","plateforme":"facebook_reel","compte":"facebook_anglais","quand":f"2026-12-{j} {'11:00' if slot=='A' else '17:00'}","video":f,
-                     "description":f"{a}\n\n{q}\n\n▶ The full free lesson on YouTube: https://youtu.be/{YT[n]}\n\n{t}"})
+                     "description":f"{a}\n\n{q}\n\n▶ The full lesson on YouTube: https://youtu.be/{YT[n]}\n\n{t}"})
     lot={"lot":f"2026-12-{j}-shorts-anglais","description":f"Shorts manga de JG's Learning English du {j}/12 (JG 19/12 : versions manga uniquement, 2 par jour, chaque Short après sa leçon sur YouTube) : brouillon TikTok + Reel Facebook.","fuseau":"Europe/Brussels","sources":src,"publications":pubs}
     yaml.safe_dump(lot,open(f"/tmp/lots/publication/lots/2026-12-{j}-shorts-anglais.yaml","w"),allow_unicode=True,sort_keys=False,width=1000)
