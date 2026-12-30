@@ -10,6 +10,7 @@ ne vaut pas « oui ».
 from __future__ import annotations
 
 import json
+import time
 import os
 
 import requests
@@ -120,12 +121,19 @@ class YouTube:
         r = self.s.put(f"{API}/videos", params={"part": "snippet"}, headers=self._h(**{"Content-Type": "application/json"}),
                        data=json.dumps({"id": video_id, "snippet": nouveau}), timeout=60)
         r.raise_for_status()
-        apres = lire()
-        a, b = apres["snippet"], apres["status"]
-        ecarts = [k for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if sn.get(k) != a.get(k)]
-        ecarts += [k for k in ("privacyStatus", "publishAt") if st.get(k) != b.get(k)]
-        if a.get("description") != nouveau["description"]:
-            ecarts.append("description")
+        # La relecture juste après l'écriture peut encore rendre l'ancienne description (30/12/2026) :
+        # on relit jusqu'à trois fois, à cinq secondes d'intervalle, avant de conclure à un écart.
+        for essai_lecture in range(3):
+            if essai_lecture:
+                time.sleep(5)
+            apres = lire()
+            a, b = apres["snippet"], apres["status"]
+            ecarts = [k for k in ("title", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if sn.get(k) != a.get(k)]
+            ecarts += [k for k in ("privacyStatus", "publishAt") if st.get(k) != b.get(k)]
+            if a.get("description") != nouveau["description"]:
+                ecarts.append("description")
+            if not ecarts:
+                break
         if ecarts:
             return f"ERREUR : écart après modification ({', '.join(ecarts)})"
         return f"lien remplacé ({n} fois) ; titre, étiquettes, statut et date de sortie inchangés ({b.get('publishAt') or 'sans date'})"
