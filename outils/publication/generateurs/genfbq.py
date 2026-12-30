@@ -25,8 +25,8 @@ TAGS={"stat":("#Statistiques #Maths #ApprendreEnLigne","#Statistics #Math #Learn
 "act":("#Actuariat #MathsFinancières #Assurance","#ActuarialScience #FinancialMath #Insurance"),
 "proba":("#Probabilités #Maths #ApprendreEnLigne","#Probability #Math #LearnOnline"),
 "excel":("#Excel #ExcelDebutant #Bureautique","#Excel #LearnExcel #Spreadsheet")}
-FIN=("▶ Le cours complet et gratuit, avec exercices corrigés, sur YouTube : https://youtu.be/{}",
-     "▶ The full free lesson, with solved exercises, on YouTube: https://youtu.be/{}")
+FIN=("▶ Le cours complet, avec exercices corrigés, sur YouTube : https://youtu.be/{}",
+     "▶ The full lesson, with solved exercises, on YouTube: https://youtu.be/{}")
 def caption(k,i):
     return f"{ACC[k][i]}\n\n{FIN[i].format(YT[k][i])}\n\n{TAGS[k.split('-')[0]][i]}"
 def yt_lot(k):
@@ -91,7 +91,7 @@ for n,(vid,q,acc) in ANG.items():
     f=f"en-a1-{n}.mp4"
     out2.append({"lot":f"2026-12-anglais-a1-{n}-fbq","description":D+" Page JG's Learning English.","fuseau":"Europe/Brussels",
       "sources":{f:y["sources"][f]},"publications":[{"id":"facebook","plateforme":"facebook","compte":"facebook_anglais","quand":q,"video":f,
-      "titre":yp["titre"],"description":f"{acc}\n\n▶ The full free lesson on YouTube: https://youtu.be/{vid}\n\n#LearnEnglish #EnglishForBeginners #A1English"}]})
+      "titre":yp["titre"],"description":f"{acc}\n\n▶ The full lesson on YouTube: https://youtu.be/{vid}\n\n#LearnEnglish #EnglishForBeginners #A1English"}]})
 for lot in out2:
     open(f"{LOTS}/{lot['lot']}.yaml","w").write(yaml.safe_dump(lot,allow_unicode=True,sort_keys=False,width=1000))
     print(lot["lot"],len(lot["publications"]))
