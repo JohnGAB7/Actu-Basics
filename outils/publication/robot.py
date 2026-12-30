@@ -685,16 +685,50 @@ def cmd_supprimer(fichier: str, essai: bool) -> int:
         lignes += ["", "| Compte | Playlist | Résultat |", "|---|---|---|"]
     for pl in doc.get("playlists") or []:
         c, titre = pl["compte"], pl["titre"]
+        action = pl.get("action", "supprimer")
         try:
             client = clients.setdefault(c, yt.YouTube(c))
-            pid = client.playlist_ids().get(titre)
-            if pid is None:
-                res = "déjà absente"
-            elif essai:
-                res = "serait supprimée"
+            if action == "supprimer":
+                pid = client.playlist_ids().get(titre)
+                if pid is None:
+                    res = "déjà absente"
+                elif essai:
+                    res = "serait supprimée"
+                else:
+                    client.supprimer_playlist(pid)
+                    res = "supprimée"
+            elif action == "renommer":
+                # Renomme seulement une playlist vide (sinon ses vidéos décident : on prévient sans rien toucher).
+                infos = client.playlist_infos()
+                nouveau = pl["nouveau_titre"]
+                if nouveau in infos:
+                    res = "déjà renommée"
+                elif titre not in infos:
+                    res = "ERREUR : playlist absente"
+                    erreurs += 1
+                elif infos[titre]["videos"]:
+                    res = f"NON RENOMMÉE : elle contient {infos[titre]['videos']} vidéo(s)"
+                    erreurs += 1
+                elif essai:
+                    res = f"serait renommée « {nouveau} » (vide)"
+                else:
+                    i = infos[titre]
+                    client.renommer_playlist(i["id"], nouveau, i["description"], i["langue"])
+                    res = f"renommée « {nouveau} »"
+            elif action == "creer":
+                infos = client.playlist_infos()
+                modele = infos.get(pl.get("modele", ""), {})
+                conf = pl.get("confidentialite") or modele.get("confidentialite", "public")
+                if titre in infos:
+                    res = "existe déjà"
+                elif essai:
+                    res = f"serait créée ({conf})"
+                else:
+                    pid = client.creer_playlist(titre, conf, pl.get("description", ""), modele.get("langue"))
+                    res = f"créée ({conf}, {pid})"
             else:
-                client.supprimer_playlist(pid)
-                res = "supprimée"
+                res = f"ERREUR : action inconnue « {action} »"
+                erreurs += 1
         except Exception as e:
             res = f"ERREUR : {detail(e)[:300]}"
             erreurs += 1

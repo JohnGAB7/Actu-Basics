@@ -215,6 +215,46 @@ class YouTube:
             if not jeton_page:
                 return res
 
+    def playlist_infos(self) -> dict[str, dict]:
+        """Titre -> {id, videos (nombre), confidentialite, description, langue} des playlists de la chaîne."""
+        res, jeton_page = {}, None
+        while True:
+            params = {"part": "snippet,status,contentDetails", "mine": "true", "maxResults": 50}
+            if jeton_page:
+                params["pageToken"] = jeton_page
+            r = self.s.get(f"{API}/playlists", params=params, headers=self._h(), timeout=60)
+            r.raise_for_status()
+            d = r.json()
+            for it in d.get("items", []):
+                res[it["snippet"]["title"]] = {
+                    "id": it["id"], "videos": it.get("contentDetails", {}).get("itemCount", 0),
+                    "confidentialite": it.get("status", {}).get("privacyStatus", "public"),
+                    "description": it["snippet"].get("description", ""),
+                    "langue": it["snippet"].get("defaultLanguage")}
+            jeton_page = d.get("nextPageToken")
+            if not jeton_page:
+                return res
+
+    def renommer_playlist(self, playlist_id: str, titre: str, description: str = "", langue: str | None = None) -> None:
+        """Change le titre d'une playlist (description et langue gardées)."""
+        sn = {"title": titre, "description": description}
+        if langue:
+            sn["defaultLanguage"] = langue
+        r = self.s.put(f"{API}/playlists", params={"part": "snippet"}, headers=self._h(), timeout=60,
+                       json={"id": playlist_id, "snippet": sn})
+        r.raise_for_status()
+
+    def creer_playlist(self, titre: str, confidentialite: str = "public", description: str = "",
+                       langue: str | None = None) -> str:
+        """Crée une playlist et renvoie son identifiant."""
+        sn = {"title": titre, "description": description}
+        if langue:
+            sn["defaultLanguage"] = langue
+        r = self.s.post(f"{API}/playlists", params={"part": "snippet,status"}, headers=self._h(), timeout=60,
+                        json={"snippet": sn, "status": {"privacyStatus": confidentialite}})
+        r.raise_for_status()
+        return r.json()["id"]
+
     def supprimer_playlist(self, playlist_id: str) -> None:
         """Supprime définitivement la playlist (les vidéos qu'elle contenait ne sont pas touchées)."""
         r = self.s.delete(f"{API}/playlists", params={"id": playlist_id}, headers=self._h(), timeout=60)
