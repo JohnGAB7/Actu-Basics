@@ -171,12 +171,11 @@ def action(pub: Publication, maintenant: dt.datetime) -> str:
 
 
 def depot_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> dt.datetime:
-    """Heure de dépôt du brouillon TikTok : 6 h 30 pour une sortie avant 14 h 15, sinon 14 h 15 (heure
-    locale, même jour) ; jamais après l'heure prévue. JG publie à 8 h et à 16 h (DEC-128, JG, 26/12/2026 :
-    seules les heures de publication changent, les heures de dépôt restent)."""
+    """Heure de dépôt du brouillon TikTok : 6 h 30 (heure locale, même jour), jamais après l'heure prévue.
+    JG, 30/12/2026 : il veut tous ses brouillons du jour dès le matin, avec leur heure de publication."""
     local = quand.astimezone(ZoneInfo(fuseau))
-    h, m = (6, 30) if (local.hour, local.minute) < (14, 15) else (14, 15)
-    return min(quand, local.replace(hour=h, minute=m, second=0, microsecond=0))
+    # JG, 30/12/2026 : tous les brouillons du jour arrivent le matin, à 6 h 30.
+    return min(quand, local.replace(hour=6, minute=30, second=0, microsecond=0))
 
 
 # Créneaux de 8 h et 16 h (DEC-129, JG, 26/12/2026) : à partir du 28/12, les vidéos longues YouTube et
@@ -227,7 +226,10 @@ def publication_tiktok(quand: dt.datetime, fuseau: str = "Europe/Brussels") -> d
     l'après-midi ; une sortie prévue à 18 h ou plus tard (Short après une vidéo longue du soir) garde son heure."""
     local = quand.astimezone(ZoneInfo(fuseau))
     if (local.hour, local.minute) >= (18, 0):
-        return quand  # Short après une vidéo longue du soir déjà programmée (anglais 18 h)
+        return quand  # rattrapage de 19 h ou Short après une vidéo longue du soir (anglais 18 h)
+    # JG, 30/12/2026 : 8 h et 16 h, carrousel du jour à 12 h.
+    if (12, 0) <= (local.hour, local.minute) < (14, 15):
+        return local.replace(hour=12, minute=0, second=0, microsecond=0)
     h = 8 if (local.hour, local.minute) < (14, 15) else 16
     return local.replace(hour=h, minute=0, second=0, microsecond=0)
 
