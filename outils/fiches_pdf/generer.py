@@ -38,12 +38,17 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 9.4pt;
 th { background: #0B1526; color: #fff; } th, td { border: 1px solid #9aa7b5; padding: 3px 6px; text-align: left; }
 tr:nth-child(even) td { background: #F5F3EE; }
 code { font-family: "DejaVu Sans Mono", monospace; }
+math { font-size: 1.05em; } math[display=block] { margin: 4px 0; }
 h2 { break-after: avoid; }
 footer { margin-top: 14px; border-top: 1px solid #9aa7b5; padding-top: 4px; font-size: 8.4pt; color: #55606c; }
 """
 
 
 def _fragment(md: Path) -> str:
+    # Une fiche qui commence par <!-- math --> écrit ses formules en LaTeX ($…$, $$…$$) : MathML, affiché tel quel par Chromium.
+    if md.read_text(encoding="utf-8").startswith("<!-- math -->"):
+        r = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--mathml", str(md)], capture_output=True, text=True, check=True)
+        return r.stdout
     r = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5", str(md)], capture_output=True, text=True, check=True)
     return r.stdout
 
