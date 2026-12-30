@@ -32,8 +32,8 @@ bloc_car = ('<h2 id="carrousels">Carrousels · fiches</h2><ul>' + "".join(car) +
 page = f"""<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Fiches du soir · Actu-Basics</title><link rel="stylesheet" href="../assets/css/main.css"></head><body><main id="contenu"><section class="section"><div class="narrow">
 <h1>Fiches du soir</h1>
-<p>Chaque soir, une fiche de synthèse gratuite de la leçon du jour, en PDF léger, sans compte.</p>
-<p lang="en">Every evening, a free one-page summary of the day's lesson, as a light PDF. No account needed.</p>
+<p>Chaque soir, la fiche de synthèse de la leçon du jour, en PDF léger, sans compte.</p>
+<p lang="en">Every evening, a one-page summary of the day's lesson, as a light PDF. No account needed.</p>
 {bloc_car}{''.join(lignes)}
 <p><a href="../">Actu-Basics</a></p>
 </div></section></main></body></html>
