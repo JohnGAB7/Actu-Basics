@@ -1,7 +1,7 @@
 """Site général Actu-Basics (docs/), généré à partir des données des parcours (JG, 30/12/2026 : « Mets à jour et conçois
 les sites internets Actu-Basics … dans leur entièreté »).
 
-Une seule source de vérité : les `parcours.yaml` et les séances des Labs (`labs/contenus/`), les fiches-résumé PDF
+Une seule source de vérité : les `parcours.yaml` et les séances des Labs (`labs/contenus/`), les fiches résumé PDF
 (`docs/fiches/`, titres tirés de `docs/storyboards/*/fiche-resume-*.md`) et les textes fixes de `labs/contenus/site/`.
 Toutes les pages générales du site sont réécrites à chaque exécution, en français et en anglais :
 
@@ -9,7 +9,7 @@ Toutes les pages générales du site sont réécrites à chaque exécution, en f
     parcours           /parcours/             /en/paths/
     vidéos             /videos/               /en/videos/
     bibliothèque       /bibliotheque/         /en/library/
-    fiches-résumé      /fiches/               /en/sheets/
+    fiches résumé      /fiches/               /en/sheets/
     à propos           /a-propos/             /en/about/
     leçon écrite A0.01 /lecons/A0-01/         /en/lessons/A0-01/
     conditions, confidentialité (français)
@@ -61,7 +61,7 @@ SORTIES_CONNUES = {
     "uD3LWUqg8po": "2026-12-14T10:00:00+01:00", "-27AlyxFztM": "2026-12-14T16:00:00+01:00",
 }
 
-# Fiches-résumé dont le numéro de vidéo ne suit pas l'identifiant du module.
+# Fiches résumé dont le numéro de vidéo ne suit pas l'identifiant du module.
 FICHE_MODULE = {
     "stat-12": ("mathematiques", "math-02"), "stat-31": ("mathematiques", "math-04"),
     "math-01": ("mathematiques", "math-v01"), "math-05": ("mathematiques", "math-03"),
@@ -119,18 +119,18 @@ CHEMINS = {
 
 T = {
     "fr": {
-        "nav": [("parcours", "Parcours"), ("videos", "Vidéos"), ("bibliotheque", "Bibliothèque"), ("fiches", "Fiches"), ("apropos", "À propos")],
+        "nav": [("parcours", "Parcours"), ("videos", "Vidéos"), ("bibliotheque", "Bibliothèque"), ("fiches", "Fiches résumé"), ("apropos", "À propos")],
         "skip": "Aller au contenu", "menu": "Ouvrir le menu", "compte": "Mon compte", "nav_label": "Navigation principale",
         "leger": "Léger", "leger_titre": "Version légère : moins de données, mêmes contenus",
         "slogan": "Éveiller par les chiffres.", "pied_desc": "Statistique, probabilités, mathématiques, Excel et actuariat : du baccalauréat aux examens professionnels.",
         "pied_projet": "Un projet éducatif indépendant. Les contenus sont pédagogiques et ne constituent pas un conseil personnalisé.",
-        "explorer": "Explorer", "gratuit": "Ressources gratuites", "chaines": "Nos chaînes",
-        "fiches_resume": "Fiches-résumé", "fiches_soir": "Fiches du soir", "format_court": "Format court",
+        "explorer": "Explorer", "gratuit": "Pour réviser", "chaines": "Nos chaînes",
+        "fiches_resume": "Fiches résumé", "fiches_soir": "Fiches du soir", "format_court": "Format court",
         "confidentialite": "Confidentialité", "conditions": "Conditions", "droits": "© ACTU-BASICS · Projet éducatif indépendant",
         "fictif": "Actu-Basics Assurance, dans les exemples, est une entreprise fictive.",
         "regarder": "Regarder", "sortie": "Sortie le", "en_ligne": "En ligne depuis le", "a": "à",
         "seance": "séance", "seances": "séances", "module": "Ouvrir le module", "ouvrir_parcours": "Ouvrir le parcours",
-        "video": "Vidéo", "videos": "vidéos", "fiche_pdf": "Fiche PDF", "animation": "Animation", "shorts": "Shorts",
+        "video": "Vidéo", "videos": "vidéos", "fiche_pdf": "Fiche résumé", "animation": "Animation", "shorts": "Shorts",
         "lecon_ecrite": "Leçon écrite", "a_venir": "À venir", "tous": "Tous les parcours",
     },
     "en": {
@@ -139,13 +139,13 @@ T = {
         "leger": "Lite", "leger_titre": "Lite version: less data, same content",
         "slogan": "Enlightening through numbers.", "pied_desc": "Statistics, probability, mathematics, Excel and actuarial science: from high school to the professional exams.",
         "pied_projet": "An independent educational project. The content is educational and is not personal advice.",
-        "explorer": "Explore", "gratuit": "Free resources", "chaines": "Our channels",
+        "explorer": "Explore", "gratuit": "To revise", "chaines": "Our channels",
         "fiches_resume": "Summary sheets", "fiches_soir": "Evening sheets", "format_court": "Short format",
         "confidentialite": "Privacy", "conditions": "Terms", "droits": "© ACTU-BASICS · Independent educational project",
         "fictif": "Actu-Basics Insurance, in the examples, is a fictional company.",
         "regarder": "Watch", "sortie": "Out on", "en_ligne": "Online since", "a": "at",
         "seance": "session", "seances": "sessions", "module": "Open the module", "ouvrir_parcours": "Open the path",
-        "video": "Video", "videos": "videos", "fiche_pdf": "PDF sheet", "animation": "Animation", "shorts": "Shorts",
+        "video": "Video", "videos": "videos", "fiche_pdf": "Summary sheet", "animation": "Animation", "shorts": "Shorts",
         "lecon_ecrite": "Written lesson", "a_venir": "Coming soon", "tous": "All paths",
     },
 }
@@ -182,9 +182,9 @@ def _sortie(v: dict) -> str:
 
 
 def _titre_fiche(md: Path) -> tuple[str, str]:
-    """(titre de la vidéo, étiquette « Parcours statistique, vidéo 7 ») d'une fiche-résumé Markdown.
+    """(titre de la vidéo, étiquette « Parcours statistique, vidéo 7 ») d'une fiche résumé Markdown.
 
-    Deux formes existent : « # Fiche-résumé · Parcours …, vidéo N » suivi du titre en gras, ou « # Titre » suivi
+    Deux formes existent : « # Fiche résumé · Parcours …, vidéo N » suivi du titre en gras, ou « # Titre » suivi
     d'une ligne « Parcours …, vidéo N · Compétences … »."""
     texte = md.read_text(encoding="utf-8")
     h1 = re.search(r"^#\s+(.+)$", texte, re.M)
@@ -197,7 +197,7 @@ def _titre_fiche(md: Path) -> tuple[str, str]:
 
 
 def module_de_fiche(slug: str) -> tuple[str, str] | None:
-    m = re.match(r"\d{4}-\d\d-manga-(stat|math|act)-(\w+?)(?:-|$)", slug)
+    m = re.match(r"\d{4}-\d\d-manga-(stat|math|act|proba)-(\w+?)(?:-|$)", slug)
     if not m:
         return None
     cle = f"{m.group(1)}-{m.group(2)}"
@@ -205,6 +205,8 @@ def module_de_fiche(slug: str) -> tuple[str, str] | None:
         return FICHE_MODULE[cle]
     if m.group(1) == "stat":
         return ("statistique", cle)
+    if m.group(1) == "proba":
+        return ("probabilites", cle)
     if m.group(1) == "act":
         dom = re.match(r"(a\d+b?)", m.group(2).replace("-", ""))
         return ("actuariat", dom.group(1)) if dom else None
@@ -397,7 +399,7 @@ def carte_parcours(donnees: dict, lab: str, langue: str, base: str) -> str:
     en = langue == "en"
     meta = [f'{compte_sorties(s["dates"], len(s["dates"]))} {t["videos"] if len(s["dates"]) > 1 else t["video"].lower()}' if s["dates"] else "",
             f'{s["seances"]} {t["seances"] if s["seances"] > 1 else t["seance"]}' if s["seances"] else "",
-            f'{s["fiches"]} {"summary sheets" if en else "fiches-résumé"}' if s["fiches"] else "",
+            f'{s["fiches"]} {"summary sheets" if en else "fiches résumé"}' if s["fiches"] else "",
             f'{s["animations"]} {"animations" if s["animations"] > 1 else "animation"}' if s["animations"] else ""]
     plan = f'{s["modules"]} {"modules in the plan" if en else "modules au programme"}'
     return (f'<article class="card path-card" data-number="{P["num"]}"><div class="card-top"><span class="icon-tile">{P["num"]}</span>'
@@ -430,7 +432,7 @@ def page_accueil(donnees: dict, langue: str) -> str:
     hero = (f'<section class="hero hero-accueil"><div class="hero-inner"><div>'
             f'<span class="eyebrow">{"Statistics · Probability · Mathematics · Excel · Actuarial science" if en else "Statistique · Probabilités · Mathématiques · Excel · Actuariat"}</span>'
             f'<h1>{"Numbers tell stories. <span>Learn to read them.</span>" if en else "Les chiffres racontent. <span>Apprenons à les lire.</span>"}</h1>'
-            f'<p class="lead">{"Manga video lessons, guided sessions and free summary sheets: from high school to the professional actuarial exams (SOA, CAS), one skill at a time." if en else "Des leçons vidéo en manga, des séances guidées et des fiches-résumé gratuites : du baccalauréat aux examens professionnels d’actuariat (SOA, CAS), une compétence à la fois."}</p>'
+            f'<p class="lead">{"Manga video lessons, guided sessions and summary sheets: from high school to the professional actuarial exams (SOA, CAS), one skill at a time." if en else "Des leçons vidéo en manga, des séances guidées et des fiches résumé : du baccalauréat aux examens professionnels d’actuariat (SOA, CAS), une compétence à la fois."}</p>'
             f'<div class="hero-actions"><a class="button button-primary" href="{lien("parcours", langue, base)}">{"Choose a path" if en else "Choisir un parcours"} <span aria-hidden="true">→</span></a>'
             f'<a class="button button-light" href="{lien("videos", langue, base)}">{"Watch the videos" if en else "Voir les vidéos"}</a></div></div>'
             f'<aside class="hero-visuel">{HERO_SVG.format(label="Histogram and density curve drawn line by line" if en else "Histogramme et courbe de densité tracés trait par trait")}'
@@ -438,13 +440,13 @@ def page_accueil(donnees: dict, langue: str) -> str:
             f'<div class="chiffres"><div class="container chiffres-grille">'
             f'<div><strong>{compte_sorties(dates, len(dates))}</strong><span>{"video lessons online" if en else "leçons vidéo en ligne"}</span></div>'
             f'<div><strong>{nb_seances}</strong><span>{"guided sessions" if en else "séances guidées"}</span></div>'
-            f'<div><strong>{nb_fiches}</strong><span>{"free summary sheets" if en else "fiches-résumé gratuites"}</span></div>'
+            f'<div><strong>{nb_fiches}</strong><span>{"summary sheets" if en else "fiches résumé"}</span></div>'
             f'<div><strong>{nb_anim}</strong><span>{"interactive animations" if en else "animations interactives"}</span></div>'
             f'<div><strong>{nb_courts}</strong><span>{"Shorts" if en else "Shorts"}</span></div></div></div></section>')
     cartes = "".join(carte_video(v, langue, base) for v in videos)
     nouveautes = (f'<section class="section"><div class="container"><div class="section-head"><div><span class="eyebrow">{"Latest videos" if en else "Les dernières vidéos"}</span>'
                   f'<h2>{"New this week." if en else "Nouveau cette semaine."}</h2></div>'
-                  f'<p>{"A new lesson every day, in French and in English. Each one comes with its session, its summary sheet and its Shorts." if en else "Une nouvelle leçon chaque jour, en français et en anglais. Chacune a sa séance, sa fiche-résumé et ses Shorts."}</p></div>'
+                  f'<p>{"A new lesson every day, in French and in English. Each one comes with its session, its summary sheet and its Shorts." if en else "Une nouvelle leçon chaque jour, en français et en anglais. Chacune a sa séance, sa fiche résumé et ses Shorts."}</p></div>'
                   f'<div class="vc-grille" data-dernieres="8">{cartes}</div>'
                   f'<p class="prochaine" data-prochaine hidden></p>'
                   f'<p><a class="text-link" href="{lien("videos", langue, base)}">{"All videos, path by path" if en else "Toutes les vidéos, parcours par parcours"} →</a></p></div></section>')
@@ -458,17 +460,17 @@ def page_accueil(donnees: dict, langue: str) -> str:
                 f'<p class="centre"><a class="button button-dark" href="{lien("parcours", langue, base)}">{"Where to start and the roadmap" if en else "Par où commencer et la feuille de route"} →</a></p></div></section>')
     etapes = ([("▶", "Watch", "The manga video sets out the definition, the formula, worked examples step by step and the common mistakes."),
                ("✎", "Practise", "The session: a written recap, questions, a calculation by hand and your own code, with instant feedback."),
-               ("∑", "Revise", "The free summary sheet in PDF: definitions, formulas, method and solved exercises on one page."),
+               ("∑", "Revise", "The summary sheet in PDF: definitions, formulas, method and solved exercises on one page."),
                ("◎", "Check", "Graded exercises up to exam level, and interactive animations to see the idea move.")] if en else
               [("▶", "Regarder", "La vidéo manga pose la définition, la formule, des exemples résolus pas à pas et les erreurs fréquentes."),
                ("✎", "Pratiquer", "La séance : un rappel écrit, des questions, un calcul à la main et ton propre code, corrigé aussitôt."),
-               ("∑", "Réviser", "La fiche-résumé gratuite en PDF : définitions, formules, méthode et exercices corrigés sur une page."),
+               ("∑", "Réviser", "La fiche résumé en PDF : définitions, formules, méthode et exercices corrigés sur une page."),
                ("◎", "Vérifier", "Des exercices gradués jusqu’au niveau examen, et des animations interactives pour voir l’idée bouger.")])
     methode = (f'<section class="section"><div class="container"><div class="section-head"><div><span class="eyebrow">{"The method" if en else "La méthode"}</span>'
                f'<h2>{"One skill, four ways in." if en else "Une compétence, quatre portes d’entrée."}</h2></div>'
                f'<p>{"Every concept is first defined formally, then explained simply. Nothing is used before it has been taught." if en else "Chaque notion est d’abord définie formellement, puis expliquée simplement. Rien n’est utilisé avant d’avoir été enseigné."}</p></div>'
                f'<ol class="methode">{"".join(f"<li><span class=icon-tile>{i}</span><h3>{h}</h3><p>{p}</p></li>" for i, h, p in etapes)}</ol></div></section>')
-    ressources = (f'<section class="section band"><div class="container"><div class="section-head"><div><span class="eyebrow">{"Free, no account needed" if en else "Gratuit, sans compte"}</span>'
+    ressources = (f'<section class="section band"><div class="container"><div class="section-head"><div><span class="eyebrow">{"No account needed" if en else "Sans compte"}</span>'
                   f'<h2>{"Everything to revise." if en else "Tout pour réviser."}</h2></div></div><div class="grid-3">'
                   f'<article class="card"><div class="card-top"><span class="icon-tile">∑</span><span class="tag">PDF</span></div><h3>{T[langue]["fiches_resume"]}</h3>'
                   f'<p>{f"{nb_fiches} one-page summaries, one per video, in French and in English." if en else f"{nb_fiches} fiches d’une page, une par vidéo, en français et en anglais."}</p>'
@@ -616,13 +618,13 @@ def page_bibliotheque(donnees: dict, langue: str) -> str:
                           f'<h3>{e(m["titre"][langue])}</h3><div class="res-liste">{"".join(liens)}</div></article>')
     options = "".join(f'<option value="{l}">{e(PARCOURS[l][langue])}</option>' for l in ORDRE)
     types = [("", "All resources" if en else "Toutes les ressources"), ("seance", "With a session" if en else "Avec une séance"),
-             ("video", "With a video" if en else "Avec une vidéo"), ("fiche", "With a summary sheet" if en else "Avec une fiche-résumé"),
+             ("video", "With a video" if en else "Avec une vidéo"), ("fiche", "With a summary sheet" if en else "Avec une fiche résumé"),
              ("animation", "With an animation" if en else "Avec une animation")]
     contenu = hero_page(f'<a href="{base}{"en/" if en else ""}">ACTU-BASICS</a> / {"Library" if en else "Bibliothèque"}',
                         "Every resource in one place" if en else "Toutes les ressources au même endroit",
                         "The library." if en else "La bibliothèque.",
                         "Search a concept and get straight to its video, its session, its summary sheet and its animations, across every path." if en else
-                        "Cherche une notion et accède directement à sa vidéo, sa séance, sa fiche-résumé et ses animations, dans tous les parcours.")
+                        "Cherche une notion et accède directement à sa vidéo, sa séance, sa fiche résumé et ses animations, dans tous les parcours.")
     contenu += (f'<section class="section"><div class="container"><div class="catalog-tools">'
                 f'<label class="sr-only" for="recherche">{"Search" if en else "Rechercher"}</label>'
                 f'<input id="recherche" class="search-input" type="search" placeholder="{"Search a concept: variance, Bayes, VLOOKUP, duration…" if en else "Rechercher une notion : variance, Bayes, RECHERCHEV, duration…"}" data-recherche>'
@@ -642,11 +644,12 @@ def page_fiches(donnees: dict, langue: str) -> str:
     index = {(l, m["id"]): (i, m) for l in ORDRE for i, m in enumerate(donnees["labs"][l]["modules"])}
     for f in donnees["fiches"]:
         cle = f["lab_module"]
-        (groupes[cle[0]] if cle and cle in index else autres).append(f)
+        (groupes[cle[0]] if cle and cle[0] in groupes else autres).append(f)
     def rang(f):
         cle = f["lab_module"]
         num = re.search(r"(\d+)\s*$", f["etiquette"].get("fr", "") or "")
-        return (index[cle][0] if cle in index else 999, int(num.group(1)) if num else 0, f["slug"])
+        return (int(num.group(1)) if num and cle[0] in ("statistique", "probabilites") else (index[cle][0] if cle in index else 999),
+                int(num.group(1)) if num else 0, f["slug"])
     blocs = ""
     for lab in ORDRE + ["_"]:
         fs = sorted(groupes.get(lab, autres if lab == "_" else []), key=rang)
@@ -664,10 +667,10 @@ def page_fiches(donnees: dict, langue: str) -> str:
         nom = PARCOURS[lab][langue] if lab in PARCOURS else ("Other" if en else "Autres")
         blocs += f'<section class="fiches-groupe" id="{lab}"><h2>{e(nom)} <span class="muted">· {len(fs)}</span></h2><ul class="fiches-liste">{lignes}</ul></section>'
     contenu = hero_page(f'<a href="{base}{"en/" if en else ""}">ACTU-BASICS</a> / {T[langue]["fiches_resume"]}',
-                        "Free · Gratuit" if not en else "Free · Gratuit",
-                        "Summary sheets." if en else "Les fiches-résumé.",
-                        "One page per video: definitions, formulas, method, common mistakes and solved exercises. Free PDF, in French and in English, no account needed." if en else
-                        "Une page par vidéo : définitions, formules, méthode, erreurs fréquentes et exercices corrigés. PDF gratuit, en français et en anglais, sans compte.",
+                        "One page per video" if en else "Une page par vidéo",
+                        "Summary sheets." if en else "Les fiches résumé.",
+                        "One page per video: definitions, formulas, method, common mistakes and solved exercises. PDF in French and in English, no account needed." if en else
+                        "Une page par vidéo : définitions, formules, méthode, erreurs fréquentes et exercices corrigés. PDF en français et en anglais, sans compte.",
                         f'<p><a class="text-link" href="{base}fiches-du-soir/">{"Also: the evening sheets, one light summary each evening" if en else "Aussi : les fiches du soir, une synthèse légère chaque soir"} →</a></p>')
     sommaire = "".join(f'<a class="puce" href="#{l}">{e(PARCOURS[l][langue])}</a>' for l in ORDRE if groupes[l])
     contenu += f'<section class="section"><div class="container"><nav class="puces" aria-label="{T[langue]["tous"]}">{sommaire}</nav>{blocs}</div></section>'
@@ -690,8 +693,8 @@ def pages(donnees: dict) -> dict[str, str]:
     for langue in ("fr", "en"):
         en = langue == "en"
         ajouter("accueil", langue, "ACTU-BASICS — Enlightening through numbers" if en else "ACTU-BASICS — Éveiller par les chiffres",
-                "Learn statistics, probability, mathematics, Excel and actuarial science with manga video lessons, guided sessions and free summary sheets." if en else
-                "Apprendre la statistique, les probabilités, les mathématiques, Excel et l'actuariat avec des leçons vidéo manga, des séances guidées et des fiches-résumé gratuites.",
+                "Learn statistics, probability, mathematics, Excel and actuarial science with manga video lessons, guided sessions and summary sheets." if en else
+                "Apprendre la statistique, les probabilités, les mathématiques, Excel et l'actuariat avec des leçons vidéo manga, des séances guidées et des fiches résumé.",
                 page_accueil(donnees, langue))
         ajouter("parcours", langue, "Learning paths · ACTU-BASICS" if en else "Parcours · ACTU-BASICS",
                 "Five paths from high school to the professional actuarial exams." if en else "Cinq parcours du baccalauréat aux examens professionnels d'actuariat.",
@@ -700,10 +703,10 @@ def pages(donnees: dict) -> dict[str, str]:
                 "Every manga video lesson of Actu-Basics, path by path, and the Shorts." if en else "Toutes les leçons vidéo manga d'Actu-Basics, parcours par parcours, et les Shorts.",
                 page_videos(donnees, langue))
         ajouter("bibliotheque", langue, "Library · ACTU-BASICS" if en else "Bibliothèque · ACTU-BASICS",
-                "Search a concept and open its video, session, summary sheet and animations." if en else "Cherche une notion et ouvre sa vidéo, sa séance, sa fiche-résumé et ses animations.",
+                "Search a concept and open its video, session, summary sheet and animations." if en else "Cherche une notion et ouvre sa vidéo, sa séance, sa fiche résumé et ses animations.",
                 page_bibliotheque(donnees, langue))
-        ajouter("fiches", langue, "Free summary sheets · ACTU-BASICS" if en else "Fiches-résumé gratuites · ACTU-BASICS",
-                "One free PDF page per video, in French and in English." if en else "Une page PDF gratuite par vidéo, en français et en anglais.",
+        ajouter("fiches", langue, "Summary sheets · ACTU-BASICS" if en else "Fiches résumé · ACTU-BASICS",
+                "One PDF page per video, in French and in English." if en else "Une page PDF par vidéo, en français et en anglais.",
                 page_fiches(donnees, langue))
         ajouter("apropos", langue, "About ACTU-BASICS" if en else "À propos d'ACTU-BASICS",
                 "The vision and educational approach behind ACTU-BASICS." if en else "La vision et la démarche pédagogique d'ACTU-BASICS.",

@@ -1,4 +1,4 @@
-"""Fiches-résumé en PDF gratuit sur le site (DEC-067).
+"""Fiches-résumé en PDF sur le site (DEC-067).
 
 Chaque `docs/storyboards/<épisode>/fiche-resume-<langue>.md` devient `docs/fiches/<épisode>-<langue>.pdf`
 (logo officiel, slogan, lien vers le site) ; `docs/fiches/index.html` les liste, FR et EN.
@@ -22,8 +22,8 @@ SORTIE = RACINE / "docs" / "fiches"
 LOGO = {"fr": RACINE / "assets/brand/actu-basics/logo-dark.png",          # fond clair : variante sombre
         "en": RACINE / "assets/brand/actu-basics/logo-dark-en.png"}      # (production/charte.yaml, sur_fond_clair)
 SLOGAN = {"fr": "Éveiller par les chiffres.", "en": "Enlightening through numbers."}
-PIED = {"fr": "Fiche gratuite · actu-basics · Actu-Basics Assurance est une entreprise fictive.",
-        "en": "Free summary sheet · actu-basics · Actu-Basics Insurance is a fictional company."}
+PIED = {"fr": "Fiche-résumé · actu-basics · Actu-Basics Assurance est une entreprise fictive.",
+        "en": "Summary sheet · actu-basics · Actu-Basics Insurance is a fictional company."}
 
 CSS = """
 @page { size: A4; margin: 14mm 14mm 16mm 14mm; }
@@ -48,8 +48,20 @@ def _fragment(md: Path) -> str:
     return r.stdout
 
 
+def _logo_reduit(langue: str) -> bytes:
+    """Logo officiel réduit proportionnellement (affiché à 46 px de haut) : 1,2 Mo de moins par fiche (DEC-136),
+    sans recadrage ni changement de couleur."""
+    import io
+    from PIL import Image
+    with Image.open(LOGO[langue]) as image:
+        image.thumbnail((240, 240), Image.LANCZOS)
+        tampon = io.BytesIO()
+        image.save(tampon, format="PNG", optimize=True)
+        return tampon.getvalue()
+
+
 def _page(md: Path, langue: str) -> str:
-    logo = base64.b64encode(LOGO[langue].read_bytes()).decode()
+    logo = base64.b64encode(_logo_reduit(langue)).decode()
     return (f'<!doctype html><html lang="{langue}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
             f'<header><img src="data:image/png;base64,{logo}" alt="ACTU-BASICS">'
             f'<span class="slogan">{SLOGAN[langue]}</span></header>{_fragment(md)}'
@@ -71,26 +83,6 @@ def _pdf(pages: list[tuple[Path, Path]]) -> None:
               "await pg.pdf({path:p,format:'A4',printBackground:true,preferCSSPageSize:true});}"
               "await b.close();})().catch(e=>{console.error(e);process.exit(1);});")
     subprocess.run(["node", "-e", script], check=True)
-
-
-# Thème clair ou sombre du site (assets/js/theme.js), appliqué avant l'affichage pour éviter un clignotement.
-THEME = ('<script>(function(){var t=null;try{t=localStorage.getItem("ab-theme")}catch(e){}if(!t)t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.setAttribute("data-theme",t)})();</script>'
-         '<script src="../assets/js/theme.js" defer></script>')
-
-
-def _index(fiches: list[tuple[str, str, str]]) -> str:
-    lignes = {"fr": [], "en": []}
-    for episode, langue, titre in fiches:
-        lignes[langue].append(f'<li><a href="{episode}-{langue}.pdf">{html.escape(titre)}</a></li>')
-    return ('<!doctype html><html lang="fr"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            '<title>Fiches-résumé gratuites · ACTU-BASICS</title><link rel="stylesheet" href="../assets/css/main.css">'
-            f'{THEME}</head><body><main id="contenu"><section class="section"><div class="container">'
-            '<span class="eyebrow">Gratuit · Free</span><h1>Fiches-résumé des vidéos</h1>'
-            "<p>Une page par épisode : définitions, formules, méthode, erreurs fréquentes et exercices corrigés.</p>"
-            f'<h2>Français</h2><ul>{"".join(lignes["fr"])}</ul>'
-            f'<h2 lang="en">English</h2><ul lang="en">{"".join(lignes["en"])}</ul>'
-            '<p><a href="../index.html">← ACTU-BASICS</a></p></div></section></main></body></html>\n')
 
 
 def main() -> None:
