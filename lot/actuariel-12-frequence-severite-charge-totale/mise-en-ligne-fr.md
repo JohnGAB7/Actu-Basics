@@ -9,7 +9,7 @@ Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthès
 - Vidéo : `video-fr.mp4` (18 min 13 s)
 - Miniature : `miniature-fr.jpg`
 - Sous-titres : `sous-titres-fr.srt`, importés avec minutage
-- Fiche-résumé gratuite : `fiche-resume-fr.pdf`
+- Fiche-résumé : `fiche-resume-fr.pdf`
 - Shorts longs : `shorts/` (2, moins de 3 min, sans logo, légendes dans `LEGENDES-TIKTOK.md`)
 
 ## Titre (à copier)
@@ -61,7 +61,7 @@ Chapitres :
 16:44 Résumé
 17:22 À retenir, question et à suivre
 
-Fiche-résumé gratuite (PDF) : [lien à ajouter]
+Fiche-résumé (PDF) : [lien à ajouter]
 Vidéo précédente : Mutualisation et loi des grands nombres
 Vidéo suivante : Prime pure, franchise et prime commerciale
 

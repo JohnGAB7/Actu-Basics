@@ -9,7 +9,7 @@ Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthès
 - Vidéo : `video-fr.mp4` (dans le dépôt en morceaux : `cat video-fr.mp4.part* > video-fr.mp4`) (23:19)
 - Miniature : `miniature-fr.jpg`
 - Sous-titres : `sous-titres-fr.srt`, importés avec minutage
-- Fiche-résumé gratuite : `fiche-resume-fr.pdf`
+- Fiche-résumé : `fiche-resume-fr.pdf`
 - Shorts longs : `shorts/` (2, moins de 3 min, sans logo, légendes dans `LEGENDES-TIKTOK.md`)
 
 ## Titre (à copier)
@@ -65,7 +65,7 @@ Chapitres :
 21:41 Résumé
 22:29 À retenir, question et à suivre
 
-Fiche-résumé gratuite (PDF) : [lien à ajouter]
+Fiche-résumé (PDF) : [lien à ajouter]
 Vidéo précédente : Nombre de sinistres : loi binomiale et loi de Poisson, espérance et variance
 Vidéo suivante : Mutualisation et loi des grands nombres
 

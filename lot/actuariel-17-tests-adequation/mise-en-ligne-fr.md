@@ -11,7 +11,7 @@ Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthès
 - Vidéo : `video-fr.mp4` (21 min 43 s)
 - Miniature : `miniature-fr.jpg`
 - Sous-titres : `sous-titres-fr.srt`, importés avec minutage
-- Fiche-résumé gratuite : `fiche-resume-fr.pdf`
+- Fiche-résumé : `fiche-resume-fr.pdf`
 - Shorts longs : `shorts/` (moins de 3 min, sans logo, légendes dans `LEGENDES-TIKTOK-fr.md`)
 
 ## Titre (à copier)
@@ -63,7 +63,7 @@ Chapitres :
 20:09 Résumé
 20:55 À retenir, question et à suivre
 
-Fiche-résumé gratuite (PDF) : [lien à ajouter]
+Fiche-résumé (PDF) : [lien à ajouter]
 Vidéo précédente : Intervalles de confiance
 Vidéo suivante : Force de mortalité et espérance de vie
 

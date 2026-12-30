@@ -11,7 +11,7 @@ Common settings: altered or synthetic content "Yes" (synthetic voice), not made 
 - Video: `video-en.mp4` (22 min 38 s)
 - Thumbnail: `miniature-en.jpg`
 - Subtitles: `sous-titres-en.srt`, uploaded with timing
-- Free summary sheet: `fiche-resume-en.pdf`
+- Summary sheet: `fiche-resume-en.pdf`
 - Long Shorts: `shorts/` (under 3 min, no logo, captions in `LEGENDES-TIKTOK-en.md`)
 
 ## Title (copy)
@@ -63,7 +63,7 @@ Chapters:
 20:53 Summary
 21:46 Key takeaway, question and what's next
 
-Free summary sheet (PDF): [link to add]
+Summary sheet (PDF): [link to add]
 Previous video: Confidence intervals
 Next video: Force of mortality and life expectancy
 

@@ -9,7 +9,7 @@ Common settings: altered or synthetic content "Yes" (synthetic voice), not made 
 - Video: `video-en.mp4` (20 min 54 s)
 - Thumbnail: `miniature-en.jpg`
 - Subtitles: `sous-titres-en.srt`, uploaded with timing
-- Free summary sheet: `fiche-resume-en.pdf`
+- Summary sheet: `fiche-resume-en.pdf`
 - Long Shorts: `shorts/` (under 3 min, no logo, captions in `LEGENDES-TIKTOK-en.md`)
 
 ## Title (copy)
@@ -59,7 +59,7 @@ Chapters:
 19:16 Summary
 19:58 Key takeaway, question and what's next
 
-Free summary sheet (PDF): [link to add]
+Summary sheet (PDF): [link to add]
 Previous video: Pure premium, deductible and gross premium
 Next video: Maximum likelihood
 

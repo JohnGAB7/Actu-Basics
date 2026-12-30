@@ -9,7 +9,7 @@ Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthès
 - Vidéo : `video-fr.mp4` (19 min 57 s)
 - Miniature : `miniature-fr.jpg`
 - Sous-titres : `sous-titres-fr.srt`, importés avec minutage
-- Fiche-résumé gratuite : `fiche-resume-fr.pdf`
+- Fiche-résumé : `fiche-resume-fr.pdf`
 - Shorts longs : `shorts/` (moins de 3 min, sans logo, légendes dans `LEGENDES-TIKTOK-fr.md`)
 
 ## Titre (à copier)
@@ -59,7 +59,7 @@ Chapitres :
 18:22 Résumé
 19:03 À retenir, question et à suivre
 
-Fiche-résumé gratuite (PDF) : [lien à ajouter]
+Fiche-résumé (PDF) : [lien à ajouter]
 Vidéo précédente : Prime pure, franchise et prime commerciale
 Vidéo suivante : Le maximum de vraisemblance
 

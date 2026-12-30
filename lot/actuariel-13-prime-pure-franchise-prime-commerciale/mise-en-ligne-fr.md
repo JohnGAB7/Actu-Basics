@@ -9,7 +9,7 @@ Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthès
 - Vidéo : `video-fr.mp4` (20 min 4 s)
 - Miniature : `miniature-fr.jpg`
 - Sous-titres : `sous-titres-fr.srt`, importés avec minutage
-- Fiche-résumé gratuite : `fiche-resume-fr.pdf`
+- Fiche-résumé : `fiche-resume-fr.pdf`
 - Shorts longs : `shorts/` (2, moins de 3 min, sans logo, légendes dans `LEGENDES-TIKTOK-fr.md`)
 
 ## Titre (à copier)
@@ -63,7 +63,7 @@ Chapitres :
 18:28 Résumé
 19:08 À retenir, question et à suivre
 
-Fiche-résumé gratuite (PDF) : [lien à ajouter]
+Fiche-résumé (PDF) : [lien à ajouter]
 Vidéo précédente : Fréquence, sévérité et charge totale
 Vidéo suivante : Méthode des moments : estimer une loi de sinistres
 

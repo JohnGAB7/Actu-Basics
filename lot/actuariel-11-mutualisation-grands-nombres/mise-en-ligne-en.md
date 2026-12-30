@@ -9,7 +9,7 @@ Common settings: altered or synthetic content "Yes" (synthetic voice), not made 
 - Video: `video-en.mp4` (21 min 30 s)
 - Thumbnail: `miniature-en.jpg`
 - Subtitles: `sous-titres-en.srt`, uploaded with timing
-- Free summary sheet: `fiche-resume-en.pdf`
+- Summary sheet: `fiche-resume-en.pdf`
 - Long Shorts: `shorts/` (2, under 3 min, no logo, captions in `LEGENDES-TIKTOK.md`)
 
 ## Title (copy)
@@ -62,7 +62,7 @@ Chapters:
 19:54 Summary
 20:38 Key takeaway, question and what's next
 
-Free summary sheet (PDF): [link to add]
+Summary sheet (PDF): [link to add]
 Previous video: Claim size: density, survival, quantile, exponential and Pareto distributions (Actuarial path 10)
 Next video: Frequency, severity and aggregate loss: random sum, compound Poisson, normal approximation (Actuarial path 12)
 

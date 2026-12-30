@@ -9,7 +9,7 @@ Common settings: altered or synthetic content "Yes" (synthetic voice), not made 
 - Video: `video-en.mp4` (split in the repository: `cat video-en.mp4.part* > video-en.mp4`) (25:30)
 - Thumbnail: `miniature-en.jpg`
 - Subtitles: `sous-titres-en.srt`, uploaded with timing
-- Free summary sheet: `fiche-resume-en.pdf`
+- Summary sheet: `fiche-resume-en.pdf`
 - Long Shorts: `shorts/` (2, under 3 min, no logo, captions in `LEGENDES-TIKTOK.md`)
 
 ## Title (copy)
@@ -65,7 +65,7 @@ Chapters:
 23:46 Summary
 24:38 Key takeaway, question and what's next
 
-Free summary sheet (PDF): [link to add]
+Summary sheet (PDF): [link to add]
 Previous video: Number of claims: binomial and Poisson distributions, mean and variance
 Next video: Risk pooling and the law of large numbers
 

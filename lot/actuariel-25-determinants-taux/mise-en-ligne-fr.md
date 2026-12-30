@@ -11,7 +11,7 @@ Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthès
 - Vidéo : `video-fr.mp4` (18 min 01 s)
 - Miniature : `miniature-fr.jpg`
 - Sous-titres : `sous-titres-fr.srt`, importés avec minutage
-- Fiche-résumé gratuite : `fiche-resume-fr.pdf`
+- Fiche-résumé : `fiche-resume-fr.pdf`
 - Shorts longs : `shorts/` (moins de 3 min, sans logo, légendes dans `LEGENDES-TIKTOK-fr.md`)
 
 ## Titre (à copier)
@@ -60,7 +60,7 @@ Chapitres :
 16:30 Résumé
 17:07 À retenir, question et à suivre
 
-Fiche-résumé gratuite (PDF) : [lien à ajouter]
+Fiche-résumé (PDF) : [lien à ajouter]
 Vidéo précédente : Swap de taux d'intérêt
 Vidéo suivante : Examen FM : problèmes de synthèse corrigés pas à pas
 

@@ -9,7 +9,7 @@ Réglages communs : contenu modifié ou synthétique « Oui » (voix de synthès
 - Vidéo : `video-fr.mp4` (19 min 31 s)
 - Miniature : `miniature-fr.jpg`
 - Sous-titres : `sous-titres-fr.srt`, importés avec minutage
-- Fiche-résumé gratuite : `fiche-resume-fr.pdf`
+- Fiche-résumé : `fiche-resume-fr.pdf`
 - Shorts longs : `shorts/` (2, moins de 3 min, sans logo, légendes dans `LEGENDES-TIKTOK.md`)
 
 ## Titre (à copier)
@@ -62,7 +62,7 @@ Chapitres :
 17:59 Résumé
 18:41 À retenir, question et à suivre
 
-Fiche-résumé gratuite (PDF) : [lien à ajouter]
+Fiche-résumé (PDF) : [lien à ajouter]
 Vidéo précédente : Montant d'un sinistre : densité, survie, quantile, loi exponentielle et loi de Pareto (Parcours actuariel 10)
 Vidéo suivante : Fréquence, sévérité et charge totale : somme aléatoire, Poisson composé, approximation normale (Parcours actuariel 12)
 
