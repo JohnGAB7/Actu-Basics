@@ -34,6 +34,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comptes import url_court, url_tiktok, url_youtube  # noqa: E402
+
 RACINE = Path(__file__).resolve().parents[2]
 LABS = RACINE / "labs"
 CONTENUS = LABS / "contenus"
@@ -100,12 +103,10 @@ PARCOURS = {
 }
 
 CHAINES = {
-    "youtube": [("YouTube · Français", "https://www.youtube.com/@actu_basics_fr"),
-                ("YouTube · English", "https://www.youtube.com/@actu_basics_en"),
-                ("YouTube · Excel", "https://www.youtube.com/@actu_basics_excel")],
-    "tiktok": [("TikTok · Français", "https://www.tiktok.com/@actu.basics.fr"),
-               ("TikTok · English", "https://www.tiktok.com/@actu_basics_en"),
-               ("TikTok · Excel", "https://www.tiktok.com/@actu_basics_fr_excel")],
+    "youtube": [("YouTube · Français", url_youtube("fr")), ("YouTube · English", url_youtube("en")),
+                ("YouTube · Excel", url_youtube("excel"))],
+    "tiktok": [("TikTok · Français", url_tiktok("fr")), ("TikTok · English", url_tiktok("en")),
+               ("TikTok · Excel", url_tiktok("excel_fr"))],
 }
 
 # Chemin de chaque page, par langue (None : la page n'existe qu'en français).
@@ -558,7 +559,7 @@ def page_videos(donnees: dict, langue: str) -> str:
         items = [(m, c) for m in donnees["labs"][lab]["modules"] for c in m["courts"] if c["langue"] == langue]
         if not items:
             continue
-        lignes = "".join(f'<li><a href="{e(c["url"])}" target="_blank" rel="noopener"><span class="court-p">{"YouTube Shorts" if c["plateforme"] == "youtube" else "TikTok"}</span>'
+        lignes = "".join(f'<li><a href="{e(url_court(c["url"]))}" target="_blank" rel="noopener"><span class="court-p">{"YouTube Shorts" if c["plateforme"] == "youtube" else "TikTok"}</span>'
                          f'<span class="court-t">{e(m["code"])} · {e(c["titre"])}</span><span aria-hidden="true">↗</span></a></li>' for m, c in items)
         courts += f'<details class="courts-lab"><summary>{e(PARCOURS[lab][langue])} <span class="muted">· {len(items)}</span></summary><ul class="courts-liste">{lignes}</ul></details>'
     contenu = hero_page(f'<a href="{base}{"en/" if en else ""}">ACTU-BASICS</a> / {"Videos" if en else "Vidéos"}',

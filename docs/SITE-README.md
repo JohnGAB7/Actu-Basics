@@ -30,7 +30,7 @@ le générateur pour la page des fiches).
 - **Vidéo longue** : dans le module (`videos_intro`) ou la séance (`actu_basics.videos`), avec `sortie` (heure de Bruxelles,
   ex. `2027-01-02T10:00`). Avant cette date, la page affiche « Sortie le … » ; après, la vidéo passe en ligne d'elle-même
   (`assets/js/site.js`), sans reconstruire le site.
-- **Short** : entrée `courts` du module (voir `labs/tools/validation_contenus.py`).
+- **Short** : entrée `courts` du module (voir `labs/tools/validation_contenus.py`). Les noms des comptes TikTok et YouTube sont à un seul endroit, `labs/contenus/site/comptes.yaml` : tous les liens du site (Shorts compris) en sont tirés. Changer un nom là seulement, une fois le changement fait sur TikTok et confirmé par JG.
 - **Fiche-résumé** : PDF dans `docs/fiches/` ; si son numéro ne suit pas l'identifiant du module, compléter `FICHE_MODULE`
   dans le générateur.
 - Puis `python3 labs/tools/site_general.py` et commit des pages.
