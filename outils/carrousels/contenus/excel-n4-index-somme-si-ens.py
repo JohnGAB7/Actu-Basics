@@ -168,7 +168,7 @@ V = {
 1: ["Trouver la prime d'un contrat, puis additionner seulement certaines lignes.",
     "Deux outils le font dans toutes les versions d'Excel.",
     "INDEX et EQUIV cherchent. SOMME.SI.ENS et NB.SI.ENS additionnent et comptent."],
-2: ["D'abord, les définitions.",
+2: ["Commençons d'abord par les définitions.",
     "La fonction EQUIV renvoie la position d'une valeur dans une plage. Son troisième argument, zéro, demande une correspondance exacte.",
     "La fonction INDEX renvoie la valeur placée à une position donnée dans une plage.",
     "La fonction SOMME.SI.ENS additionne, et NB.SI.ENS compte, les lignes où toutes les conditions sont vraies.",
