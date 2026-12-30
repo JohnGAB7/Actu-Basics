@@ -101,6 +101,36 @@ class Facebook:
         return _verifier(self.s.post(f"{GRAPH}/{video_id}", timeout=60, data={
             "access_token": self.jeton, "published": "false", "scheduled_publish_time": str(quand)}))
 
+    def remplacer_dans_description(self, video_id: str, de: str, par: str, privee_seulement: bool = True) -> str:
+        """Remplace un texte dans la description d'une vidéo de la page, sans rien changer d'autre.
+        Refuse une vidéo déjà sortie si privee_seulement ; vérifie ensuite que la date de sortie n'a pas bougé."""
+        champs = {"fields": "description,published,scheduled_publish_time", "access_token": self.jeton}
+        def lire():
+            return _verifier(self.s.get(f"{GRAPH}/{video_id}", params=champs, timeout=60))
+        avant = lire()
+        if privee_seulement and avant.get("published") is not False:
+            return "NON MODIFIÉE : vidéo déjà sortie (seules les vidéos programmées sont corrigées)"
+        texte = avant.get("description") or ""
+        n = texte.count(de)
+        if not n:
+            return "rien à changer (texte absent)"
+        nouveau = texte.replace(de, par)
+        _verifier(self.s.post(f"{GRAPH}/{video_id}", timeout=60,
+                              data={"access_token": self.jeton, "description": nouveau}))
+        import time
+        for i in range(3):
+            if i:
+                time.sleep(5)
+            apres = lire()
+            ecarts = [k for k in ("published", "scheduled_publish_time") if avant.get(k) != apres.get(k)]
+            if (apres.get("description") or "") != nouveau:
+                ecarts.append("description")
+            if not ecarts:
+                break
+        if ecarts:
+            return f"ERREUR : écart après modification ({', '.join(ecarts)})"
+        return f"texte remplacé ({n} fois) ; date de sortie inchangée ({avant.get('scheduled_publish_time') or 'sans date'})"
+
     def supprimer(self, video_id: str) -> None:
         _verifier(self.s.delete(f"{GRAPH}/{video_id}", params={"access_token": self.jeton}, timeout=60))
 

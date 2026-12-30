@@ -588,13 +588,13 @@ def appliquer_suppression(doc: dict, essai: bool, faits: dict | None = None, cle
                     res = f"NON SUPPRIMÉE : titre différent (« {actuel} »)"
                     erreurs += 1
                 elif "remplacer" in v:
-                    # Correction d'un texte de la description (lien), vidéo privée seulement ; le reste ne bouge pas.
+                    # Correction d'un texte de la description (lien, mention), vidéo privée ou programmée seulement ; le reste ne bouge pas.
                     de, par = v["remplacer"]["de"], v["remplacer"]["par"]
                     if essai:
                         res = (f"remplacerait « {de} » par « {par} »"
                                + (" (vidéos publiques comprises)" if publiques else " (vidéos privées seulement)"))
-                    elif not c.startswith("youtube"):
-                        res = "ERREUR : remplacement prévu pour YouTube seulement"
+                    elif not c.startswith(("youtube", "facebook")):
+                        res = "ERREUR : remplacement prévu pour YouTube et Facebook seulement"
                     else:
                         res = client.remplacer_dans_description(vid, de, par, privee_seulement=not publiques)
                     if res.startswith(("ERREUR", "NON MODIFIÉE")):
