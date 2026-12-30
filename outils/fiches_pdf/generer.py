@@ -107,7 +107,8 @@ def main() -> None:
             fiches.append((md.parent.name, langue, _titre(md)))
         if pages:
             _pdf(pages)
-    (SORTIE / "index.html").write_text(_index(fiches), encoding="utf-8")
+    # La page docs/fiches/index.html (et /en/sheets/) est construite avec tout le site général (JG, 30/12/2026).
+    subprocess.run(["python3", str(RACINE / "labs" / "tools" / "site_general.py")], check=True)
     for episode, langue, titre in fiches:
         print(f"  {episode}-{langue}.pdf  {titre}")
 

@@ -1,71 +1,43 @@
 # Site public ACTU-BASICS
 
-Site pédagogique bilingue (français / anglais), servi de manière statique par GitHub Pages.
+Site pédagogique bilingue (français / anglais), servi par GitHub Pages avec les parcours (`labs/`, workflow « Site et Labs »).
 
-## Positionnement
+## Les pages générales sont générées (JG, 30/12/2026)
 
-- **Hybride** : YouTube sert à découvrir les notions ; le site permet de les approfondir, de retrouver les méthodes et de pratiquer.
-- **Progressif** : une leçon n'est affichée comme disponible que lorsqu'une page existe et que son contenu a été vérifié.
-- **Sans backend** : pas de compte utilisateur ni de base de données pour cette première version.
-- **Publication** : GitHub Pages, « Deploy from a branch », branche `main`, dossier `/docs`. Aucun workflow GitHub Actions requis.
-
-## Structure actuelle
+Toutes les pages générales de `docs/` sont écrites par **`labs/tools/site_general.py`** à partir des données des parcours.
+**Ne pas les modifier à la main** : modifier les données, puis relancer le générateur.
 
 ```
-docs/
-├── index.html                  Accueil FR
-├── en/index.html               Home EN
-├── parcours/index.html         Parcours FR
-├── en/paths/index.html         Learning paths EN
-├── bibliotheque/index.html     Bibliothèque FR
-├── en/library/index.html       Library EN
-├── a-propos/index.html         À propos FR
-├── en/about/index.html         About EN
-├── lecons/A0-01/index.html     Leçon A0.01 FR
-├── labs/index.html             Les Labs FR (un Lab par parcours ; les Labs eux-mêmes sont construits depuis labs/)
-├── en/labs/index.html          The Labs EN
-├── en/lessons/A0-01/index.html Lesson A0.01 EN
-└── assets/
-    ├── css/main.css
-    ├── js/site.js
-    └── img/                    Logos officiels copiés depuis assets/brand/actu-basics/
+python3 labs/tools/site_general.py            # réécrit les pages
+python3 labs/tools/site_general.py --verifier # vérifie qu'elles sont à jour (aussi fait par labs/tests/test_site_general.py)
 ```
 
-## Labs
+| Page | FR | EN | Source |
+|---|---|---|---|
+| Accueil (dernières vidéos, chiffres, parcours, méthode, ressources) | `/` | `/en/` | données des parcours |
+| Parcours (point de départ, étapes, feuille de route) | `/parcours/` | `/en/paths/` | générateur |
+| Vidéos (toutes les vidéos longues + zone « Format court », DEC-098) | `/videos/` | `/en/videos/` | `videos_intro`, `actu_basics.videos` des séances, `courts` |
+| Bibliothèque (recherche dans tous les modules : séance, vidéo, fiche, animation, Shorts) | `/bibliotheque/` | `/en/library/` | `parcours.yaml` |
+| Fiches-résumé PDF | `/fiches/` | `/en/sheets/` | `docs/fiches/*.pdf`, titres des `docs/storyboards/*/fiche-resume-*.md` |
+| À propos, leçon écrite A0.01, conditions, confidentialité | `/a-propos/`… | `/en/about/`… | `labs/contenus/site/pages/*.html` |
 
-Les Labs (statistique, probabilités, actuariat) sont construits depuis `labs/` (voir `labs/README.md`) et publiés sous `/labs/<lab>/` par le workflow « Site et Labs » (`.github/workflows/site.yml`), qui assemble `docs/` et les Labs. Ce workflow suppose la source GitHub Pages « GitHub Actions ».
+Hors générateur : `docs/fiches-du-soir/` (fil « Fiches du soir », `outils/fiches-du-soir/index_site.py`), `docs/tiktok/`
+(retour de l'outil de publication), renvois `docs/labs/`, PDF de `docs/fiches/` (`outils/fiches_pdf/generer.py`, qui relance
+le générateur pour la page des fiches).
 
-## Ajouter une leçon
+## Ajouter une vidéo ou un Short
 
-1. Créer la page française dans `docs/lecons/<CODE>/index.html`.
-2. Créer la version anglaise dans `docs/en/lessons/<CODE>/index.html`.
-3. Ajouter la leçon dans les deux bibliothèques seulement lorsque les deux pages sont prêtes.
-4. Vérifier que les nombres, hypothèses, formules et conclusions sont cohérents entre les langues.
-5. Tester tous les liens relatifs et l'affichage mobile.
+- **Vidéo longue** : dans le module (`videos_intro`) ou la séance (`actu_basics.videos`), avec `sortie` (heure de Bruxelles,
+  ex. `2027-01-02T10:00`). Avant cette date, la page affiche « Sortie le … » ; après, la vidéo passe en ligne d'elle-même
+  (`assets/js/site.js`), sans reconstruire le site.
+- **Short** : entrée `courts` du module (voir `labs/tools/validation_contenus.py`).
+- **Fiche-résumé** : PDF dans `docs/fiches/` ; si son numéro ne suit pas l'identifiant du module, compléter `FICHE_MODULE`
+  dans le générateur.
+- Puis `python3 labs/tools/site_general.py` et commit des pages.
 
-Ne pas afficher de lien vidéo, PDF, tableur ou script tant que la ressource correspondante n'existe pas et n'a pas été vérifiée.
+## Règles
 
-## Identité visuelle
-
-Les pages utilisent les logos officiels issus de `assets/brand/actu-basics/`. Ne jamais reconstituer ou modifier le logo. Palette du site : bleu profond, or/ambre et fond ivoire. La mise en page est responsive et privilégie la lisibilité.
-
-## Mise en ligne (action de JG)
-
-1. Ouvrir [Settings → Pages](https://github.com/JohnGAB7/Actu-Basics/settings/pages).
-2. Choisir « Deploy from a branch ».
-3. Choisir la branche `main` et le dossier `/docs`.
-4. Enregistrer.
-
-Après fusion des changements et activation de Pages, l'adresse attendue est :
-`https://johngab7.github.io/Actu-Basics/` (ancienne adresse `https://johngab7.github.io/le-monde-en-chiffres/` : plus servie après le renommage du dépôt, aucune redirection automatique)
-
-Le site n'est pas considéré comme publié avant vérification de son URL publique.
-
-## Évolutions ultérieures
-
-- recherche et filtres du catalogue (première version déjà intégrée) ;
-- exercices et corrections pour les leçons qui en disposent ;
-- ressources téléchargeables uniquement après validation et hébergement ;
-- simulations et visualisations interactives si elles apportent une valeur pédagogique réelle.
-
-Les évolutions doivent rester incrémentales et préserver l'accès direct aux pages, la navigation clavier, la lisibilité mobile et l'équivalence FR/EN.
+- Logos officiels seulement (`assets/img/`), thème clair/sombre (`ab-theme`) et version légère (`ab-leger`) partagés avec les parcours.
+- Version légère (DEC-136) : pas de vignettes ni d'animation ; la qualité complète reste la version normale.
+- Exemples : Actu-Basics Assurance / Actu-Basics Insurance, toujours annoncée comme entreprise fictive.
+- Adresses déjà publiées : ne jamais les changer (test `test_adresses_publiees_gardees`).
