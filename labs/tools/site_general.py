@@ -67,7 +67,11 @@ FICHE_MODULE = {
     "math-01": ("mathematiques", "math-v01"), "math-05": ("mathematiques", "math-03"),
     "math-07": ("mathematiques", "math-v07"),
     "act-01": ("actuariat", "a0"), "act-02": ("actuariat", "a1"),
+    "stat-04": ("mathematiques", "math-01"), "math-11": ("mathematiques", "math-05"),
 }
+
+# Fiches résumé des niveaux Excel : site Actu-Basics Excel (fil « Produire les vidéos Excel », 30/12/2026).
+EXCEL_FICHES = "https://johngab7.github.io/Actu-Basics-Excel/parcours.html"
 
 PARCOURS = {
     "statistique": {
@@ -672,7 +676,11 @@ def page_fiches(donnees: dict, langue: str) -> str:
                         "One page per video: definitions, formulas, method, common mistakes and solved exercises. PDF in French and in English, no account needed." if en else
                         "Une page par vidéo : définitions, formules, méthode, erreurs fréquentes et exercices corrigés. PDF en français et en anglais, sans compte.",
                         f'<p><a class="text-link" href="{base}fiches-du-soir/">{"Also: the evening sheets, one light summary each evening" if en else "Aussi : les fiches du soir, une synthèse légère chaque soir"} →</a></p>')
-    sommaire = "".join(f'<a class="puce" href="#{l}">{e(PARCOURS[l][langue])}</a>' for l in ORDRE if groupes[l])
+    blocs += (f'<section class="fiches-groupe" id="excel"><h2>Excel</h2><ul class="fiches-liste"><li class="fiche-ligne"><div>'
+              f'<span class="lesson-code">{"Levels 1 to 9" if en else "Niveaux 1 à 9"}</span><strong>{"Each Excel lesson has its sheet in its session; the summary sheet of each level is on the Actu-Basics Excel site." if en else "Chaque leçon Excel a sa fiche dans sa séance ; la fiche résumé de chaque niveau est sur le site Actu-Basics Excel."}</strong></div>'
+              f'<div class="fiche-pdf"><a class="button button-outline pdf" href="{url_lab("excel", langue, base)}">{"Excel path" if en else "Parcours Excel"}</a>'
+              f'<a class="button button-dark pdf" href="{EXCEL_FICHES}" target="_blank" rel="noopener">{"Summary sheets by level" if en else "Fiches résumé par niveau"} ↗</a></div></li></ul></section>')
+    sommaire = "".join(f'<a class="puce" href="#{l}">{e(PARCOURS[l][langue])}</a>' for l in ORDRE if groupes[l] or l == "excel")
     contenu += f'<section class="section"><div class="container"><nav class="puces" aria-label="{T[langue]["tous"]}">{sommaire}</nav>{blocs}</div></section>'
     return contenu
 
