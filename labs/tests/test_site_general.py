@@ -79,3 +79,15 @@ def test_entreprise_fictive_et_slogans():
     en = (DOCS / "en/index.html").read_text(encoding="utf-8")
     assert "Éveiller par les chiffres." in fr and "entreprise fictive" in fr
     assert "Enlightening through numbers." in en and "fictional company" in en
+
+
+def test_comptes_tiktok_a_un_seul_endroit():
+    sys.path.insert(0, str(RACINE / "labs" / "tools"))
+    import comptes
+    assert comptes.url_court("https://www.tiktok.com/@actu_basics_fr/video/7719051780662889750") == \
+        f"https://www.tiktok.com/@{comptes.comptes()['tiktok']['fr']}/video/7719051780662889750"
+    assert comptes.url_court("https://www.youtube.com/shorts/UJToFLRCa7g") == "https://www.youtube.com/shorts/UJToFLRCa7g"
+    noms = set(comptes.comptes()["tiktok"].values())
+    for page in sg.pages(sg.charger()).values():
+        for nom in re.findall(r"tiktok\.com/@([A-Za-z0-9._]+)", page):
+            assert nom in noms, nom

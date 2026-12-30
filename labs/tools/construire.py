@@ -30,6 +30,7 @@ import yaml
 # Run as a script (python tools/construire.py), the repository root is not on sys.path: add it for the tools package.
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import tools.validation_contenus as validation  # noqa: E402
+from tools.comptes import url_court  # noqa: E402
 from tools.validation_contenus import (  # noqa: E402
     fusionner_overlay,
     verifier_depot,
@@ -741,7 +742,7 @@ def format_court(m: dict, langue: str) -> str:
     if not courts:
         return ""
     liens = "".join(
-        f'<li><a href="{e(c["url"])}" target="_blank" rel="noopener">'
+        f'<li><a href="{e(url_court(c["url"]))}" target="_blank" rel="noopener">'
         f'<span class="court-p mono">{"TikTok" if c["plateforme"] == "tiktok" else "YouTube Shorts"}</span>'
         f'<span class="court-t">{e(c["titre"])}</span><span class="court-x" aria-hidden="true">↗</span></a></li>' for c in courts)
     return (f'<section class="courts no-math" aria-labelledby="courts-{e(m["id"])}"><h2 class="eyebrow" id="courts-{e(m["id"])}">{t["format_court"]}</h2>'
