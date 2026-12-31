@@ -360,9 +360,9 @@ def test_liens_cloudflare_hors_youtube():
     q = _dt.datetime(2026, 12, 31, 18, tzinfo=_dt.timezone.utc)
     p = _L.Publication("ig", "instagram", "instagram_fr", q, {"legende": leg, "video": "v.mp4"})
     n = _R.avec_liens_cloudflare(p)
-    assert n.donnees["legende"] == ("Fiche résumé : https://actu-basics.pages.dev/labs/actuariat/a0/s01/ "
-                                    "https://actu-basics.pages.dev/excel-site/formules.html "
-                                    "https://jg-s-learning-english.pages.dev/fiches/lecons/a1-002.pdf")
+    assert n.donnees["legende"] == ("Fiche résumé : https://actu-basics.pages.dev/labs/actuariat/a0/s01/\n"
+                                    "Fiche résumé : https://actu-basics.pages.dev/excel-site/formules.html\n"
+                                    "Fiche résumé : https://jg-s-learning-english.pages.dev/fiches/lecons/a1-002.pdf")
     assert p.donnees["legende"] == leg  # le manifeste (et son empreinte) ne change pas
     y = _L.Publication("yt", "youtube", "youtube_fr", q, {"description": leg, "video": "v.mp4"})
     assert _R.avec_liens_cloudflare(y).donnees["description"] == leg
@@ -392,3 +392,15 @@ def test_liens_vers_les_fiches_resumees():
     # sans fiche connue : la page de la leçon reste
     assert leg("tiktok-fr-inconnu", "tiktok_fr", "https://johngab7.github.io/Actu-Basics/labs/x/") == (
         "https://actu-basics.pages.dev/labs/x/")
+
+
+def test_carrousel_sur_deux_videos_deux_fiches():
+    import datetime as _dt
+    from outils.publication import lot as _L
+    from outils.publication import robot as _R
+    q = _dt.datetime(2027, 1, 2, 11, tzinfo=_dt.timezone.utc)
+    p = _L.Publication("tiktok-fr-carrousel-stat04-06", "tiktok", "tiktok_fr", q,
+                       {"legende": "a\n📄 Leçon : https://johngab7.github.io/Actu-Basics/labs/statistique/stat-06/s01/\nb"})
+    assert _R.avec_liens_cloudflare(p).donnees["legende"] == (
+        "a\n📄 Fiche résumé : https://actu-basics.pages.dev/fiches/2026-12-manga-stat-04-outils-calcul-1-fr.pdf"
+        "\n📄 Fiche résumé : https://actu-basics.pages.dev/fiches/2026-12-manga-stat-06-frequences-histogrammes-fr.pdf\nb")
