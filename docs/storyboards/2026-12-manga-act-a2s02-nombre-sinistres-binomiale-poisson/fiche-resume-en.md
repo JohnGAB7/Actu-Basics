@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 9
 
-**Number of claims: binomial and Poisson** (Actuarial Lab session A2 s02)
+**Number of claims: binomial and Poisson** (session A2 s02)
 
 Prerequisites: independence and the probability of at least one claim (video 8 "Conditional probability and Bayes' theorem"). Fictional portfolios of Actu-Basics Insurance, a fictional company.
 

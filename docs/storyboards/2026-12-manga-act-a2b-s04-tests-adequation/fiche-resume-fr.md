@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 17
+# Fiche résumé · Parcours actuariel, vidéo 17
 
-**Tests d'adéquation : khi-deux, Kolmogorov-Smirnov, Akaike et QQ-plot** (séance A2b s04 d'Actuarial Lab)
+**Tests d'adéquation : khi-deux, Kolmogorov-Smirnov, Akaike et QQ-plot** (séance A2b s04)
 
 Prérequis : loi binomiale et loi de Poisson, Var(N) = E(N) = λ (vidéo 9) ; lois exponentielle et de Pareto, fonction de répartition (vidéo 10) ; loi normale et théorème central limite (vidéo 11) ; méthode des moments (vidéo 14) ; maximum de vraisemblance et log-vraisemblance (vidéo 15) ; lecture d'une table du khi-deux (vidéo 16 et Parcours statistique, vidéo 34). Exemples d'Actu-Basics Assurance, entreprise fictive.
 

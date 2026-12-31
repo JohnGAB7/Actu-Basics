@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 4
+# Fiche résumé · Parcours actuariel, vidéo 4
 
-**Taux nominaux et paiements mensuels** (séance A1 s02 d'Actuarial Lab)
+**Taux nominaux et paiements mensuels** (séance A1 s02)
 
 Prérequis : facteur v, taux d'escompte, annuités immédiate et due, logarithme (vidéo 3 « Intérêt composé et annuités certaines »). Tous les chiffres sont fictifs.
 
@@ -19,12 +19,12 @@ Prérequis : facteur v, taux d'escompte, annuités immédiate et due, logarithme
 
 | Annuité | Paiements | Valeur actuelle |
 |---|---|---|
-| immédiate | 1/m à la fin de chaque m-ième d'année, n ans | a⁽ᵐ⁾ n = (1 − v^n) / i⁽ᵐ⁾ = (i / i⁽ᵐ⁾) a n |
-| due | 1/m au début de chaque m-ième d'année | ä⁽ᵐ⁾ n = (1 − v^n) / d⁽ᵐ⁾ |
-| continue | flux continu de 1 par an | ā n = (1 − v^n) / δ |
+| immédiate | 1/m à la fin de chaque m-ième d'année, n ans | a⁽ᵐ⁾<sub>n</sub> = (1 − v^n) / i⁽ᵐ⁾ = (i / i⁽ᵐ⁾) a<sub>n</sub> |
+| due | 1/m au début de chaque m-ième d'année | ä⁽ᵐ⁾<sub>n</sub> = (1 − v^n) / d⁽ᵐ⁾ |
+| continue | flux continu de 1 par an | ā<sub>n</sub> = (1 − v^n) / δ |
 
 - **Démonstration.** (1/m) Σ v^(k/m), k = 1 … mn : somme géométrique = v^(1/m)(1 − v^n) / (1 − v^(1/m)) ; en divisant par v^(1/m), le dénominateur devient m [(1 + i)^(1/m) − 1] = i⁽ᵐ⁾.
-- **Exemple 3.1.** Pension de 100 € par mois pendant 10 ans à 4 % : 1 − v¹⁰ = 0,324436 ; a⁽¹²⁾ 10 = 8,25854 ; VA = 1 200 × 8,25854 = **9 910,25 €** (annuelle : 9 733,07 €).
+- **Exemple 3.1.** Pension de 100 € par mois pendant 10 ans à 4 % : 1 − v¹⁰ = 0,324436 ; a⁽¹²⁾<sub>10</sub> = 8,25854 ; VA = 1 200 × 8,25854 = **9 910,25 €** (annuelle : 9 733,07 €).
 - **Comparaison (10 ans, 4 %).** annuelle 8,11090 < mensuelle 8,25854 < continue 8,27205.
 
 ## Erreurs fréquentes
@@ -39,4 +39,4 @@ Prérequis : facteur v, taux d'escompte, annuités immédiate et due, logarithme
 2. i = 3 % : i⁽¹²⁾ = **2,9595 %**, d⁽¹²⁾ = **2,9522 %**, δ = **2,9559 %**.
 3. *Type examen.* Rente de 2 400 € par an, payée chaque mois, 15 ans, à 3 % : v¹⁵ = 0,641862 ; mensuelle **29 042,89 €** ; annuelle **28 651,04 €** ; écart 391,85 €.
 
-**À retenir.** Un taux affiché se convertit toujours en taux effectif avant toute comparaison : 1 + i = (1 + i⁽ᵐ⁾/m)^m. Une annuité payée chaque mois garde son total annuel ; seul le calendrier change : a⁽ᵐ⁾ n = (1 − v^n) / i⁽ᵐ⁾.
+**À retenir.** Un taux affiché se convertit toujours en taux effectif avant toute comparaison : 1 + i = (1 + i⁽ᵐ⁾/m)^m. Une annuité payée chaque mois garde son total annuel ; seul le calendrier change : a⁽ᵐ⁾<sub>n</sub> = (1 − v^n) / i⁽ᵐ⁾.

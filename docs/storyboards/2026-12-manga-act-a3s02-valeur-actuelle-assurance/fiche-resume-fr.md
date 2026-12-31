@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 19
+# Fiche résumé · Parcours actuariel, vidéo 19
 
-**Valeur actuelle d'une assurance vie : capital différé, temporaire, vie entière** (séance A3 s02 d'Actuarial Lab)
+**Valeur actuelle d'une assurance vie : capital différé, temporaire, vie entière** (séance A3 s02)
 
 Prérequis : actualisation et facteur v (vidéo 3) ; espérance et variance d'une variable discrète, Var = E[X²] − E[X]² (vidéo 9) ; loi des grands nombres (vidéo 11) ; table de mortalité, ₜpₓ et ₖ|qₓ (vidéo 18). Exemples d'Actu-Basics Assurance, entreprise fictive ; table du parcours MK (loi de Makeham) et taux technique fictif de 2,5 %.
 

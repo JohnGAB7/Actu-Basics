@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 10
+# Fiche résumé · Parcours probabilités, vidéo 10
 
 **Loi normale, loi uniforme, log-normale et Pareto**
 

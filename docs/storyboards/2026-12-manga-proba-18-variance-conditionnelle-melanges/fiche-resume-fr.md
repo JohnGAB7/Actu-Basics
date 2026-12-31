@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 18
+# Fiche résumé · Parcours probabilités, vidéo 18
 
 **Variance conditionnelle et mélanges de lois**
 

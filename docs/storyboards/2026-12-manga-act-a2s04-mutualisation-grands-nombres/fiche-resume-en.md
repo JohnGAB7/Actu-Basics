@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 11
 
-**Risk pooling and the law of large numbers: sum of risks, central limit theorem, correlation** (Actuarial Lab session A2 s04)
+**Risk pooling and the law of large numbers: sum of risks, central limit theorem, correlation** (session A2 s04)
 
 Prerequisites: independence (video 8), mean, variance and binomial distribution (video 9), density and distribution function (video 10). Fictional products of Actu-Basics Insurance, a fictional company.
 

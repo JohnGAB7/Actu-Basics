@@ -468,7 +468,7 @@ def page_accueil(donnees: dict, langue: str) -> str:
                ("◎", "Check", "Graded exercises up to exam level, and interactive animations to see the idea move.")] if en else
               [("▶", "Regarder", "La vidéo manga pose la définition, la formule, des exemples résolus pas à pas et les erreurs fréquentes."),
                ("✎", "Pratiquer", "La séance : un rappel écrit, des questions, un calcul à la main et ton propre code, corrigé aussitôt."),
-               ("∑", "Réviser", "La fiche résumé en PDF : définitions, formules, méthode et exercices corrigés sur une page."),
+               ("∑", "Réviser", "La fiche résumé en PDF : définitions, formules, méthode et exercices corrigés."),
                ("◎", "Vérifier", "Des exercices gradués jusqu’au niveau examen, et des animations interactives pour voir l’idée bouger.")])
     methode = (f'<section class="section"><div class="container"><div class="section-head"><div><span class="eyebrow">{"The method" if en else "La méthode"}</span>'
                f'<h2>{"One skill, four ways in." if en else "Une compétence, quatre portes d’entrée."}</h2></div>'
@@ -477,7 +477,7 @@ def page_accueil(donnees: dict, langue: str) -> str:
     ressources = (f'<section class="section band"><div class="container"><div class="section-head"><div><span class="eyebrow">{"No account needed" if en else "Sans compte"}</span>'
                   f'<h2>{"Everything to revise." if en else "Tout pour réviser."}</h2></div></div><div class="grid-3">'
                   f'<article class="card"><div class="card-top"><span class="icon-tile">∑</span><span class="tag">PDF</span></div><h3>{T[langue]["fiches_resume"]}</h3>'
-                  f'<p>{f"{nb_fiches} one-page summaries, one per video, in French and in English." if en else f"{nb_fiches} fiches d’une page, une par vidéo, en français et en anglais."}</p>'
+                  f'<p>{f"{nb_fiches} summary sheets, one per video, in French and in English." if en else f"{nb_fiches} fiches résumé, une par vidéo, en français et en anglais."}</p>'
                   f'<a class="text-link" href="{lien("fiches", langue, base)}">{"Open the sheets" if en else "Ouvrir les fiches"} →</a></article>'
                   f'<article class="card"><div class="card-top"><span class="icon-tile">☾</span><span class="tag">{"Every evening" if en else "Chaque soir"}</span></div><h3>{T[langue]["fiches_soir"]}</h3>'
                   f'<p>{"Each evening, a light one-page summary of the lesson of the day." if en else "Chaque soir, une synthèse légère d’une page de la leçon du jour."}</p>'
@@ -714,7 +714,7 @@ def pages(donnees: dict) -> dict[str, str]:
                 "Search a concept and open its video, session, summary sheet and animations." if en else "Cherche une notion et ouvre sa vidéo, sa séance, sa fiche résumé et ses animations.",
                 page_bibliotheque(donnees, langue))
         ajouter("fiches", langue, "Summary sheets · ACTU-BASICS" if en else "Fiches résumé · ACTU-BASICS",
-                "One PDF page per video, in French and in English." if en else "Une page PDF par vidéo, en français et en anglais.",
+                "One PDF sheet per video, in French and in English." if en else "Une fiche PDF par vidéo, en français et en anglais.",
                 page_fiches(donnees, langue))
         ajouter("apropos", langue, "About ACTU-BASICS" if en else "À propos d'ACTU-BASICS",
                 "The vision and educational approach behind ACTU-BASICS." if en else "La vision et la démarche pédagogique d'ACTU-BASICS.",

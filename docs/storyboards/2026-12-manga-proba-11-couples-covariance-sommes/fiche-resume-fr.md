@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 11
+# Fiche résumé · Parcours probabilités, vidéo 11
 
 **Couples de variables, covariance et somme de variables aléatoires**
 

@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 22
+# Fiche résumé · Parcours probabilités, vidéo 22
 
 **Loi gamma et loi bêta**
 

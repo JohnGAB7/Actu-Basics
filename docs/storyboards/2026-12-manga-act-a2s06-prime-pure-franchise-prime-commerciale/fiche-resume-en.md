@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 13
 
-**Pure premium, deductible and gross premium: limit, loading, ratios** (Actuarial Lab session A2 s06)
+**Pure premium, deductible and gross premium: limit, loading, ratios** (session A2 s06)
 
 Prerequisites: simple pure premium (video 1), conditional probability (video 8), expected value (video 9), exponential distribution, survival S(x) = e^(−x/θ), memorylessness and mean = area under the survival curve (video 10), expected value of a sum and safety margin (video 11), E[S] = E[N] × E[X] (video 12). Examples from Actu-Basics Insurance, a fictional company.
 

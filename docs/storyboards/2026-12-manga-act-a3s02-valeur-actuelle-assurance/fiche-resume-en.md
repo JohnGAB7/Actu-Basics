@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 19
 
-**Present value of life insurance: pure endowment, term, whole life** (Actuarial Lab session A3 s02)
+**Present value of life insurance: pure endowment, term, whole life** (session A3 s02)
 
 Prerequisites: discounting and the factor v (video 3); expectation and variance of a discrete variable, Var = E[X²] − E[X]² (video 9); law of large numbers (video 11); life table, ₜpₓ and ₖ|qₓ (video 18). Examples from Actu-Basics Insurance, a fictional company; path's table MK (Makeham law) and a fictional valuation rate of 2.5%.
 

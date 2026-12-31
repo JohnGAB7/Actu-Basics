@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 15
+# Fiche résumé · Parcours actuariel, vidéo 15
 
-**Maximum de vraisemblance : log-vraisemblance, score, Pareto, information de Fisher** (séance A2b s02 d'Actuarial Lab)
+**Maximum de vraisemblance : log-vraisemblance, score, Pareto, information de Fisher** (séance A2b s02)
 
 Prérequis : logarithme, ln(a × b) = ln a + ln b et ln(a^k) = k × ln a (vidéo 2) ; indépendance (vidéo 8) ; loi de Poisson (vidéo 9) ; exponentielle de moyenne θ, Pareto S(x) = (θ ÷ (θ + x))^α, f = −S' (vidéo 10) ; E[ΣXᵢ] = n × E[X], Var(X̄) = σ² ÷ n (vidéo 11) ; estimateur, erreur type, méthode des moments (vidéo 14) ; dérivée et maximum (Parcours mathématiques, vidéos 5 et 6). Exemples d'Actu-Basics Assurance, entreprise fictive.
 

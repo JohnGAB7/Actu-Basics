@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 3
 
-**Compound interest and annuities certain** (Actuarial Lab session A1 s01)
+**Compound interest and annuities certain** (session A1 s01)
 
 Prerequisites: powers, fractions, compound interest (video 2 "Simple and compound interest"). Actu-Basics Insurance is a fictional company; all figures are fictional.
 
@@ -21,17 +21,17 @@ Prerequisites: powers, fractions, compound interest (video 2 "Simple and compoun
 
 | Annuity | Times of the €1 payments | Present value |
 |---|---|---|
-| immediate | 1, 2, …, n (end of period) | a n = (1 − v^n) / i |
-| due | 0, 1, …, n − 1 (start of period) | ä n = (1 − v^n) / d = (1 + i) a n |
+| immediate | 1, 2, …, n (end of period) | a<sub>n</sub> = (1 − v^n) / i |
+| due | 0, 1, …, n − 1 (start of period) | ä<sub>n</sub> = (1 − v^n) / d = (1 + i) a<sub>n</sub> |
 
-- **Proof.** S = v + … + v^n; S − vS = v − v^(n+1); since 1 − v = i v, S = (1 − v^n) / i. At a zero rate, a n = n.
+- **Proof.** S = v + … + v^n; S − vS = v − v^(n+1); since 1 − v = i v, S = (1 − v^n) / i. At a zero rate, a<sub>n</sub> = n.
 - **Example 3.1.** 3 × €1,000 at year end at 2.5%: 975.61 + 951.81 + 928.60 = **€2,856.02** = 1,000 × 2.856024.
 - **Example 3.2.** Same payments at the start of the year: 1,000 + 975.61 + 951.81 = **€2,927.42** = 1.025 × 2,856.02.
 
 ## 4. Accumulated value of an annuity
 
-- **Definition.** s n = ((1 + i)^n − 1) / i = (1 + i)^n a n: value at time n of the n payments.
-- **Example 4.1 (common thread).** Marvette pays €1,200 at the end of each year for 35 years at 3%: 1.03^35 = 2.813862; s 35 = 60.462082; **€72,554.50** for €42,000 paid in (€30,554.50 of interest).
+- **Definition.** s<sub>n</sub> = ((1 + i)^n − 1) / i = (1 + i)^n a<sub>n</sub>: value at time n of the n payments.
+- **Example 4.1 (common thread).** Marvette pays €1,200 at the end of each year for 35 years at 3%: 1.03^35 = 2.813862; s<sub>35</sub> = 60.462082; **€72,554.50** for €42,000 paid in (€30,554.50 of interest).
 - **Sensitivity.** A higher rate lowers present values; distant payments react the most. Model: fixed rate, certain flows, no risk.
 
 ## Common mistakes
@@ -43,7 +43,7 @@ Prerequisites: powers, fractions, compound interest (video 2 "Simple and compoun
 ## Exercises (answers)
 
 1. PV of €500 in 2 years at 4%: 500 / 1.0816 = **€462.28**.
-2. Rent of €900 at the start of each year for 5 years at 3%: a 5 = 4.579707; ä 5 = 4.717098; **€4,245.39**.
+2. Rent of €900 at the start of each year for 5 years at 3%: a<sub>5</sub> = 4.579707; ä<sub>5</sub> = 4.717098; **€4,245.39**.
 3. *Exam style.* Paid €2,000 (t = 1) and €1,500 (t = 4), received €300 (t = 2), at 5%: (a) 1,904.76 + 1,234.05 − 272.11 = **€2,866.71**; (b) zero rate: **€3,200**; (c) d = **4.76%**, δ = **4.88%**.
 
-**Key takeaway.** Before any formula, draw the timeline: each payment has its date, and you only add at the same date. a n = (1 − v^n) / i, ä n = (1 + i) a n, s n = ((1 + i)^n − 1) / i.
+**Key takeaway.** Before any formula, draw the timeline: each payment has its date, and you only add at the same date. a<sub>n</sub> = (1 − v^n) / i, ä<sub>n</sub> = (1 + i) a<sub>n</sub>, s<sub>n</sub> = ((1 + i)^n − 1) / i.

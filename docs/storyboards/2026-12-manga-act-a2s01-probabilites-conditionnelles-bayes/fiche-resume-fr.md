@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 8
+# Fiche résumé · Parcours actuariel, vidéo 8
 
-**Probabilités conditionnelles et formule de Bayes** (séance A2 s01 d'Actuarial Lab)
+**Probabilités conditionnelles et formule de Bayes** (séance A2 s01)
 
 Prérequis : événements, contraire, intersection et pourcentages (vidéo 1 du Parcours probabilités). Portefeuilles fictifs d'Actu-Basics Assurance, entreprise fictive.
 

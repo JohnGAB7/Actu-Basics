@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 26
+# Fiche résumé · Parcours actuariel, vidéo 26
 
-**Problèmes de synthèse type examen FM** (séance A1 s11 d'Actuarial Lab)
+**Problèmes de synthèse type examen FM** (séance A1 s11)
 
 Prérequis : vidéos 2 à 7 et 21 à 25. Exemples fictifs d'Actu-Basics Assurance, entreprise fictive.
 
@@ -8,7 +8,7 @@ Prérequis : vidéos 2 à 7 et 21 à 25. Exemples fictifs d'Actu-Basics Assuranc
 
 1. Dessiner la frise des flux (montant, date, signe).
 2. Choisir une date de comparaison.
-3. Écrire l'équation de valeur : Σ C t × v^t = 0.
+3. Écrire l'équation de valeur : Σ C<sub>t</sub> × v^t = 0.
 4. Contrôler l'ordre de grandeur (pair, duration < échéance, taux de swap entre les spots).
 
 ## 2. Prêts et taux effectifs
@@ -25,7 +25,7 @@ Prérequis : vidéos 2 à 7 et 21 à 25. Exemples fictifs d'Actu-Basics Assuranc
 
 ## 4. Le problème d'examen
 
-- **Problème 7.** Même obligation qu'au problème 3 : Σ t × VA = 4 671,61 ; D Mac = **4,4778** ; D mod = **4,2646** ; C = **23,4441** ; à 6 % : −44,49 + 1,22 → **1 000,02 €** (exact 1 000,00 €).
+- **Problème 7.** Même obligation qu'au problème 3 : Σ t × VA = 4 671,61 ; D<sub>Mac</sub> = **4,4778** ; D<sub>mod</sub> = **4,2646** ; C = **23,4441** ; à 6 % : −44,49 + 1,22 → **1 000,02 €** (exact 1 000,00 €).
 
 ## Erreurs fréquentes
 

@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 12
+# Fiche résumé · Parcours actuariel, vidéo 12
 
-**Fréquence, sévérité et charge totale : somme aléatoire, Poisson composé, approximation normale** (séance A2 s05 d'Actuarial Lab)
+**Fréquence, sévérité et charge totale : somme aléatoire, Poisson composé, approximation normale** (séance A2 s05)
 
 Prérequis : probabilités totales et indépendance (vidéo 8), espérance, variance, E[Y²] = Var(Y) + (E[Y])², lois binomiale et de Poisson (vidéo 9), loi exponentielle (vidéo 10), loi normale (vidéo 11). Produits fictifs d'Actu-Basics Assurance, entreprise fictive.
 

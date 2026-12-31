@@ -61,15 +61,15 @@ Une agence d'Actu-Basics Assurance, une entreprise fictive, compte 18 sinistres 
 
 ## Exercices et réponses
 
-1. *fondamental.* Simplifie $\frac{45}{60}$, puis calcule $\frac{1}{3} + \frac{1}{4}$ et $\frac{3}{5} \div \frac{9}{10}$. **Réponse :** $\frac{3}{5} \times \frac{10}{9} = \frac{30}{45} = \frac{2}{3}$.
+1. *Fondamental.* Simplifie $\frac{45}{60}$, puis calcule $\frac{1}{3} + \frac{1}{4}$ et $\frac{3}{5} \div \frac{9}{10}$. **Réponse :** $\frac{45}{60} = \frac{3}{4}$ (division par 15). $\frac{1}{3} + \frac{1}{4} = \frac{4 + 3}{12} = \frac{7}{12}$. $\frac{3}{5} \times \frac{10}{9} = \frac{30}{45} = \frac{2}{3}$.
 
-2. *fondamental.* a) 3 kg de fruits coûtent 7,50 € : prix de 5 kg ? b) Un abonnement coûte 20 € plus 2 € par heure. 10 heures coûtent 40 € ; 20 heures coûtent-elles 80 € ? **Réponse :** b) Non : $20 + 2 \times 20 = 60$ €. La part fixe de 20 € rend la situation non proportionnelle.
+2. *Fondamental.* a) 3 kg de fruits coûtent 7,50 € : prix de 5 kg ? b) Un abonnement coûte 20 € plus 2 € par heure. 10 heures coûtent 40 € ; 20 heures coûtent-elles 80 € ? **Réponse :** a) $7{,}50/3 = 2{,}50$ € le kilo ; $2{,}50 \times 5 = 12{,}50$ €. b) Non : $20 + 2 \times 20 = 60$ €. La part fixe de 20 € rend la situation non proportionnelle.
 
-3. *intermediaire.* Calcule $\frac{10^3 \times 10^{-7}}{10^{-2}}$, puis écris $0{,}00052$ et $3\,800\,000$ en notation scientifique, et calcule leur produit. **Réponse :** Produit : $5{,}2 \times 3{,}8 = 19{,}76$, donc $19{,}76 \times 10^2 = 1{,}976 \times 10^3 = 1\,976$.
+3. *Intermédiaire.* Calcule $\frac{10^3 \times 10^{-7}}{10^{-2}}$, puis écris $0{,}00052$ et $3\,800\,000$ en notation scientifique, et calcule leur produit. **Réponse :** $10^{3 - 7 - (-2)} = 10^{-2}$. $0{,}00052 = 5{,}2 \times 10^{-4}$ ; $3\,800\,000 = 3{,}8 \times 10^6$. Produit : $5{,}2 \times 3{,}8 = 19{,}76$, donc $19{,}76 \times 10^2 = 1{,}976 \times 10^3 = 1\,976$.
 
-4. *intermediaire.* Calcule $\sum_{i=1}^{20} i$, puis $\sum_{i=1}^{20} (4i - 3)$ et $\sum_{i=11}^{20} i$. **Réponse :** $\sum_{i=11}^{20} i = 210 - \sum_{i=1}^{10} i = 210 - 55 = 155$.
+4. *Intermédiaire.* Calcule $\sum_{i=1}^{20} i$, puis $\sum_{i=1}^{20} (4i - 3)$ et $\sum_{i=11}^{20} i$. **Réponse :** $\sum_{i=1}^{20} i = \frac{20 \times 21}{2} = 210$. $\sum (4i - 3) = 4 \times 210 - 20 \times 3 = 840 - 60 = 780$. $\sum_{i=11}^{20} i = 210 - \sum_{i=1}^{10} i = 210 - 55 = 155$.
 
-5. *avance.* Actu-Basics Assurance, une entreprise fictive, a 50 contrats numérotés de 1 à 50. Le contrat $i$ a une prime de $200 + 4 \times i$ euros. a) Écris la prime totale avec Σ. b) Calcule-la. c) Calcule la prime moyenne. **Réponse :** c) $\frac{15\,100}{50} = 302$ €.
+5. *Avancé.* Actu-Basics Assurance, une entreprise fictive, a 50 contrats numérotés de 1 à 50. Le contrat $i$ a une prime de $200 + 4 \times i$ euros. a) Écris la prime totale avec Σ. b) Calcule-la. c) Calcule la prime moyenne. **Réponse :** a) $\sum_{i=1}^{50} (200 + 4 \times i)$. b) Linéarité : $50 \times 200 + 4 \times \sum_{i=1}^{50} i = 10\,000 + 4 \times 1\,275 = 10\,000 + 5\,100 = 15\,100$ €. c) $\frac{15\,100}{50} = 302$ €.
 
 ## À retenir
 

@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 17
+# Fiche résumé · Parcours probabilités, vidéo 17
 
 **Minimum, maximum et statistiques d'ordre**
 

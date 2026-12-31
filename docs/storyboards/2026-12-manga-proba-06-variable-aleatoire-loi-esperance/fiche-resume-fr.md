@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 6
+# Fiche résumé · Parcours probabilités, vidéo 6
 
 **Variable aléatoire, loi de probabilité et espérance**
 

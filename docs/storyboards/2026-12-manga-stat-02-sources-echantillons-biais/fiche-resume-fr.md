@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours statistique, vidéo 2
+# Fiche résumé · Parcours statistique, vidéo 2
 
 **D'où viennent les données : sources, échantillons et biais de sélection**
 

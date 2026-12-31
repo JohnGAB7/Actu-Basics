@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours actuariel, vidéo 1
+# Fiche résumé · Parcours actuariel, vidéo 1
 
 **Le métier d'actuaire : risque, contrat d'assurance et prime pure**
 

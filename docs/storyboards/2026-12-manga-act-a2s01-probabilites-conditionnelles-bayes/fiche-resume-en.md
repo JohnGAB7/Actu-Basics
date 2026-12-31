@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 8
 
-**Conditional probability and Bayes' theorem** (Actuarial Lab session A2 s01)
+**Conditional probability and Bayes' theorem** (session A2 s01)
 
 Prerequisites: events, complement, intersection and percentages (video 1 of the Probability path). Fictional portfolios of Actu-Basics Insurance, a fictional company.
 

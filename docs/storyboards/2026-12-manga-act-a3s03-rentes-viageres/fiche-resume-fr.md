@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 20
+# Fiche résumé · Parcours actuariel, vidéo 20
 
-**Rentes viagères : rente due, temporaire, différée, immédiate et ä = (1 − A) ÷ d** (séance A3 s03 d'Actuarial Lab)
+**Rentes viagères : rente due, temporaire, différée, immédiate et ä = (1 − A) ÷ d** (séance A3 s03)
 
 Prérequis : annuité certaine due et taux d'escompte d = i ÷ (1 + i) (vidéo 3) ; espérance, variance et Var(a × X + b) = a² × Var(X) (vidéo 9) ; table de mortalité, ₖpₓ et durée de vie entière K (vidéo 18) ; capital différé, vie entière Aₓ et ²Aₓ (vidéo 19). Exemples d'Actu-Basics Assurance, entreprise fictive ; table du parcours MK et taux technique fictif de 2,5 %.
 

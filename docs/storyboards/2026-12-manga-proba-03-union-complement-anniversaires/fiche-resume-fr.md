@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 3
+# Fiche résumé · Parcours probabilités, vidéo 3
 
 **Formule de l'union, règle du complément et paradoxe des anniversaires**
 

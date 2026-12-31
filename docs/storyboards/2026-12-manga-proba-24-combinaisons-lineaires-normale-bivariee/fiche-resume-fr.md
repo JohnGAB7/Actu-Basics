@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 24
+# Fiche résumé · Parcours probabilités, vidéo 24
 
 **Combinaisons linéaires et loi normale à deux dimensions**
 

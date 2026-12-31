@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 4
+# Fiche résumé · Parcours probabilités, vidéo 4
 
 **Probabilité conditionnelle et indépendance**
 

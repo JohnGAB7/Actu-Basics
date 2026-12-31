@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 19
+# Fiche résumé · Parcours probabilités, vidéo 19
 
 **Probabilités et assurance : franchise, plafond et coassurance**
 

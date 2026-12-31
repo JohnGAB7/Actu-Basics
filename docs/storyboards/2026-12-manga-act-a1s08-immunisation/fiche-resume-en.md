@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 23
 
-**Cash-flow matching and immunization: Redington and full immunization** (Actuarial Lab session A1 s08)
+**Cash-flow matching and immunization: Redington and full immunization** (session A1 s08)
 
 Prerequisites: duration (video 21) and convexity (video 22). Fictional examples from Actu-Basics Insurance, a fictional company.
 

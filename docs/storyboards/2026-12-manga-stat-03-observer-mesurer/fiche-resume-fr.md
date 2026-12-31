@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours statistique, vidéo 3
+# Fiche résumé · Parcours statistique, vidéo 3
 
 **Observer ou expérimenter, mesurer juste et repérer les erreurs de données**
 

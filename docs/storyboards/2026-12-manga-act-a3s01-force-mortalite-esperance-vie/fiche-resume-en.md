@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 18
 
-**Force of mortality and life expectancy: life table, Makeham, UDD** (Actuarial Lab session A3 s01)
+**Force of mortality and life expectancy: life table, Makeham, UDD** (session A3 s01)
 
 Prerequisites: conditional probability (video 8); expectation of a discrete random variable (video 9); survival function, exponential, integral and antiderivative (video 10); derivative of the logarithm of a function (video 15). Examples from Actu-Basics Insurance, a fictitious company; the path's MK table (Makeham law, l(0) = 1,000,000, limiting age 116).
 

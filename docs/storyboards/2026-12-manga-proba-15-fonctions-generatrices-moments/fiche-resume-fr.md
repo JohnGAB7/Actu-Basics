@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 15
+# Fiche résumé · Parcours probabilités, vidéo 15
 
 **Fonctions génératrices des moments**
 

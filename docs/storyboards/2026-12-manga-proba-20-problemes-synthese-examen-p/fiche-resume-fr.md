@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 20
+# Fiche résumé · Parcours probabilités, vidéo 20
 
 **Problèmes de synthèse type examen P**
 

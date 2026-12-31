@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours statistique, vidéo 1
+# Fiche résumé · Parcours statistique, vidéo 1
 
 **Décrire une étude : population, échantillon, variables et échelles de mesure**
 

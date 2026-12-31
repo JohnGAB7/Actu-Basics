@@ -36,9 +36,9 @@ From A = C (1 + i)^t:
 
 ## Exercises (answers)
 
-1. €1,500 at 4% simple interest, 2.5 years: 1,500 × 1.10 = **€1,650**.
-2. €3,000 at 4% compound interest, 3 years: 1.04^3 = 1.124864; **€3,374.59** (versus €3,360 with simple interest).
-3. €1,000 over 10 years: 5% simple gives €1,500; 4.5% compound gives **€1,552.97**: the compound offer earns more.
+€1.1,500 at 4% simple interest, 2.5 years: 1,500 × 1.10 = **€1,650**.
+€2.3,000 at 4% compound interest, 3 years: 1.04^3 = 1.124864; **€3,374.59** (versus €3,360 with simple interest).
+€3.1,000 over 10 years: 5% simple gives €1,500; 4.5% compound gives **€1,552.97**: the compound offer earns more.
 4. *Exam style.* €5,000 becomes €6,000 in 4 years. (a) i = 1.2^(1/4) − 1 = **4.66%**; (b) t = ln 2 / (ln 1.2 / 4) = 0.693147 / 0.045580 = **15.21 years**; (c) 5,000 × 1.2^(10/4) = **€7,887.20**.
 
 **Key takeaway.** A(t) = C (1 + i t) under simple interest, A(t) = C (1 + i)^t under compound interest: successive percentages multiply, they do not add up. Question for viewers: at 4% compounded, how many years does it take for savings to double?

@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 8
+# Fiche résumé · Parcours probabilités, vidéo 8
 
 **Loi géométrique et loi de Poisson**
 

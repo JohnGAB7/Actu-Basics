@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours actuariel, vidéo 2
+# Fiche résumé · Parcours actuariel, vidéo 2
 
 **Intérêt simple et intérêt composé : faire grandir une somme**
 

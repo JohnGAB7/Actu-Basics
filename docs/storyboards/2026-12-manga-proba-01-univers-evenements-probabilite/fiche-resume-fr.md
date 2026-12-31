@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 1
+# Fiche résumé · Parcours probabilités, vidéo 1
 
 **Expérience aléatoire, univers, événements et définition d'une probabilité**
 

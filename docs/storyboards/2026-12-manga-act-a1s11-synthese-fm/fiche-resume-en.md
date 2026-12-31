@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 26
 
-**Exam FM synthesis problems** (Actuarial Lab session A1 s11)
+**Exam FM synthesis problems** (session A1 s11)
 
 Prerequisites: videos 2 to 7 and 21 to 25. Fictional examples from Actu-Basics Insurance, a fictional company.
 
@@ -8,7 +8,7 @@ Prerequisites: videos 2 to 7 and 21 to 25. Fictional examples from Actu-Basics I
 
 1. Draw the cash flow timeline (amount, date, sign).
 2. Choose a comparison date.
-3. Write the equation of value: Σ C t × v^t = 0.
+3. Write the equation of value: Σ C<sub>t</sub> × v^t = 0.
 4. Check the order of magnitude (par, duration < maturity, swap rate between the spots).
 
 ## 2. Loans and effective rates
@@ -25,7 +25,7 @@ Prerequisites: videos 2 to 7 and 21 to 25. Fictional examples from Actu-Basics I
 
 ## 4. The exam problem
 
-- **Problem 7.** Same bond as problem 3: Σ t × PV = 4,671.61; D Mac = **4.4778**; D mod = **4.2646**; C = **23.4441**; at 6%: −44.49 + 1.22 → **€1,000.02** (exact €1,000.00).
+- **Problem 7.** Same bond as problem 3: Σ t × PV = 4,671.61; D<sub>Mac</sub> = **4.4778**; D<sub>mod</sub> = **4.2646**; C = **23.4441**; at 6%: −44.49 + 1.22 → **€1,000.02** (exact €1,000.00).
 
 ## Common mistakes
 

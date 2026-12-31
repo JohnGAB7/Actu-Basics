@@ -39,7 +39,7 @@ $$x_q = a_i + \frac{q - F_{i-1}}{f_i} \times (b_i - a_i)$$
 
 “By hand” step, $q = 0.5$: the cumulative frequency goes from $0.3$ to $0.7$ within $[10 ; 20[$, so $x_{0.5} = 10 + \frac{0.5 - 0.3}{0.4} \times 10 = 10 + 5 = 15$ days.
 
-## Worked example : Example 1 · The number of claims of 50 policies
+## Worked example: Example 1 · The number of claims of 50 policies
 
 Actu-Basics Insurance, a fictitious company, counts the claims of 50 policies: 30 have 0, 12 have 1, 6 have 2 and 2 have 3. Build the table of frequencies and cumulative frequencies, then give the share of policies with at least one claim.
 
@@ -60,15 +60,15 @@ Actu-Basics Insurance, a fictitious company, counts the claims of 50 policies: 3
 
 ## Exercises and answers
 
-1. *fondamental.* Out of 40 drivers, 22 had no claim, 10 had 1, 6 had 2 and 2 had 3. Give the frequencies, the cumulative frequencies and the share of drivers with at least one claim. **Answer :** At least one claim: $1 - 0.55 = 0.45$.
+1. *Basic.* Out of 40 drivers, 22 had no claim, 10 had 1, 6 had 2 and 2 had 3. Give the frequencies, the cumulative frequencies and the share of drivers with at least one claim. **Answer:** Frequencies: $22/40 = 0.55$; $10/40 = 0.25$; $6/40 = 0.15$; $2/40 = 0.05$. Cumulative: $0.55$; $0.8$; $0.95$; $1$. At least one claim: $1 - 0.55 = 0.45$.
 
-2. *fondamental.* Choose between a bar chart and a histogram: a) number of children per policyholder; b) claim amount in euros; c) exact age of policyholders; d) number of policies per client. **Answer :** d) Bar chart: discrete variable.
+2. *Basic.* Choose between a bar chart and a histogram: a) number of children per policyholder; b) claim amount in euros; c) exact age of policyholders; d) number of policies per client. **Answer:** a) Bar chart: discrete variable with few values. b) Histogram: continuous variable. c) Histogram: continuous variable, grouped into age bins. d) Bar chart: discrete variable.
 
-3. *intermediaire.* Twelve claim amounts, in hundreds of euros: 1; 3; 4; 4.9; 5; 6; 7; 9.9; 10; 12; 15; 19. Put them into the bins $[0 ; 5[$, $[5 ; 10[$ and $[10 ; 20[$, then compute frequencies and heights. **Answer :** Heights: $\frac{1/3}{5} \approx 0.067$; $\approx 0.067$; $\frac{1/3}{10} \approx 0.033$.
+3. *Intermediate.* Twelve claim amounts, in hundreds of euros: 1; 3; 4; 4.9; 5; 6; 7; 9.9; 10; 12; 15; 19. Put them into the bins $[0 ; 5[$, $[5 ; 10[$ and $[10 ; 20[$, then compute frequencies and heights. **Answer:** $[0 ; 5[$: 1; 3; 4; 4.9, that is 4. $[5 ; 10[$: 5; 6; 7; 9.9, that is 4. $[10 ; 20[$: 10; 12; 15; 19, that is 4. Frequencies: $4/12 = 1/3$ each. Heights: $\frac{1/3}{5} \approx 0.067$; $\approx 0.067$; $\frac{1/3}{10} \approx 0.033$.
 
-4. *intermediaire.* 400 policyholders: 70 in $[18 ; 25[$, 200 in $[25 ; 45[$, 130 in $[45 ; 75[$. Compute the frequencies and the histogram heights. What wrong conclusion would counts as heights suggest? **Answer :** With counts, the bin $[25 ; 45[$ would look nearly three times as dense as $[18 ; 25[$ ($200$ against $70$), whereas their densities are equal.
+4. *Intermediate.* 400 policyholders: 70 in $[18 ; 25[$, 200 in $[25 ; 45[$, 130 in $[45 ; 75[$. Compute the frequencies and the histogram heights. What wrong conclusion would counts as heights suggest? **Answer:** Frequencies: $70/400 = 0.175$; $0.5$; $0.325$. Widths: 7; 20; 30. Heights: $0.175/7 = 0.025$; $0.5/20 = 0.025$; $0.325/30 \approx 0.0108$. With counts, the bin $[25 ; 45[$ would look nearly three times as dense as $[18 ; 25[$ ($200$ against $70$), whereas their densities are equal.
 
-5. *avance.* The claim amounts of a portfolio have cumulative frequencies: $0.45$ at 1,000 €, $0.75$ at 2,000 €, $0.95$ at 5,000 € and $1$ at 10,000 € (bins $[0 ; 1\,000[$, $[1\,000 ; 2\,000[$, $[2\,000 ; 5\,000[$, $[5\,000 ; 10\,000[$). a) Recover the frequencies. b) Estimate the median. c) Estimate the 90% quantile. d) Describe the shape. **Answer :** d) Heights: $0.00045$; $0.0003$; $\approx 0.0000667$; $0.00001$ per euro: decreasing, long tail up to 10,000 €, right-skewed distribution.
+5. *Advanced.* The claim amounts of a portfolio have cumulative frequencies: $0.45$ at €1,000, $0.75$ at €2,000, $0.95$ at €5,000 and $1$ at €10,000 (bins $[0 ; 1{,}000[$, $[1{,}000 ; 2{,}000[$, $[2{,}000 ; 5{,}000[$, $[5{,}000 ; 10{,}000[$). a) Recover the frequencies. b) Estimate the median. c) Estimate the 90% quantile. d) Describe the shape. **Answer:** a) Frequencies: $0.45$; $0.75 - 0.45 = 0.30$; $0.95 - 0.75 = 0.20$; $1 - 0.95 = 0.05$. b) The cumulative frequency crosses 0.5 in $[1{,}000 ; 2{,}000[$: $x_{0.5} = 1{,}000 + \frac{0.5 - 0.45}{0.30} \times 1{,}000 \approx \text{€}1{,}166.67$. c) The cumulative frequency crosses 0.9 in $[2{,}000 ; 5{,}000[$: $x_{0.9} = 2{,}000 + \frac{0.9 - 0.75}{0.20} \times 3{,}000 = 2{,}000 + 2{,}250 = \text{€}4{,}250$. d) Heights: $0.00045$; $0.0003$; $\approx 0.0000667$; $0.00001$ per euro: decreasing, long tail up to €10,000, right-skewed distribution.
 
 ## Key points
 

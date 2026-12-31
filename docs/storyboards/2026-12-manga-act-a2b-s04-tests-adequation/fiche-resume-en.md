@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 17
 
-**Goodness-of-fit tests: chi-square, Kolmogorov-Smirnov, Akaike and QQ-plot** (Actuarial Lab session A2b s04)
+**Goodness-of-fit tests: chi-square, Kolmogorov-Smirnov, Akaike and QQ-plot** (session A2b s04)
 
 Prerequisites: binomial and Poisson distributions, Var(N) = E(N) = λ (video 9); exponential and Pareto distributions, distribution function (video 10); normal distribution and central limit theorem (video 11); method of moments (video 14); maximum likelihood and log-likelihood (video 15); reading a chi-square table (video 16 and Statistics path, video 34). Examples from Actu-Basics Insurance, a fictitious company.
 
