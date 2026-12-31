@@ -401,7 +401,7 @@ def carte_parcours(donnees: dict, lab: str, langue: str, base: str) -> str:
     P, t = PARCOURS[lab], T[langue]
     s = stats_lab(donnees, lab, langue)
     en = langue == "en"
-    meta = [f'{compte_sorties(s["dates"], len(s["dates"]))} {t["videos"] if len(s["dates"]) > 1 else t["video"].lower()}' if s["dates"] else "",
+    meta = [f'{compte_sorties(s["dates"], len(s["dates"]))} <span data-un="{t["video"].lower()}" data-plusieurs="{t["videos"]}">{t["videos"] if len(s["dates"]) > 1 else t["video"].lower()}</span>' if s["dates"] else "",
             f'{s["seances"]} {t["seances"] if s["seances"] > 1 else t["seance"]}' if s["seances"] else "",
             f'{s["fiches"]} {"summary sheets" if en else "fiches résumé"}' if s["fiches"] else "",
             f'{s["animations"]} {"animations" if s["animations"] > 1 else "animation"}' if s["animations"] else ""]
@@ -463,8 +463,8 @@ def page_accueil(donnees: dict, langue: str) -> str:
                 f'<p class="path-meta">{T[langue]["a_venir"]}</p></article></div>'
                 f'<p class="centre"><a class="button button-dark" href="{lien("parcours", langue, base)}">{"Where to start and the roadmap" if en else "Par où commencer et la feuille de route"} →</a></p></div></section>')
     etapes = ([("▶", "Watch", "The manga video sets out the definition, the formula, worked examples step by step and the common mistakes."),
-               ("✎", "Practise", "The session: a written recap, questions, a calculation by hand and your own code, with instant feedback."),
-               ("∑", "Revise", "The summary sheet in PDF: definitions, formulas, method and solved exercises on one page."),
+               ("✎", "Practice", "The session: a written recap, questions, a calculation by hand and your own code, with instant feedback."),
+               ("∑", "Revise", "The summary sheet in PDF: definitions, formulas, method and solved exercises."),
                ("◎", "Check", "Graded exercises up to exam level, and interactive animations to see the idea move.")] if en else
               [("▶", "Regarder", "La vidéo manga pose la définition, la formule, des exemples résolus pas à pas et les erreurs fréquentes."),
                ("✎", "Pratiquer", "La séance : un rappel écrit, des questions, un calcul à la main et ton propre code, corrigé aussitôt."),
@@ -671,10 +671,10 @@ def page_fiches(donnees: dict, langue: str) -> str:
         nom = PARCOURS[lab][langue] if lab in PARCOURS else ("Other" if en else "Autres")
         blocs += f'<section class="fiches-groupe" id="{lab}"><h2>{e(nom)} <span class="muted">· {len(fs)}</span></h2><ul class="fiches-liste">{lignes}</ul></section>'
     contenu = hero_page(f'<a href="{base}{"en/" if en else ""}">ACTU-BASICS</a> / {T[langue]["fiches_resume"]}',
-                        "One page per video" if en else "Une page par vidéo",
+                        "One sheet per video" if en else "Une fiche par vidéo",
                         "Summary sheets." if en else "Les fiches résumé.",
-                        "One page per video: definitions, formulas, method, common mistakes and solved exercises. PDF in French and in English, no account needed." if en else
-                        "Une page par vidéo : définitions, formules, méthode, erreurs fréquentes et exercices corrigés. PDF en français et en anglais, sans compte.",
+                        "One sheet per video: definitions, formulas, method, common mistakes and solved exercises. PDF in French and in English, no account needed." if en else
+                        "Une fiche par vidéo : définitions, formules, méthode, erreurs fréquentes et exercices corrigés. PDF en français et en anglais, sans compte.",
                         f'<p><a class="text-link" href="{base}fiches-du-soir/">{"Also: the evening sheets, one light summary each evening" if en else "Aussi : les fiches du soir, une synthèse légère chaque soir"} →</a></p>')
     blocs += (f'<section class="fiches-groupe" id="excel"><h2>Excel</h2><ul class="fiches-liste"><li class="fiche-ligne"><div>'
               f'<span class="lesson-code">{"Levels 1 to 9" if en else "Niveaux 1 à 9"}</span><strong>{"Each Excel lesson has its sheet in its session; the summary sheet of each level is on the Actu-Basics Excel site." if en else "Chaque leçon Excel a sa fiche dans sa séance ; la fiche résumé de chaque niveau est sur le site Actu-Basics Excel."}</strong></div>'

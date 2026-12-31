@@ -11,9 +11,9 @@
   var canvas = $("mini-growth"), summary = $("mini-chart-summary");
   if (!capital || !rate || !years || !canvas) return;
   var ctx = canvas.getContext("2d");
-  var nf = new Intl.NumberFormat(en ? "en-GB" : "fr-FR", {maximumFractionDigits:2});
+  var nf = new Intl.NumberFormat(en ? "en-US" : "fr-FR", {maximumFractionDigits:2});
   var money = function (x) { return nf.format(x); };
-  var pct = function (x) { return nf.format(x) + " %"; };
+  var pct = function (x) { return nf.format(x) + (en ? "%" : " %"); };
   var yearsText = function (x) { return en ? (x === 1 ? "1 year" : x + " years") : (x === 1 ? "1 an" : x + " ans"); };
   function draw(c, i, n) {
     if (!ctx) return;
