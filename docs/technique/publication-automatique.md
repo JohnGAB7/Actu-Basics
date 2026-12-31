@@ -195,3 +195,5 @@ Vidéos publiques (27/12/2026) : par défaut, seules les vidéos privées sont c
 ## Liens Cloudflare dans les légendes (31/12/2026)
 
 Demande de JG : des liens « qui s'ouvrent partout ». Au moment de l'envoi (TikTok, Instagram, Facebook, et la légende publiée sur l'issue #232), le robot remplace les adresses github.io par leurs adresses pages.dev (`LIENS_CLOUDFLARE` dans `robot.py`) : JG's Learning English → `jg-s-learning-english.pages.dev/`, Excel → `actu-basics.pages.dev/excel-site/`, Actu-Basics → `actu-basics.pages.dev/`. Le manifeste et son empreinte ne changent pas. YouTube n'est pas concerné (descriptions corrigées à part, quota).
+
+Liens vers les fiches résumées (JG, 31/12/2026) : après ce remplacement, le lien de la leçon devient celui de sa fiche résumé dans la langue du compte (`FICHES_AB`, fiches Excel `fiche-0N` pour le Niveau 1 et `niveau-0N` ensuite, `fiches/lecons/a1-0NN.pdf` pour l anglais), et l étiquette devient « Fiche résumé : » ou « Summary sheet: ». Sans fiche connue, la page de la leçon reste.

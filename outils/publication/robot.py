@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import os
+import re
 import sys
 import tempfile
 import traceback
@@ -126,6 +127,64 @@ def liens_cloudflare(texte):
     return texte
 
 
+# Liens vers les fiches résumées (JG, 31/12/2026) : le lien d'une légende mène à la fiche résumé de la
+# leçon, dans la langue du compte ; sans fiche connue, la page de la leçon reste.
+FICHES_AB = (  # morceau de l'identifiant de publication → fiche du site Actu-Basics (docs/fiches/)
+    ("act01", "2026-12-manga-act-01-metier-contrat-prime-pure"),
+    ("act02", "2026-12-manga-act-02-interet-simple-compose"),
+    ("act03", "2026-12-manga-act-a1s01-interet-compose-annuites"),
+    ("proba01", "2026-12-manga-proba-01-univers-evenements-probabilite"),
+    ("stat03", "2026-12-manga-stat-03-observer-mesurer"),
+    ("stat04", "2026-12-manga-stat-04-outils-calcul-1"),
+    ("stat05", "2026-12-manga-stat-05-pourcentages-graphiques"),
+    ("stat06", "2026-12-manga-stat-06-frequences-histogrammes"),
+)
+FICHES_EXCEL_N1 = ("interface", "structure", "saisie", "formats", "organiser", "references", "enregistrer")
+RE_PAGE_AB = re.compile(r"https://actu-basics\.pages\.dev/labs/[^\s]*")
+RE_PAGE_EXCEL = re.compile(r"https://actu-basics\.pages\.dev/excel-site/[\w-]+\.html")
+RE_PAGE_ANGLAIS = re.compile(r"https://jg-s-learning-english\.pages\.dev/(?:en/)?lessons/(a\d-\d{3})/?")
+RE_ETIQUETTE = re.compile(r"(Leçons?|Lessons?|Free lesson|Leçon gratuite) ?:")
+
+
+def fiche_resume(p: L.Publication, url: str) -> str | None:
+    pid = p.id.lower()
+    anglais = p.compte.endswith("_en") or "/en/" in url or pid.endswith("-en")
+    m = RE_PAGE_ANGLAIS.match(url)
+    if m:
+        return f"https://jg-s-learning-english.pages.dev/fiches/lecons/{m.group(1)}.pdf"
+    if RE_PAGE_EXCEL.match(url):
+        n = re.search(r"\bn(\d+)-", pid + "-")
+        if not n:
+            return None
+        suffixe = "-en" if anglais else ""
+        if n.group(1) == "1":
+            sujet = next((i for i, x in enumerate(FICHES_EXCEL_N1, 1) if x in pid), None)
+            return f"https://actu-basics.pages.dev/excel-site/fiches/fiche-{sujet:02d}{suffixe}.html" if sujet else None
+        return f"https://actu-basics.pages.dev/excel-site/fiches/niveau-{int(n.group(1)):02d}{suffixe}.html"
+    if RE_PAGE_AB.match(url):
+        cle = pid.replace("-", "")
+        for morceau, fiche in FICHES_AB:
+            if morceau in cle:
+                return f"https://actu-basics.pages.dev/fiches/{fiche}-{'en' if anglais else 'fr'}.pdf"
+    return None
+
+
+def liens_fiches(p: L.Publication, texte):
+    if not isinstance(texte, str):
+        return texte
+    lignes = []
+    for ligne in texte.split("\n"):
+        for m in list(RE_PAGE_AB.finditer(ligne)) + list(RE_PAGE_EXCEL.finditer(ligne)) + list(RE_PAGE_ANGLAIS.finditer(ligne)):
+            fiche = fiche_resume(p, m.group(0).rstrip(".,)"))
+            if fiche:
+                ligne = ligne.replace(m.group(0).rstrip(".,)"), fiche)
+                anglais = p.compte in ("tiktok_anglais", "instagram_anglais", "facebook_anglais") or \
+                    p.compte.endswith("_en") or fiche.endswith("-en.pdf") or fiche.endswith("-en.html")
+                ligne = RE_ETIQUETTE.sub("Summary sheet:" if anglais else "Fiche résumé :", ligne, count=1)
+        lignes.append(ligne)
+    return "\n".join(lignes)
+
+
 def avec_liens_cloudflare(p: L.Publication) -> L.Publication:
     if p.plateforme == "youtube":
         return p
@@ -133,7 +192,11 @@ def avec_liens_cloudflare(p: L.Publication) -> L.Publication:
     for k in CHAMPS_TEXTE:
         if k in d:
             d[k] = liens_cloudflare(d[k])
-    return L.Publication(p.id, p.plateforme, p.compte, p.quand, d)
+    q = L.Publication(p.id, p.plateforme, p.compte, p.quand, d)
+    for k in ("legende", "description"):
+        if k in d:
+            d[k] = liens_fiches(q, d[k])
+    return q
 
 
 ISSUE_LEGENDES = int(os.environ.get("TIKTOK_LEGENDES_ISSUE") or 232)  # « Légendes TikTok à coller »
