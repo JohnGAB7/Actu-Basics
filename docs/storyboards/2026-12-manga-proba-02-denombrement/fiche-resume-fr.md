@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 2
+# Fiche résumé · Parcours probabilités, vidéo 2
 
 **Dénombrer : principe multiplicatif, arrangements et combinaisons**
 

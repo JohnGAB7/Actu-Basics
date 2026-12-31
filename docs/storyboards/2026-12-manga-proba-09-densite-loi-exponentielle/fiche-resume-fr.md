@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 9
+# Fiche résumé · Parcours probabilités, vidéo 9
 
 **Variables continues, densité et loi exponentielle**
 

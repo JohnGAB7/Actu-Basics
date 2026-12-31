@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 20
 
-**Life annuities: annuity-due, temporary, deferred, immediate and ä = (1 − A) ÷ d** (Actuarial Lab session A3 s03)
+**Life annuities: annuity-due, temporary, deferred, immediate and ä = (1 − A) ÷ d** (session A3 s03)
 
 Prerequisites: annuity-certain due and the discount rate d = i ÷ (1 + i) (video 3); expectation, variance and Var(a × X + b) = a² × Var(X) (video 9); life table, ₖpₓ and the curtate lifetime K (video 18); pure endowment, whole life Aₓ and ²Aₓ (video 19). Examples from Actu-Basics Insurance, a fictional company; path's table MK and a fictional valuation rate of 2.5%.
 
@@ -39,7 +39,7 @@ Prerequisites: annuity-certain due and the discount rate d = i ÷ (1 + i) (video
 ## Exercises (answers)
 
 1. pₓ = 0.98, ₂pₓ = 0.95, 4%, €100 for 3 years: 1 + 0.94231 + 0.87833 = 2.82064; **€282.06**.
-2. €12,000 a year for life at the end of the year at 65: a₆₅ = 10.0306; **€120,367**.
+€2.12,000 a year for life at the end of the year at 65: a₆₅ = 10.0306; **€120,367**.
 3. Single premium at 45 for €12,000 a year from 65: 0.47248 × 11.0306 = 5.21174; **€62,541**.
 4. 4%, äₓ = 15: Aₓ = 1 − 0.038462 × 15 = **0.4231**.
 5. *Exam level.* Toy table, 5%, age 0: ä₀ = **2.5741**; Var(Z) = 0.77136772 − 0.87742247² = 0.00149753; Var(Y) = 0.66041; standard deviation **0.8127**.

@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 16
+# Fiche résumé · Parcours actuariel, vidéo 16
 
-**Intervalle de confiance : fréquence de sinistres, Poisson, Student, taille d'échantillon** (séance A2b s03 d'Actuarial Lab)
+**Intervalle de confiance : fréquence de sinistres, Poisson, Student, taille d'échantillon** (séance A2b s03)
 
 Prérequis : loi binomiale, Var(N) = n × p × (1 − p) (vidéo 9) ; loi normale, Φ(1,96) = 0,975, centrage-réduction, théorème central limite, Var(a × X) = a² × Var(X) (vidéo 11) ; écart-type s et erreur type s ÷ √n (vidéo 14) ; erreur type de Poisson √(λ̂ ÷ n), invariance (vidéo 15). Exemples d'Actu-Basics Assurance, entreprise fictive.
 

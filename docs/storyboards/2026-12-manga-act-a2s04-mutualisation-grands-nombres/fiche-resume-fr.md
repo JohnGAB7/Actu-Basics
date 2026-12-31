@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 11
+# Fiche résumé · Parcours actuariel, vidéo 11
 
-**Mutualisation et loi des grands nombres : somme de risques, théorème central limite, corrélation** (séance A2 s04 d'Actuarial Lab)
+**Mutualisation et loi des grands nombres : somme de risques, théorème central limite, corrélation** (séance A2 s04)
 
 Prérequis : indépendance (vidéo 8), espérance, variance et loi binomiale (vidéo 9), densité et fonction de répartition (vidéo 10). Produits fictifs d'Actu-Basics Assurance, entreprise fictive.
 

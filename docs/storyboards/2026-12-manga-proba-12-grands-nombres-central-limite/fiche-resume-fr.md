@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 12
+# Fiche résumé · Parcours probabilités, vidéo 12
 
 **Loi des grands nombres et théorème central limite**
 

@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 21
+# Fiche résumé · Parcours probabilités, vidéo 21
 
 **Lois binomiale négative et hypergéométrique**
 

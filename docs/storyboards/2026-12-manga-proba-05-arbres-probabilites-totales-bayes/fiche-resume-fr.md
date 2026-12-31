@@ -1,8 +1,8 @@
-# Fiche-résumé · Parcours probabilités, vidéo 5
+# Fiche résumé · Parcours probabilités, vidéo 5
 
 **Arbres, probabilités totales et formule de Bayes**
 
-Prérequis : vidéos 1 à 4 du parcours (probabilité conditionnelle, probabilités composées). Actu-Basics Assurance est une entreprise fictive ; tous les chiffres sont fictifs. Cette vidéo est la référence Bayes consolidée (DEC-038).
+Prérequis : vidéos 1 à 4 du parcours (probabilité conditionnelle, probabilités composées). Actu-Basics Assurance est une entreprise fictive ; tous les chiffres sont fictifs.
 
 ## 1. Arbres pondérés
 

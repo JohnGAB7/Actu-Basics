@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 9
+# Fiche résumé · Parcours actuariel, vidéo 9
 
-**Nombre de sinistres : binomiale et Poisson** (séance A2 s02 d'Actuarial Lab)
+**Nombre de sinistres : binomiale et Poisson** (séance A2 s02)
 
 Prérequis : indépendance et probabilité d'au moins un sinistre (vidéo 8 « Probabilités conditionnelles et formule de Bayes »). Portefeuilles fictifs d'Actu-Basics Assurance, entreprise fictive.
 

@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 18
+# Fiche résumé · Parcours actuariel, vidéo 18
 
-**Force de mortalité et espérance de vie : table, Makeham, UDD** (séance A3 s01 d'Actuarial Lab)
+**Force de mortalité et espérance de vie : table, Makeham, UDD** (séance A3 s01)
 
 Prérequis : probabilité conditionnelle (vidéo 8) ; espérance d'une variable discrète (vidéo 9) ; fonction de survie, exponentielle, intégrale et primitive (vidéo 10) ; dérivée du logarithme d'une fonction (vidéo 15). Exemples d'Actu-Basics Assurance, entreprise fictive ; table du parcours MK (loi de Makeham, l(0) = 1 000 000, âge limite 116 ans).
 

@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 14
 
-**Method of moments: estimating a claim distribution, bias, n − 1, gamma** (Actuarial Lab session A2b s01)
+**Method of moments: estimating a claim distribution, bias, n − 1, gamma** (session A2b s01)
 
 Prerequisites: expected value, variance, Var(Y) = E[Y²] − (E[Y])², Poisson distribution (video 9); exponential with mean θ and variance θ² (video 10); expected value and variance of an independent sum, E[X̄] = μ, Var(X̄) = σ² ÷ n (video 11); deductible and loss elimination ratio (video 13). Examples from Actu-Basics Insurance, a fictional company.
 

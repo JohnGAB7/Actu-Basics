@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 25
 
-**What drives interest rates: inflation, default risk, liquidity and monetary policy** (Actuarial Lab session A1 s10)
+**What drives interest rates: inflation, default risk, liquidity and monetary policy** (session A1 s10)
 
 Label: university content; Exam FM 2027 keeps only the definition of the real rate.
 

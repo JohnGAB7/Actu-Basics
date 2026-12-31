@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 10
 
-**Claim size: density, survival, quantile, exponential and Pareto distributions** (Actuarial Lab session A2 s03)
+**Claim size: density, survival, quantile, exponential and Pareto distributions** (session A2 s03)
 
 Prerequisites: distribution, mean and variance (video 9), conditional probability (video 8), exponential and natural logarithm (high school). Fictional products of Actu-Basics Insurance, a fictional company.
 

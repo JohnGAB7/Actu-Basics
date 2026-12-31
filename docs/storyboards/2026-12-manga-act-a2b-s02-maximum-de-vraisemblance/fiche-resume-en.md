@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 15
 
-**Maximum likelihood: log-likelihood, score, Pareto, Fisher information** (session A2b s02 of Actuarial Lab)
+**Maximum likelihood: log-likelihood, score, Pareto, Fisher information** (session A2b s02)
 
 Prerequisites: logarithm, ln(a × b) = ln a + ln b and ln(a^k) = k × ln a (video 2); independence (video 8); Poisson distribution (video 9); exponential with mean θ, Pareto S(x) = (θ ÷ (θ + x))^α, f = −S' (video 10); E[ΣXᵢ] = n × E[X], Var(X̄) = σ² ÷ n (video 11); estimator, standard error, method of moments (video 14); derivative and maximum (Mathematics path, videos 5 and 6). Examples from Actu-Basics Insurance, a fictional company.
 

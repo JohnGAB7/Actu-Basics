@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours statistique, vidéo 7
+# Fiche résumé · Parcours statistique, vidéo 7
 
 **Moyenne et médiane : calculer et choisir le bon indicateur de centre**
 

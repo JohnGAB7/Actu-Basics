@@ -22,7 +22,7 @@ SORTIE = RACINE / "docs" / "fiches"
 LOGO = {"fr": RACINE / "assets/brand/actu-basics/logo-dark.png",          # fond clair : variante sombre
         "en": RACINE / "assets/brand/actu-basics/logo-dark-en.png"}      # (production/charte.yaml, sur_fond_clair)
 SLOGAN = {"fr": "Éveiller par les chiffres.", "en": "Enlightening through numbers."}
-PIED = {"fr": "Fiche-résumé · actu-basics · Actu-Basics Assurance est une entreprise fictive.",
+PIED = {"fr": "Fiche résumé · actu-basics · Actu-Basics Assurance est une entreprise fictive.",
         "en": "Summary sheet · actu-basics · Actu-Basics Insurance is a fictional company."}
 
 CSS = """
@@ -38,10 +38,36 @@ table { border-collapse: collapse; width: 100%; margin: 6px 0; font-size: 9.4pt;
 th { background: #0B1526; color: #fff; } th, td { border: 1px solid #9aa7b5; padding: 3px 6px; text-align: left; }
 tr:nth-child(even) td { background: #F5F3EE; }
 code { font-family: "DejaVu Sans Mono", monospace; }
+sup, sub { font-size: 0.72em; line-height: 0; }
 math { font-size: 1.05em; } math[display=block] { margin: 4px 0; }
 h2 { break-after: avoid; }
 footer { margin-top: 14px; border-top: 1px solid #9aa7b5; padding-top: 4px; font-size: 8.4pt; color: #55606c; }
 """
+
+
+_P1 = r"\((?:[^()<>]|\((?:[^()<>]|\((?:[^()<>]|\([^()<>]*\))*\))*\))+\)"      # parenthèses, jusqu'à quatre niveaux
+_EXPOSANT = re.compile(rf"\^(?:({_P1})|\{{([^{{}}<>]+)\}}|([−-]?(?:\d+(?:[.,]\d+)?|[A-Za-zα-ω]+|∞)))")
+_INDICE = re.compile(r"(?<=[A-Za-zÀ-ÿα-ωℓ₀₁₂)∫∬Σ])_(?:\{([^{}<>]+)\}|(\d+(?:[.,]\d+)?|[A-Za-zα-ω]+(?:,\d+)?|∞))")
+
+
+def _formule(texte: str) -> str:
+    def exposant(g: re.Match) -> str:
+        if g[1] == "(k)" and g.string[g.end():g.end() + 1] == "(":      # M^(k)(0) : dérivée d'ordre k, pas une puissance
+            return "<sup>(k)</sup>"
+        return f"<sup>{_formule(g[1][1:-1] if g[1] else g[2] or g[3])}</sup>"
+    texte = _EXPOSANT.sub(exposant, texte)
+    return _INDICE.sub(lambda g: f"<sub>{g[1] or g[2]}</sub>", texte)
+
+
+def exposants_indices(fragment: str) -> str:
+    """Écrit v^(n+1) et f_X comme dans un livre (exposant, indice), hors balises et hors code."""
+    morceaux, dans_code = re.split(r"(<[^>]+>)", fragment), 0
+    for i, m in enumerate(morceaux):
+        if i % 2:
+            dans_code += m.startswith(("<code", "<pre", "<math")) - m.startswith(("</code", "</pre", "</math"))
+        elif not dans_code:
+            morceaux[i] = _formule(m)
+    return "".join(morceaux)
 
 
 def _fragment(md: Path) -> str:
@@ -50,7 +76,7 @@ def _fragment(md: Path) -> str:
         r = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--mathml", str(md)], capture_output=True, text=True, check=True)
         return r.stdout
     r = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5", str(md)], capture_output=True, text=True, check=True)
-    return r.stdout
+    return exposants_indices(r.stdout)
 
 
 def _logo_reduit(langue: str) -> bytes:
@@ -67,7 +93,7 @@ def _logo_reduit(langue: str) -> bytes:
 
 def _page(md: Path, langue: str) -> str:
     logo = base64.b64encode(_logo_reduit(langue)).decode()
-    return (f'<!doctype html><html lang="{langue}"><head><meta charset="utf-8"><style>{CSS}</style></head><body>'
+    return (f'<!doctype html><html lang="{langue}"><head><meta charset="utf-8"><title>{html.escape(_titre(md))} · ACTU-BASICS</title><style>{CSS}</style></head><body>'
             f'<header><img src="data:image/png;base64,{logo}" alt="ACTU-BASICS">'
             f'<span class="slogan">{SLOGAN[langue]}</span></header>{_fragment(md)}'
             f'<footer>{PIED[langue]}</footer></body></html>')

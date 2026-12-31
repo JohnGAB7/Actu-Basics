@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 10
+# Fiche résumé · Parcours actuariel, vidéo 10
 
-**Montant d'un sinistre : densité, survie, quantile, lois exponentielle et de Pareto** (séance A2 s03 d'Actuarial Lab)
+**Montant d'un sinistre : densité, survie, quantile, lois exponentielle et de Pareto** (séance A2 s03)
 
 Prérequis : loi, espérance et variance (vidéo 9), probabilité conditionnelle (vidéo 8), exponentielle et logarithme népérien (niveau bac). Produits fictifs d'Actu-Basics Assurance, entreprise fictive.
 

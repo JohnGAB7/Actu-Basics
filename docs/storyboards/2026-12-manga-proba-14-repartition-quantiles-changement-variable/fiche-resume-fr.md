@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 14
+# Fiche résumé · Parcours probabilités, vidéo 14
 
 **Fonction de répartition, quantiles et changement de variable**
 

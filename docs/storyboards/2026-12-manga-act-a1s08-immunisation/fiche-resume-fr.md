@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 23
+# Fiche résumé · Parcours actuariel, vidéo 23
 
-**Adossement des flux et immunisation : Redington et immunisation complète** (séance A1 s08 d'Actuarial Lab)
+**Adossement des flux et immunisation : Redington et immunisation complète** (séance A1 s08)
 
 Prérequis : duration (vidéo 21) et convexité (vidéo 22). Exemples fictifs d'Actu-Basics Assurance, entreprise fictive.
 

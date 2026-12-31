@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 23
+# Fiche résumé · Parcours probabilités, vidéo 23
 
 **Somme de deux variables continues : la convolution**
 

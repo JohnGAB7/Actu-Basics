@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 16
 
-**Confidence intervals: claim frequency, Poisson, Student's t, sample size** (session A2b s03 of Actuarial Lab)
+**Confidence intervals: claim frequency, Poisson, Student's t, sample size** (session A2b s03)
 
 Prerequisites: binomial distribution, Var(N) = n × p × (1 − p) (video 9); normal distribution, Φ(1.96) = 0.975, standardisation, central limit theorem, Var(a × X) = a² × Var(X) (video 11); standard deviation s and standard error s ÷ √n (video 14); Poisson standard error √(λ̂ ÷ n), invariance (video 15). Examples from Actu-Basics Insurance, a fictional company.
 

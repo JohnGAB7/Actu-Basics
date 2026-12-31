@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 4
 
-**Nominal rates and monthly payments** (Actuarial Lab session A1 s02)
+**Nominal rates and monthly payments** (session A1 s02)
 
 Prerequisites: factor v, discount rate, annuity-immediate and annuity-due, logarithm (video 3 "Compound interest and annuities certain"). All figures are fictional.
 
@@ -19,12 +19,12 @@ Prerequisites: factor v, discount rate, annuity-immediate and annuity-due, logar
 
 | Annuity | Payments | Present value |
 |---|---|---|
-| immediate | 1/m at the end of each m-th of a year, n years | a⁽ᵐ⁾ n = (1 − v^n) / i⁽ᵐ⁾ = (i / i⁽ᵐ⁾) a n |
-| due | 1/m at the start of each m-th of a year | ä⁽ᵐ⁾ n = (1 − v^n) / d⁽ᵐ⁾ |
-| continuous | continuous flow of 1 a year | ā n = (1 − v^n) / δ |
+| immediate | 1/m at the end of each m-th of a year, n years | a⁽ᵐ⁾<sub>n</sub> = (1 − v^n) / i⁽ᵐ⁾ = (i / i⁽ᵐ⁾) a<sub>n</sub> |
+| due | 1/m at the start of each m-th of a year | ä⁽ᵐ⁾<sub>n</sub> = (1 − v^n) / d⁽ᵐ⁾ |
+| continuous | continuous flow of 1 a year | ā<sub>n</sub> = (1 − v^n) / δ |
 
 - **Proof.** (1/m) Σ v^(k/m), k = 1 … mn: geometric sum = v^(1/m)(1 − v^n) / (1 − v^(1/m)); dividing by v^(1/m), the denominator becomes m [(1 + i)^(1/m) − 1] = i⁽ᵐ⁾.
-- **Example 3.1.** Pension of €100 a month for 10 years at 4%: 1 − v¹⁰ = 0.324436; a⁽¹²⁾ 10 = 8.25854; PV = 1,200 × 8.25854 = **€9,910.25** (yearly: €9,733.07).
+- **Example 3.1.** Pension of €100 a month for 10 years at 4%: 1 − v¹⁰ = 0.324436; a⁽¹²⁾<sub>10</sub> = 8.25854; PV = 1,200 × 8.25854 = **€9,910.25** (yearly: €9,733.07).
 - **Comparison (10 years, 4%).** yearly 8.11090 < monthly 8.25854 < continuous 8.27205.
 
 ## Common mistakes
@@ -39,4 +39,4 @@ Prerequisites: factor v, discount rate, annuity-immediate and annuity-due, logar
 2. i = 3%: i⁽¹²⁾ = **2.9595%**, d⁽¹²⁾ = **2.9522%**, δ = **2.9559%**.
 3. *Exam style.* Annuity of €2,400 a year, paid monthly, 15 years, at 3%: v¹⁵ = 0.641862; monthly **€29,042.89**; yearly **€28,651.04**; gap €391.85.
 
-**Key takeaway.** An advertised rate is always converted to an effective rate before any comparison: 1 + i = (1 + i⁽ᵐ⁾/m)^m. An annuity paid monthly keeps its yearly total; only the calendar changes: a⁽ᵐ⁾ n = (1 − v^n) / i⁽ᵐ⁾.
+**Key takeaway.** An advertised rate is always converted to an effective rate before any comparison: 1 + i = (1 + i⁽ᵐ⁾/m)^m. An annuity paid monthly keeps its yearly total; only the calendar changes: a⁽ᵐ⁾<sub>n</sub> = (1 − v^n) / i⁽ᵐ⁾.

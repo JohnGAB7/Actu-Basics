@@ -64,15 +64,15 @@ Le taux de sinistres d'un portefeuille d'Actu-Basics Assurance, une entreprise f
 
 ## Exercices et réponses
 
-1. *fondamental.* Le taux de chômage d'une région passe de 8 % à 6 %. Donne l'évolution en points et en pourcentage, et dis laquelle des phrases est juste : a) « le chômage a baissé de 2 % » ; b) « le chômage a baissé de 2 points » ; c) « le chômage a baissé de 25 % ». **Réponse :** a) Fausse. b) Juste. c) Juste.
+1. *Fondamental.* Le taux de chômage d'une région passe de 8 % à 6 %. Donne l'évolution en points et en pourcentage, et dis laquelle des phrases est juste : a) « le chômage a baissé de 2 % » ; b) « le chômage a baissé de 2 points » ; c) « le chômage a baissé de 25 % ». **Réponse :** Écart : $6 - 8 = -2$ points. Évolution relative : $\frac{6 - 8}{8} = -0{,}25$, soit −25 %. a) Fausse. b) Juste. c) Juste.
 
-2. *fondamental.* Calcule l'évolution globale : a) +10 % puis +10 % ; b) −20 % puis +20 % ; c) +5 % trois années de suite. **Réponse :** c) $1{,}05 \times 1{,}05 \times 1{,}05 = 1{,}157625$ : environ +15,8 %.
+2. *Fondamental.* Calcule l'évolution globale : a) +10 % puis +10 % ; b) −20 % puis +20 % ; c) +5 % trois années de suite. **Réponse :** a) $1{,}1 \times 1{,}1 = 1{,}21$ : +21 %. b) $0{,}8 \times 1{,}2 = 0{,}96$ : −4 %. c) $1{,}05 \times 1{,}05 \times 1{,}05 = 1{,}157625$ : environ +15,8 %.
 
-3. *intermediaire.* Une prime de 400 € baisse de 20 % lors d'une promotion. a) Quelle est la prime en promotion ? b) De quel pourcentage faut-il l'augmenter pour revenir à 400 € ? c) Vérifie. **Réponse :** c) $320 \times 1{,}25 = 400$ €.
+3. *Intermédiaire.* Une prime de 400 € baisse de 20 % lors d'une promotion. a) Quelle est la prime en promotion ? b) De quel pourcentage faut-il l'augmenter pour revenir à 400 € ? c) Vérifie. **Réponse :** a) $400 \times 0{,}8 = 320$ €. b) Coefficient réciproque : $\frac{1}{0{,}8} = 1{,}25$, soit +25 %. c) $320 \times 1{,}25 = 400$ €.
 
-4. *intermediaire.* L'agence A a 45 sinistres pour 9 000 contrats, l'agence B 18 sinistres pour 2 400 contrats. Laquelle a le plus de sinistres ? Laquelle a le taux le plus élevé ? Donne l'écart des taux en points pour 1 000 et en pourcentage. **Réponse :** Écart : $7{,}5 - 5 = 2{,}5$ points pour 1 000, soit $\frac{2{,}5}{5} = 50$ % de plus pour B.
+4. *Intermédiaire.* L'agence A a 45 sinistres pour 9 000 contrats, l'agence B 18 sinistres pour 2 400 contrats. Laquelle a le plus de sinistres ? Laquelle a le taux le plus élevé ? Donne l'écart des taux en points pour 1 000 et en pourcentage. **Réponse :** A a plus de sinistres : 45 contre 18. Taux de A : $1\,000 \times 45/9\,000 = 5$ ‰. Taux de B : $1\,000 \times 18/2\,400 = 7{,}5$ ‰. Écart : $7{,}5 - 5 = 2{,}5$ points pour 1 000, soit $\frac{2{,}5}{5} = 50$ % de plus pour B.
 
-5. *avance.* Le coût moyen d'un sinistre passe de 2 000 € à 2 420 € en deux ans. a) Quelle est l'évolution globale ? b) Quel est le taux annuel moyen ? c) Un analyste annonce « 10,5 % par an » : d'où vient son erreur ? d) Sur un diagramme en barres dont l'axe commence à 1 900 €, combien de fois la barre de 2 420 € paraît-elle plus haute que celle de 2 000 € ? **Réponse :** d) Parties visibles : $2\,420 - 1\,900 = 520$ et $2\,000 - 1\,900 = 100$, rapport perçu $5{,}2$ pour un vrai rapport de $1{,}21$.
+5. *Avancé.* Le coût moyen d'un sinistre passe de 2 000 € à 2 420 € en deux ans. a) Quelle est l'évolution globale ? b) Quel est le taux annuel moyen ? c) Un analyste annonce « 10,5 % par an » : d'où vient son erreur ? d) Sur un diagramme en barres dont l'axe commence à 1 900 €, combien de fois la barre de 2 420 € paraît-elle plus haute que celle de 2 000 € ? **Réponse :** a) $\frac{2\,420}{2\,000} = 1{,}21$ : +21 %. b) $1 + t_m = \sqrt{1{,}21} = 1{,}1$ : 10 % par an. Vérification : $2\,000 \times 1{,}1 = 2\,200$, puis $2\,200 \times 1{,}1 = 2\,420$. c) Il a divisé 21 % par 2, comme si les hausses s'additionnaient. Avec 10,5 % par an : $2\,000 \times 1{,}105^2 \approx 2\,442$ €, trop haut. d) Parties visibles : $2\,420 - 1\,900 = 520$ et $2\,000 - 1\,900 = 100$, rapport perçu $5{,}2$ pour un vrai rapport de $1{,}21$.
 
 ## À retenir
 

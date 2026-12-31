@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 16
+# Fiche résumé · Parcours probabilités, vidéo 16
 
 **Lois jointes continues, lois marginales et conditionnelles**
 

@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 13
+# Fiche résumé · Parcours probabilités, vidéo 13
 
 **Espérance conditionnelle et loi de l'espérance totale**
 

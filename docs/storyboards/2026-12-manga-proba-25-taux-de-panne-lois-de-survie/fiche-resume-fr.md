@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 25
+# Fiche résumé · Parcours probabilités, vidéo 25
 
 **Taux de panne et lois de survie**
 

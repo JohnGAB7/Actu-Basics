@@ -9,7 +9,7 @@ Definitions. When a quantity goes from $V_0$ (starting value) to $V_1$ (end valu
 
 $$t = \frac{V_1 - V_0}{V_0}, \qquad V_1 = V_0 \times (1 + t)$$
 
-A 500 € premium that goes to 600 €: $t = \frac{100}{500} = 0.2$, that is +20%, and $600 = 500 \times 1.2$.
+A €500 premium that goes to €600: $t = \frac{100}{500} = 0.2$, that is +20%, and $600 = 500 \times 1.2$.
 
 ## 2. Chained changes, reverse change and average rate
 
@@ -29,11 +29,11 @@ Definition. When the quantity studied is itself a rate (claim rate, unemployment
 
 ## 4. Rate per 1,000
 
-Definition. To compare groups of different sizes, the number of events is divided by the number exposed: $\text{rate} = 1\,000 \times \frac{\text{events}}{\text{exposed}}$, read “per 1,000” and written ‰. We use 1,000 (or 100,000) to avoid tiny numbers. In plain words: a group with more events is not necessarily riskier; it may just be bigger. In session S01, the claim frequency already divided claims by an exposure: the rate per 1,000 is the same idea.
+Definition. To compare groups of different sizes, the number of events is divided by the number exposed: $\text{rate} = 1{,}000 \times \frac{\text{events}}{\text{exposed}}$, read “per 1,000” and written ‰. We use 1,000 (or 100,000) to avoid tiny numbers. In plain words: a group with more events is not necessarily riskier; it may just be bigger. In session S01, the claim frequency already divided claims by an exposure: the rate per 1,000 is the same idea.
 
 $$\text{rate per 1 000} = 1{,}000 \times \frac{\text{events}}{\text{exposed}}$$
 
-30 thefts out of 10,000 bikes: $1\,000 \times 30 / 10\,000 = 3$ ‰. 9 thefts out of 1,500 bikes: $6$ ‰. The small group has fewer thefts but twice the risk.
+30 thefts out of 10,000 bikes: $1{,}000 \times 30 / 10{,}000 = 3$ ‰. 9 thefts out of 1,500 bikes: $6$ ‰. The small group has fewer thefts but twice the risk.
 
 ## 5. Misleading charts
 
@@ -43,7 +43,7 @@ $$\text{perceived ratio} = \frac{c - a}{b - a}, \qquad \text{true ratio} = \frac
 
 Bars of 96 and 98 on an axis starting at 95: $\frac{3}{1} = 3$ perceived, for $\frac{98}{96} \approx 1.02$ true.
 
-## Worked example : Example 1 · A claim rate going from 4% to 5%
+## Worked example: Example 1 · A claim rate going from 4% to 5%
 
 The claim rate of a portfolio of Actu-Basics Insurance, a fictitious company, goes from 4% to 5%. Describe this change in points and in percent, and correct the sentence “the rate rose by 1%”.
 
@@ -64,15 +64,15 @@ The claim rate of a portfolio of Actu-Basics Insurance, a fictitious company, go
 
 ## Exercises and answers
 
-1. *fondamental.* A region's unemployment rate goes from 8% to 6%. Give the change in points and in percent, and say which sentences are correct: a) “unemployment fell by 2%”; b) “unemployment fell by 2 points”; c) “unemployment fell by 25%”. **Answer :** a) Wrong. b) Correct. c) Correct.
+1. *Basic.* A region's unemployment rate goes from 8% to 6%. Give the change in points and in percent, and say which sentences are correct: a) “unemployment fell by 2%”; b) “unemployment fell by 2 points”; c) “unemployment fell by 25%”. **Answer:** Gap: $6 - 8 = -2$ points. Percent change: $\frac{6 - 8}{8} = -0.25$, that is −25%. a) Wrong. b) Correct. c) Correct.
 
-2. *fondamental.* Compute the overall change: a) +10% then +10%; b) −20% then +20%; c) +5% three years in a row. **Answer :** c) $1.05 \times 1.05 \times 1.05 = 1.157625$: about +15.8%.
+2. *Basic.* Compute the overall change: a) +10% then +10%; b) −20% then +20%; c) +5% three years in a row. **Answer:** a) $1.1 \times 1.1 = 1.21$: +21%. b) $0.8 \times 1.2 = 0.96$: −4%. c) $1.05 \times 1.05 \times 1.05 = 1.157625$: about +15.8%.
 
-3. *intermediaire.* A 400 € premium falls by 20% during a promotion. a) What is the promotional premium? b) By what percentage must it be raised to get back to 400 €? c) Check. **Answer :** c) $320 \times 1.25 = 400$ €.
+3. *Intermediate.* A €400 premium falls by 20% during a promotion. a) What is the promotional premium? b) By what percentage must it be raised to get back to €400? c) Check. **Answer:** a) $400 \times 0.8 = \text{€}320$. b) Reverse factor: $\frac{1}{0.8} = 1.25$, that is +25%. c) $320 \times 1.25 = \text{€}400$.
 
-4. *intermediaire.* Branch A has 45 claims for 9,000 policies, branch B 18 claims for 2,400 policies. Which has more claims? Which has the higher rate? Give the gap between the rates in points per 1,000 and in percent. **Answer :** Gap: $7.5 - 5 = 2.5$ points per 1,000, that is $\frac{2.5}{5} = 50$% more for B.
+4. *Intermediate.* Branch A has 45 claims for 9,000 policies, branch B 18 claims for 2,400 policies. Which has more claims? Which has the higher rate? Give the gap between the rates in points per 1,000 and in percent. **Answer:** A has more claims: 45 against 18. Rate of A: $1{,}000 \times 45/9{,}000 = 5$ ‰. Rate of B: $1{,}000 \times 18/2{,}400 = 7.5$ ‰. Gap: $7.5 - 5 = 2.5$ points per 1,000, that is $\frac{2.5}{5} = 50$% more for B.
 
-5. *avance.* The average cost of a claim goes from 2,000 € to 2,420 € in two years. a) What is the overall change? b) What is the average annual rate? c) An analyst announces “10.5% a year”: where does the mistake come from? d) On a bar chart whose axis starts at 1,900 €, how many times taller does the 2,420 € bar look than the 2,000 € bar? **Answer :** d) Visible parts: $2\,420 - 1\,900 = 520$ and $2\,000 - 1\,900 = 100$, perceived ratio $5.2$ for a true ratio of $1.21$.
+5. *Advanced.* The average cost of a claim goes from €2,000 to €2,420 in two years. a) What is the overall change? b) What is the average annual rate? c) An analyst announces “10.5% a year”: where does the mistake come from? d) On a bar chart whose axis starts at €1,900, how many times taller does the €2,420 bar look than the €2,000 bar? **Answer:** a) $\frac{2{,}420}{2{,}000} = 1.21$: +21%. b) $1 + t_m = \sqrt{1.21} = 1.1$: 10% a year. Check: $2{,}000 \times 1.1 = 2{,}200$, then $2{,}200 \times 1.1 = 2{,}420$. c) The analyst divided 21% by 2, as if increases added up. With 10.5% a year: $2{,}000 \times 1.105^2 \approx \text{€}2{,}442$, too high. d) Visible parts: $2{,}420 - 1{,}900 = 520$ and $2{,}000 - 1{,}900 = 100$, perceived ratio $5.2$ for a true ratio of $1.21$.
 
 ## Key points
 

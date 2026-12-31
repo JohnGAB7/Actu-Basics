@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 13
+# Fiche résumé · Parcours actuariel, vidéo 13
 
-**Prime pure, franchise et prime commerciale : plafond, chargement, ratios** (séance A2 s06 d'Actuarial Lab)
+**Prime pure, franchise et prime commerciale : plafond, chargement, ratios** (séance A2 s06)
 
 Prérequis : prime pure simple (vidéo 1), probabilité conditionnelle (vidéo 8), espérance (vidéo 9), loi exponentielle, survie S(x) = e^(−x/θ), absence de mémoire et moyenne = aire sous la survie (vidéo 10), espérance d'une somme et marge de sécurité (vidéo 11), E[S] = E[N] × E[X] (vidéo 12). Exemples d'Actu-Basics Assurance, entreprise fictive.
 

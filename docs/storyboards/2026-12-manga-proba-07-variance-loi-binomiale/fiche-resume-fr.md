@@ -1,4 +1,4 @@
-# Fiche-résumé · Parcours probabilités, vidéo 7
+# Fiche résumé · Parcours probabilités, vidéo 7
 
 **Variance d'une variable aléatoire et loi binomiale**
 

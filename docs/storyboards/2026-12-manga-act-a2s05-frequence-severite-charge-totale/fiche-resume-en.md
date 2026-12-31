@@ -1,6 +1,6 @@
 # Summary sheet · Actuarial path, video 12
 
-**Frequency, severity and aggregate loss: random sum, compound Poisson, normal approximation** (Actuarial Lab session A2 s05)
+**Frequency, severity and aggregate loss: random sum, compound Poisson, normal approximation** (session A2 s05)
 
 Prerequisites: law of total probability and independence (video 8), mean, variance, E[Y²] = Var(Y) + (E[Y])², binomial and Poisson distributions (video 9), exponential distribution (video 10), normal distribution (video 11). Fictional products of Actu-Basics Insurance, a fictional company.
 
@@ -35,7 +35,7 @@ Prerequisites: law of total probability and independence (video 8), mean, varian
 
 ## Exercises (answers)
 
-1. N Poisson with mean 20, €3,000 per claim: E[S] = **€60,000**.
+1. N Poisson with mean €20,3,000 per claim: E[S] = **€60,000**.
 2. N binomial (50; 10%), exponential amounts with mean €1,000: E[S] = **€5,000**; Var(S) = 5 × 1,000,000 + 4.5 × 1,000² = **9,500,000**.
 3. N Poisson with mean 10, amounts 1 or 2 (thousand euros) at 50%: E[X] = 1.5; E[X²] = 2.5; E[S] = **15**; Var(S) = **25**; P(S = 0) = e^(−10) = **0.0000454**.
 4. *Exam style.* N Poisson with mean 40, claim of €1,000 (80%) or €6,000 (20%): E[X] = 2,000; E[X²] = 8,000,000; E[S] = €80,000; σ_S = €17,888.54; z = 1.68; P(S > 110,000) ≈ 1 − 0.9535 = **0.0465**.

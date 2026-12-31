@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 25
+# Fiche résumé · Parcours actuariel, vidéo 25
 
-**Les déterminants des taux d'intérêt : inflation, risque de défaut, liquidité et politique monétaire** (séance A1 s10 d'Actuarial Lab)
+**Les déterminants des taux d'intérêt : inflation, risque de défaut, liquidité et politique monétaire** (séance A1 s10)
 
 Étiquette : contenu universitaire ; l'examen FM 2027 n'en garde que la définition du taux réel.
 

@@ -17,7 +17,7 @@ Definition. Two quantities $x$ and $y$ are proportional if there is a number $k$
 
 $$y' = y \times \frac{x'}{x} = \frac{y}{x} \times x'$$
 
-5 policies cost €240: $240/5 = 48$ € per policy, so 8 policies cost $48 \times 8 = 384$ €.
+5 policies cost €240: $240/5 = \text{€}48$ per policy, so 8 policies cost $48 \times 8 = \text{€}384$.
 
 ## 3. Powers of 10 and scientific notation
 
@@ -43,7 +43,7 @@ $$\sum_{i=1}^{n} i = \frac{n(n+1)}{2}$$
 
 $n = 100$: $\frac{100 \times 101}{2} = 5{,}050$. With linearity: $\sum_{i=1}^{10} (3i + 2) = 3 \times 55 + 10 \times 2 = 185$.
 
-## Worked example : Example 1 · A frequency and its fraction
+## Worked example: Example 1 · A frequency and its fraction
 
 An office of Actu-Basics Insurance, a fictitious company, has 18 claims for 240 policies. Write the frequency in lowest terms, then as a decimal and a percentage.
 
@@ -61,15 +61,15 @@ An office of Actu-Basics Insurance, a fictitious company, has 18 claims for 240 
 
 ## Exercises and answers
 
-1. *fondamental.* Simplify $\frac{45}{60}$, then compute $\frac{1}{3} + \frac{1}{4}$ and $\frac{3}{5} \div \frac{9}{10}$. **Answer :** $\frac{3}{5} \times \frac{10}{9} = \frac{30}{45} = \frac{2}{3}$.
+1. *Basic.* Simplify $\frac{45}{60}$, then compute $\frac{1}{3} + \frac{1}{4}$ and $\frac{3}{5} \div \frac{9}{10}$. **Answer:** $\frac{45}{60} = \frac{3}{4}$ (divide by 15). $\frac{1}{3} + \frac{1}{4} = \frac{4 + 3}{12} = \frac{7}{12}$. $\frac{3}{5} \times \frac{10}{9} = \frac{30}{45} = \frac{2}{3}$.
 
-2. *fondamental.* a) 3 kg of fruit cost €7.50: price of 5 kg? b) A subscription costs €20 plus €2 per hour. 10 hours cost €40; do 20 hours cost €80? **Answer :** b) No: $20 + 2 \times 20 = 60$ €. The fixed part of €20 makes the situation non-proportional.
+2. *Basic.* a) 3 kg of fruit cost €7.50: price of 5 kg? b) A subscription costs €20 plus €2 per hour. 10 hours cost €40; do 20 hours cost €80? **Answer:** a) $7.50/3 = \text{€}2.50$ per kilo; $2.50 \times 5 = \text{€}12.50$. b) No: $20 + 2 \times 20 = \text{€}60$. The fixed part of €20 makes the situation non-proportional.
 
-3. *intermediaire.* Compute $\frac{10^3 \times 10^{-7}}{10^{-2}}$, then write $0.00052$ and $3{,}800{,}000$ in scientific notation, and compute their product. **Answer :** Product: $5.2 \times 3.8 = 19.76$, so $19.76 \times 10^2 = 1.976 \times 10^3 = 1{,}976$.
+3. *Intermediate.* Compute $\frac{10^3 \times 10^{-7}}{10^{-2}}$, then write $0.00052$ and $3{,}800{,}000$ in scientific notation, and compute their product. **Answer:** $10^{3 - 7 - (-2)} = 10^{-2}$. $0.00052 = 5.2 \times 10^{-4}$; $3{,}800{,}000 = 3.8 \times 10^6$. Product: $5.2 \times 3.8 = 19.76$, so $19.76 \times 10^2 = 1.976 \times 10^3 = 1{,}976$.
 
-4. *intermediaire.* Compute $\sum_{i=1}^{20} i$, then $\sum_{i=1}^{20} (4i - 3)$ and $\sum_{i=11}^{20} i$. **Answer :** $\sum_{i=11}^{20} i = 210 - \sum_{i=1}^{10} i = 210 - 55 = 155$.
+4. *Intermediate.* Compute $\sum_{i=1}^{20} i$, then $\sum_{i=1}^{20} (4i - 3)$ and $\sum_{i=11}^{20} i$. **Answer:** $\sum_{i=1}^{20} i = \frac{20 \times 21}{2} = 210$. $\sum (4i - 3) = 4 \times 210 - 20 \times 3 = 840 - 60 = 780$. $\sum_{i=11}^{20} i = 210 - \sum_{i=1}^{10} i = 210 - 55 = 155$.
 
-5. *avance.* Actu-Basics Insurance, a fictitious company, has 50 policies numbered 1 to 50. Policy $i$ has a premium of $200 + 4 \times i$ euros. a) Write the total premium with Σ. b) Compute it. c) Compute the average premium. **Answer :** c) $\frac{15{,}100}{50} = 302$ €.
+5. *Advanced.* Actu-Basics Insurance, a fictitious company, has 50 policies numbered 1 to 50. Policy $i$ has a premium of $200 + 4 \times i$ euros. a) Write the total premium with Σ. b) Compute it. c) Compute the average premium. **Answer:** a) $\sum_{i=1}^{50} (200 + 4 \times i)$. b) Linearity: $50 \times 200 + 4 \times \sum_{i=1}^{50} i = 10{,}000 + 4 \times 1{,}275 = 10{,}000 + 5{,}100 = \text{€}15{,}100$. c) $\frac{15{,}100}{50} = \text{€}302$.
 
 ## Key points
 

@@ -1,6 +1,6 @@
-# Fiche-résumé · Parcours actuariel, vidéo 14
+# Fiche résumé · Parcours actuariel, vidéo 14
 
-**Méthode des moments : estimer une loi de sinistres, biais, n − 1, loi gamma** (séance A2b s01 d'Actuarial Lab)
+**Méthode des moments : estimer une loi de sinistres, biais, n − 1, loi gamma** (séance A2b s01)
 
 Prérequis : espérance, variance, Var(Y) = E[Y²] − (E[Y])², loi de Poisson (vidéo 9) ; exponentielle de moyenne θ et de variance θ² (vidéo 10) ; espérance et variance d'une somme indépendante, E[X̄] = μ, Var(X̄) = σ² ÷ n (vidéo 11) ; franchise et taux d'élimination (vidéo 13). Exemples d'Actu-Basics Assurance, entreprise fictive.
 
