@@ -260,6 +260,8 @@ def _nombres_texte(texte: str, langue: str) -> list[str]:
 
 def _formule_sans_libelles(formule: str) -> str:
     """Blank translatable LaTeX text labels while preserving mathematical structure."""
+    # Interval separator: [0 ; 10[ in French, [0, 10[ in English (as in the English video).
+    formule = re.sub(r"([\[\]][\w.]+) ?[;,] ?([\w.]+[\[\]])", r"\1 ; \2", formule)
     return re.sub(r"\\text\{[^{}]*\}", r"\\text{}", formule)
 
 
