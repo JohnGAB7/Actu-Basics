@@ -348,3 +348,21 @@ def test_horaires_remplacent_l_heure_du_manifeste(monkeypatch):
     assert lot.empreinte() == L.charger(yaml.safe_dump(manifeste())).empreinte()
     monkeypatch.setattr(L, "_horaires", {})
     assert next(p for p in L.charger(yaml.safe_dump(manifeste())).publications if p.id == "ig-fr").quand.hour == 12
+
+
+def test_liens_cloudflare_hors_youtube():
+    import datetime as _dt
+    from outils.publication import lot as _L
+    from outils.publication import robot as _R
+    leg = ("Leçon : https://johngab7.github.io/Actu-Basics/labs/actuariat/a0/s01/ "
+           "https://johngab7.github.io/Actu-Basics-Excel/formules.html "
+           "https://johngab7.github.io/JG-s-Learning-English/lessons/a1-002/")
+    q = _dt.datetime(2026, 12, 31, 18, tzinfo=_dt.timezone.utc)
+    p = _L.Publication("ig", "instagram", "instagram_fr", q, {"legende": leg, "video": "v.mp4"})
+    n = _R.avec_liens_cloudflare(p)
+    assert n.donnees["legende"] == ("Leçon : https://actu-basics.pages.dev/labs/actuariat/a0/s01/ "
+                                    "https://actu-basics.pages.dev/excel-site/formules.html "
+                                    "https://jg-s-learning-english.pages.dev/lessons/a1-002/")
+    assert p.donnees["legende"] == leg  # le manifeste (et son empreinte) ne change pas
+    y = _L.Publication("yt", "youtube", "youtube_fr", q, {"description": leg, "video": "v.mp4"})
+    assert _R.avec_liens_cloudflare(y).donnees["description"] == leg
