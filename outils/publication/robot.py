@@ -143,7 +143,7 @@ FICHES_EXCEL_N1 = ("interface", "structure", "saisie", "formats", "organiser", "
 RE_PAGE_AB = re.compile(r"https://actu-basics\.pages\.dev/labs/[^\s]*")
 RE_PAGE_EXCEL = re.compile(r"https://actu-basics\.pages\.dev/excel-site/[\w-]+\.html")
 RE_PAGE_ANGLAIS = re.compile(r"https://jg-s-learning-english\.pages\.dev/(?:en/)?lessons/(a\d-\d{3})/?")
-RE_ETIQUETTE = re.compile(r"(Leçons?|Lessons?|Free lesson|Leçon gratuite) ?:")
+RE_ETIQUETTE = re.compile(r"(Leçons? gratuites?|Free lessons?|Leçons?|Lessons?) ?:")
 
 
 def fiche_resume(p: L.Publication, url: str) -> str | None:
@@ -162,26 +162,37 @@ def fiche_resume(p: L.Publication, url: str) -> str | None:
             return f"https://actu-basics.pages.dev/excel-site/fiches/fiche-{sujet:02d}{suffixe}.html" if sujet else None
         return f"https://actu-basics.pages.dev/excel-site/fiches/niveau-{int(n.group(1)):02d}{suffixe}.html"
     if RE_PAGE_AB.match(url):
-        cle = pid.replace("-", "")
-        for morceau, fiche in FICHES_AB:
-            if morceau in cle:
-                return f"https://actu-basics.pages.dev/fiches/{fiche}-{'en' if anglais else 'fr'}.pdf"
+        langue = "en" if anglais else "fr"
+        double = re.search(r"stat(\d\d)-(\d\d)", pid)  # carrousel sur deux vidéos : les deux fiches
+        cles = [f"stat{double.group(1)}", f"stat{double.group(2)}"] if double else [pid.replace("-", "")]
+        fiches = [f"https://actu-basics.pages.dev/fiches/{fiche}-{langue}.pdf"
+                  for cle in cles for morceau, fiche in FICHES_AB if morceau in cle]
+        return "\n".join(dict.fromkeys(fiches)) or None
     return None
 
 
 def liens_fiches(p: L.Publication, texte):
+    """Chaque ligne qui porte des liens de leçon devient une ligne par fiche résumé (sans doublon)."""
     if not isinstance(texte, str):
         return texte
     lignes = []
     for ligne in texte.split("\n"):
-        for m in list(RE_PAGE_AB.finditer(ligne)) + list(RE_PAGE_EXCEL.finditer(ligne)) + list(RE_PAGE_ANGLAIS.finditer(ligne)):
-            fiche = fiche_resume(p, m.group(0).rstrip(".,)"))
-            if fiche:
-                ligne = ligne.replace(m.group(0).rstrip(".,)"), fiche)
-                anglais = p.compte in ("tiktok_anglais", "instagram_anglais", "facebook_anglais") or \
-                    p.compte.endswith("_en") or fiche.endswith("-en.pdf") or fiche.endswith("-en.html")
-                ligne = RE_ETIQUETTE.sub("Summary sheet:" if anglais else "Fiche résumé :", ligne, count=1)
-        lignes.append(ligne)
+        urls = [m.group(0).rstrip(".,)") for r in (RE_PAGE_AB, RE_PAGE_EXCEL, RE_PAGE_ANGLAIS) for m in r.finditer(ligne)]
+        fiches, trouve = [], False
+        for u in urls:
+            f = fiche_resume(p, u)
+            trouve = trouve or bool(f)
+            fiches += f.split("\n") if f else [u]  # sans fiche connue, la page de la leçon reste
+        fiches = list(dict.fromkeys(fiches))
+        if not trouve:
+            lignes.append(ligne)
+            continue
+        anglais = p.compte in ("tiktok_anglais", "instagram_anglais", "facebook_anglais") or \
+            p.compte.endswith("_en") or fiches[0].endswith(("-en.pdf", "-en.html"))
+        etiquette = "Summary sheet:" if anglais else "Fiche résumé :"
+        debut = ligne[:min(ligne.find(u) for u in urls)]
+        debut = RE_ETIQUETTE.sub(etiquette, debut, count=1) if RE_ETIQUETTE.search(debut) else debut
+        lignes += [debut + f for f in fiches]
     return "\n".join(lignes)
 
 
