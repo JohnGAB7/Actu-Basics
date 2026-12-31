@@ -1,4 +1,5 @@
 """Regression tests for strict course-content validation."""
+import pytest
 import yaml
 
 import tools.validation_contenus as validation
@@ -555,3 +556,13 @@ def test_published_videos_need_a_youtube_id_a_language_and_a_title():
     ):
         session["actu_basics"] = {"videos": [bad]}
         assert verifier_seance(session, session_id="fixture"), bad
+
+
+def test_interval_separator_follows_the_language():
+    """[0 ; 10[ in French may read [0, 10[ in English; the bounds must stay the same."""
+    from tools import validation_contenus as v
+    fr = {"formule": r"[0 ; 10[ = \{x : 0 \le x < 10\}"}
+    en = {"formule": r"[0, 10[ = \{x : 0 \le x < 10\}"}
+    assert v.fusionner_overlay(fr, en)["formule"] == en["formule"]
+    with pytest.raises(ValueError):
+        v.fusionner_overlay(fr, {"formule": r"[0, 20[ = \{x : 0 \le x < 10\}"})
