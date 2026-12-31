@@ -107,6 +107,35 @@ def fabriques():
     }
 
 
+# Liens Cloudflare (JG, 31/12/2026) : les sites github.io ne s'ouvrent pas partout ; les légendes
+# et descriptions envoyées (hors YouTube) passent par les adresses pages.dev. Le manifeste et son
+# empreinte ne changent pas : le remplacement se fait au moment de l'envoi.
+LIENS_CLOUDFLARE = (
+    ("johngab7.github.io/JG-s-Learning-English/", "jg-s-learning-english.pages.dev/"),
+    ("johngab7.github.io/Actu-Basics-Excel/", "actu-basics.pages.dev/excel-site/"),
+    ("johngab7.github.io/Actu-Basics/", "actu-basics.pages.dev/"),
+)
+CHAMPS_TEXTE = ("legende", "description", "titre")
+
+
+def liens_cloudflare(texte):
+    if not isinstance(texte, str):
+        return texte
+    for de, par in LIENS_CLOUDFLARE:
+        texte = texte.replace(de, par)
+    return texte
+
+
+def avec_liens_cloudflare(p: L.Publication) -> L.Publication:
+    if p.plateforme == "youtube":
+        return p
+    d = dict(p.donnees)
+    for k in CHAMPS_TEXTE:
+        if k in d:
+            d[k] = liens_cloudflare(d[k])
+    return L.Publication(p.id, p.plateforme, p.compte, p.quand, d)
+
+
 ISSUE_LEGENDES = int(os.environ.get("TIKTOK_LEGENDES_ISSUE") or 232)  # « Légendes TikTok à coller »
 
 
@@ -398,6 +427,7 @@ def traiter_lot(gh: GitHub, version: dict, maintenant: dt.datetime, essai: bool,
                 continue
             try:
                 chemins = {n: verifier_fichier(gh, version, lot, n, dossier) for n in p.fichiers()}
+                p = avec_liens_cloudflare(p)
                 res = executer(p, que_faire, chemins, fab)
                 etat[p.id] = {"statut": "programmee" if que_faire == "programmer" else "publiee",
                               "le": maintenant.isoformat(), "approbation": approbation, **res}
