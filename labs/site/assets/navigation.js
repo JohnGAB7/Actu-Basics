@@ -43,7 +43,7 @@
   document.querySelectorAll("[data-sortie]").forEach(function (a) {
     var sortie = new Date(a.getAttribute("data-sortie"));
     if (!(Date.now() < sortie.getTime())) return;
-    var jour = sortie.toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    var jour = sortie.toLocaleDateString(EN ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(EN ? /$^/ : /^1 /, "1er ");
     var etat = a.querySelector("[data-sortie-etat]");
     if (etat) {
       etat.textContent = (etat.getAttribute("data-sortie-prefixe") || tr("En ligne le", "Online on")) + " " + jour;

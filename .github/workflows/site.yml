@@ -132,6 +132,8 @@ jobs:
           mkdir -p _publication/excel-site
           cp _excel/*.html _excel/robots.txt _excel/sitemap.xml _publication/excel-site/
           cp -R _excel/assets _excel/data _excel/courses _excel/exercises _excel/projects _excel/fiches _excel/videos _publication/excel-site/
+          # Classeurs des niveaux 7 à 9, comme dans pages.yml du dépôt Excel (sans eux, leurs liens sont morts ici).
+          for n in 7 8 9; do mkdir -p _publication/excel-site/classeurs/niveau-0$n; cp _excel/video-production/level-$n/*/fichiers/fr/* _excel/video-production/level-$n/*/fichiers/en/* _publication/excel-site/classeurs/niveau-0$n/; done
           (cd _excel && node scripts/prerender_english.mjs --root ../_publication/excel-site)
           grep -rlZ --include='*.html' --include='*.js' --include='*.json' --include='*.xml' --include='*.txt' 'https://johngab7.github.io/Actu-Basics-Excel' _publication \
             | xargs -0 -r sed -i -e 's#https://johngab7.github.io/Actu-Basics-Excel/#/excel-site/#g' -e 's#https://johngab7.github.io/Actu-Basics-Excel"#/excel-site/"#g'

@@ -225,8 +225,8 @@ etapes:
                 previous = current
             return rates
       explication:
-        - "<code>bond_price(1000, 0.05, 5, 0.04)</code>: coupons $50 \\times a_{\\overline{5}|} \\approx 222.59$ € and face value $1{,}000 \\times 1.04^{-5} \\approx 821.93$ €, total $1{,}044.52$ €; above par because the coupon (5%) exceeds the yield (4%)."
-        - "<code>price_from_spot</code>: $\\frac{50}{1.03} + \\frac{50}{1.035^2} + \\frac{1{,}050}{1.04^3} \\approx 1{,}028.67$ €."
+        - "<code>bond_price(1000, 0.05, 5, 0.04)</code>: coupons $50 \\times a_{\\overline{5}|} \\approx \\text{€}222.59$ and face value $1{,}000 \\times 1.04^{-5} \\approx \\text{€}821.93$, total $\\text{€}1{,}044.52$; above par because the coupon (5%) exceeds the yield (4%)."
+        - "<code>price_from_spot</code>: $\\frac{50}{1.03} + \\frac{50}{1.035^2} + \\frac{1{,}050}{1.04^3} \\approx \\text{€}1{,}028.67$."
         - "<code>forward_rates</code>: $f_{1,\\,2} = \\frac{1.035^2}{1.03} - 1 \\approx 4.0024$%; when the curve rises, the forward rates are above the spot rates."
 
   - titre: "Vocabulary"
@@ -351,34 +351,34 @@ fiche:
           - "At 4%, P≈1,044.52: premium."
           - "At 5%, P=1,000: par."
           - "At 6%, P≈957.88: discount."
-        resultat: "P(4 %)≈1,044.52; P(5 %)=1,000; P(6 %)≈957.88."
+        resultat: "P(4%)≈1,044.52; P(5%)=1,000; P(6%)≈957.88."
         interpretation: "Price moves inversely to required yield because contractual cash flows remain fixed."
         controles:
           - "Recalculate by discounting coupons and redemption."
           - "At 5%, price must equal face value to numerical precision."
       - titre: "Spot-curve price and forward rates"
-        enonce: "Synthetic spot curve s_1=3 %, s_2=3.5 %, s_3=4 %. Price a 3-year bond with face value 1,000 and coupon 5%; also calculate the forward rates from year 1 to 2, then 2 to 3."
+        enonce: "Synthetic spot curve s_1=3%, s_2=3.5%, s_3=4%. Price a 3-year bond with face value 1,000 and coupon 5%; also calculate the forward rates from year 1 to 2, then 2 to 3."
         raisonnement:
           - "P=50/1.03+50/1.035²+1,050/1.04³."
           - "Forward rates follow from accumulation-factor equivalence."
-          - "f_{1→2}=(1.035²/1.03)−1≈4.0024 %."
-          - "f_{2→3}=(1.04³/1.035²)−1≈5.0073 %."
-        resultat: "Price≈1,028.67; f_{1→2}≈4.0024 %; f_{2→3}≈5.0073 %."
+          - "f_{1→2}=(1.035²/1.03)−1≈4.0024%."
+          - "f_{2→3}=(1.04³/1.035²)−1≈5.0073%."
+        resultat: "Price≈1,028.67; f_{1→2}≈4.0024%; f_{2→3}≈5.0073%."
         interpretation: "Spot valuation discounts each coupon at its own rate; forwards are implied rates, not guaranteed forecasts."
         controles:
           - "Check each PV individually."
-          - "Compare with a YTM price at approximately 3.9677 %."
+          - "Compare with a YTM price at approximately 3.9677%."
       - titre: "Duration and convexity"
         enonce: "For the 5-year bond with face value 1,000, coupon 5%, and YTM 4%, calculate sensitivity measures."
         raisonnement:
           - "Price≈1,044.5182."
           - "Macaulay duration≈4.5571 years; modified duration≈4.3818."
           - "Conventional convexity≈24.4766."
-          - "For a +1 percentage-point yield shock, the second-order approximation gives a relative change of about −4.2594 %."
+          - "For a +1 percentage-point yield shock, the second-order approximation gives a relative change of about −4.2594%."
         resultat: "D_Mac≈4.5571; D_mod≈4.3818; Conv≈24.4766."
         interpretation: "Duration measures local sensitivity; convexity adjusts for curvature. Exact repricing is preferable for a material shock."
         controles:
-          - "Compare the approximation with P(5 %)−P(4 %)."
+          - "Compare the approximation with P(5%)−P(4%)."
           - "PV weights should sum to 1."
   exercices_corriges:
     exercices:
@@ -390,7 +390,7 @@ fiche:
           - "P=40 a_4|5%+1,000 v_5%^4≈964.54."
         feedback: "Compare the cash coupon with the required yield before calculating price."
       - titre: "Intermediate — spot versus YTM"
-        enonce: "A 3-year bond, face value 1,000, coupon 5%, is valued with s_1=3 %, s_2=3.5 %, s_3=4 %. Calculate its price and explain why its YTM is not necessarily 4%."
+        enonce: "A 3-year bond, face value 1,000, coupon 5%, is valued with s_1=3%, s_2=3.5%, s_3=4%. Calculate its price and explain why its YTM is not necessarily 4%."
         corrige:
           - "Discount 50 at year 1 with 3%, 50 at year 2 with 3.5%, and 1,050 at year 3 with 4%."
           - "P≈1,028.67."
@@ -400,7 +400,7 @@ fiche:
         enonce: "At YTM 4%, estimate the price change when yield rises by 0.5 percentage points. Use modified duration 4.3818 and convexity 24.4766."
         corrige:
           - "Δy=0.005."
-          - "Approximation: −4.3818×0.005+0.5×24.4766×0.005²≈−2.1603 %."
+          - "Approximation: −4.3818×0.005+0.5×24.4766×0.005²≈−2.1603%."
           - "Duration alone gives about −2.1909%; convexity moderates the decline."
         feedback: "Express the shock as a decimal. Convexity is multiplied by the squared shock and by one half."
   applications_labs:

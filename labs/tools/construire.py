@@ -390,7 +390,7 @@ def page_accueil(parcours: dict, titres: dict, langue: str) -> str:
     if en:
         intro_kicker = "ACTUARIAL PATH · BY ACTU-BASICS"
         intro_title = "Understand the idea. See the mathematics. Make it work."
-        intro_text = "A structured path from foundations to actuarial practice — built around clear explanations, meaningful experiments and hands-on modelling."
+        intro_text = "A structured path from foundations to actuarial practice — built around clear explanations, meaningful experiments and hands-on modeling."
         stat_sessions, stat_domains, stat_languages = "SESSIONS", "LEARNING AREAS", "LANGUAGES"
         start_kicker, start_title = "A GOOD PLACE TO BEGIN", "Build your actuarial foundations."
         start_text = "Start with the profession: risk, the insurance contract and the pure premium. Then financial mathematics: the language of rates, cash flows, discounting and annuities that supports much of actuarial work."
@@ -479,7 +479,7 @@ def page_accueil(parcours: dict, titres: dict, langue: str) -> str:
         f'<h2>{A["mini_title"]}</h2><p>{A["mini_text"]}</p></div>'
         f'<div class="mini-lab-grid"><div class="mini-lab-controls">'
         f'<label class="mini-control"><span>{A["mini_capital"]}</span><output id="mini-capital-label">3 000</output><input id="mini-capital" type="range" min="500" max="10000" step="500" value="3000"></label>'
-        f'<label class="mini-control"><span>{A["mini_rate"]}</span><output id="mini-rate-label">4 %</output><input id="mini-rate" type="range" min="0" max="12" step="0.5" value="4"></label>'
+        f'<label class="mini-control"><span>{A["mini_rate"]}</span><output id="mini-rate-label">{"4%" if langue == "en" else "4 %"}</output><input id="mini-rate" type="range" min="0" max="12" step="0.5" value="4"></label>'
         f'<label class="mini-control"><span>{A["mini_years"]}</span><output id="mini-years-label">5</output><input id="mini-years" type="range" min="1" max="30" step="1" value="5"></label>'
         f'<div class="mini-lab-stats"><div><span>{A["mini_future"]}</span><strong id="mini-future">—</strong></div><div><span>{A["mini_interest"]}</span><strong id="mini-interest">—</strong></div><div><span>{A["mini_factor"]}</span><strong id="mini-factor">—</strong></div></div>'
         f'<p class="mini-formula">{A["mini_formula"]}</p></div>'
@@ -892,7 +892,7 @@ def construire() -> None:
             ecrire(d["id"], f'{dom_titre(d, langue)} · {nom_site}', dom_accroche(d, langue), page_domaine(parcours, d, k, langue), actif=d["id"])
             for m in d["modules"]:
                 if m.get("seances") or m.get("videos_intro") or m.get("ressources") or m.get("animations") or m.get("fichiers") or m.get("courts"):
-                    ecrire(m["id"], f'{mod_titre(m, langue)} · {nom_site}', mod_sous(m, langue), page_module(d, m, infos, langue), actif=d["id"])
+                    ecrire(m["id"], f'{mod_titre(m, langue)} · {nom_site}', f'{mod_titre(m, langue)}. {dom_accroche(d, langue)}', page_module(d, m, infos, langue), actif=d["id"])
                 for a in m.get("animations", []):
                     ecrire(f'{m["id"]}/{a["id"]}', f'{a["en"] if langue == "en" else a["titre"]} · {nom_site}',
                            a["accroche_en"] if langue == "en" else a["accroche"], page_animation(d, m, a, langue), actif=d["id"])

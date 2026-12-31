@@ -122,11 +122,11 @@ fiche:
       - titre: "Compound Poisson with exponential severity"
         enonce: "N~Poisson(50) and X is exponential with mean €2,000. Calculate aggregate mean, variance and standard deviation."
         raisonnement:
-          - "E[X]=2 000; Var(X)=4 000 000; E[X²]=8 000 000."
-          - "E[S]=50×2 000=100 000 €."
-          - "Var(S)=50×8 000 000=400 000 000 €²."
-          - "σ_S=√400 000 000=20 000 €."
-        resultat: "Mean 100 000 €; variance 400 million €²; standard deviation 20 000 €."
+          - "E[X]=2,000; Var(X)=4,000,000; E[X²]=8,000,000."
+          - "E[S]=50×2,000=€100,000."
+          - "Var(S)=50×8,000,000=400,000,000 €²."
+          - "σ_S=√400,000,000=€20,000."
+        resultat: "Mean €100,000; variance 400 million €²; standard deviation €20,000."
         interpretation: "Expected loss uses frequency and mean severity; variance uses the second severity moment."
         controles:
           - "E[S]=λE[X]."
@@ -135,10 +135,10 @@ fiche:
         enonce: "100 policies each have a 10% claim probability; each claim costs €5,000. Calculate E[S] and Var(S)."
         raisonnement:
           - "N~Binomial(n=100; p=0.1); E[N]=10; Var(N)=9."
-          - "X=5 000 is constant, so Var(X)=0."
-          - "E[S]=10×5 000=50 000 €."
-          - "Var(S)=9×5 000²=225 000 000 €²; σ=15 000 €."
-        resultat: "Mean 50 000 €; variance 225 million €²; standard deviation 15 000 €."
+          - "X=5,000 is constant, so Var(X)=0."
+          - "E[S]=10×5,000=€50,000."
+          - "Var(S)=9×5,000²=225,000,000 €²; σ=€15,000."
+        resultat: "Mean €50,000; variance 225 million €²; standard deviation €15,000."
         interpretation: "With fixed severity, all aggregate variance comes from frequency."
         controles:
           - "Var(X)=0 for a fixed cost."
@@ -159,16 +159,16 @@ fiche:
       - titre: "Fundamental — fixed severity"
         enonce: "N~Poisson(20) and each claim costs €3,000. Calculate E[S], Var(S) and σ_S."
         corrige:
-          - "E[S]=20×3 000=60 000 €."
-          - "Var(S)=20×3 000²=180 000 000 €²."
-          - "σ_S=√180 000 000≈13 416.41 €."
+          - "E[S]=20×3,000=€60,000."
+          - "Var(S)=20×3,000²=180,000,000 €²."
+          - "σ_S=√180,000,000≈€13,416.41."
         feedback: "For fixed severity, E[X²]=c²."
       - titre: "Intermediate — binomial frequency and exponential severity"
         enonce: "N~Binomial(n=50; p=10%). Severities are exponential with mean €1,000. Calculate E[S] and Var(S)."
         corrige:
-          - "E[N]=5; Var(N)=4.5; E[X]=1 000; Var(X)=1 000 000."
-          - "E[S]=5×1 000=5 000 €."
-          - "Var(S)=5×1 000 000+4.5×1 000²=9 500 000 €²."
+          - "E[N]=5; Var(N)=4.5; E[X]=1,000; Var(X)=1,000,000."
+          - "E[S]=5×1,000=€5,000."
+          - "Var(S)=5×1,000,000+4.5×1,000²=9,500,000 €²."
         feedback: "Use the general formula because N is not Poisson."
       - titre: "Advanced — second moment"
         enonce: "N~Poisson(10); X is 1 or 2 with equal probabilities. Calculate P(S=0), E[S] and Var(S)."
@@ -291,7 +291,7 @@ etapes:
           exemple: >-
             In pricing (A6), we often fit two models: Poisson for frequency, gamma or lognormal for severity.
           piege: >-
-            Modelling the total loss directly mixes two effects and makes the results hard to explain.
+            Modeling the total loss directly mixes two effects and makes the results hard to explain.
 
   - titre: "The session video"
     texte: >-
@@ -471,7 +471,7 @@ etapes:
                 current = convolve(current, sev)  # move on to n + 1 claims
             return result
       explication:
-        - "Poisson with mean 50, exponential with mean €2,000: $E[S] = 50 \\times 2{,}000 = 100{,}000$ € and $\\mathrm{Var}(S) = 50 \\times 2 \\times 2{,}000^2 = 4 \\times 10^8$, because $E[X^2] = 2 \\times \\theta^2$ for an exponential."
+        - "Poisson with mean 50, exponential with mean €2,000: $E[S] = 50 \\times 2{,}000 = \\text{€}100{,}000$ and $\\mathrm{Var}(S) = 50 \\times 2 \\times 2{,}000^2 = 4 \\times 10^8$, because $E[X^2] = 2 \\times \\theta^2$ for an exponential."
         - "If the variance of $N$ rises to 100 (overdispersed frequency), $\\mathrm{Var}(S) = 50 \\times 2{,}000^2 + 100 \\times 2{,}000^2 = 6 \\times 10^8$."
         - "Small example: $P(S = 600) = P(N = 2) \\times 0.5 = 0.1 \\times 0.5 = 0.05$, and $E[S] = E[N] \\times E[X] = 0.4 \\times 300 = 120$, which the convolution recovers."
 

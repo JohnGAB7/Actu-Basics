@@ -17,14 +17,14 @@ for j in jours:
         cle = f[:-4]; chaine, lang = NOMS.get(cle, (cle, "fr"))
         t = TITRES.get(j, {}).get(cle, "")
         ko = os.path.getsize(os.path.join(RAC, j, f)) // 1024
-        lignes.append(f'<li lang="{lang}"><a href="{j}/{f}">{html.escape(chaine)} · {html.escape(t)}</a> <small>(PDF, {ko} Ko)</small></li>')
+        lignes.append(f'<li lang="{lang}"><a href="{j}/{f}">{html.escape(chaine)} · {html.escape(t)}</a> <small>(PDF, {ko} {'KB' if lang == 'en' else 'Ko'})</small></li>')
     lignes.append("</ul>")
 car = []
 try:
     for c in json.load(open(os.path.join(RAC, "carrousels", "liens.json"))):
         ko = ""
         chemin = os.path.normpath(os.path.join(RAC, c["lien"]))
-        if os.path.exists(chemin): ko = f" <small>(PDF, {os.path.getsize(chemin) // 1024} Ko)</small>"
+        if os.path.exists(chemin): ko = f" <small>(PDF, {os.path.getsize(chemin) // 1024} {'KB' if c['lang'] == 'en' else 'Ko'})</small>"
         car.append(f'<li lang="{c["lang"]}"><a href="{c["lien"]}">{html.escape(c["titre"])}</a>{ko}</li>')
 except FileNotFoundError:
     pass

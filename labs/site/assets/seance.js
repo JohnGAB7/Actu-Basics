@@ -381,7 +381,7 @@ const R = {
     // A scheduled video stays private on YouTube until its release time: announce the date instead of a dead player.
     const sortie = v && v.sortie ? new Date(v.sortie) : null;
     if (v && sortie && Date.now() < sortie.getTime()) {
-      const jour = sortie.toLocaleDateString(LANG === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" });
+      const jour = sortie.toLocaleDateString(LANG === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }).replace(LANG === "en" ? /$^/ : /^1 /, "1er ");
       return [el("div", { class: "video" },
         el("div", { class: "video-in" },
           el("span", { class: "eyebrow light" }, "Actu-Basics" + (v.duree ? " · " + v.duree : "")),

@@ -47,6 +47,10 @@
     var date = new Date(t);
     var jour = date.toLocaleDateString(fr ? "fr-FR" : "en-GB", { day: "numeric", month: "long", year: "numeric" });
     var heure = date.toLocaleTimeString(fr ? "fr-FR" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+    if (fr) {  // « 1er janvier », « 9 h », « 9 h 30 »
+      jour = jour.replace(/^1 /, "1er ");
+      heure = heure.replace(/^0/, "").replace(":", "\u00a0h\u00a0").replace(/\u00a000$/, "");
+    }
     return { t: t, jour: jour, heure: heure };
   }
 
@@ -71,6 +75,8 @@
         if (s && Date.parse(s) <= maintenant) n++;
       });
       el.textContent = n;
+      var nom = el.nextElementSibling;  // « 1 vidéo », « 2 vidéos »
+      if (nom && nom.hasAttribute("data-un")) nom.textContent = nom.getAttribute((fr ? n < 2 : n === 1) ? "data-un" : "data-plusieurs");
     });
     document.querySelectorAll("[data-dernieres]").forEach(function (g) {
       var max = parseInt(g.getAttribute("data-dernieres"), 10) - (window.innerWidth < 600 ? 2 : 0), vus = 0, prochaine = null;

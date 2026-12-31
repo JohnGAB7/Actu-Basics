@@ -6,7 +6,7 @@ fiche:
     question: "How do you compute a probability by splitting the possible cases, then flip the conditioning: given that a claim happened, which profile did it most likely come from?"
     pourquoi: "An insurer knows the claim rate of each driver profile, but what it observes are claims. The law of total probability gives the claim rate of the whole portfolio; Bayes' theorem says what a claim reveals about a policyholder's profile, and underpins experience rating (bonus-malus, credibility). In SOA Exam P, almost every sitting has a Bayes problem, often with three or four risk classes."
     objectifs:
-      - "Recognise a partition of the sample space and draw the matching tree diagram."
+      - "Recognize a partition of the sample space and draw the matching tree diagram."
       - "Prove and apply the law of total probability."
       - "Prove and apply Bayes' theorem, and tell prior from posterior probability."
       - "Interpret a screening test: sensitivity, false positives, positive predictive value."
@@ -202,7 +202,7 @@ fiche:
       - {definition: "The share of ill people the test detects: P(+ | M)."}
       - {definition: "A positive test for a person who is not ill."}
     maitrise:
-      - "I can recognise a partition and draw the tree."
+      - "I can recognize a partition and draw the tree."
       - "I can prove and apply the law of total probability."
       - "I can prove and apply Bayes' theorem."
       - "I can explain why a positive test can often be wrong."
@@ -365,7 +365,7 @@ etapes:
         exemple: "<code>positive_predictive_value(0.01, 0.9, 0.05)</code> returns about <code>0.154</code>."
     exemple:
       texte: >-
-        Two close functions, fully solved: checking that a list of probabilities forms a partition, and "normalising" a
+        Two close functions, fully solved: checking that a list of probabilities forms a partition, and "normalizing" a
         list of weights, that is dividing each one by their sum.
       python: |
         def is_partition(priors, tol=1e-9):
@@ -384,7 +384,7 @@ etapes:
         - "<code>sum(priors)</code> adds up the list; compare it with 1 using a tolerance, as in session P04."
         - "<code>[w / s for w in weights]</code> builds a new list: for each <code>w</code>, compute <code>w / s</code>. With <code>[2, 3, 5]</code>, the sum is 10 and you get $0.2$; $0.3$; $0.5$."
         - "<code>zip(a, b)</code> walks through two lists side by side, element by element: handy to multiply each prior by its likelihood."
-        - "Bayes is exactly \"normalising the paths\": each path divided by the sum of the paths."
+        - "Bayes is exactly \"normalizing the paths\": each path divided by the sum of the paths."
     depart: |
       def total_probability(priors, likelihoods):
           """P(A) = sum of P(B_i) x P(A | B_i) over a partition."""
@@ -404,7 +404,7 @@ etapes:
       - {nom: 'Positive test, 1% disease: about 0.154'}
     indices:
       - "<code>total_probability</code>: <code>for p, l in zip(priors, likelihoods)</code>, add <code>p * l</code> to a total that starts at 0."
-      - "<code>posteriors</code>: build the list of paths <code>[p * l for p, l in zip(priors, likelihoods)]</code>, then normalise it as in <code>normalize</code>."
+      - "<code>posteriors</code>: build the list of paths <code>[p * l for p, l in zip(priors, likelihoods)]</code>, then normalize it as in <code>normalize</code>."
       - "<code>positive_predictive_value</code> is Bayes with two profiles: ill (<code>prevalence</code>) and not ill (<code>1 - prevalence</code>). You can call <code>posteriors</code> and keep the first element, <code>[0]</code>."
       - "Check by hand: $0.01 \\times 0.9 = 0.009$ and $0.99 \\times 0.05 = 0.0495$."
     solution:
