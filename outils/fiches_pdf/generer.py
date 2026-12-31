@@ -70,11 +70,26 @@ def exposants_indices(fragment: str) -> str:
     return "".join(morceaux)
 
 
+_VIRGULE = re.compile(r"</mn>(?:<mrow>)?<mo[^>]*>,</mo>(?:</mrow>)?<mn>")
+
+
+def nombres_a_virgule(texte_math: str) -> str:
+    """0{,}45 et 1{,}000 : un seul nombre dans la formule, sinon Chromium écrit « 0, 45 » et « 1, 000 »."""
+    def formule(g: re.Match) -> str:
+        # Seules les virgules écrites {,} dans la source appartiennent à un nombre (pas celle de [a, b[).
+        source = html.unescape(g[2])
+        attendues = iter(re.findall(r"(?<=\d)\s*(\{,\}|,)(?=\s*\d)", source))
+        return _VIRGULE.sub(lambda v: "," if next(attendues, ",") == "{,}" else v[0], g[1]) + g[0][len(g[1]):]
+    return re.sub(r"(<math.*?)<annotation[^>]*>(.*?)</annotation>", formule, texte_math, flags=re.S)
+
+
 def _fragment(md: Path) -> str:
     # Une fiche qui commence par <!-- math --> écrit ses formules en LaTeX ($…$, $$…$$) : MathML, affiché tel quel par Chromium.
-    if md.read_text(encoding="utf-8").startswith("<!-- math -->"):
-        r = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--mathml", str(md)], capture_output=True, text=True, check=True)
-        return r.stdout
+    texte = md.read_text(encoding="utf-8")
+    if texte.startswith("<!-- math -->"):
+        texte = re.sub(r"(\d+\{,\}\d+)(?=[\^_])", r"{\1}", texte)      # 1{,}105^2 : la puissance porte sur tout le nombre
+        r = subprocess.run(["pandoc", "-f", "markdown", "-t", "html5", "--mathml"], input=texte, capture_output=True, text=True, check=True)
+        return nombres_a_virgule(r.stdout)
     r = subprocess.run(["pandoc", "-f", "gfm", "-t", "html5", str(md)], capture_output=True, text=True, check=True)
     return exposants_indices(r.stdout)
 

@@ -613,7 +613,7 @@ def page_bibliotheque(donnees: dict, langue: str) -> str:
                 liens.append(f'<a class="res res-anim" href="{url_lab(lab, langue, base, m["id"] + "/" + a["id"])}">◎ {e(a[langue])}</a>')
                 types.append("animation")
             if courts:
-                liens.append(f'<a class="res res-court" href="{url_lab(lab, langue, base, m["id"])}#courts">⚡ {len(courts)} {t["shorts"]}</a>')
+                liens.append(f'<a class="res res-court" href="{url_lab(lab, langue, base, m["id"])}#courts">⚡ {len(courts)} {t["shorts"] if len(courts) > 1 else "Short"}</a>')
             if m["lecon"]:
                 liens.append(f'<a class="res" href="{lien("lecon", langue, base)}">✎ {t["lecon_ecrite"]}</a>')
             texte = " ".join([m["code"], m["titre"][langue], m["titre"]["fr" if en else "en"], m["domaine"][langue], PARCOURS[lab][langue]]).lower()
