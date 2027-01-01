@@ -404,3 +404,15 @@ def test_carrousel_sur_deux_videos_deux_fiches():
     assert _R.avec_liens_cloudflare(p).donnees["legende"] == (
         "a\n📄 Fiche résumé : https://actu-basics.pages.dev/fiches/2026-12-manga-stat-04-outils-calcul-1-fr.pdf"
         "\n📄 Fiche résumé : https://actu-basics.pages.dev/fiches/2026-12-manga-stat-06-frequences-histogrammes-fr.pdf\nb")
+
+
+def test_fiche_ajoutee_quand_la_legende_na_pas_de_lien():
+    t = dt.datetime(2027, 1, 1, 8)
+    p = L.Publication("tiktok-anglais-016", "tiktok", "tiktok_anglais", t, {"legende": "Say it.\n#English"})
+    assert robot.avec_liens_cloudflare(p).donnees["legende"] == \
+        "Say it.\n📄 Summary sheet: https://jg-s-learning-english.pages.dev/fiches/lecons/a1-016.pdf\n#English"
+    p = L.Publication("tiktok-excel-n3-4", "tiktok", "tiktok_excel", t, {"legende": "Niveau 3. #Excel"})
+    assert robot.avec_liens_cloudflare(p).donnees["legende"].endswith(
+        "\n📄 Fiche résumé : https://actu-basics.pages.dev/excel-site/fiches/niveau-03.html")
+    p = L.Publication("tiktok-humankind-e02", "tiktok", "tiktok_humankind", t, {"legende": "Texte\n#paix"})
+    assert robot.avec_liens_cloudflare(p).donnees["legende"] == "Texte\n#paix"
