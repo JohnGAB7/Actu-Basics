@@ -7,6 +7,7 @@ l'identifiant du compte professionnel (META_INSTAGRAM_FR_ID) et le jeton de la p
 """
 from __future__ import annotations
 
+import json
 import os
 import time
 
@@ -113,7 +114,8 @@ class Facebook:
         texte = avant.get("description") or ""
         n = texte.count(de)
         if not n:
-            return "rien à changer (texte absent)"
+            # Texte public de la publication (jamais de jeton) : pour écrire la correction exacte.
+            return "rien à changer (texte absent) ; texte actuel : " + json.dumps(texte[:800], ensure_ascii=False)
         nouveau = texte.replace(de, par)
         _verifier(self.s.post(f"{GRAPH}/{video_id}", timeout=60,
                               data={"access_token": self.jeton, "description": nouveau}))
