@@ -2,7 +2,7 @@
 
 Usage : python outils/carrousels/video.py <contenu.py> <fr|en> <dossier d'images (build.py)> <sortie> [--voix test]
 
-Chaque image dure le temps de sa voix + 5 s ; l'image « À toi » (EXO) garde 15 s de silence avant le corrigé.
+Chaque image dure le temps de sa voix + 1,5 s (JG, 01/01/2027 : la suivante apparaît 1 à 2 s après la fin de la voix) ; l'image « À toi » (EXO) garde 15 s de silence avant le corrigé.
 Voix habituelle de la chaîne (production/tts.yaml) : Qwen3 en français, Chatterbox en anglais (DEC-043),
 débit 0,9 (DEC-058), gratuites et locales. Aucun secours : si la voix échoue, la vidéo n'est pas faite.
 Sorties : video.mp4 (avec logo : Instagram, Facebook), video-tiktok.mp4 (sans logo, DEC-071),
@@ -22,7 +22,7 @@ import yaml  # noqa: E402
 from lmec.tts import Cache, creer_fournisseur, duree_wav  # noqa: E402
 
 TAUX = 48000
-DEBUT, ENTRE, FIN, PAUSE_EXO = 0.8, 0.7, 5.0, 15.0
+DEBUT, ENTRE, FIN, PAUSE_EXO = 0.8, 0.7, 1.5, 15.0
 
 
 def silence(chemin, secondes):
