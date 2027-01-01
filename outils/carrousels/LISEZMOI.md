@@ -25,7 +25,7 @@ aucun logo sur la version TikTok (DEC-071).
 - `build.py` : images `instagram/` (1080 × 1350, avec logo), `tiktok/` (1080 × 1920, sans logo) et `video/`
   (1080 × 1920, avec logo), le contenu restant dans la zone centrale 4:5. `rendu.js` (Playwright) s'arrête en
   erreur si un texte déborde.
-- `video.py` : vidéo verticale avec voix. Chaque image dure le temps de sa voix + 5 s ; l'image « À toi » garde
+- `video.py` : vidéo verticale avec voix. Chaque image dure le temps de sa voix + 1,5 s (JG, 01/01/2027) ; l'image « À toi » garde
   15 s de silence avant le corrigé. Sorties : `video.mp4` (Instagram, Facebook), `video-tiktok.mp4` (sans logo),
   `sous-titres.srt`, `durees.json`. Son à -14 LUFS.
 - Workflow « Carrousels » (`.github/workflows/carrousels.yml`) : lancement manuel, entrée
