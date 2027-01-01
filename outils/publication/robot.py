@@ -196,6 +196,46 @@ def liens_fiches(p: L.Publication, texte):
     return "\n".join(lignes)
 
 
+NIVEAUX_ANGLAIS = ((40, "a1"), (90, "a2"), (150, "b1"), (220, "b2"), (290, "c1"))
+RE_FICHE = re.compile(r"https://[\w.-]+\.pages\.dev/(?:excel-site/)?fiches/")
+
+
+def fiche_depuis_id(p: L.Publication) -> str | None:
+    """Fiche résumé déduite de l'identifiant, pour une légende courte qui n'a aucun lien (JG, 01/01/2027 :
+    chaque légende du jour renvoie à sa fiche)."""
+    pid = p.id.lower()
+    if "anglais" in p.compte:
+        m = re.search(r"\b(a[12]|b[12]|c1)-(\d{3})\b", pid) or re.search(r"anglais-(?:carrousel-)?(\d{3})\b", pid)
+        if not m:
+            return None
+        if len(m.groups()) == 2:
+            niv, num = m.group(1), m.group(2)
+        else:
+            num = m.group(1)
+            niv = next((n for borne, n in NIVEAUX_ANGLAIS if int(num) <= borne), None)
+        return f"https://jg-s-learning-english.pages.dev/fiches/lecons/{niv}-{num}.pdf" if niv else None
+    if "excel" in p.compte:
+        return fiche_resume(p, "https://actu-basics.pages.dev/excel-site/x.html")
+    if p.compte.endswith(("_fr", "_en")):
+        return fiche_resume(p, "https://actu-basics.pages.dev/labs/x/" + ("en/" if p.compte.endswith("_en") else ""))
+    return None
+
+
+def ajouter_fiche(p: L.Publication, texte):
+    """Légende courte (TikTok, Instagram, Reel) sans fiche : ajoute la ligne de la fiche résumé avant les mots-clés."""
+    if not isinstance(texte, str) or p.plateforme not in ("tiktok", "instagram", "facebook_reel") or RE_FICHE.search(texte):
+        return texte
+    f = fiche_depuis_id(p)
+    if not f:
+        return texte
+    anglais = "anglais" in p.compte or p.compte.endswith("_en") or f.endswith(("-en.pdf", "-en.html"))
+    ajout = "\n".join(("📄 Summary sheet: " if anglais else "📄 Fiche résumé : ") + x for x in f.split("\n"))
+    lignes = texte.rstrip("\n").split("\n")
+    if len(lignes) > 1 and lignes[-1].lstrip().startswith("#"):
+        return "\n".join(lignes[:-1] + [ajout, lignes[-1]])
+    return texte.rstrip("\n") + "\n" + ajout
+
+
 def avec_liens_cloudflare(p: L.Publication) -> L.Publication:
     if p.plateforme == "youtube":
         return p
@@ -206,7 +246,7 @@ def avec_liens_cloudflare(p: L.Publication) -> L.Publication:
     q = L.Publication(p.id, p.plateforme, p.compte, p.quand, d)
     for k in ("legende", "description"):
         if k in d:
-            d[k] = liens_fiches(q, d[k])
+            d[k] = ajouter_fiche(q, liens_fiches(q, d[k]))
     return q
 
 
