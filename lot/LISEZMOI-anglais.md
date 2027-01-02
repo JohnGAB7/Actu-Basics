@@ -36,3 +36,9 @@ Déposés le 19/12/2026 par le second compte Claude (fil « Reprendre la créati
 
 - 70 vidéos longues (7 min 56 à 13 min 46) et leurs Shorts, rendues le 24/12 (runs 51581907816 à 51581990040 du dépôt JG-s-Learning-English), vérifiées : durée, volume moyen −17,1 à −18,4 dB, planches d'images (visages, aucun logo, aucun lien).
 - Même nommage ; textes en section 6 après B2-220. Dates à fixer par le fil Diffusion. Avec ce lot, les 290 leçons du programme ont leur vidéo.
+
+## Vidéos A2 à C1 refaites après la relecture de précision (second compte Claude, à partir du 02/01/2027)
+
+Décision de JG du 02/01/2027. Liste des 115 leçons : `tools/videos/A-CORRIGER-PRECISION.md` du dépôt du site. Les nouveaux fichiers remplacent les anciens sous le même nom ; titres et légendes des Shorts mis à jour dans `textes-publication-anglais.md` quand l'accroche change.
+
+- Remplacées le 02/01 (run 53277491586) : A2-047, 048, 049, 050, 052, 053, 056, 057.

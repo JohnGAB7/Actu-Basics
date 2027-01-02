@@ -1911,11 +1911,11 @@ Written and produced by JG's Learning English. Voices: Chatterbox (Resemble AI, 
 
 **Commentaire épinglé** : `Your turn! 👇 Complete in the comments: Has your brother ___ worked in a restaurant?`
 
-**Short, titre (YouTube)** : `Did you ever go to Paris? ❌ Have you ever been to Paris? ✅ #english #shorts`
+**Short, titre (YouTube)** : `I haven't never seen it. ❌ I've never seen it. ✅ #english #shorts`
 **Short, légende (TikTok, Instagram, Facebook)**
 ```
-"Did you ever go to Paris?" ❌ → "Have you ever been to Paris?" ✅
-For life experience (standard British English): present perfect. Full lesson: link in bio.
+"I haven't never seen it." ❌ → "I've never seen it." ✅
+No double negative: never is enough. Full lesson: link in bio.
 #learnenglish #englishgrammar #englishtips #A2English #intermediateenglish
 ```
 
