@@ -93,7 +93,7 @@ def main():
     print("reminder:", "actubasics" in adb("shell", "dumpsys", "alarm"))
     # A session: a question, the formulas, a calculation by hand.
     tap("^Parcours$|^Parcours,"); shot("paths"); tap("^Parcours actuariel"); down(); shot("path-sessions"); back()
-    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///session/a1-s02", "-p", "-p", APP); time.sleep(3)
+    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///session/a1-s02", "-p", APP); time.sleep(3)
     find("Taux nominaux"); shot("session")
     tap("^Se situer"); tap("supérieur à 6"); shot("question"); tap("^Vérifier$"); find("Pourquoi"); shot("why")
     tap("^Continuer$"); back(); shot("back-asks"); tap("^Quitter$")
@@ -101,8 +101,8 @@ def main():
     down(); tap("^Calculer à la main"); time.sleep(1); shot("by-hand"); back()
     down(); down(); tap("^Le cours complet"); time.sleep(1); shot("course"); down(); down(); shot("course-formulas"); back()
     # The video in YouTube's own player, and the PDF of a summary sheet.
-    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///video/blZ5TAIsz1s", "-p", "-p", APP); time.sleep(14); shot("video")
-    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///sheet/2026-12-manga-act-a1s02-taux-nominaux-paiements-mensuels", "-p", "-p", APP); find("Fiche résumé"); shot("sheet")
+    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///video/blZ5TAIsz1s", "-p", APP); time.sleep(14); shot("video")
+    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///sheet/2026-12-manga-act-a1s02-taux-nominaux-paiements-mensuels", "-p", APP); find("Fiche résumé"); shot("sheet")
     for _ in range(14):
         if seen("Enregistrer ou partager", 1):
             break
@@ -116,7 +116,7 @@ def main():
     adb("shell", "am", "force-stop", "-p", APP); adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
     find("Ton objectif du jour", 40); shot("offline-today")
     tap("^Vidéos$|^Vidéos,"); time.sleep(2); shot("videos"); tap("^Réviser$|^Réviser,"); shot("review"); tap("^Moi$|^Moi,"); shot("me")
-    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///session/play?id=a1-s02\\&part=rappel", "-p", "-p", APP); time.sleep(3); shot("offline-formulas")
+    adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///session/play?id=a1-s02\\&part=rappel", "-p", APP); time.sleep(3); shot("offline-formulas")
     adb("shell", "cmd", "uimode", "night", "yes"); time.sleep(3); shot("dark")
     log = save_log()
     if f"Process: {APP}" in log or "FATAL EXCEPTION" in log:
