@@ -6,7 +6,9 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { sync } from '../lib/account';
 import { useStore } from '../lib/store';
 import { useTheme } from '../lib/theme';
 import { refresh } from '../lib/updates';
@@ -14,9 +16,10 @@ import { refresh } from '../lib/updates';
 SplashScreen.preventAutoHideAsync();
 
 export default function Layout() {
-  const c = useTheme(), ready = useStore((s) => s.ready), lang = useStore((s) => s.lang);
+  const c = useTheme(), ready = useStore((s) => s.ready), lang = useStore((s) => s.lang), user = useStore((s) => s.user?.id);
   const [fonts, failed] = useFonts({ Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold, SourceSerif4_400Regular, SourceSerif4_400Regular_Italic, SourceSerif4_600SemiBold, JetBrainsMono_400Regular });
   useEffect(() => { refresh(); }, [lang]);
+  useEffect(() => { if (!user) return; sync(); const sub = AppState.addEventListener('change', () => { sync(); }); return () => sub.remove(); }, [user]);   // at opening, and when leaving or coming back
   useEffect(() => { if (fonts || failed) SplashScreen.hideAsync(); }, [fonts, failed]);
   if (!fonts && !failed) return null;
   const up = { animation: 'slide_from_bottom', gestureEnabled: false } as const;
@@ -25,7 +28,8 @@ export default function Layout() {
       <StatusBar style={c.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
         <Stack.Protected guard={!ready}><Stack.Screen name="welcome" /></Stack.Protected>
-        <Stack.Protected guard={ready}>
+        <Stack.Protected guard={ready && !user}><Stack.Screen name="signin" /></Stack.Protected>
+        <Stack.Protected guard={ready && !!user}>
           <Stack.Screen name="(tabs)" />
           <Stack.Screen name="path/[id]" />
           <Stack.Screen name="module/[id]" />
@@ -36,8 +40,9 @@ export default function Layout() {
           <Stack.Screen name="video/[id]" />
           <Stack.Screen name="cards" options={up} />
           <Stack.Screen name="errors" options={up} />
-          <Stack.Screen name="privacy" />
+          <Stack.Screen name="account" />
         </Stack.Protected>
+        <Stack.Screen name="privacy" />
       </Stack>
     </GestureHandlerRootView>
   );

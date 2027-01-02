@@ -30,6 +30,7 @@ export default function Me() {
       {refused ? <T look="small" color="bad">{t('Les notifications sont bloquées. Autorise-les dans les réglages du téléphone.', 'Notifications are blocked. Allow them in the phone settings.')}</T> : null}
       {block(t('Apparence', 'Appearance'), ([['auto', t('Comme le téléphone', 'Like the phone')], ['light', t('Clair', 'Light')], ['dark', t('Sombre', 'Dark')]] as const).map(([k, title]) => ({ k, title, on: s.theme === k, go: () => set({ theme: k }) })))}
       <View style={{ gap: 10, marginTop: 6 }}>
+        {link('user', t('Mon compte', 'My account'), () => router.push('/account'))}
         {link('youtube', t('La chaîne YouTube', 'The YouTube channel'), () => { Linking.openURL(`https://www.youtube.com/@${cat.chaines[s.lang]}`).catch(() => {}); })}
         {link('shield', t('Confidentialité', 'Privacy'), () => router.push('/privacy'))}
       </View>

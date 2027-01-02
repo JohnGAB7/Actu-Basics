@@ -1,4 +1,4 @@
-// Everything the learner does, kept on the phone only. Nothing here leaves it.
+// Everything the learner does, kept on the phone. Only the finished steps go to the account (account.ts).
 import 'expo-sqlite/localStorage/install';
 import { useSyncExternalStore } from 'react';
 
@@ -8,6 +8,8 @@ export type PartId = 'debut' | 'rappel' | 'verifie' | 'calcul' | 'exercices' | '
 export type Score = { ok: number; n: number };
 export type State = {
   ready: boolean;
+  user: { id: string; email: string } | null;              // signed-in account, required
+  owner: string | null;                                    // account the progress on this phone belongs to
   lang: Lang;
   path: PathId;                                            // the path shown first
   goal: number;                                            // activities a day
@@ -22,7 +24,7 @@ export type State = {
 };
 
 const KEY = 'ab-app-v1';
-const START: State = { ready: false, lang: 'fr', path: 'statistique', goal: 2, theme: 'auto', reminder: null, parts: {}, cards: {}, fresh: { d: '', n: 0 }, errors: {}, days: {}, last: null };
+const START: State = { ready: false, user: null, owner: null, lang: 'fr', path: 'statistique', goal: 2, theme: 'auto', reminder: null, parts: {}, cards: {}, fresh: { d: '', n: 0 }, errors: {}, days: {}, last: null };
 function read(): State {
   try { return { ...START, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { return START; }
 }

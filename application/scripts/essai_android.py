@@ -89,6 +89,9 @@ def main():
     tap("^Français$"); tap("^Continuer$"); tap("^Parcours actuariel"); shot("path"); tap("^Continuer$"); tap("19:00"); shot("pace"); tap("^Commencer$")
     if seen("(?i)^(allow|autoriser)$"):
         tap("(?i)^(allow|autoriser)$")
+    # The account is required. In this build only, the code 000000 opens a local account (no mailbox here).
+    find("Crée ton compte"); shot("signin"); tap("^Ton adresse e-mail"); adb("shell", "input", "text", "essai@example.org"); adb("shell", "input", "keyevent", "111"); time.sleep(1)
+    tap("^Recevoir un code$"); find("Tape ton code"); adb("shell", "input", "text", "000000"); time.sleep(1); shot("code"); adb("shell", "input", "keyevent", "111"); time.sleep(1); tap("^Me connecter$")
     find("Ton objectif du jour"); shot("today")
     print("reminder:", "actubasics" in adb("shell", "dumpsys", "alarm"))
     # A session: a question, the formulas, a calculation by hand.
