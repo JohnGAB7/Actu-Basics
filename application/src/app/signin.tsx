@@ -1,18 +1,20 @@
-import { router } from 'expo-router';
-import { useState } from 'react';
-import { TextInput } from 'react-native';
+import { useEffect, useState } from 'react';
+import { BackHandler, TextInput } from 'react-native';
 import { Points } from '../components/Rich';
 import { Button, Screen, T } from '../components/ui';
 import { enterCode, sendCode } from '../lib/account';
 import { useT } from '../lib/i18n';
 import { SANS, useTheme } from '../lib/theme';
+import Privacy from './privacy';
 import { Logo } from './welcome';
 
 export default function SignIn() {
-  const t = useT(), c = useTheme(), [email, setEmail] = useState(''), [code, setCode] = useState(''), [sent, setSent] = useState(''), [busy, setBusy] = useState(false), [note, setNote] = useState(''), [bad, setBad] = useState(false);
+  const t = useT(), c = useTheme(), [email, setEmail] = useState(''), [code, setCode] = useState(''), [sent, setSent] = useState(''), [busy, setBusy] = useState(false), [note, setNote] = useState(''), [bad, setBad] = useState(false), [why, setWhy] = useState(false);
+  useEffect(() => { const sub = BackHandler.addEventListener('hardwareBackPress', () => { if (!why) return false; setWhy(false); return true; }); return () => sub.remove(); }, [why]);
   const field = { fontFamily: SANS, fontSize: 18, color: c.ink, backgroundColor: c.card, borderWidth: 2, borderColor: c.line, borderRadius: 16, paddingHorizontal: 16, height: 58 };
   const run = async (f: () => Promise<boolean>, no: string, yes = '') => { setBusy(true); setNote(''); const ok = await f().catch(() => false); setBusy(false); setBad(!ok); setNote(ok ? yes : no); return ok; };
   const ask = async () => { const to = email.trim().toLowerCase(); if (await run(() => sendCode(to), t('Le code n’a pas pu être envoyé. Vérifie l’adresse et ta connexion, puis réessaie dans quelques minutes.', 'The code could not be sent. Check the address and your connection, then try again in a few minutes.'))) { setSent(to); setCode(''); } };
+  if (why) return <Privacy close={() => setWhy(false)} />;
   return (
     <Screen>
       <Logo size={130} />
@@ -30,7 +32,7 @@ export default function SignIn() {
         <Button busy={busy} disabled={!/^\S+@\S+\.\S+$/.test(email.trim())} title={t('Recevoir un code', 'Get a code')} onPress={ask} />
       </>}
       {note ? <T accessibilityLiveRegion="polite" color={bad ? 'bad' : undefined}>{note}</T> : null}
-      <Button kind="plain" title={t('Ce que nous gardons, et pourquoi', 'What we keep, and why')} onPress={() => router.push('/privacy')} />
+      <Button kind="plain" title={t('Ce que nous gardons, et pourquoi', 'What we keep, and why')} onPress={() => setWhy(true)} />
     </Screen>
   );
 }

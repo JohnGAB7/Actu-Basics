@@ -27,6 +27,7 @@ export default function Layout() {
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: c.bg }}>
       <StatusBar style={c.dark ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: c.bg } }}>
+        {/* One single screen before the account: with two, the phone may open the wrong one. */}
         <Stack.Protected guard={!ready}><Stack.Screen name="welcome" /></Stack.Protected>
         <Stack.Protected guard={ready && !user}><Stack.Screen name="signin" /></Stack.Protected>
         <Stack.Protected guard={ready && !!user}>
@@ -41,8 +42,8 @@ export default function Layout() {
           <Stack.Screen name="cards" options={up} />
           <Stack.Screen name="errors" options={up} />
           <Stack.Screen name="account" />
+          <Stack.Screen name="privacy" />
         </Stack.Protected>
-        <Stack.Screen name="privacy" />
       </Stack>
     </GestureHandlerRootView>
   );
