@@ -67,6 +67,15 @@ jobs:
             echo "::warning title=Comptes::Variables SUPABASE_URL et SUPABASE_PUBLISHABLE_KEY absentes : comptes des Labs désactivés"
           fi
           du -sh _publication
+      # Application Android : les séances, fiches et vidéos corrigées ou ajoutées ici arrivent dans l'application déjà
+      # installée, qui lit /app/v1/. Un échec n'empêche pas la publication du site.
+      - name: Contenu de l'application (/app/v1/)
+        continue-on-error: true
+        timeout-minutes: 5
+        run: |
+          (cd application && npm ci --no-audit --no-fund --ignore-scripts)
+          python outils/application/contenu.py --site _app
+          cp -r _app _publication/app
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _publication
