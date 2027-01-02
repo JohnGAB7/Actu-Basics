@@ -79,6 +79,7 @@ def save_log():
 
 def main():
     print(adb("install", "-r", sys.argv[1]))
+    adb("shell", "pm", "grant", "com.android.inputmethod.latin", "android.permission.READ_CONTACTS")   # otherwise its keyboard asks in the middle of a word
     adb("logcat", "-c")
     start = adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
     print(start)
@@ -94,8 +95,13 @@ def main():
     if seen("(?i)^(allow|autoriser)$"):
         tap("(?i)^(allow|autoriser)$")
     # The account is required. In this build only, the code 000000 opens a local account (no mailbox here).
-    find("Crée ton compte"); shot("signin"); tap("^Ton adresse e-mail"); adb("shell", "input", "text", "essai@example.org"); adb("shell", "input", "keyevent", "111"); time.sleep(1)
-    tap("^Recevoir un code$"); find("Tape ton code"); adb("shell", "input", "text", "000000"); time.sleep(1); shot("code"); adb("shell", "input", "keyevent", "111"); time.sleep(1); tap("^Me connecter$")
+    find("Crée ton compte"); shot("signin"); tap("^Ton adresse e-mail"); adb("shell", "input", "text", "essai@example.org"); time.sleep(2); shot("keyboard")
+    tap("^Recevoir un code$")                                  # the keyboard is still open, as for a real person
+    if not seen("Tape ton code", 6):
+        print("The button needed a second touch: email"); tap("^Recevoir un code$")
+    find("Tape ton code"); time.sleep(1); adb("shell", "input", "text", "000000"); time.sleep(2); shot("code"); tap("^Me connecter$")
+    if seen("Tape ton code", 3):
+        print("The button needed a second touch: code"); tap("^Me connecter$")
     find("Ton objectif du jour"); shot("today")
     print("reminder:", "actubasics" in adb("shell", "dumpsys", "alarm"))
     # A session: a question, the formulas, a calculation by hand.
