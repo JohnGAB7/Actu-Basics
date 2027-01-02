@@ -24,11 +24,14 @@ export function T({ look = 'body', color, center, style, children, lang, ...rest
   return <Text accessibilityLanguage={lang} {...rest} style={[SIZE[look], { color: color ? ((c as Record<string, unknown>)[color] as string) ?? color : base }, center && { textAlign: 'center' }, style]}>{tidy(children)}</Text>;
 }
 
+/** What scrolls never runs into the hour and the battery. */
+export function UnderStatusBar() { const c = useTheme(); return <View style={{ position: 'absolute', top: 0, left: 0, right: 0, height: useSafeAreaInsets().top, backgroundColor: c.bg }} />; }
 export function Screen({ children, footer, top = true, pad = 20 }: { children: ReactNode; footer?: ReactNode; top?: boolean; pad?: number }) {
   const c = useTheme(), inset = useSafeAreaInsets();
   return (
     <View style={{ flex: 1, backgroundColor: c.bg }}>
       <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ padding: pad, paddingTop: (top ? inset.top : 0) + 16, paddingBottom: 32, gap: 16, width: '100%', maxWidth: 640, alignSelf: 'center' }}>{children}</ScrollView>
+      {top ? <UnderStatusBar /> : null}
       {footer ? <View style={{ paddingHorizontal: 20, paddingTop: 12, paddingBottom: inset.bottom + 14, backgroundColor: c.bg, borderTopWidth: StyleSheet.hairlineWidth, borderColor: c.line }}>{footer}</View> : null}
     </View>
   );

@@ -1,4 +1,4 @@
-import { Inter_400Regular, Inter_600SemiBold } from '@expo-google-fonts/inter';
+import { Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold } from '@expo-google-fonts/inter';
 import { JetBrainsMono_400Regular } from '@expo-google-fonts/jetbrains-mono';
 import { SourceSerif4_400Regular, SourceSerif4_400Regular_Italic, SourceSerif4_600SemiBold } from '@expo-google-fonts/source-serif-4';
 import { useFonts } from 'expo-font';
@@ -15,7 +15,7 @@ SplashScreen.preventAutoHideAsync();
 
 export default function Layout() {
   const c = useTheme(), ready = useStore((s) => s.ready), lang = useStore((s) => s.lang);
-  const [fonts, failed] = useFonts({ Inter_400Regular, Inter_600SemiBold, SourceSerif4_400Regular, SourceSerif4_400Regular_Italic, SourceSerif4_600SemiBold, JetBrainsMono_400Regular });
+  const [fonts, failed] = useFonts({ Inter_400Regular, Inter_400Regular_Italic, Inter_600SemiBold, SourceSerif4_400Regular, SourceSerif4_400Regular_Italic, SourceSerif4_600SemiBold, JetBrainsMono_400Regular });
   useEffect(() => { refresh(); }, [lang]);
   useEffect(() => { if (fonts || failed) SplashScreen.hideAsync(); }, [fonts, failed]);
   if (!fonts && !failed) return null;

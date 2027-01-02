@@ -113,7 +113,7 @@ def main():
     back()
     # Without a connection.
     adb("shell", "svc", "wifi", "disable"); adb("shell", "svc", "data", "disable"); time.sleep(3)
-    adb("shell", "am", "force-stop", "-p", APP); adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
+    adb("shell", "am", "force-stop", APP); adb("shell", "am", "start", "-W", "-n", f"{APP}/.MainActivity")
     find("Ton objectif du jour", 40); shot("offline-today")
     tap("^Vidéos$|^Vidéos,"); time.sleep(2); shot("videos"); tap("^Réviser$|^Réviser,"); shot("review"); tap("^Moi$|^Moi,"); shot("me")
     adb("shell", "am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", "actubasics:///session/play?id=a1-s02\\&part=rappel", "-p", APP); time.sleep(3); shot("offline-formulas")

@@ -25,7 +25,7 @@ function runStyle(kind: string, size: number, c: Theme): TextStyle {
   if (kind === 'c') return { fontFamily: MONO, fontSize: size * 0.9, backgroundColor: c.soft, color: c.ink };
   if (kind[0] === 'v') return { fontFamily: MATH_I, fontSize: size * 1.1 };
   if (kind[0] === 'n') return { fontFamily: MATH, fontSize: size * 1.07 };
-  return { fontFamily: kind.includes('b') ? SEMI : undefined, fontStyle: kind.includes('i') ? 'italic' : undefined, color: kind.includes('b') ? c.ink : undefined };
+  return { fontFamily: kind.includes('b') ? SEMI : kind === 'i' ? 'Inter_400Regular_Italic' : undefined, fontStyle: kind === 'bi' ? 'italic' : undefined, color: kind.includes('b') ? c.ink : undefined };
 }
 /** French punctuation never starts a line alone. */
 const tidy = (x: string) => x.replace(/« /g, '«\u00a0').replace(/ ([»:;!?%€])/g, '\u00a0$1');
@@ -48,7 +48,7 @@ export function Rich({ x, look = 'body', color, center, style }: { x: RichText; 
   if (typeof x === 'string') return <Text style={[base, style as TextStyle]}>{tidy(x)}</Text>;
   if ('s' in x) return <Text style={[base, style as TextStyle]}>{x.s.map(([k, v], i) => <Text key={i} style={run(k)}>{tidy(v)}</Text>)}</Text>;
   const gap = (i: number) => (x.g?.[i] ?? 0.26) * l.size;
-  const atom = (a: Atom, i: number) => (typeof a === 'number' ? (F[a] ? <Sign key={i} f={F[a]} em={l.size * 1.12} color={tone} room={room} /> : null) : <Text key={i} style={[base, run(a[0]), { lineHeight: l.line }]}>{a[1]}</Text>);
+  const atom = (a: Atom, i: number) => (typeof a === 'number' ? (F[a] ? <Sign key={i} f={F[a]} em={l.size * 1.12} color={tone} room={room} /> : null) : <Text key={i} style={[base, run(a[0]), { lineHeight: l.line }, /^(i|bi|v)/.test(a[0]) && { paddingRight: 2, marginRight: -2 }]}>{a[1]}</Text>);
   return (
     <View accessible accessibilityLabel={x.a} style={[{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline', justifyContent: center ? 'center' : 'flex-start', rowGap: 3 }, style]}>
       {x.w.map((word, i) => (gap(i) < 0
