@@ -29,7 +29,11 @@ def screen():
 def find(text, wait=15):
     end = time.time() + wait
     while time.time() < end:
-        for node in re.findall(r"<node [^>]*>", screen()):
+        page = screen()
+        if "access your contacts" in page and "contacts never" not in text:      # the virtual phone's own keyboard asks this, not the app
+            tap("(?i)^don.t allow$|contacts never")
+            continue
+        for node in re.findall(r"<node [^>]*>", page):
             label = " ".join(re.findall(r'(?:text|content-desc)="([^"]*)"', node)).strip()
             box = re.search(r'bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', node)
             if re.search(text, label) and box:
